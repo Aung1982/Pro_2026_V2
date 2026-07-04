@@ -1,6 +1,7 @@
 ﻿Public Class FrmSaleSdraftCName
     Private Sub FrmSaleSdraftCName_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtSearch.Text = ""
+        Me.ControlBox = False
     End Sub
 
     Private Sub txtSearch_KeyDown(sender As Object, e As KeyEventArgs) Handles txtSearch.KeyDown
@@ -16,5 +17,9 @@
         txtSearch.Text = txtSearch.Text.Replace(vbCrLf, " ")
         txtSearch.Text = txtSearch.Text.Replace("'", "")
         txtSearch.Text = txtSearch.Text.Replace("""", "")
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Me.Close()
     End Sub
 End Class

@@ -8,9 +8,10 @@
         Next
         cboToStore.DataSource = Store_TableForTransfer
         cboToStore.DisplayMember = "Store"
-
+        txtFrom.Text = LoginStore
+        txtDate.Text = Today.Date.ToString("yyyy-MM-dd")
         txtRemark.Text = ""
-        Me.ControlBox = False
+        'Me.ControlBox = False
     End Sub
     'Private Sub cboToStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboToStore.DropDownClosed
     '    Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf
@@ -37,7 +38,7 @@
         UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, ChkTrnPrice.Checked, chkPrint.Checked)
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 End Class

@@ -20,10 +20,6 @@
         End Select
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Me.Close()
-    End Sub
-
     Private Sub Frm_Sale_In_Used_Dmg_Load(sender As Object, e As EventArgs) Handles Me.Load
         Select Case Me.Text
             Case "အပျက်အစီးစာရင်းသွင်းရန်"
@@ -36,6 +32,6 @@
 စာရင်းသွင်းခြင်းဖြစ်သည်။ ဝယ်သူ (သို့) အခြားတစ်ဦးဦးအတွက်
 သုံးမည်ဆိုပါက အရောင်းတွင် စာရင်းသွင်းရမည်။"
         End Select
-        Me.ControlBox = False
+        'Me.ControlBox = False
     End Sub
 End Class

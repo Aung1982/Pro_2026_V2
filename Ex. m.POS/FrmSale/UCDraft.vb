@@ -26,25 +26,25 @@ Public Class UCDraft
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
 
             .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 45
         End With
     End Sub
+
     Private Sub DesignDGV_bg_w(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
@@ -327,6 +327,8 @@ Public Class UCDraft
         cboSearchType.Items.Add("Service လက်ခံပစ္စည်းများ")
         cboSearchType.SelectedIndex = 0
 
+        InClr()
+        btnPreOrder.BackColor = Color.White
         'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
         DgvMoney()
         load_StaffName()
@@ -358,7 +360,7 @@ Public Class UCDraft
             UC_POut2.pnl_Draft.BackColor = Color.White
             UC_POut2.lbl_Draft.ForeColor = Color.Black
 
-            UCSaleOut.U.chk_SaleFoc.Visible = True
+            'UCSaleOut.U.chk_SaleFoc.Visible = True
             UCSaleOut.U.lbl_Discount.Visible = True
             UCSaleOut.U.lbl_F11.Visible = True
 
@@ -370,7 +372,6 @@ Public Class UCDraft
     End Sub
 
     Private Sub ViewDetails()
-
         Try
             LoadAllDraft(Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
         Catch ex As Exception
@@ -406,6 +407,17 @@ Public Class UCDraft
         End Try
         d_vrNo = ""
     End Sub
+
+    Public Sub InClr()
+        btnPreOrder.BackColor = Color.FromArgb(216, 216, 216)
+        btnOrder.BackColor = Color.FromArgb(216, 216, 216)
+        btnService.BackColor = Color.FromArgb(216, 216, 216)
+        btnPreODetails.BackColor = Color.FromArgb(216, 216, 216)
+        btnODetails.BackColor = Color.FromArgb(216, 216, 216)
+        'lblSale.ForeColor = Color.Black
+        'lblDraft.ForeColor = Color.Black 216, 216, 216
+        'lblVr.ForeColor = Color.Black
+    End Sub
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
         DesignDGV(DGVStock)
@@ -416,42 +428,7 @@ Public Class UCDraft
         lblName.Text = ""
     End Sub
 
-    Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
-        Select Case cboSearchType.Text
-            Case "အရောင်းဆိုင်ငံ့ / Preorder" '"အရောင်းဆိုင်းငံ့ / Preorder"
-                Dgv_Draft.Visible = True
-                DGV_AllList.Visible = True
-                Dgv_Item.Visible = False
 
-                CallDraft("0", "")
-            'Case "အော်ဒါကောက် / Service" '"အော်ဒါကောက်"
-            Case "အော်ဒါကောက်" '"အော်ဒါကောက်"
-                Dgv_Draft.Visible = True
-                DGV_AllList.Visible = True
-                Dgv_Item.Visible = False
-                CallDraft("1", "")
-            'Case "Distribution Order"
-            '    Dgv_Draft.Visible = True
-            '    DGV_AllList.Visible = True
-            '    Dgv_Item.Visible = False
-            '    CallDraft("2")
-            Case "အော်ဒါကောက် စာရင်းများ" '"အော်ဒါ ကုန်ပစ္စည်းစာရင်း"
-                Dgv_Draft.Visible = False
-                DGV_AllList.Visible = False
-                Dgv_Item.Visible = True
-                CallDraftByItem("1")
-            Case "အရောင်းဆိုင်ငံ့ စာရင်းများ" '"အရောင်းဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း"
-                Dgv_Draft.Visible = False
-                DGV_AllList.Visible = False
-                Dgv_Item.Visible = True
-                CallDraftByItem("0")
-            Case "Service လက်ခံပစ္စည်းများ"
-                Dgv_Draft.Visible = True
-                DGV_AllList.Visible = True
-                Dgv_Item.Visible = False
-                CallDraft("0", "1")
-        End Select
-    End Sub
 
     Public Async Sub CallDraftByItem(ByVal val As String)
         Try
@@ -518,7 +495,7 @@ Public Class UCDraft
         End Try
     End Sub
 
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click, Label4.Click
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles BtnDelete.Click ', Label4.Click
         Dele()
     End Sub
 
@@ -545,10 +522,7 @@ Public Class UCDraft
             UCSaleOut.U.InClr()
             UCSaleOut.U.LoadIni()
 
-            'UC_POut2.pnl_Draft.BackColor = Color.White
-            'UC_POut2.lbl_Draft.ForeColor = Color.Black
-
-            UCSaleOut.U.chk_SaleFoc.Visible = True
+            'UCSaleOut.U.chk_SaleFoc.Visible = True
             UCSaleOut.U.lbl_Discount.Visible = True
             UCSaleOut.U.lbl_F11.Visible = True
 
@@ -561,7 +535,7 @@ Public Class UCDraft
         End If
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click, Label1.Click
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles BtnOpen.Click
         SetToSale_By_VrNo()
     End Sub
 
@@ -623,7 +597,7 @@ Public Class UCDraft
 
     End Sub
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles BtnPPrint.Click
         If d_vrNo = "" Then
             MsgBox("Select voucher first!")
             Exit Sub
@@ -668,7 +642,7 @@ Public Class UCDraft
             Lbl_P(8) = "" 'dt.Rows(0).Item("L_TotalRemain").ToString
             Lbl_P(9) = ""
 
-                VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+            VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
             VouFooterList.Add(Tuple.Create("Sub Total", Tp(Rp_SubTotal), False))
             VouFooterList.Add(Tuple.Create("Discount", Tp(Rp_Discount), False))
             VouFooterList.Add(Tuple.Create("Total", Tp(Rp_SubTotal - Rp_Discount), False))
@@ -689,9 +663,9 @@ Public Class UCDraft
             Lbl_Dta(7) = "" 'dt.Rows(0).Item("D_PrvAmt").ToString
             Lbl_Dta(8) = "" ' dt.Rows(0).Item("D_TotalRemain").ToString
             Lbl_Dta(9) = ""
-                'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
-                '             D_PrvAmt, D_TotalRemain
-                ReDim V_lbl(8)
+            'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
+            '             D_PrvAmt, D_TotalRemain
+            ReDim V_lbl(8)
 
             V_lbl(0) = lblName.Text ' dt.Rows(0).Item("CName").ToString
             V_lbl(1) = "" ' dt.Rows(0).Item("CAddress").ToString
@@ -714,6 +688,93 @@ Public Class UCDraft
             '    MsgBox("အရောင်း ဘောင်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
         End If
         'End If
+    End Sub
+
+    Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
+        Select Case cboSearchType.Text
+            Case "အရောင်းဆိုင်ငံ့ / Preorder" '"အရောင်းဆိုင်းငံ့ / Preorder"
+                Dgv_Draft.Visible = True
+                DGV_AllList.Visible = True
+                Dgv_Item.Visible = False
+
+                CallDraft("0", "")
+            'Case "အော်ဒါကောက် / Service" '"အော်ဒါကောက်"
+            Case "အော်ဒါကောက်" '"အော်ဒါကောက်"
+                Dgv_Draft.Visible = True
+                DGV_AllList.Visible = True
+                Dgv_Item.Visible = False
+                CallDraft("1", "")
+            'Case "Distribution Order"
+            '    Dgv_Draft.Visible = True
+            '    DGV_AllList.Visible = True
+            '    Dgv_Item.Visible = False
+            '    CallDraft("2")
+            Case "အော်ဒါကောက် စာရင်းများ" '"အော်ဒါ ကုန်ပစ္စည်းစာရင်း"
+                Dgv_Draft.Visible = False
+                DGV_AllList.Visible = False
+                Dgv_Item.Visible = True
+                CallDraftByItem("1")
+            Case "အရောင်းဆိုင်ငံ့ စာရင်းများ" '"အရောင်းဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း"
+                Dgv_Draft.Visible = False
+                DGV_AllList.Visible = False
+                Dgv_Item.Visible = True
+                CallDraftByItem("0")
+            Case "Service လက်ခံပစ္စည်းများ"
+                Dgv_Draft.Visible = True
+                DGV_AllList.Visible = True
+                Dgv_Item.Visible = False
+                CallDraft("0", "1")
+        End Select
+    End Sub
+
+    Private Sub btnOrder_Click(sender As Object, e As EventArgs) Handles btnOrder.Click
+        InClr()
+        btnOrder.BackColor = Color.White
+        Dgv_Draft.Visible = True
+        DGV_AllList.Visible = True
+        Dgv_Item.Visible = False
+        CallDraft("1", "")
+    End Sub
+
+    Private Sub btnService_Click(sender As Object, e As EventArgs) Handles btnService.Click
+        InClr()
+        btnService.BackColor = Color.White
+
+        Dgv_Draft.Visible = True
+        DGV_AllList.Visible = True
+        Dgv_Item.Visible = False
+        CallDraft("0", "1")
+    End Sub
+
+    Private Sub btnPreODetails_Click(sender As Object, e As EventArgs) Handles btnPreODetails.Click
+        InClr()
+        btnPreODetails.BackColor = Color.White
+
+        Dgv_Draft.Visible = False
+        DGV_AllList.Visible = False
+        Dgv_Item.Visible = True
+        CallDraftByItem("0")
+    End Sub
+
+    Private Sub btnODetails_Click(sender As Object, e As EventArgs) Handles btnODetails.Click
+        InClr()
+        btnODetails.BackColor = Color.White
+
+        Dgv_Draft.Visible = False
+        DGV_AllList.Visible = False
+        Dgv_Item.Visible = True
+        CallDraftByItem("1")
+    End Sub
+
+    Private Sub btnPreOrder_Click(sender As Object, e As EventArgs) Handles btnPreOrder.Click
+        InClr()
+        btnPreOrder.BackColor = Color.White
+
+        Dgv_Draft.Visible = True
+        DGV_AllList.Visible = True
+        Dgv_Item.Visible = False
+
+        CallDraft("0", "")
     End Sub
 End Class
 

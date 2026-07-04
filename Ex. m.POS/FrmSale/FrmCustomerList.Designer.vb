@@ -29,6 +29,11 @@ Partial Class FrmCustomerList
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCustomerList))
         Me.DGV_AllList = New System.Windows.Forms.DataGridView()
+        Me.txtSCName = New System.Windows.Forms.TextBox()
+        Me.cboSearchType = New System.Windows.Forms.ComboBox()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.cboCategory = New System.Windows.Forms.ComboBox()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn36 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn37 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -36,15 +41,11 @@ Partial Class FrmCustomerList
         Me.DataGridViewTextBoxColumn39 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column4 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.Column6 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewImageColumn()
-        Me.txtSCName = New System.Windows.Forms.TextBox()
-        Me.cboSearchType = New System.Windows.Forms.ComboBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.cboCategory = New System.Windows.Forms.ComboBox()
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -69,7 +70,7 @@ Partial Class FrmCustomerList
         Me.DGV_AllList.ColumnHeadersHeight = 45
         Me.DGV_AllList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DGV_AllList.ColumnHeadersVisible = False
-        Me.DGV_AllList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column3, Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.DataGridViewTextBoxColumn39, Me.Column1, Me.Column2, Me.Column4, Me.Column5, Me.Column6, Me.Column7})
+        Me.DGV_AllList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column3, Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.DataGridViewTextBoxColumn39, Me.Column1, Me.Column2, Me.Column8, Me.Column4, Me.Column5, Me.Column6, Me.Column7})
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.White
         DataGridViewCellStyle5.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -88,87 +89,6 @@ Partial Class FrmCustomerList
         Me.DGV_AllList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DGV_AllList.Size = New System.Drawing.Size(558, 435)
         Me.DGV_AllList.TabIndex = 3425
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "စဉ်"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        Me.Column3.Width = 50
-        '
-        'DataGridViewTextBoxColumn36
-        '
-        Me.DataGridViewTextBoxColumn36.HeaderText = "အမည်"
-        Me.DataGridViewTextBoxColumn36.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn36.Name = "DataGridViewTextBoxColumn36"
-        Me.DataGridViewTextBoxColumn36.ReadOnly = True
-        Me.DataGridViewTextBoxColumn36.Width = 147
-        '
-        'DataGridViewTextBoxColumn37
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.DataGridViewTextBoxColumn37.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn37.HeaderText = "ဖုန်း"
-        Me.DataGridViewTextBoxColumn37.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn37.Name = "DataGridViewTextBoxColumn37"
-        Me.DataGridViewTextBoxColumn37.ReadOnly = True
-        Me.DataGridViewTextBoxColumn37.Width = 96
-        '
-        'DataGridViewTextBoxColumn38
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        Me.DataGridViewTextBoxColumn38.DefaultCellStyle = DataGridViewCellStyle3
-        Me.DataGridViewTextBoxColumn38.HeaderText = "လိပ်စာ"
-        Me.DataGridViewTextBoxColumn38.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn38.Name = "DataGridViewTextBoxColumn38"
-        Me.DataGridViewTextBoxColumn38.Visible = False
-        Me.DataGridViewTextBoxColumn38.Width = 190
-        '
-        'DataGridViewTextBoxColumn39
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
-        Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
-        Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn39.Name = "DataGridViewTextBoxColumn39"
-        Me.DataGridViewTextBoxColumn39.Visible = False
-        Me.DataGridViewTextBoxColumn39.Width = 60
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "မြို့နယ်"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Width = 90
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "Division"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Visible = False
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "Point"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Width = 70
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "အကြွေး"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 90
-        '
-        'Column6
-        '
-        Me.Column6.HeaderText = "Select"
-        Me.Column6.Name = "Column6"
-        Me.Column6.Width = 32
-        '
-        'Column7
-        '
-        Me.Column7.HeaderText = "Edit"
-        Me.Column7.Name = "Column7"
-        Me.Column7.Width = 32
         '
         'txtSCName
         '
@@ -232,6 +152,93 @@ Partial Class FrmCustomerList
         Me.cboCategory.Size = New System.Drawing.Size(133, 34)
         Me.cboCategory.TabIndex = 3563
         '
+        'Column3
+        '
+        Me.Column3.HeaderText = "စဉ်"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Visible = False
+        Me.Column3.Width = 50
+        '
+        'DataGridViewTextBoxColumn36
+        '
+        Me.DataGridViewTextBoxColumn36.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn36.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn36.Name = "DataGridViewTextBoxColumn36"
+        Me.DataGridViewTextBoxColumn36.ReadOnly = True
+        Me.DataGridViewTextBoxColumn36.Width = 90
+        '
+        'DataGridViewTextBoxColumn37
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.DataGridViewTextBoxColumn37.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn37.HeaderText = "ဖုန်း"
+        Me.DataGridViewTextBoxColumn37.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn37.Name = "DataGridViewTextBoxColumn37"
+        Me.DataGridViewTextBoxColumn37.ReadOnly = True
+        Me.DataGridViewTextBoxColumn37.Width = 83
+        '
+        'DataGridViewTextBoxColumn38
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        Me.DataGridViewTextBoxColumn38.DefaultCellStyle = DataGridViewCellStyle3
+        Me.DataGridViewTextBoxColumn38.HeaderText = "လိပ်စာ"
+        Me.DataGridViewTextBoxColumn38.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn38.Name = "DataGridViewTextBoxColumn38"
+        Me.DataGridViewTextBoxColumn38.Visible = False
+        Me.DataGridViewTextBoxColumn38.Width = 190
+        '
+        'DataGridViewTextBoxColumn39
+        '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
+        Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
+        Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn39.Name = "DataGridViewTextBoxColumn39"
+        Me.DataGridViewTextBoxColumn39.Visible = False
+        Me.DataGridViewTextBoxColumn39.Width = 60
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "မြို့နယ်"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Width = 90
+        '
+        'Column2
+        '
+        Me.Column2.HeaderText = "Division"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Visible = False
+        '
+        'Column8
+        '
+        Me.Column8.HeaderText = "Level"
+        Me.Column8.Name = "Column8"
+        Me.Column8.Width = 70
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "Point"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Width = 70
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "အကြွေး"
+        Me.Column5.Name = "Column5"
+        Me.Column5.Width = 90
+        '
+        'Column6
+        '
+        Me.Column6.HeaderText = "Select"
+        Me.Column6.Name = "Column6"
+        Me.Column6.Width = 32
+        '
+        'Column7
+        '
+        Me.Column7.HeaderText = "Edit"
+        Me.Column7.Name = "Column7"
+        Me.Column7.Width = 32
+        '
         'FrmCustomerList
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -268,6 +275,7 @@ Partial Class FrmCustomerList
     Friend WithEvents cboSearchType As ComboBox
     Friend WithEvents Button1 As Button
     Friend WithEvents Label1 As Label
+    Friend WithEvents cboCategory As ComboBox
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn36 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn37 As DataGridViewTextBoxColumn
@@ -275,9 +283,9 @@ Partial Class FrmCustomerList
     Friend WithEvents DataGridViewTextBoxColumn39 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column8 As DataGridViewTextBoxColumn
     Friend WithEvents Column4 As DataGridViewButtonColumn
     Friend WithEvents Column5 As DataGridViewButtonColumn
     Friend WithEvents Column6 As DataGridViewImageColumn
     Friend WithEvents Column7 As DataGridViewImageColumn
-    Friend WithEvents cboCategory As ComboBox
 End Class

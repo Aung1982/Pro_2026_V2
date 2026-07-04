@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmFindStockNew
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class frmFindStockNew
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -73,9 +73,9 @@ Partial Class frmFindStockNew
         Me.Panel3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel3.Controls.Add(Me.DataGridView2)
-        Me.Panel3.Location = New System.Drawing.Point(185, 44)
+        Me.Panel3.Location = New System.Drawing.Point(130, 44)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(469, 200)
+        Me.Panel3.Size = New System.Drawing.Size(324, 225)
         Me.Panel3.TabIndex = 3573
         '
         'DataGridView2
@@ -84,7 +84,7 @@ Partial Class frmFindStockNew
         Me.DataGridView2.AllowUserToDeleteRows = False
         Me.DataGridView2.AllowUserToResizeColumns = False
         Me.DataGridView2.AllowUserToResizeRows = False
-        Me.DataGridView2.BackgroundColor = System.Drawing.Color.WhiteSmoke
+        Me.DataGridView2.BackgroundColor = System.Drawing.Color.White
         Me.DataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.DataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
@@ -116,7 +116,7 @@ Partial Class frmFindStockNew
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(469, 200)
+        Me.DataGridView2.Size = New System.Drawing.Size(324, 225)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn22
@@ -144,62 +144,67 @@ Partial Class frmFindStockNew
         'chkStockQty
         '
         Me.chkStockQty.AutoSize = True
+        Me.chkStockQty.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.chkStockQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkStockQty.Location = New System.Drawing.Point(669, 13)
+        Me.chkStockQty.Location = New System.Drawing.Point(778, 12)
         Me.chkStockQty.Name = "chkStockQty"
         Me.chkStockQty.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkStockQty.Size = New System.Drawing.Size(90, 30)
         Me.chkStockQty.TabIndex = 3578
         Me.chkStockQty.Text = "လက်ကျန်"
-        Me.chkStockQty.UseVisualStyleBackColor = True
+        Me.chkStockQty.UseVisualStyleBackColor = False
         '
         'chkPPrice
         '
         Me.chkPPrice.AutoSize = True
+        Me.chkPPrice.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.chkPPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPPrice.Location = New System.Drawing.Point(583, 13)
+        Me.chkPPrice.Location = New System.Drawing.Point(618, 10)
         Me.chkPPrice.Name = "chkPPrice"
         Me.chkPPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkPPrice.Size = New System.Drawing.Size(80, 30)
         Me.chkPPrice.TabIndex = 3577
         Me.chkPPrice.Text = "ဝယ်ဈေး"
-        Me.chkPPrice.UseVisualStyleBackColor = True
+        Me.chkPPrice.UseVisualStyleBackColor = False
         '
         'chkPrice2
         '
         Me.chkPrice2.AutoSize = True
+        Me.chkPrice2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrice2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice2.Location = New System.Drawing.Point(519, 13)
+        Me.chkPrice2.Location = New System.Drawing.Point(480, 12)
         Me.chkPrice2.Name = "chkPrice2"
         Me.chkPrice2.Size = New System.Drawing.Size(58, 30)
         Me.chkPrice2.TabIndex = 3576
         Me.chkPrice2.Text = "ကား"
-        Me.chkPrice2.UseVisualStyleBackColor = True
+        Me.chkPrice2.UseVisualStyleBackColor = False
         '
         'chkPrice1
         '
         Me.chkPrice1.AutoSize = True
+        Me.chkPrice1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrice1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice1.Location = New System.Drawing.Point(466, 13)
+        Me.chkPrice1.Location = New System.Drawing.Point(433, 12)
         Me.chkPrice1.Name = "chkPrice1"
         Me.chkPrice1.Size = New System.Drawing.Size(47, 30)
         Me.chkPrice1.TabIndex = 3575
         Me.chkPrice1.Text = "လီ"
-        Me.chkPrice1.UseVisualStyleBackColor = True
+        Me.chkPrice1.UseVisualStyleBackColor = False
         '
         'cboSearchType
         '
-        Me.cboSearchType.BackColor = System.Drawing.Color.White
+        Me.cboSearchType.BackColor = System.Drawing.Color.WhiteSmoke
         Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboSearchType.FlatStyle = System.Windows.Forms.FlatStyle.Popup
         Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"အမည်", "Barcode", "အမျိုးအစား", "အတိုကောက်"})
-        Me.cboSearchType.Location = New System.Drawing.Point(68, 11)
+        Me.cboSearchType.Location = New System.Drawing.Point(12, 10)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(112, 34)
         Me.cboSearchType.TabIndex = 3574
@@ -207,10 +212,10 @@ Partial Class frmFindStockNew
         'TxtName
         '
         Me.TxtName.AcceptsTab = True
-        Me.TxtName.BackColor = System.Drawing.Color.White
+        Me.TxtName.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TxtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TxtName.Location = New System.Drawing.Point(186, 12)
+        Me.TxtName.Location = New System.Drawing.Point(130, 11)
         Me.TxtName.Name = "TxtName"
         Me.TxtName.Size = New System.Drawing.Size(194, 33)
         Me.TxtName.TabIndex = 3571
@@ -277,13 +282,14 @@ Partial Class frmFindStockNew
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVStock.BackgroundColor = System.Drawing.Color.White
-        Me.DGVStock.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
+        Me.DGVStock.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.DGVStock.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
         DataGridViewCellStyle4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle4.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.Black
-        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle4.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
+        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DGVStock.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle4
         Me.DGVStock.ColumnHeadersHeight = 50
@@ -393,7 +399,7 @@ Partial Class frmFindStockNew
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(386, 15)
+        Me.Label2.Location = New System.Drawing.Point(347, 14)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(74, 26)
         Me.Label2.TabIndex = 3579
@@ -406,11 +412,11 @@ Partial Class frmFindStockNew
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(887, 511)
+        Me.Controls.Add(Me.chkPrice1)
+        Me.Controls.Add(Me.chkPrice2)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.chkStockQty)
         Me.Controls.Add(Me.chkPPrice)
-        Me.Controls.Add(Me.chkPrice2)
-        Me.Controls.Add(Me.chkPrice1)
         Me.Controls.Add(Me.cboSearchType)
         Me.Controls.Add(Me.TxtName)
         Me.Controls.Add(Me.DGVStock)
@@ -425,7 +431,7 @@ Partial Class frmFindStockNew
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ကုန်ပစ္စည်းရှာရန်"
+        Me.Text = "Find Item"
         Me.Panel3.ResumeLayout(False)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).EndInit()

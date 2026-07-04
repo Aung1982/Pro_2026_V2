@@ -9,8 +9,6 @@ Public Class FrmSelectSalePerson
             If cboStaff.Text <> "" Then
                 Dim chk_Stock As String = GetID_to_String_off("SELECT Staff FROM TblStaff WHERE Staff = '" & cboStaff.Text & "' LIMIT 1")
                 If (chk_Stock = "") Then
-                    'FrmSalePerson.ShowDialog()
-                    'load_()
                     MsgBox("Select again!")
                 Else
                     Selected_SalePerson = cboStaff.Text
@@ -21,7 +19,6 @@ Public Class FrmSelectSalePerson
     End Sub
 
     Private Sub DoStaff()
-
         Try
             cboStaff.Text = UnUsedRemove(cboStaff.Text)
             If cboStaff.Text <> "" Then

@@ -48,22 +48,26 @@ Partial Class FrmConversionItem
         Me.cboUnit = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.txtSalePrice = New System.Windows.Forms.TextBox()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.txtPurchasePrice = New System.Windows.Forms.TextBox()
-        Me.Label8 = New System.Windows.Forms.Label()
         Me.txtAmt = New System.Windows.Forms.TextBox()
-        Me.lblSaveUpdate = New System.Windows.Forms.LinkLabel()
         Me.cboCatg = New System.Windows.Forms.ComboBox()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.cboBarcode = New System.Windows.Forms.TextBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button2 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.txtQty = New System.Windows.Forms.TextBox()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.txtPurchasePrice = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.txtSalePrice = New System.Windows.Forms.TextBox()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.Label10 = New System.Windows.Forms.Label()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel1.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        Me.Panel2.SuspendLayout()
+        Me.Panel4.SuspendLayout()
         Me.SuspendLayout()
         '
         'DGVStock
@@ -97,7 +101,7 @@ Partial Class FrmConversionItem
         Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(545, 136)
+        Me.DGVStock.Location = New System.Drawing.Point(973, 379)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -110,7 +114,7 @@ Partial Class FrmConversionItem
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 62
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(27, 65)
+        Me.DGVStock.Size = New System.Drawing.Size(0, 64)
         Me.DGVStock.TabIndex = 3339
         Me.DGVStock.Visible = False
         '
@@ -204,7 +208,7 @@ Partial Class FrmConversionItem
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label1.Location = New System.Drawing.Point(24, 85)
+        Me.Label1.Location = New System.Drawing.Point(62, 103)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(96, 26)
         Me.Label1.TabIndex = 3504
@@ -213,11 +217,11 @@ Partial Class FrmConversionItem
         '
         'txtStName
         '
-        Me.txtStName.BackColor = System.Drawing.Color.White
+        Me.txtStName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.txtStName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtStName.ForeColor = System.Drawing.Color.Black
-        Me.txtStName.Location = New System.Drawing.Point(360, 82)
+        Me.txtStName.Location = New System.Drawing.Point(163, 153)
         Me.txtStName.Name = "txtStName"
         Me.txtStName.Size = New System.Drawing.Size(132, 33)
         Me.txtStName.TabIndex = 2
@@ -226,14 +230,14 @@ Partial Class FrmConversionItem
         '
         Me.cboUnit.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboUnit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboUnit.BackColor = System.Drawing.Color.White
+        Me.cboUnit.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.cboUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboUnit.ForeColor = System.Drawing.Color.Black
         Me.cboUnit.FormattingEnabled = True
-        Me.cboUnit.Location = New System.Drawing.Point(394, 153)
+        Me.cboUnit.Location = New System.Drawing.Point(220, 277)
         Me.cboUnit.Name = "cboUnit"
-        Me.cboUnit.Size = New System.Drawing.Size(98, 34)
+        Me.cboUnit.Size = New System.Drawing.Size(75, 34)
         Me.cboUnit.TabIndex = 5
         '
         'Label3
@@ -242,7 +246,7 @@ Partial Class FrmConversionItem
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label3.Location = New System.Drawing.Point(302, 85)
+        Me.Label3.Location = New System.Drawing.Point(108, 156)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(50, 26)
         Me.Label3.TabIndex = 3508
@@ -255,39 +259,118 @@ Partial Class FrmConversionItem
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label4.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label4.Location = New System.Drawing.Point(270, 157)
+        Me.Label4.Location = New System.Drawing.Point(75, 281)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(84, 26)
         Me.Label4.TabIndex = 3509
         Me.Label4.Text = "Gift Set Qty"
         Me.Label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
-        'txtSalePrice
+        'txtAmt
         '
-        Me.txtSalePrice.BackColor = System.Drawing.Color.White
-        Me.txtSalePrice.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtSalePrice.Enabled = False
-        Me.txtSalePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSalePrice.ForeColor = System.Drawing.Color.Black
-        Me.txtSalePrice.Location = New System.Drawing.Point(288, 285)
-        Me.txtSalePrice.Name = "txtSalePrice"
-        Me.txtSalePrice.Size = New System.Drawing.Size(104, 26)
-        Me.txtSalePrice.TabIndex = 7
-        Me.txtSalePrice.Text = "0"
-        Me.txtSalePrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txtAmt.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtAmt.Font = New System.Drawing.Font("Pyidaungsu", 21.75!, System.Drawing.FontStyle.Bold)
+        Me.txtAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.txtAmt.Location = New System.Drawing.Point(137, 70)
+        Me.txtAmt.Name = "txtAmt"
+        Me.txtAmt.Size = New System.Drawing.Size(166, 57)
+        Me.txtAmt.TabIndex = 6
+        Me.txtAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'Label6
+        'cboCatg
         '
-        Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label6.Location = New System.Drawing.Point(142, 285)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(130, 26)
-        Me.Label6.TabIndex = 3512
-        Me.Label6.Text = "ရောင်းဈေး စုစုပေါင်း"
-        Me.Label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.cboCatg.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboCatg.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboCatg.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCatg.ForeColor = System.Drawing.Color.Black
+        Me.cboCatg.FormattingEnabled = True
+        Me.cboCatg.Location = New System.Drawing.Point(163, 207)
+        Me.cboCatg.Name = "cboCatg"
+        Me.cboCatg.Size = New System.Drawing.Size(132, 34)
+        Me.cboCatg.TabIndex = 3
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label9.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Label9.Location = New System.Drawing.Point(80, 211)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(78, 26)
+        Me.Label9.TabIndex = 3520
+        Me.Label9.Text = "အမျိုးအစား"
+        Me.Label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'cboBarcode
+        '
+        Me.cboBarcode.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.cboBarcode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.cboBarcode.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBarcode.ForeColor = System.Drawing.Color.Black
+        Me.cboBarcode.Location = New System.Drawing.Point(163, 100)
+        Me.cboBarcode.Name = "cboBarcode"
+        Me.cboBarcode.Size = New System.Drawing.Size(132, 33)
+        Me.cboBarcode.TabIndex = 1
+        '
+        'Button4
+        '
+        Me.Button4.BackColor = System.Drawing.Color.Transparent
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(349, 457)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(189, 40)
+        Me.Button4.TabIndex = 7
+        Me.Button4.Text = "SAVE"
+        Me.Button4.UseVisualStyleBackColor = False
+        '
+        'txtQty
+        '
+        Me.txtQty.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.ForeColor = System.Drawing.Color.Black
+        Me.txtQty.Location = New System.Drawing.Point(164, 278)
+        Me.txtQty.Name = "txtQty"
+        Me.txtQty.Size = New System.Drawing.Size(32, 33)
+        Me.txtQty.TabIndex = 4
+        '
+        'Panel3
+        '
+        Me.Panel3.BackColor = System.Drawing.Color.White
+        Me.Panel3.Controls.Add(Me.Label2)
+        Me.Panel3.Controls.Add(Me.cboBarcode)
+        Me.Panel3.Controls.Add(Me.Label9)
+        Me.Panel3.Controls.Add(Me.Label1)
+        Me.Panel3.Controls.Add(Me.cboCatg)
+        Me.Panel3.Controls.Add(Me.txtStName)
+        Me.Panel3.Controls.Add(Me.Label3)
+        Me.Panel3.Controls.Add(Me.cboUnit)
+        Me.Panel3.Controls.Add(Me.Label4)
+        Me.Panel3.Controls.Add(Me.txtQty)
+        Me.Panel3.Location = New System.Drawing.Point(23, 31)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(416, 405)
+        Me.Panel3.TabIndex = 3590
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.Black
+        Me.Label2.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Label2.Location = New System.Drawing.Point(171, 12)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(86, 26)
+        Me.Label2.TabIndex = 3591
+        Me.Label2.Text = "သတ်မှတ်ရန်"
+        Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Label7
         '
@@ -295,7 +378,7 @@ Partial Class FrmConversionItem
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label7.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label7.Location = New System.Drawing.Point(153, 230)
+        Me.Label7.Location = New System.Drawing.Point(67, 68)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(117, 26)
         Me.Label7.TabIndex = 3514
@@ -309,160 +392,99 @@ Partial Class FrmConversionItem
         Me.txtPurchasePrice.Enabled = False
         Me.txtPurchasePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPurchasePrice.ForeColor = System.Drawing.Color.Black
-        Me.txtPurchasePrice.Location = New System.Drawing.Point(288, 230)
+        Me.txtPurchasePrice.Location = New System.Drawing.Point(202, 68)
         Me.txtPurchasePrice.Name = "txtPurchasePrice"
         Me.txtPurchasePrice.Size = New System.Drawing.Size(104, 26)
         Me.txtPurchasePrice.TabIndex = 8
         Me.txtPurchasePrice.Text = "0"
         Me.txtPurchasePrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'Label8
+        'Label6
         '
-        Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label8.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label8.Location = New System.Drawing.Point(64, 357)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(290, 26)
-        Me.Label8.TabIndex = 3516
-        Me.Label8.Text = "Gift Set အတွက် ရောင်းဈေး အသစ်သတ်မှတ်ရန်"
-        Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label6.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Label6.Location = New System.Drawing.Point(56, 123)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(130, 26)
+        Me.Label6.TabIndex = 3512
+        Me.Label6.Text = "ရောင်းဈေး စုစုပေါင်း"
+        Me.Label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
-        'txtAmt
+        'txtSalePrice
         '
-        Me.txtAmt.BackColor = System.Drawing.Color.White
-        Me.txtAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAmt.ForeColor = System.Drawing.Color.Black
-        Me.txtAmt.Location = New System.Drawing.Point(360, 355)
-        Me.txtAmt.Name = "txtAmt"
-        Me.txtAmt.Size = New System.Drawing.Size(132, 33)
-        Me.txtAmt.TabIndex = 6
-        Me.txtAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txtSalePrice.BackColor = System.Drawing.Color.White
+        Me.txtSalePrice.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtSalePrice.Enabled = False
+        Me.txtSalePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSalePrice.ForeColor = System.Drawing.Color.Black
+        Me.txtSalePrice.Location = New System.Drawing.Point(202, 123)
+        Me.txtSalePrice.Name = "txtSalePrice"
+        Me.txtSalePrice.Size = New System.Drawing.Size(104, 26)
+        Me.txtSalePrice.TabIndex = 7
+        Me.txtSalePrice.Text = "0"
+        Me.txtSalePrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'lblSaveUpdate
+        'Label5
         '
-        Me.lblSaveUpdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblSaveUpdate.AutoSize = True
-        Me.lblSaveUpdate.Location = New System.Drawing.Point(512, 112)
-        Me.lblSaveUpdate.Name = "lblSaveUpdate"
-        Me.lblSaveUpdate.Size = New System.Drawing.Size(97, 21)
-        Me.lblSaveUpdate.TabIndex = 3517
-        Me.lblSaveUpdate.TabStop = True
-        Me.lblSaveUpdate.Text = "Add Gift Set Item"
-        Me.lblSaveUpdate.Visible = False
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.ForeColor = System.Drawing.Color.Black
+        Me.Label5.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Label5.Location = New System.Drawing.Point(160, 12)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(120, 26)
+        Me.Label5.TabIndex = 3592
+        Me.Label5.Text = "ဈေးနှုန်းဖေါ်ပြချက်"
+        Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
-        'cboCatg
+        'Panel2
         '
-        Me.cboCatg.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboCatg.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboCatg.BackColor = System.Drawing.Color.White
-        Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboCatg.ForeColor = System.Drawing.Color.Black
-        Me.cboCatg.FormattingEnabled = True
-        Me.cboCatg.Location = New System.Drawing.Point(126, 153)
-        Me.cboCatg.Name = "cboCatg"
-        Me.cboCatg.Size = New System.Drawing.Size(132, 34)
-        Me.cboCatg.TabIndex = 3
+        Me.Panel2.BackColor = System.Drawing.Color.White
+        Me.Panel2.Controls.Add(Me.Label5)
+        Me.Panel2.Controls.Add(Me.txtSalePrice)
+        Me.Panel2.Controls.Add(Me.Label6)
+        Me.Panel2.Controls.Add(Me.txtPurchasePrice)
+        Me.Panel2.Controls.Add(Me.Label7)
+        Me.Panel2.Location = New System.Drawing.Point(448, 35)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(416, 192)
+        Me.Panel2.TabIndex = 3592
         '
-        'Label9
+        'Panel4
         '
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label9.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label9.Location = New System.Drawing.Point(42, 157)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(78, 26)
-        Me.Label9.TabIndex = 3520
-        Me.Label9.Text = "အမျိုးအစား"
-        Me.Label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Panel4.BackColor = System.Drawing.Color.White
+        Me.Panel4.Controls.Add(Me.Label10)
+        Me.Panel4.Controls.Add(Me.txtAmt)
+        Me.Panel4.Location = New System.Drawing.Point(451, 243)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(416, 193)
+        Me.Panel4.TabIndex = 3593
         '
-        'cboBarcode
+        'Label10
         '
-        Me.cboBarcode.BackColor = System.Drawing.Color.White
-        Me.cboBarcode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.cboBarcode.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboBarcode.ForeColor = System.Drawing.Color.Black
-        Me.cboBarcode.Location = New System.Drawing.Point(126, 82)
-        Me.cboBarcode.Name = "cboBarcode"
-        Me.cboBarcode.Size = New System.Drawing.Size(132, 33)
-        Me.cboBarcode.TabIndex = 1
-        '
-        'Panel1
-        '
-        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel1.Controls.Add(Me.Button2)
-        Me.Panel1.Controls.Add(Me.Button4)
-        Me.Panel1.Location = New System.Drawing.Point(-1, 441)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(562, 72)
-        Me.Panel1.TabIndex = 3568
-        '
-        'Button2
-        '
-        Me.Button2.BackColor = System.Drawing.Color.Transparent
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.ForeColor = System.Drawing.Color.Black
-        Me.Button2.Location = New System.Drawing.Point(46, 19)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(189, 40)
-        Me.Button2.TabIndex = 8
-        Me.Button2.Text = "Cancel"
-        Me.Button2.UseVisualStyleBackColor = False
-        '
-        'Button4
-        '
-        Me.Button4.BackColor = System.Drawing.Color.Transparent
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(325, 19)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(189, 40)
-        Me.Button4.TabIndex = 7
-        Me.Button4.Text = "OK"
-        Me.Button4.UseVisualStyleBackColor = False
-        '
-        'txtQty
-        '
-        Me.txtQty.BackColor = System.Drawing.Color.White
-        Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtQty.ForeColor = System.Drawing.Color.Black
-        Me.txtQty.Location = New System.Drawing.Point(360, 154)
-        Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(32, 33)
-        Me.txtQty.TabIndex = 4
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.Black
+        Me.Label10.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Label10.Location = New System.Drawing.Point(125, 10)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(190, 26)
+        Me.Label10.TabIndex = 3592
+        Me.Label10.Text = "ရောင်းဈေးအသစ် သတ်မှတ်ရန်"
+        Me.Label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'FrmConversionItem
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(559, 512)
-        Me.Controls.Add(Me.Panel1)
-        Me.Controls.Add(Me.cboBarcode)
-        Me.Controls.Add(Me.Label9)
-        Me.Controls.Add(Me.cboCatg)
-        Me.Controls.Add(Me.lblSaveUpdate)
-        Me.Controls.Add(Me.Label8)
-        Me.Controls.Add(Me.txtAmt)
-        Me.Controls.Add(Me.Label7)
-        Me.Controls.Add(Me.txtPurchasePrice)
-        Me.Controls.Add(Me.Label6)
-        Me.Controls.Add(Me.txtSalePrice)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.cboUnit)
-        Me.Controls.Add(Me.txtQty)
-        Me.Controls.Add(Me.txtStName)
-        Me.Controls.Add(Me.Label1)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.ClientSize = New System.Drawing.Size(887, 511)
+        Me.Controls.Add(Me.Panel4)
+        Me.Controls.Add(Me.Button4)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.DGVStock)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -476,9 +498,13 @@ Partial Class FrmConversionItem
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Gift Set လက်ဆောင်ခြင်း"
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel1.ResumeLayout(False)
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel3.PerformLayout()
+        Me.Panel2.ResumeLayout(False)
+        Me.Panel2.PerformLayout()
+        Me.Panel4.ResumeLayout(False)
+        Me.Panel4.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
 
@@ -488,13 +514,7 @@ Partial Class FrmConversionItem
     Friend WithEvents cboUnit As ComboBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
-    Friend WithEvents txtSalePrice As TextBox
-    Friend WithEvents Label6 As Label
-    Friend WithEvents Label7 As Label
-    Friend WithEvents txtPurchasePrice As TextBox
-    Friend WithEvents Label8 As Label
     Friend WithEvents txtAmt As TextBox
-    Friend WithEvents lblSaveUpdate As LinkLabel
     Friend WithEvents cboCatg As ComboBox
     Friend WithEvents Label9 As Label
     Friend WithEvents DataGridViewTextBoxColumn17 As DataGridViewTextBoxColumn
@@ -510,8 +530,16 @@ Partial Class FrmConversionItem
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
     Friend WithEvents cboBarcode As TextBox
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents Button2 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents txtQty As TextBox
+    Friend WithEvents Panel3 As Panel
+    Friend WithEvents Label2 As Label
+    Friend WithEvents Label7 As Label
+    Friend WithEvents txtPurchasePrice As TextBox
+    Friend WithEvents Label6 As Label
+    Friend WithEvents txtSalePrice As TextBox
+    Friend WithEvents Label5 As Label
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents Panel4 As Panel
+    Friend WithEvents Label10 As Label
 End Class

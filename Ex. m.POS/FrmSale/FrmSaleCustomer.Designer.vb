@@ -30,14 +30,10 @@ Partial Class FrmSaleCustomer
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.lblSubTotal = New System.Windows.Forms.Label()
         Me.txtDisP = New System.Windows.Forms.TextBox()
-        Me.lblDisc = New System.Windows.Forms.Label()
         Me.txtDiscount = New System.Windows.Forms.TextBox()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.txtLimit = New System.Windows.Forms.Label()
         Me.lblPrvReamin = New System.Windows.Forms.Label()
-        Me.txtAddress = New System.Windows.Forms.TextBox()
-        Me.txtPhNo = New System.Windows.Forms.TextBox()
-        Me.txtVNo = New System.Windows.Forms.TextBox()
         Me.cboBankAcc = New System.Windows.Forms.ComboBox()
         Me.txtSubTotal = New System.Windows.Forms.TextBox()
         Me.txtPrvReamin = New System.Windows.Forms.TextBox()
@@ -52,21 +48,25 @@ Partial Class FrmSaleCustomer
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtSCName = New System.Windows.Forms.Label()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.pnlPrint = New System.Windows.Forms.PictureBox()
-        Me.chkPrint = New System.Windows.Forms.CheckBox()
-        Me.chkPrvAmt = New System.Windows.Forms.CheckBox()
+        Me.txtAddress = New System.Windows.Forms.TextBox()
+        Me.txtVNo = New System.Windows.Forms.TextBox()
+        Me.txtPhNo = New System.Windows.Forms.TextBox()
+        Me.lblDisc = New System.Windows.Forms.Label()
         Me.txtDueDate = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.btnOption = New System.Windows.Forms.PictureBox()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.pnlPrint = New System.Windows.Forms.PictureBox()
+        Me.chkPrint = New System.Windows.Forms.CheckBox()
+        Me.chkPrvAmt = New System.Windows.Forms.CheckBox()
         Me.GroupBox1.SuspendLayout()
+        Me.Panel2.SuspendLayout()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         CType(Me.pnlPrint, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
         '
         'lblTotalRemain
@@ -150,17 +150,6 @@ Partial Class FrmSaleCustomer
         Me.txtDisP.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.txtDisP.Visible = False
         '
-        'lblDisc
-        '
-        Me.lblDisc.AutoSize = True
-        Me.lblDisc.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblDisc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblDisc.Location = New System.Drawing.Point(146, 16)
-        Me.lblDisc.Name = "lblDisc"
-        Me.lblDisc.Size = New System.Drawing.Size(103, 26)
-        Me.lblDisc.TabIndex = 4
-        Me.lblDisc.Text = "လျော့ငွေ / FOC"
-        '
         'txtDiscount
         '
         Me.txtDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer))
@@ -178,7 +167,7 @@ Partial Class FrmSaleCustomer
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(778, 175)
+        Me.Label9.Location = New System.Drawing.Point(556, 118)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(21, 22)
         Me.Label9.TabIndex = 3141
@@ -204,34 +193,6 @@ Partial Class FrmSaleCustomer
         Me.lblPrvReamin.Size = New System.Drawing.Size(91, 26)
         Me.lblPrvReamin.TabIndex = 4
         Me.lblPrvReamin.Text = "ယခင်ကျန်ငွေ"
-        '
-        'txtAddress
-        '
-        Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAddress.Location = New System.Drawing.Point(15, 27)
-        Me.txtAddress.Name = "txtAddress"
-        Me.txtAddress.Size = New System.Drawing.Size(25, 28)
-        Me.txtAddress.TabIndex = 19
-        Me.txtAddress.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.txtAddress.Visible = False
-        '
-        'txtPhNo
-        '
-        Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPhNo.Location = New System.Drawing.Point(62, 64)
-        Me.txtPhNo.Name = "txtPhNo"
-        Me.txtPhNo.Size = New System.Drawing.Size(25, 28)
-        Me.txtPhNo.TabIndex = 18
-        Me.txtPhNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.txtPhNo.Visible = False
-        '
-        'txtVNo
-        '
-        Me.txtVNo.Location = New System.Drawing.Point(35, 18)
-        Me.txtVNo.Name = "txtVNo"
-        Me.txtVNo.Size = New System.Drawing.Size(33, 28)
-        Me.txtVNo.TabIndex = 3
-        Me.txtVNo.Visible = False
         '
         'cboBankAcc
         '
@@ -345,7 +306,7 @@ Partial Class FrmSaleCustomer
         Me.txtTax.Enabled = False
         Me.txtTax.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.txtTax.Location = New System.Drawing.Point(151, 45)
+        Me.txtTax.Location = New System.Drawing.Point(93, 28)
         Me.txtTax.Name = "txtTax"
         Me.txtTax.Size = New System.Drawing.Size(43, 44)
         Me.txtTax.TabIndex = 3
@@ -409,7 +370,7 @@ Partial Class FrmSaleCustomer
         Me.GroupBox1.Controls.Add(Me.lblDisc)
         Me.GroupBox1.Controls.Add(Me.lblTotal)
         Me.GroupBox1.Controls.Add(Me.txtTotal)
-        Me.GroupBox1.Location = New System.Drawing.Point(595, 68)
+        Me.GroupBox1.Location = New System.Drawing.Point(498, 175)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Size = New System.Drawing.Size(236, 145)
         Me.GroupBox1.TabIndex = 3560
@@ -417,64 +378,44 @@ Partial Class FrmSaleCustomer
         Me.GroupBox1.Text = "GroupBox1"
         Me.GroupBox1.Visible = False
         '
-        'btnOption
+        'txtAddress
         '
-        Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(276, 293)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(25, 25)
-        Me.btnOption.TabIndex = 3562
-        Me.btnOption.TabStop = False
+        Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAddress.Location = New System.Drawing.Point(15, 27)
+        Me.txtAddress.Name = "txtAddress"
+        Me.txtAddress.Size = New System.Drawing.Size(25, 28)
+        Me.txtAddress.TabIndex = 19
+        Me.txtAddress.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txtAddress.Visible = False
         '
-        'Panel1
+        'txtVNo
         '
-        Me.Panel1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_reteng
-        Me.Panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Panel1.Controls.Add(Me.pnlPrint)
-        Me.Panel1.Controls.Add(Me.chkPrint)
-        Me.Panel1.Controls.Add(Me.chkPrvAmt)
-        Me.Panel1.Location = New System.Drawing.Point(120, 361)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(311, 66)
-        Me.Panel1.TabIndex = 3561
+        Me.txtVNo.Location = New System.Drawing.Point(35, 18)
+        Me.txtVNo.Name = "txtVNo"
+        Me.txtVNo.Size = New System.Drawing.Size(33, 28)
+        Me.txtVNo.TabIndex = 3
+        Me.txtVNo.Visible = False
         '
-        'pnlPrint
+        'txtPhNo
         '
-        Me.pnlPrint.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_printer
-        Me.pnlPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.pnlPrint.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.pnlPrint.Location = New System.Drawing.Point(57, 22)
-        Me.pnlPrint.Name = "pnlPrint"
-        Me.pnlPrint.Size = New System.Drawing.Size(25, 25)
-        Me.pnlPrint.TabIndex = 3563
-        Me.pnlPrint.TabStop = False
+        Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPhNo.Location = New System.Drawing.Point(62, 64)
+        Me.txtPhNo.Name = "txtPhNo"
+        Me.txtPhNo.Size = New System.Drawing.Size(25, 28)
+        Me.txtPhNo.TabIndex = 18
+        Me.txtPhNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txtPhNo.Visible = False
         '
-        'chkPrint
+        'lblDisc
         '
-        Me.chkPrint.AutoSize = True
-        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkPrint.Location = New System.Drawing.Point(32, 19)
-        Me.chkPrint.Name = "chkPrint"
-        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
-        Me.chkPrint.TabIndex = 3137
-        Me.chkPrint.Text = "      "
-        Me.chkPrint.UseVisualStyleBackColor = True
-        '
-        'chkPrvAmt
-        '
-        Me.chkPrvAmt.AutoSize = True
-        Me.chkPrvAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkPrvAmt.Location = New System.Drawing.Point(176, 19)
-        Me.chkPrvAmt.Name = "chkPrvAmt"
-        Me.chkPrvAmt.Size = New System.Drawing.Size(121, 30)
-        Me.chkPrvAmt.TabIndex = 3138
-        Me.chkPrvAmt.Text = "ယခင်ကျန်ငွေ +"
-        Me.chkPrvAmt.UseVisualStyleBackColor = True
+        Me.lblDisc.AutoSize = True
+        Me.lblDisc.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDisc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.lblDisc.Location = New System.Drawing.Point(146, 16)
+        Me.lblDisc.Name = "lblDisc"
+        Me.lblDisc.Size = New System.Drawing.Size(103, 26)
+        Me.lblDisc.TabIndex = 4
+        Me.lblDisc.Text = "လျော့ငွေ / FOC"
         '
         'txtDueDate
         '
@@ -540,13 +481,72 @@ Partial Class FrmSaleCustomer
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
         '
+        'btnOption
+        '
+        Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOption.Location = New System.Drawing.Point(276, 293)
+        Me.btnOption.Name = "btnOption"
+        Me.btnOption.Size = New System.Drawing.Size(25, 25)
+        Me.btnOption.TabIndex = 3562
+        Me.btnOption.TabStop = False
+        '
+        'Panel1
+        '
+        Me.Panel1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_reteng
+        Me.Panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Panel1.Controls.Add(Me.pnlPrint)
+        Me.Panel1.Controls.Add(Me.chkPrint)
+        Me.Panel1.Controls.Add(Me.chkPrvAmt)
+        Me.Panel1.Location = New System.Drawing.Point(120, 361)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(311, 66)
+        Me.Panel1.TabIndex = 3561
+        '
+        'pnlPrint
+        '
+        Me.pnlPrint.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_printer
+        Me.pnlPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.pnlPrint.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlPrint.Location = New System.Drawing.Point(57, 22)
+        Me.pnlPrint.Name = "pnlPrint"
+        Me.pnlPrint.Size = New System.Drawing.Size(25, 25)
+        Me.pnlPrint.TabIndex = 3563
+        Me.pnlPrint.TabStop = False
+        '
+        'chkPrint
+        '
+        Me.chkPrint.AutoSize = True
+        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.chkPrint.Location = New System.Drawing.Point(32, 19)
+        Me.chkPrint.Name = "chkPrint"
+        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
+        Me.chkPrint.TabIndex = 3137
+        Me.chkPrint.Text = "      "
+        Me.chkPrint.UseVisualStyleBackColor = True
+        '
+        'chkPrvAmt
+        '
+        Me.chkPrvAmt.AutoSize = True
+        Me.chkPrvAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.chkPrvAmt.Location = New System.Drawing.Point(176, 19)
+        Me.chkPrvAmt.Name = "chkPrvAmt"
+        Me.chkPrvAmt.Size = New System.Drawing.Size(121, 30)
+        Me.chkPrvAmt.TabIndex = 3138
+        Me.chkPrvAmt.Text = "ယခင်ကျန်ငွေ +"
+        Me.chkPrvAmt.UseVisualStyleBackColor = True
+        '
         'FrmSaleCustomer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.ClientSize = New System.Drawing.Size(559, 512)
+        Me.ClientSize = New System.Drawing.Size(560, 512)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.txtDueDate)
@@ -582,11 +582,11 @@ Partial Class FrmSaleCustomer
         Me.Text = "အကြွေးရောင်းရန်"
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
+        Me.Panel2.ResumeLayout(False)
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
         CType(Me.pnlPrint, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel2.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -596,13 +596,9 @@ Partial Class FrmSaleCustomer
     Friend WithEvents txtCash As TextBox
     Friend WithEvents lblCash As Label
     Friend WithEvents lblTotal As Label
-    Friend WithEvents lblDisc As Label
     Friend WithEvents txtDiscount As TextBox
     Friend WithEvents lblSubTotal As Label
     Friend WithEvents lblPrvReamin As Label
-    Friend WithEvents txtVNo As TextBox
-    Friend WithEvents txtAddress As TextBox
-    Friend WithEvents txtPhNo As TextBox
     Friend WithEvents cboBankAcc As ComboBox
     Friend WithEvents chkPrint As CheckBox
     Friend WithEvents chkPrvAmt As CheckBox
@@ -630,4 +626,8 @@ Partial Class FrmSaleCustomer
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents txtAddress As TextBox
+    Friend WithEvents txtVNo As TextBox
+    Friend WithEvents txtPhNo As TextBox
+    Friend WithEvents lblDisc As Label
 End Class

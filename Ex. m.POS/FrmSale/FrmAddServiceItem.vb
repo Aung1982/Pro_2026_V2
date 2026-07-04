@@ -22,31 +22,38 @@ Public Class FrmAddServiceItem
         'txtAddress.Text = CAddress
     End Sub
 
-    Private Sub DgvDesign2(ByVal dgv As DataGridView)
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.None
+            .BorderStyle = BorderStyle.Fixed3D
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125) ' Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) 'Color.Black
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
 
-            .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(125, 125, 125)
+
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+
+            .RowHeadersVisible = False
+            .AllowUserToAddRows = False
+            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         End With
     End Sub
 
     Private Sub FrmAddServiceItem_Load(sender As Object, e As EventArgs) Handles Me.Load
-        DgvDesign2(SaleDgv)
-
+        DesignDGV(SaleDgv)
         'load_()
     End Sub
 
@@ -55,7 +62,11 @@ Public Class FrmAddServiceItem
             Case Keys.Enter
                 txtItem.Text = UnUsedRemove(txtItem.Text)
                 If txtItem.Text = "" Then
-                    MsgBox("အမည် ထည့်ပါ။")
+                    'MsgBox("အမည် ထည့်ပါ။")
+                    With FrmNoData
+                        .data_ = ("အမည် ထည့်ပါ။")
+                        .ShowDialog()
+                    End With
                     Exit Sub
                 Else
                     txtQty.Focus()
@@ -80,7 +91,11 @@ Public Class FrmAddServiceItem
         txtQty.Text = UnUsedRemove(txtQty.Text)
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         If txtItem.Text = "" And txtQty.Text = "" Then
-            MsgBox("အမည် နှင့်  အရေအတွက်ထည့်ပါ ထည့်ပါ။")
+            'MsgBox("အမည် နှင့်  အရေအတွက်ထည့်ပါ ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("အမည် နှင့်  အရေအတွက်ထည့်ပါ ထည့်ပါ။")
+                .ShowDialog()
+            End With
             Exit Sub
         Else
             Load_DGV()
@@ -93,11 +108,19 @@ Public Class FrmAddServiceItem
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim rw As Integer = SaleDgv.Rows.Count
         If rw = 0 Then
-            MsgBox("စာရင်းသွင်းရန် data မရှိပါ။")
+            'MsgBox("စာရင်းသွင်းရန် data မရှိပါ။")
+            With FrmNoData
+                .data_ = ("စာရင်းသွင်းရန် data မရှိပါ။")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         If CAID = 0 Then
-            MsgBox("Customer အမည် ထည့်ပါ။")
+            'MsgBox("Customer အမည် ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("Customer အမည် ထည့်ပါ။")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         SaveDraft()
@@ -134,7 +157,11 @@ Public Class FrmAddServiceItem
                 CAddress = ""
                 txtCName.Text = ""
             End If
-            MsgBox(responseDictnew1("message").ToString)
+            With FrmNoData
+                .data_ = (responseDictnew1("message").ToString)
+                .ShowDialog()
+            End With
+            'MsgBox(responseDictnew1("message").ToString)
             Me.Close()
         End If
     End Sub
@@ -172,8 +199,8 @@ Public Class FrmAddServiceItem
 
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
-        Add_to_Sale()
+    Private Sub Button1_Click(sender As Object, e As EventArgs)
+
     End Sub
 
     Private Sub Print()
@@ -230,13 +257,8 @@ Public Class FrmAddServiceItem
             Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, 0, x_CrPrintStyle, x_VrInDis)
         End If
     End Sub
-
-    Private Sub txtItem_TextChanged(sender As Object, e As EventArgs) Handles txtItem.TextChanged
-
-    End Sub
-
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
-
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+        Add_to_Sale()
     End Sub
 
     Private Sub AddToVrDGV()
@@ -265,17 +287,23 @@ Public Class FrmAddServiceItem
 
     Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick
         Try
-            Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
-            Select Case result
-                Case DialogResult.Cancel
+            With FrmYesNoDiaglo
+                .lblStatus.Text = "ဖျက်မည် Press(Yes)!"
+                If .isYes Then
+                    SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
+                End If
+            End With
+            'Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+            'Select Case result
+            '    Case DialogResult.Cancel
 
-                Case DialogResult.Yes
-                    Try
-                        SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
-                    Catch ex As Exception
+            '    Case DialogResult.Yes
+            '        Try
+            '            SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
+            '        Catch ex As Exception
 
-                    End Try
-            End Select
+            '        End Try
+            'End Select
         Catch ex As Exception
 
         End Try

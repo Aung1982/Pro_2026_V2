@@ -3,32 +3,39 @@ Imports System.Net
 
 Public Class FrmEmptyVoucherPrint
 
-
-    Private Sub DgvDesign2(ByVal dgv As DataGridView)
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.None
+            .BorderStyle = BorderStyle.Fixed3D
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125) ' Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) 'Color.Black
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
 
-            .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(125, 125, 125)
+
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+
+            .RowHeadersVisible = False
+            .AllowUserToAddRows = False
+            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         End With
     End Sub
 
     Private Sub FrmEmptyVoucherPrint_Load(sender As Object, e As EventArgs) Handles Me.Load
         AddTitle()
-        DgvDesign2(SaleDgv)
+        DesignDGV(SaleDgv)
     End Sub
 
     Private Sub AddTitle()
@@ -115,7 +122,11 @@ Public Class FrmEmptyVoucherPrint
     Private Sub Add_to_Sale()
         txtItem.Text = UnUsedRemove(txtItem.Text)
         If txtItem.Text = "" Then
-            MsgBox("အမည် ထည့်ပါ။")
+            'MsgBox("အမည် ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("အမည် ထည့်ပါ။")
+                .ShowDialog()
+            End With
             Exit Sub
         Else
             Load_DGV()
@@ -129,21 +140,28 @@ Public Class FrmEmptyVoucherPrint
         SaleDgv.Rows(rw).Cells(0).Value = rw + 1
         SaleDgv.Rows(rw).Cells(1).Value = txtItem.Text
     End Sub
-    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
+    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Add_to_Sale()
     End Sub
     Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick
         Try
-            Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
-            Select Case result
-                Case DialogResult.Cancel
-                Case DialogResult.Yes
-                    Try
-                        SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
-                    Catch ex As Exception
+            With FrmYesNoDiaglo
+                .lblStatus.Text = "ဖျက်မည် Press(Yes)!"
+                If .isYes Then
+                    SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
+                End If
+            End With
 
-                    End Try
-            End Select
+            'Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+            'Select Case result
+            '    Case DialogResult.Cancel
+            '    Case DialogResult.Yes
+            '        Try
+            '            SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
+            '        Catch ex As Exception
+
+            '        End Try
+            'End Select
         Catch ex As Exception
 
         End Try
@@ -155,7 +173,11 @@ Public Class FrmEmptyVoucherPrint
             SaleDgv.Rows.Clear()
             txtItem.Text = ""
         Else
-            MsgBox("Print ထုတ်ရန် အချက်အလက်မရှိပါ။")
+            With FrmNoData
+                .data_ = ("Print ထုတ်ရန် အချက်အလက်မရှိပါ။")
+                .ShowDialog()
+            End With
+            'MsgBox("Print ထုတ်ရန် အချက်အလက်မရှိပါ။")
         End If
     End Sub
 
@@ -176,10 +198,8 @@ Public Class FrmEmptyVoucherPrint
             Lbl_P(9) = ""
 
             VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
-            VouFooterList.Add(Tuple.Create("", "", False))
-
-
-            Dim Lbl_Dta() As String
+        VouFooterList.Add(Tuple.Create("", "", False))
+        Dim Lbl_Dta() As String
             ReDim Lbl_Dta(9)
             Lbl_Dta(0) = ""
             Lbl_Dta(1) = ""
@@ -208,21 +228,7 @@ Public Class FrmEmptyVoucherPrint
             Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, cboName.Text, 2, x_CrPrintStyle, x_VrInDis)
 
     End Sub
-    'Private Sub AddToVrDGV()
-    '    Dim Amt As Double = ChangeNumber(txtCash.Text)
-    '    Prt_Vr_DGV_2.Rows.Clear()
 
-    '    Prt_Vr_DGV_2.Rows.Add()
-    '    Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
-    '    Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးရငွေ၊ " & rmk
-    '    Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
-    '    Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
-    '    Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt)
-    '    Prt_Vr_DGV_2.Rows(0).Cells(5).Value = "" 'Tpc(.Cells(6).Value)
-    '    Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
-    '    '    End With
-    '    'Next
-    'End Sub
     Private Sub AddToVrDGV()
         'Dim Amt As Double = ChangeNumber(txtAmount.Text)
         'Dim Dis As Double = ChangeNumber(txtDiscount.Text)
@@ -245,7 +251,7 @@ Public Class FrmEmptyVoucherPrint
         Next
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs)
         FrmSelectVrSetup.ShowDialog()
     End Sub
 End Class

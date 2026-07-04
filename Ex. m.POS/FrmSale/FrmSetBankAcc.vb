@@ -21,7 +21,7 @@ Public Class FrmSetBankAcc
         BankName = ""
         txtCash.Text = "0"
         txtBankAmt.Text = txtTotal.Text
-        Me.ControlBox = False
+        'Me.ControlBox = False
 
         Dim rows = CashAccount_Table.Select("Account <> 'CASH'")
         Dim newDt As DataTable = CashAccount_Table.Clone()

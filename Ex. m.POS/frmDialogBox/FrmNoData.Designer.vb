@@ -24,8 +24,8 @@ Partial Class FrmNoData
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmNoData))
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.lblData = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -37,16 +37,6 @@ Partial Class FrmNoData
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(562, 72)
         Me.Panel1.TabIndex = 3571
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 21.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(118, 95)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(316, 48)
-        Me.Label1.TabIndex = 3572
-        Me.Label1.Text = "စာရင်းသွင်းရန် Data မရှိပါ။"
         '
         'Button4
         '
@@ -63,13 +53,23 @@ Partial Class FrmNoData
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
         '
+        'lblData
+        '
+        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 21.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblData.Location = New System.Drawing.Point(-2, 53)
+        Me.lblData.Name = "lblData"
+        Me.lblData.Size = New System.Drawing.Size(562, 132)
+        Me.lblData.TabIndex = 3572
+        Me.lblData.Text = "စာရင်းသွင်းရန် Data မရှိပါ။"
+        Me.lblData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
         'FrmNoData
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 306)
-        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.lblData)
         Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -84,11 +84,10 @@ Partial Class FrmNoData
         Me.Text = "Warning"
         Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button4 As Button
-    Friend WithEvents Label1 As Label
+    Friend WithEvents lblData As Label
 End Class

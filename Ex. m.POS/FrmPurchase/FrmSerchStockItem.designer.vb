@@ -147,7 +147,7 @@ Partial Class FrmSerchStockItem
         'TxtName
         '
         Me.TxtName.AcceptsTab = True
-        Me.TxtName.BackColor = System.Drawing.Color.White
+        Me.TxtName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.TxtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TxtName.Location = New System.Drawing.Point(187, 11)

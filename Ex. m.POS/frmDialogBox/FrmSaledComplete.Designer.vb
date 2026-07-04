@@ -28,14 +28,14 @@ Partial Class FrmSaledComplete
         Me.Label1 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.lblVrNo = New System.Windows.Forms.Label()
+        Me.lblCustomer = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
+        Me.lblDate = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
+        Me.lblAmount = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
+        Me.lblCashBank = New System.Windows.Forms.Label()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -60,15 +60,15 @@ Partial Class FrmSaledComplete
         '
         Me.Panel1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_reteng
         Me.Panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Panel1.Controls.Add(Me.Label8)
+        Me.Panel1.Controls.Add(Me.lblAmount)
         Me.Panel1.Controls.Add(Me.Label9)
-        Me.Panel1.Controls.Add(Me.Label10)
+        Me.Panel1.Controls.Add(Me.lblCashBank)
         Me.Panel1.Controls.Add(Me.Label11)
-        Me.Panel1.Controls.Add(Me.Label6)
+        Me.Panel1.Controls.Add(Me.lblDate)
         Me.Panel1.Controls.Add(Me.Label7)
-        Me.Panel1.Controls.Add(Me.Label3)
+        Me.Panel1.Controls.Add(Me.lblCustomer)
         Me.Panel1.Controls.Add(Me.Label5)
-        Me.Panel1.Controls.Add(Me.Label2)
+        Me.Panel1.Controls.Add(Me.lblVrNo)
         Me.Panel1.Controls.Add(Me.Label4)
         Me.Panel1.Location = New System.Drawing.Point(27, 144)
         Me.Panel1.Name = "Panel1"
@@ -107,29 +107,29 @@ Partial Class FrmSaledComplete
         Me.Label4.TabIndex = 3469
         Me.Label4.Text = "ဘောင်ချာအမှတ်"
         '
-        'Label2
+        'lblVrNo
         '
-        Me.Label2.BackColor = System.Drawing.Color.White
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(235, 24)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(243, 26)
-        Me.Label2.TabIndex = 3470
-        Me.Label2.Text = "A278909881"
-        Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblVrNo.BackColor = System.Drawing.Color.White
+        Me.lblVrNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblVrNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblVrNo.Location = New System.Drawing.Point(235, 24)
+        Me.lblVrNo.Name = "lblVrNo"
+        Me.lblVrNo.Size = New System.Drawing.Size(243, 26)
+        Me.lblVrNo.TabIndex = 3470
+        Me.lblVrNo.Text = "A278909881"
+        Me.lblVrNo.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'Label3
+        'lblCustomer
         '
-        Me.Label3.BackColor = System.Drawing.Color.White
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(235, 75)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(243, 26)
-        Me.Label3.TabIndex = 3472
-        Me.Label3.Text = "မောင်မောင်"
-        Me.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblCustomer.BackColor = System.Drawing.Color.White
+        Me.lblCustomer.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCustomer.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblCustomer.Location = New System.Drawing.Point(235, 75)
+        Me.lblCustomer.Name = "lblCustomer"
+        Me.lblCustomer.Size = New System.Drawing.Size(243, 26)
+        Me.lblCustomer.TabIndex = 3472
+        Me.lblCustomer.Text = "မောင်မောင်"
+        Me.lblCustomer.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Label5
         '
@@ -143,17 +143,17 @@ Partial Class FrmSaledComplete
         Me.Label5.TabIndex = 3471
         Me.Label5.Text = "ဝယ်သူအမည်"
         '
-        'Label6
+        'lblDate
         '
-        Me.Label6.BackColor = System.Drawing.Color.White
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(235, 123)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(243, 26)
-        Me.Label6.TabIndex = 3474
-        Me.Label6.Text = "6-2026"
-        Me.Label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblDate.BackColor = System.Drawing.Color.White
+        Me.lblDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblDate.Location = New System.Drawing.Point(235, 123)
+        Me.lblDate.Name = "lblDate"
+        Me.lblDate.Size = New System.Drawing.Size(243, 26)
+        Me.lblDate.TabIndex = 3474
+        Me.lblDate.Text = "26-6-2026"
+        Me.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Label7
         '
@@ -167,17 +167,17 @@ Partial Class FrmSaledComplete
         Me.Label7.TabIndex = 3473
         Me.Label7.Text = "ရက်စွဲ"
         '
-        'Label8
+        'lblAmount
         '
-        Me.Label8.BackColor = System.Drawing.Color.White
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(235, 217)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(243, 26)
-        Me.Label8.TabIndex = 3478
-        Me.Label8.Text = "200,000 ks"
-        Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblAmount.BackColor = System.Drawing.Color.White
+        Me.lblAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAmount.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblAmount.Location = New System.Drawing.Point(235, 217)
+        Me.lblAmount.Name = "lblAmount"
+        Me.lblAmount.Size = New System.Drawing.Size(243, 26)
+        Me.lblAmount.TabIndex = 3478
+        Me.lblAmount.Text = "200,000 ks"
+        Me.lblAmount.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Label9
         '
@@ -191,17 +191,17 @@ Partial Class FrmSaledComplete
         Me.Label9.TabIndex = 3477
         Me.Label9.Text = "ကျသင့်ငွေ"
         '
-        'Label10
+        'lblCashBank
         '
-        Me.Label10.BackColor = System.Drawing.Color.White
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(235, 173)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(243, 26)
-        Me.Label10.TabIndex = 3476
-        Me.Label10.Text = "လက်ငင်း"
-        Me.Label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblCashBank.BackColor = System.Drawing.Color.White
+        Me.lblCashBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCashBank.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblCashBank.Location = New System.Drawing.Point(235, 173)
+        Me.lblCashBank.Name = "lblCashBank"
+        Me.lblCashBank.Size = New System.Drawing.Size(243, 26)
+        Me.lblCashBank.TabIndex = 3476
+        Me.lblCashBank.Text = "လက်ငင်း"
+        Me.lblCashBank.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Label11
         '
@@ -247,14 +247,14 @@ Partial Class FrmSaledComplete
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Label1 As Label
     Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents Label2 As Label
+    Friend WithEvents lblVrNo As Label
     Friend WithEvents Label4 As Label
-    Friend WithEvents Label8 As Label
+    Friend WithEvents lblAmount As Label
     Friend WithEvents Label9 As Label
-    Friend WithEvents Label10 As Label
+    Friend WithEvents lblCashBank As Label
     Friend WithEvents Label11 As Label
-    Friend WithEvents Label6 As Label
+    Friend WithEvents lblDate As Label
     Friend WithEvents Label7 As Label
-    Friend WithEvents Label3 As Label
+    Friend WithEvents lblCustomer As Label
     Friend WithEvents Label5 As Label
 End Class

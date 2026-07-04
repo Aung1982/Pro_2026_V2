@@ -184,7 +184,7 @@ Public Class FrmSupplierInList
         LoadCustomer(x)
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
-        LoadTextFiles()
+        'LoadTextFiles()
         If is_Consigment Then
             DGV_AllList.Columns(5).Visible = True
         Else
@@ -206,14 +206,14 @@ Public Class FrmSupplierInList
         cboCategory.DataSource = ds.Tables("A")
         cboCategory.DisplayMember = "Category"
     End Sub
-    Private Sub LoadTextFiles()
-        Dim fl As String = Application.StartupPath & "\Division.txt"
-        If System.IO.File.Exists(fl) Then
-            Dim lines As String() = File.ReadAllLines(fl)
-            frmSupplierSub.cboDivision.Items.Clear()
-            frmSupplierSub.cboDivision.Items.AddRange(lines)
-        End If
-    End Sub
+    'Private Sub LoadTextFiles()
+    '    Dim fl As String = Application.StartupPath & "\Division.txt"
+    '    If System.IO.File.Exists(fl) Then
+    '        Dim lines As String() = File.ReadAllLines(fl)
+    '        frmSupplierSub.cboDivision.Items.Clear()
+    '        frmSupplierSub.cboDivision.Items.AddRange(lines)
+    '    End If
+    'End Sub
 
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click

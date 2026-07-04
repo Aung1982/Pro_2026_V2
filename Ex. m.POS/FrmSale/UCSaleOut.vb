@@ -8,7 +8,7 @@ Public Class UCSaleOut
     Dim UC_Reprint As UC_SVr = New UC_SVr
     Private _toolTip As New ToolTip()
     'Public Shared isFocSale As Boolean
-    Public Shared chk_SaleFoc As CheckBox
+    'Public Shared chk_SaleFoc As CheckBox
     Public Shared lbl_Discount, lbl_F11 As Label
     'Public Shared Sl_Type As String
     Public Sub New()
@@ -44,18 +44,17 @@ Public Class UCSaleOut
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
 
-        chk_SaleFoc = Me.chkSaleFoc
-        lbl_Discount = Me.lblDiscount
-        lbl_F11 = Me.lblF11
+        'chk_SaleFoc = Me.chkSaleFoc
+        'lbl_Discount = Me.lblDiscount
+        'lbl_F11 = Me.lblF11
 
-        chk_SaleFoc.Checked = False
-        chkSaleFoc.Checked = False
-        'isFocSale = chkSaleFoc.Checked
-        If is_SaleFocUsed Then
-            chkSaleFoc.Visible = True
-        Else
-            chkSaleFoc.Visible = False
-        End If
+        'chk_SaleFoc.Checked = False
+        'chkSaleFoc.Checked = False
+        'If is_SaleFocUsed Then
+        '    chkSaleFoc.Visible = True
+        'Else
+        '    chkSaleFoc.Visible = False
+        'End If
     End Sub
     'Private Sub chkSaleFoc_CheckedChanged(sender As Object, e As EventArgs) Handles chkSaleFoc.CheckedChanged
     '    isFocSale = chkSaleFoc.Checked
@@ -76,13 +75,13 @@ Public Class UCSaleOut
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
 
-        lblDiscount.Visible = True
-        lblF11.Visible = True
-        If is_SaleFocUsed Then
-            chkSaleFoc.Visible = True
-        Else
-            chkSaleFoc.Visible = False
-        End If
+        'lblDiscount.Visible = True
+        'lblF11.Visible = True
+        'If is_SaleFocUsed Then
+        '    chkSaleFoc.Visible = True
+        'Else
+        '    chkSaleFoc.Visible = False
+        'End If
     End Sub
 
     Private Function ChkData_Sale() As Boolean
@@ -127,9 +126,9 @@ Public Class UCSaleOut
         pnlDraft.BackColor = Sl_Clr
         lblDraft.ForeColor = Color.White
 
-        lblDiscount.Visible = False
-        lblF11.Visible = False
-        chk_SaleFoc.Visible = False
+        'lblDiscount.Visible = False
+        'lblF11.Visible = False
+        'chk_SaleFoc.Visible = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles lblVr.Click
@@ -142,17 +141,15 @@ Public Class UCSaleOut
         FrmDeshboard.UCFormPanel(UC_Reprint, FrmDeshboard.Panel_Main)
         FrmDeshboard.Option_Select = ""
         FrmDeshboard.btnOption.Visible = False
-        'Sl_Type = "Voucher"
-        UC_Reprint.LoadIni()
+
+        'UC_Reprint.LoadIni()
         pnlVou.BackColor = Sl_Clr
         lblVr.ForeColor = Color.White
 
-        lblDiscount.Visible = False
-        lblF11.Visible = False
-        chk_SaleFoc.Visible = False
+
     End Sub
 
-    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles lblF11.Click, lblDiscount.Click
+    Private Sub Label4_Click(sender As Object, e As EventArgs)
         FrmSaleDiscount.ShowDialog()
     End Sub
 End Class

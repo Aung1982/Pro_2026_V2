@@ -354,10 +354,22 @@
     <Compile Include="frmDialogBox\FrmComplete.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmDialogBox\frmQtyNotEnoung.Designer.vb">
+      <DependentUpon>frmQtyNotEnoung.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDialogBox\frmQtyNotEnoung.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmDialogBox\FrmSaledComplete.Designer.vb">
       <DependentUpon>FrmSaledComplete.vb</DependentUpon>
     </Compile>
     <Compile Include="frmDialogBox\FrmSaledComplete.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmYesNoDiaglo.Designer.vb">
+      <DependentUpon>FrmYesNoDiaglo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmYesNoDiaglo.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmDeperationRecord.Designer.vb">
@@ -612,11 +624,41 @@
     <Compile Include="FrmSale\FrmCustPointSet_Cash.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmFindSaleInVou.Designer.vb">
+      <DependentUpon>FrmFindSaleInVou.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmFindSaleInVou.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmFindSVr.Designer.vb">
+      <DependentUpon>FrmFindSVr.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmFindSVr.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\FrmReturnCashOrCreditvb.Designer.vb">
       <DependentUpon>FrmReturnCashOrCreditvb.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmReturnCashOrCreditvb.vb">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleByBank.Designer.vb">
+      <DependentUpon>FrmSaleByBank.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleByBank.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleByCustomer.Designer.vb">
+      <DependentUpon>FrmSaleByCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleByCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\UC_SVr_Last.Designer.vb">
+      <DependentUpon>UC_SVr_Last.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\UC_SVr_Last.vb">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.Designer.vb">
       <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
@@ -1652,8 +1694,14 @@
     <EmbeddedResource Include="frmDialogBox\FrmComplete.resx">
       <DependentUpon>FrmComplete.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmDialogBox\frmQtyNotEnoung.resx">
+      <DependentUpon>frmQtyNotEnoung.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmDialogBox\FrmSaledComplete.resx">
       <DependentUpon>FrmSaledComplete.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDialogBox\FrmYesNoDiaglo.resx">
+      <DependentUpon>FrmYesNoDiaglo.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmDeperationRecord.resx">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
@@ -1781,8 +1829,23 @@
     <EmbeddedResource Include="FrmSale\FrmCustPointSet_Cash.resx">
       <DependentUpon>FrmCustPointSet_Cash.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmFindSaleInVou.resx">
+      <DependentUpon>FrmFindSaleInVou.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmFindSVr.resx">
+      <DependentUpon>FrmFindSVr.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmReturnCashOrCreditvb.resx">
       <DependentUpon>FrmReturnCashOrCreditvb.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSaleByBank.resx">
+      <DependentUpon>FrmSaleByBank.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSaleByCustomer.resx">
+      <DependentUpon>FrmSaleByCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\UC_SVr_Last.resx">
+      <DependentUpon>UC_SVr_Last.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.resx">
       <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
@@ -2457,6 +2520,14 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\details_in_dgv.png" />
+    <None Include="Resources\Serch_Last.png" />
+    <None Include="Resources\Cross_icon.png" />
+    <None Include="Resources\Edit_last_edit.png" />
+    <None Include="Resources\Edit_last_small.png" />
+    <None Include="Resources\Edit_last_last.png" />
+    <None Include="Resources\Edit_last.png" />
+    <None Include="Resources\Group 22.png" />
     <None Include="Resources\new Main logo Transparent.png" />
     <None Include="Resources\new Main logo.png" />
     <None Include="Resources\manual_book.png" />

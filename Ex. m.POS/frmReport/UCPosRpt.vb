@@ -1752,7 +1752,7 @@ Public Class UCPosRpt
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Columns.Count - 1
-                    If dt.Columns(j).ColumnName <> "GP" And dt.Columns(j).ColumnName <> "colRefund" Then
+                    If dt.Columns(j).ColumnName <> "Gp" And dt.Columns(j).ColumnName <> "colRefund" Then
                         Dgv_Sale.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                     End If
                 Next

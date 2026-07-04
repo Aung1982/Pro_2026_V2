@@ -1,9 +1,12 @@
-﻿Imports System.Data.SQLite
+﻿'Public Class UC_SVr
+'End Class
+Imports System.Data.SQLite
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
 Imports Spire.Xls.Core
 
 Public Class UC_SVr
+
     Public Shared U As UC_SVr
     Public Shared Dgv_Refund As DataGridView
     Dim V_lbl() As String
@@ -110,11 +113,11 @@ Public Class UC_SVr
                 V_lbl(7) = "0"
                 V_lbl(8) = ""
                 lblName.Text = dt.Rows(0).Item("CName").ToString
-                lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
+                'lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
                 Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), 1, x_CrPrintStyle, x_VrInDis)
                 Prt_Vr_DGV_2.Rows.Clear()
                 lblName.Text = ""
-                lblVrNo.Text = ""
+                'lblVrNo.Text = ""
                 lblAmount.Text = "0"
 
             Else
@@ -130,7 +133,7 @@ Public Class UC_SVr
             Exit Sub
         End If
         Dgv_Refund.Rows.Clear()
-        DgvRefundedItem.Rows.Clear()
+        'DgvRefundedItem.Rows.Clear()
         With FrmIsRePrintYesNo
             .ShowDialog()
             If .isYes Then
@@ -149,7 +152,7 @@ Public Class UC_SVr
         End If
         Try
             Dgv_Refund.Rows.Clear()
-            DgvRefundedItem.Rows.Clear()
+            'DgvRefundedItem.Rows.Clear()
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             Dim dateFormat As String = "yyyy-MM-dd" '"dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
@@ -221,7 +224,7 @@ Public Class UC_SVr
             Exit Sub
         End If
         Dgv_Refund.Rows.Clear()
-        DgvRefundedItem.Rows.Clear()
+        'DgvRefundedItem.Rows.Clear()
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             Dim dateFormat As String = "yyyy-MM-dd" ' "dd/MM/yyyy"
@@ -317,16 +320,12 @@ Public Class UC_SVr
             Dgv_Refund.Columns(2).DefaultCellStyle.Format = "N2"
             Dgv_Refund.Columns(3).DefaultCellStyle.Format = "N2"
 
-            DgvRefundedItem.Columns(2).DefaultCellStyle.Format = "N2"
-            DgvRefundedItem.Columns(3).DefaultCellStyle.Format = "N2"
         Else
             DgvVr.Columns(5).DefaultCellStyle.Format = "N0"
 
             Dgv_Refund.Columns(2).DefaultCellStyle.Format = "N0"
             Dgv_Refund.Columns(3).DefaultCellStyle.Format = "N0"
 
-            DgvRefundedItem.Columns(2).DefaultCellStyle.Format = "N2"
-            DgvRefundedItem.Columns(3).DefaultCellStyle.Format = "N2"
         End If
     End Sub
 
@@ -336,9 +335,9 @@ Public Class UC_SVr
         SelectedVouNo = ""
         DgV_N(DgvVr)
         DgV_(DgvRefund)
-        DgV_(DgvRefundedItem)
+        'DgV_(DgvRefundedItem)
         Dgv_Refund.Rows.Clear()
-        DgvRefundedItem.Rows.Clear()
+        'DgvRefundedItem.Rows.Clear()
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -356,18 +355,6 @@ Public Class UC_SVr
         MenuStrip1.Hide()
         DgvVr.DataSource = Nothing
 
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
-        da.Fill(ds, "E")
-        Dim R As DataRow = ds.Tables("E").NewRow
-        R("CName") = ""
-        ds.Tables("E").Rows.InsertAt(R, 0)
-
-        cboCustomer.DataSource = ds.Tables("E")
-        cboCustomer.DisplayMember = "CName"
-
         If is_Delivery Then
             DgvVr.Columns(8).Visible = True
             DgvVr.Columns(9).Visible = True
@@ -384,12 +371,9 @@ Public Class UC_SVr
         FrmPickDeli.cboDeli.DisplayMember = "DName"
 
         DgvMoney()
-        cboSearchType.SelectedIndex = 2
 
         btnSave.Visible = False
         btnDeleteVou.Visible = False
-        lblRtnAmt.Visible = False
-        lblRtn.Visible = False
 
         If dt_Refund.Columns.Count = 0 Then
             dt_Refund.Columns.AddRange(New DataColumn() {
@@ -442,8 +426,6 @@ Public Class UC_SVr
         Dgv_Refund.Columns(6).Visible = False
         btnSave.Visible = False
         btnDeleteVou.Visible = False
-        lblRtnAmt.Visible = False
-        lblRtn.Visible = False
         SelectedVouNo = ""
     End Sub
     Private Sub SavedVr()
@@ -453,7 +435,6 @@ Public Class UC_SVr
             Exit Sub
         End If
         Try
-            DgvRefundedItem.Rows.Clear()
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
             Dim RtnQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(11).Value.ToString)
@@ -463,8 +444,6 @@ Public Class UC_SVr
 
                 btnSave.Visible = True
                 btnDeleteVou.Visible = True
-                lblRtnAmt.Visible = True
-                lblRtn.Visible = True
             Else
                 MsgBox("ငွေပြန်အမ်းပြီးသား ဘောင်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
             End If
@@ -477,7 +456,6 @@ Public Class UC_SVr
 
     Private Sub closeMSt()
         Dgv_Refund.Rows.Clear()
-        DgvRefundedItem.Rows.Clear()
         MenuStrip1.Hide()
     End Sub
     Private Sub DgV_N(ByVal dgv As DataGridView)
@@ -569,38 +547,40 @@ Public Class UC_SVr
     End Sub
     Private Sub UCSReprint_Load(sender As Object, e As EventArgs) Handles Me.Load
         Dgv_Refund = Me.DgvRefund
-        cboStation.DataSource = Store_Table
-        cboStation.DisplayMember = "Store"
-        cboStation.Text = LoginStore
+        'cboStation.DataSource = Store_Table
+        'cboStation.DisplayMember = "Store"
+        'cboStation.Text = LoginStore
     End Sub
 
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
-        FindVrNo()
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs)
+        'FindVrNo()
     End Sub
 
-    Private Sub FindVrNo()
-        Dim VrNo As String = txtVrNo.Text
-        Dim Store As String = cboStation.Text
-        If Store = "" Then
-            MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ။")
-            Exit Sub
-        End If
-        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
-        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
-        Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
-        Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
+    Public Sub FindVrNo(ByVal data_ As String, ByVal store_ As String, ByVal serData As String, ByVal dte1 As String, ByVal dte2 As String)
+        'Dim VrNo As String = txtVrNo.Text
+        'Dim Store As String = cboStation.Text
+        'If Store = "" Then
+        '    MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ။")
+        '    Exit Sub
+        'End If
+
+        'Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        'Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
+        Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(data_), "NULL", data_)
+        'Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
-        jsonObject("Store") = Store
-        jsonObject("VrNo") = vrNoParam
-        jsonObject("cboCustomer") = customerParam
-        jsonObject("dts") = dts
-        jsonObject("dte") = dte
-        jsonObject("SerType") = cboSearchType.Text
+        jsonObject("Store") = store_
+        jsonObject("data_") = vrNoParam
+        'jsonObject("cboCustomer") = customerParam
+        jsonObject("dts") = dte1
+        jsonObject("dte") = dte2
+        jsonObject("SerType") = serData ' cboSearchType.Text
+
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
-        Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Sale/FindVrNo_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Sale/FindVrNo_3", jsonToSend)
         Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
@@ -643,11 +623,11 @@ Public Class UC_SVr
         empty()
         DgvVr.Cursor = Cursors.Arrow
     End Sub
+
     Private Sub empty()
         Dgv_Refund.Rows.Clear()
-        DgvRefundedItem.Rows.Clear()
         lblName.Text = ""
-        lblVrNo.Text = ""
+        'lblVrNo.Text = ""
         lblAmount.Text = "0"
     End Sub
 
@@ -690,7 +670,7 @@ Public Class UC_SVr
     Private Sub UpdateDgv()
         Dim Total As Double = 0
         Dgv_Refund.Rows.Clear()
-        DgvRefundedItem.Rows.Clear()
+
         If dt_Refund IsNot Nothing AndAlso dt_Refund.Rows.Count > 0 Then
             For j As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(j)
@@ -707,12 +687,12 @@ Public Class UC_SVr
             For k As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(k)
                     If .Item("mQty") > 0 Then
-                        DgvRefundedItem.Rows.Add()
-                        DgvRefundedItem.Rows(x).Cells(0).Value = .Item("StockName_o").ToString
-                        DgvRefundedItem.Rows(x).Cells(1).Value = Tp(.Item("mQty")) & " " & .Item("UName").ToString
-                        DgvRefundedItem.Rows(x).Cells(2).Value = .Item("Price")
-                        DgvRefundedItem.Rows(x).Cells(3).Value = Tp(.Item("mQty") * .Item("Price"))
-                        DgvRefundedItem.Rows(x).Cells(4).Value = .Item("AID")
+                        'DgvRefundedItem.Rows.Add()
+                        'DgvRefundedItem.Rows(x).Cells(0).Value = .Item("StockName_o").ToString
+                        'DgvRefundedItem.Rows(x).Cells(1).Value = Tp(.Item("mQty")) & " " & .Item("UName").ToString
+                        'DgvRefundedItem.Rows(x).Cells(2).Value = .Item("Price")
+                        'DgvRefundedItem.Rows(x).Cells(3).Value = Tp(.Item("mQty") * .Item("Price"))
+                        'DgvRefundedItem.Rows(x).Cells(4).Value = .Item("AID")
                         Total += (.Item("mQty") * .Item("Price"))
                         x += 1
                     End If
@@ -720,56 +700,8 @@ Public Class UC_SVr
             Next
         End If
 
-        lblRtnAmt.Text = Tp(Total)
+        'lblRtnAmt.Text = Tp(Total)
     End Sub
-
-    Private Function SaleQtyToPurchaseQty(qtyList As String,
-                                      qtyVal As String,
-                                      rQty As Double,
-                                      ruName As String) As Double
-
-        Dim qtyNames() As String = qtyList.Split("¢"c)
-        Dim qtyValues() As String = qtyVal.Split("¢"c)
-
-        If qtyNames.Length = 0 OrElse qtyValues.Length = 0 Then Return 0
-
-        Dim q(3) As Double
-
-        For i As Integer = 0 To Math.Min(3, qtyValues.Length - 1)
-            q(i) = ChangeNumber(qtyValues(i))
-        Next
-
-        Dim u(3) As Double
-
-        For i As Integer = 0 To Math.Min(3, qtyNames.Length - 1)
-            If qtyNames(i) = ruName Then
-                u(i) = rQty
-            End If
-        Next
-
-        Dim totalQ As Double = 0
-
-        If q(0) > 0 AndAlso u(0) > 0 Then
-            totalQ += u(0)
-        End If
-
-        If q(1) > 0 AndAlso u(1) > 0 Then
-            totalQ += (u(1) / q(1))
-        End If
-
-        If q(2) > 0 AndAlso u(2) > 0 AndAlso q(1) > 0 Then
-            totalQ += (u(2) / (q(1) * q(2)))
-        End If
-
-        If q(3) > 0 AndAlso u(3) > 0 AndAlso q(1) > 0 AndAlso q(2) > 0 Then
-            totalQ += (u(3) / (q(1) * q(2) * q(3)))
-        End If
-
-        If q(0) = 0 Then Return 0
-
-        Return totalQ / q(0)
-
-    End Function
 
     Private Sub DeleteWholeVr() 'Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Try
@@ -841,72 +773,42 @@ Public Class UC_SVr
 
         End Try
     End Sub
-    'Private Function isInRefund() As Boolean
-    '    Try
-    '        Dim aid_ As String = Dgv_Refund.CurrentRow.Cells(10).Value.ToString
-    '        For i As Integer = 0 To DgvRefundedItem.Rows.Count - 1
-    '            If DgvRefundedItem.Rows(i).Cells(10).Value.ToString = aid_ Then
-    '                Return True
-    '                Exit Function
-    '            End If
-    '        Next
-    '        Return False
-    '    Catch ex As Exception
-    '        Return False
-    '    End Try
-    'End Function
-    Private Sub DataGridView1_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvRefund.CellFormatting
-        If e.RowIndex < 0 Then Exit Sub
-        If DgvRefund.Columns(e.ColumnIndex).Name = "Column1" Then
-            e.Value = My.Resources.Resources.book_in_dgv
-            e.FormattingApplied = True
 
-        ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column4" Then
-            e.Value = My.Resources.Resources.del_in_dgv
-            e.FormattingApplied = True
-        End If
-    End Sub
-    Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRefund.CellClick
-        If e.RowIndex < 0 Then Exit Sub
-        If DgvRefund.Columns(e.ColumnIndex).Name = "Column1" Then
-            EditQty()
+    'Private Sub DataGridView1_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvRefund.CellFormatting
+    '    If e.RowIndex < 0 Then Exit Sub
+    '    If DgvRefund.Columns(e.ColumnIndex).Name = "Column1" Then
+    '        e.Value = My.Resources.Resources.book_in_dgv
+    '        e.FormattingApplied = True
 
-        ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column4" Then
-            DelQty()
-        End If
-    End Sub
+    '    ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column4" Then
+    '        e.Value = My.Resources.Resources.del_in_dgv
+    '        e.FormattingApplied = True
+    '    End If
+    'End Sub
+    'Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRefund.CellClick
+    '    If e.RowIndex < 0 Then Exit Sub
+    '    If DgvRefund.Columns(e.ColumnIndex).Name = "Column1" Then
+    '        EditQty()
 
-    Private Sub DgvRefundedItem_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvRefundedItem.CellFormatting
+    '    ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column4" Then
+    '        DelQty()
+    '    End If
+    'End Sub
+
+    Private Sub DgvVr_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvVr.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
-        If DgvRefundedItem.Columns(e.ColumnIndex).Name = "DataGridViewImageColumn2" Then
-            e.Value = My.Resources.Resources.delete_in_dgv
+        If DgvVr.Columns(e.ColumnIndex).Name = "Column5" Then
+            e.Value = My.Resources.Resources.details_in_dgv
             e.FormattingApplied = True
         End If
     End Sub
-    Private Sub DgvRefundedItem_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRefundedItem.CellClick
+    Private Sub DgvVr_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvVr.CellClick
         If e.RowIndex < 0 Then Exit Sub
-        If DgvRefundedItem.Columns(e.ColumnIndex).Name = "DataGridViewImageColumn2" Then
-            ReDelQty()
+        If DgvVr.Columns(e.ColumnIndex).Name = "Column5" Then
+            'ReDelQty()
         End If
     End Sub
-    Private Sub ReDelQty()
-        'MenuStrip2.Hide()
 
-        Try
-            Dim AID As Integer = ChangeNumber(DgvRefundedItem.CurrentRow.Cells(4).Value.ToString)
-            If AID > 0 Then
-                Dim rows As DataRow() = dt_Refund.Select(" AID = '" & AID & "'") '& "' and Station = '" & LoginStore 
-                If rows.Count > 0 Then
-                    'Dim oQty As Double = rows(0).Item("oQty")
-                    rows(0).Item("mQty") = 0
-                    rows(0).Item("isEdit") = 0
-                    UpdateDgv()
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
 
     Public Sub Edit_Purchaseing(ByVal DelStd As Boolean, ByVal rmk As String)
         Try
@@ -948,165 +850,108 @@ Public Class UC_SVr
                 Next
 
                 Dim ReFundAmt As Double = DefAmt
-
-                'If isCreditSale = 1 And CID_ <> 0 Then
-                '    Dim b_Date As String = dt_Refund.Rows(0).Item("IDate").ToString ' Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
-                '    Dim InAmt As Double = 0 ' CashAmt(0)
-                '    Dim InAmt_b As Double = 0 ' CashAmt(1)
-                '    Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
-                '    Dim jsonObject As New JObject()
-                '    jsonObject("RegKey") = RegKey
-                '    jsonObject("IDate") = b_Date
-                '    jsonObject("VrNo") = SelectedVouNo
-                '    jsonObject("b_SAID") = CID_.ToString()
-                '    Dim jsonToSend As String = jsonObject.ToString()
-                '    Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/PurchaseRefund3val_2", jsonToSend)
-                '    If api.Success Then
-                '        InAmt = ChangeNumber(api.val_1)
-                '        InAmt_b = ChangeNumber(api.val_2)
-                '        Blc_AID = CInt(ChangeNumber(api.val_3))
-                '    Else
-                '        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-                '        Exit Sub
-                '    End If
-                '    Dim Blc_Upd As Double = 0
-                '    Dim B_Upd As String = ""
-
-                '    Dim CashTypeAmt As Double = 0
-                '    Dim CashType As String
-                '    If InAmt > 0 Then
-                '        CashTypeAmt = InAmt
-                '        CashType = "InAmt"
-                '    Else
-                '        CashTypeAmt = InAmt_b
-                '        CashType = "InAmt_b"
-                '    End If
-                '    B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                '    If DefAmt < CashTypeAmt Then
-                '        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                '        Blc_Upd = DefAmt
-                '    Else
-                '        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                '        Blc_Upd = CashTypeAmt
-                '    End If
-                '    If Blc_Upd > 0 Then
-                '        Dim d2 As Integer = MessageBox.Show("အရောင်းဘောင်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
-                '                                                " ရှိသည်၊ ယခု Cancel အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)", "Warning",
-                '                                                                                                                      MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                '        If d2 = 6 Then
-                '            isCreditSale = 1
-                '        Else
-                '            ReFundAmt = 0
-                '            isCreditSale = 0
-                '        End If
-                '    Else
-                '        ReFundAmt = 0
-                '        isCreditSale = 0
-                '    End If
-                'End If
-
                 Prt_Vr_DGV_2.Rows.Clear()
-                    Dim p As Integer = 0
-                    Dim PrintAmt As Double = 0 'ChangeNumber(txtAmount.Text)
-                    'ဒီနေရာမှစ၍ API ရေးရန်
-                    '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
-                    Dim orderListnew As New List(Of Dictionary(Of String, String))()
-                    For j As Integer = 0 To dt_Refund.Rows().Count - 1
-                        With dt_Refund.Rows(j)
-                            If .Item("isEdit") = 1 Then
-                                Dim map As New Dictionary(Of String, String)()
-                                'map("pQty") = .Cells(13).Value.ToString() 'Return လုပ်လိုက်တဲ့ pURCHASE Qty - Consign အတွက် 
-                                'map("ReduceRpQty") = .Item("Barcode").ToString '  .Cells(25).Value.ToString()
-                                'pQty, ReduceRpQty api ဘက်မှာ convert လုပ်ပါမယ်
-                                map("SaveSuName") = .Item("SaveSuName").ToString
-                                map("SaveSuQtyFList") = .Item("SaveSuQtyFList").ToString
-                                map("SaveSuQty") = .Item("SaveSuQty").ToString
-                                '    'SaveSuName (qtyList)  --Formul Qty Label
-                                '    'SaveSuQtyFList (QtyVal) --Formul Qty value
+                Dim p As Integer = 0
+                Dim PrintAmt As Double = 0 'ChangeNumber(txtAmount.Text)
+                'ဒီနေရာမှစ၍ API ရေးရန်
+                '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
+                Dim orderListnew As New List(Of Dictionary(Of String, String))()
+                For j As Integer = 0 To dt_Refund.Rows().Count - 1
+                    With dt_Refund.Rows(j)
+                        If .Item("isEdit") = 1 Then
+                            Dim map As New Dictionary(Of String, String)()
+                            'map("pQty") = .Cells(13).Value.ToString() 'Return လုပ်လိုက်တဲ့ pURCHASE Qty - Consign အတွက် 
+                            'map("ReduceRpQty") = .Item("Barcode").ToString '  .Cells(25).Value.ToString()
+                            'pQty, ReduceRpQty api ဘက်မှာ convert လုပ်ပါမယ်
+                            map("SaveSuName") = .Item("SaveSuName").ToString
+                            map("SaveSuQtyFList") = .Item("SaveSuQtyFList").ToString
+                            map("SaveSuQty") = .Item("SaveSuQty").ToString
+                            '    'SaveSuName (qtyList)  --Formul Qty Label
+                            '    'SaveSuQtyFList (QtyVal) --Formul Qty value
 
-                                map("K_BPrice") = .Item("PPrice").ToString ' .Cells(9).Value.ToString()
-                                map("K_Bcode") = .Item("Barcode").ToString ' .Cells(7).Value.ToString()
-                                map("K_Store") = .Item("Store").ToString '  .Cells(8).Value.ToString()
-                                map("AID") = .Item("AID").ToString '  .Cells(10).Value.ToString()
-                                map("isConsign") = .Item("isConsign").ToString '  .Cells(18).Value.ToString()
-                                map("IMEI") = .Item("IMEI").ToString '  .Cells(17).Value.ToString()
-                                map("ReduceRQty") = .Item("mQty").ToString '  .Cells(24).Value.ToString()
-                                map("sUName") = .Item("UName").ToString '  .Cells(33).Value.ToString() ' အသစ်ထည့်ထား
-                                map("StockName") = .Item("StockName_o").ToString '  .Cells(1).Value.ToString() ' အသစ်ထည့်ထား
-                                map("Price") = .Item("Price").ToString '  .Cells(3).Value.ToString() ' အသစ်ထည့်ထား 
-                                'Print
-                                Prt_Vr_DGV_2.Rows.Add()
-                                'Dim rmk As String = ""
-                                'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
-                                Prt_Vr_DGV_2.Rows(p).Cells(0).Value = p + 1
-                                Prt_Vr_DGV_2.Rows(p).Cells(1).Value = .Item("StockName_o").ToString
-                                Prt_Vr_DGV_2.Rows(p).Cells(2).Value = .Item("mQty").ToString & " " & .Item("UName").ToString
-                                Prt_Vr_DGV_2.Rows(p).Cells(3).Value = .Item("Price").ToString
-                                Prt_Vr_DGV_2.Rows(p).Cells(4).Value = Tp(.Item("Price") * .Item("mQty")) ' Tpc(.Cells(8).Value)
-                                Prt_Vr_DGV_2.Rows(p).Cells(5).Value = "0" 'Tpc(Dis)
-                                Prt_Vr_DGV_2.Rows(p).Cells(6).Value = .Item("UName").ToString
-                                Prt_Vr_DGV_2.Rows(p).Cells(7).Value = ""
-                                PrintAmt += (.Item("Price") * .Item("mQty"))
-                                p += 1
+                            map("K_BPrice") = .Item("PPrice").ToString ' .Cells(9).Value.ToString()
+                            map("K_Bcode") = .Item("Barcode").ToString ' .Cells(7).Value.ToString()
+                            map("K_Store") = .Item("Store").ToString '  .Cells(8).Value.ToString()
+                            map("AID") = .Item("AID").ToString '  .Cells(10).Value.ToString()
+                            map("isConsign") = .Item("isConsign").ToString '  .Cells(18).Value.ToString()
+                            map("IMEI") = .Item("IMEI").ToString '  .Cells(17).Value.ToString()
+                            map("ReduceRQty") = .Item("mQty").ToString '  .Cells(24).Value.ToString()
+                            map("sUName") = .Item("UName").ToString '  .Cells(33).Value.ToString() ' အသစ်ထည့်ထား
+                            map("StockName") = .Item("StockName_o").ToString '  .Cells(1).Value.ToString() ' အသစ်ထည့်ထား
+                            map("Price") = .Item("Price").ToString '  .Cells(3).Value.ToString() ' အသစ်ထည့်ထား 
+                            'Print
+                            Prt_Vr_DGV_2.Rows.Add()
+                            'Dim rmk As String = ""
+                            'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+                            Prt_Vr_DGV_2.Rows(p).Cells(0).Value = p + 1
+                            Prt_Vr_DGV_2.Rows(p).Cells(1).Value = .Item("StockName_o").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(2).Value = .Item("mQty").ToString & " " & .Item("UName").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(3).Value = .Item("Price").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(4).Value = Tp(.Item("Price") * .Item("mQty")) ' Tpc(.Cells(8).Value)
+                            Prt_Vr_DGV_2.Rows(p).Cells(5).Value = "0" 'Tpc(Dis)
+                            Prt_Vr_DGV_2.Rows(p).Cells(6).Value = .Item("UName").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(7).Value = ""
+                            PrintAmt += (.Item("Price") * .Item("mQty"))
+                            p += 1
                             'End Prin
                             '#########
                             'ဒီနေရာကျန်
                             orderListnew.Add(map)
-                            End If
-                        End With
-                    Next
+                        End If
+                    End With
+                Next
 
                 If isCrdeit_ = True Then 'true ဆိုရင် ငွေ ပြန်မအမ်းတော့ဘူး /  false လက်ငင် - ငွေပြန်အမ်း
                     ReFundAmt = 0
                 End If
 
                 Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("Rmk") = rmk
-                    jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-                    jsonObjectnew("CashBank") = CashBank
-                    jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-                    jsonObjectnew("RegKey") = RegKey
-                    jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
-                    jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
-                    jsonObjectnew("VrNo") = SelectedVouNo
-                    jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
-                    jsonObjectnew("LoginStore") = LoginStore
-                    jsonObjectnew("LoginCashAccount") = LoginCashAccount
-                    jsonObjectnew("isCreditSale") = isCreditSale.ToString
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("is_Consigment") = is_Consigment.ToString
-                    jsonObjectnew("CID_") = CID_.ToString
-                    jsonObjectnew("LogType") = rtnType
-                    'Dim isFIFO_Lifi As Integer = 0
-                    'If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
-                    'If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
-                    'jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
+                jsonObjectnew("Rmk") = rmk
+                jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
+                jsonObjectnew("CashBank") = CashBank
+                jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
+                jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
+                jsonObjectnew("VrNo") = SelectedVouNo
+                jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
+                jsonObjectnew("LoginStore") = LoginStore
+                jsonObjectnew("LoginCashAccount") = LoginCashAccount
+                jsonObjectnew("isCreditSale") = isCreditSale.ToString
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("is_Consigment") = is_Consigment.ToString
+                jsonObjectnew("CID_") = CID_.ToString
+                jsonObjectnew("LogType") = rtnType
+                'Dim isFIFO_Lifi As Integer = 0
+                'If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
+                'If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
+                'jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
 
-                    jsonObjectnew("address") = JArray.FromObject(orderListnew)
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Me.Cursor = Cursors.WaitCursor
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Edit_Refund_Sale", jsonToSendnew)
-                    Me.Cursor = Cursors.Arrow
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            Print(PrintAmt)
-                            Try
-                                DgvVr.Rows.Remove(DgvVr.CurrentRow)
-                            Catch ex As Exception
-                                DgvVr.Rows.Clear()
-                            End Try
-                            dt_Refund.Rows.Clear()
-                            Dgv_Refund.Rows.Clear()
-                            DgvRefundedItem.Rows.Clear()
-                            btnDeleteVou.Visible = False
-                            btnSave.Visible = False
-                            empty()
-                        End If
-                        'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
-                        MsgBox(responseDictnew("message").ToString())
+                jsonObjectnew("address") = JArray.FromObject(orderListnew)
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Me.Cursor = Cursors.WaitCursor
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Edit_Refund_Sale", jsonToSendnew)
+                Me.Cursor = Cursors.Arrow
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        Print(PrintAmt)
+                        Try
+                            DgvVr.Rows.Remove(DgvVr.CurrentRow)
+                        Catch ex As Exception
+                            DgvVr.Rows.Clear()
+                        End Try
+                        dt_Refund.Rows.Clear()
+                        Dgv_Refund.Rows.Clear()
+                        'DgvRefundedItem.Rows.Clear()
+                        btnDeleteVou.Visible = False
+                        btnSave.Visible = False
+                        empty()
                     End If
-                Else
-                    MsgBox("Offline mode ဖြင့် သုံးမရပါ")
+                    'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                    MsgBox(responseDictnew("message").ToString())
+                End If
+            Else
+                MsgBox("Offline mode ဖြင့် သုံးမရပါ")
             End If
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
@@ -1206,7 +1051,7 @@ Public Class UC_SVr
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     lblAmount.Text = Tp(r2)
                     lblName.Text = FrmPickDeli.DGVDeliPick.Rows(0).Cells(7).Value.ToString
-                    lblVrNo.Text = FrmPickDeli.DGVDeliPick.Rows(0).Cells(8).Value.ToString
+                    'lblVrNo.Text = FrmPickDeli.DGVDeliPick.Rows(0).Cells(8).Value.ToString
                     SelectedVouNo = ""
                     FrmPickDeli.lblCustomer.Text = FrmPickDeli.DGVDeliPick.Rows(0).Cells(7).Value.ToString
                     FrmPickDeli.lblTotal.Text = Tp(r2)
@@ -1258,64 +1103,7 @@ Public Class UC_SVr
             MsgBox(ex.Message)
         End Try
     End Sub
-    'Private Sub DoDeliPick()
-    '    Try
-    '        Dim DAID As Integer = GetString_to_ID_off("Select AID From TblDProfile Where DName = '" & cboDeli.Text & "' LIMIT 1")
-    '        Dim DmAID As Integer = GetString_to_ID_off("Select AID From TblDMenProfile Where MName = '" & cboDeliMen.Text & "' LIMIT 1")
-    '        If DAID = 0 And DmAID = 0 Then
-    '            MsgBox("Invalid Delivery!")
-    '            Exit Sub
-    '        End If
-    '        txtDeliRemark.Text = UnUsedRemove(txtDeliRemark.Text)
-    '        Dim VNo As String = DGVDeliPick.Rows(0).Cells(8).Value.ToString
-    '        Dim CID As String = DGVDeliPick.Rows(0).Cells(3).Value.ToString
-    '        Dim b_Date As String = DGVDeliPick.Rows(0).Cells(15).Value
-    '        Dim ExSq As String = ""
-    '        Dim DliCashType As String = cboDeliCashType.Text
-    '        Dim orderList As New List(Of Dictionary(Of String, String))()
-    '        Dim jsonObjectnew As New JObject()
 
-    '        For Each row As DataGridViewRow In DGVDeliPick.Rows
-    '            If Not row.IsNewRow Then
-    '                Dim map As New Dictionary(Of String, String)()
-    '                map("AID") = row.Cells(4).Value.ToString()
-    '                orderList.Add(map)
-    '            End If
-    '        Next
-
-    '        jsonObjectnew("DAID") = DAID.ToString
-    '        jsonObjectnew("DmAID") = DmAID.ToString
-    '        jsonObjectnew("txtDeliRemark") = txtDeliRemark.Text
-    '        jsonObjectnew("DliCashType") = DliCashType
-    '        jsonObjectnew("VNo") = VNo
-    '        jsonObjectnew("CID") = CID.ToString
-    '        jsonObjectnew("b_Date") = b_Date
-    '        jsonObjectnew("cboDeliText") = cboDeli.Text
-    '        jsonObjectnew("rkey") = RegKey
-    '        jsonObjectnew("RegAcNo") = RegAcNo
-
-    '        jsonObjectnew("address") = JArray.FromObject(orderList)
-    '        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/DoDeliPick", jsonToSendnew)
-    '        Dim std As Boolean = responseDictnew("std")
-    '        If std = True Then
-    '            Try
-    '                DgvVr.Rows.Remove(DgvVr.CurrentRow)
-    '            Catch ex As Exception
-    '                DgvVr.Rows.Clear()
-    '            End Try
-    '            DGVDeliPick.DataSource = Nothing
-    '            MsgBox("Complete!")
-    '            btnOk.Visible = False
-    '            Button3.Visible = False
-    '        Else
-    '            MsgBox("Error!")
-
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-    'End Sub
     Private Async Sub DeliPick()
         MenuStrip1.Hide()
         If P_s_pikDeli = 0 Then
@@ -1326,7 +1114,7 @@ Public Class UC_SVr
             Dim Vno As String = DgvVr.CurrentRow.Cells(2).Value.ToString()
             Dim RtnQty As Double = 0 'GetDataFromApi(HttpPrefix &  "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
             Dgv_Refund.Rows.Clear()
-            DgvRefundedItem.Rows.Clear()
+            'DgvRefundedItem.Rows.Clear()
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = Vno
@@ -1383,7 +1171,6 @@ Public Class UC_SVr
         End If
         Try
             Dgv_Refund.Rows.Clear()
-            DgvRefundedItem.Rows.Clear()
             Dim Vno As String = DgvVr.CurrentRow.Cells(2).Value.ToString
             Dim RtnQty As Double = 0
             Dim jsonObject As New JObject()
@@ -1414,33 +1201,29 @@ Public Class UC_SVr
 
         End Try
     End Sub
-    Private Sub cboSearchType_TextChanged(sender As Object, e As EventArgs) Handles cboSearchType.TextChanged
-        Select Case cboSearchType.Text
-            Case "Voucher No."
-                txtVrNo.Visible = True
-                cboCustomer.Visible = False
-                txtSDate.Visible = False
-                txtEDate.Visible = False
-            Case "အမည်"
-                txtVrNo.Visible = False
-                cboCustomer.Visible = True
-                txtSDate.Visible = False
-                txtEDate.Visible = False
-            Case "Date"
-                txtVrNo.Visible = False
-                cboCustomer.Visible = False
-                txtSDate.Visible = True
-                txtEDate.Visible = True
-        End Select
-    End Sub
+    'Private Sub cboSearchType_TextChanged(sender As Object, e As EventArgs)
+    '    Select Case cboSearchType.Text
+    '        Case "Voucher No."
+    '            txtVrNo.Visible = True
+    '            cboCustomer.Visible = False
+    '            txtSDate.Visible = False
+    '            txtEDate.Visible = False
+    '        Case "အမည်"
+    '            txtVrNo.Visible = False
+    '            cboCustomer.Visible = True
+    '            txtSDate.Visible = False
+    '            txtEDate.Visible = False
+    '        Case "Date"
+    '            txtVrNo.Visible = False
+    '            cboCustomer.Visible = False
+    '            txtSDate.Visible = True
+    '            txtEDate.Visible = True
+    '    End Select
+    'End Sub
     Private Sub DgvVr_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvVr.CellDoubleClick
         Try
-            'Dgv_Refund.Columns(31).Visible = False
-            'Dgv_Refund.Columns(32).Visible = False
             btnSave.Visible = False
             btnDeleteVou.Visible = False
-            lblRtnAmt.Visible = False
-            lblRtn.Visible = False
             GetRefund()
         Catch ex As Exception
 
@@ -1472,12 +1255,12 @@ Public Class UC_SVr
 
     End Sub
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-        FrmSelectVrSetup.ShowDialog()
+    Private Sub btnDeleteVou_VisibleChanged(sender As Object, e As EventArgs) Handles btnDeleteVou.VisibleChanged
+        'pnlPrinter.Visible = btnDeleteVou.Visible
     End Sub
 
-    Private Sub btnDeleteVou_VisibleChanged(sender As Object, e As EventArgs) Handles btnDeleteVou.VisibleChanged
-        pnlPrinter.Visible = btnDeleteVou.Visible
+    Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
+        FrmFindSVr.ShowDialog()
     End Sub
 End Class
 

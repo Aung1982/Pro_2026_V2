@@ -142,15 +142,15 @@
                 Me.Close()
         End Select
     End Sub
-    Private Function ChkDisSet() As Boolean
-        Dim D_Amt As Double = ChangeNumber(txtDiscount.Text)
-        Dim Dp_Amt As Double = ChangeNumber(txtDisP.Text)
-        If D_Amt <> isDiscountKDownAmt Or Dp_Amt <> isDisKDownAmt Then
-            Return True
-        Else
-            Return False
-        End If
-    End Function
+    'Private Function ChkDisSet() As Boolean
+    '    Dim D_Amt As Double = ChangeNumber(txtDiscount.Text)
+    '    Dim Dp_Amt As Double = ChangeNumber(txtDisP.Text)
+    '    If D_Amt <> isDiscountKDownAmt Or Dp_Amt <> isDisKDownAmt Then
+    '        Return True
+    '    Else
+    '        Return False
+    '    End If
+    'End Function
     Private Sub DisPKeyDown()
         'Dim SubTotal_ As Double = ChangeNumber(lblSubTotal.Text)
         Dim DisRate As Double = ChangeNumber(txtDisP.Text)

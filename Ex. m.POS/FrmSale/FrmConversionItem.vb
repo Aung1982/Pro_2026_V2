@@ -73,7 +73,7 @@ Public Class FrmConversionItem
             DGVStock.Columns(7).DefaultCellStyle.Format = "N0"
             DGVStock.Columns(8).DefaultCellStyle.Format = "N0"
         End If
-        Me.ControlBox = False
+        'Me.ControlBox = False
 
         cboBarcode.Text = ""
         txtStName.Text = ""
@@ -81,7 +81,7 @@ Public Class FrmConversionItem
         cboUnit.Text = ""
     End Sub
 
-    Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked
+    Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs)
         Save_Conv_item()
     End Sub
     Private Sub Save_Conv_item()
@@ -95,31 +95,51 @@ Public Class FrmConversionItem
         '    Exit Sub
         'End If
         If cboBarcode.Text = "" Then
-            MsgBox("Barcode ထည့်ပါ။")
+            'MsgBox("Barcode ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("Barcode ထည့်ပါ။")
+                .ShowDialog()
+            End With
             cboBarcode.Focus()
             Exit Sub
         End If
 
         If txtStName.Text = "" Then
-            MsgBox("အမည်ထည့်ပါ ထည့်ပါ။")
+            'MsgBox("အမည်ထည့်ပါ ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("အမည်ထည့်ပါ ထည့်ပါ။")
+                .ShowDialog()
+            End With
             txtStName.Focus()
             Exit Sub
         End If
         'Dim dd As String = cboCatg.Text
         If cboCatg.Text = "" Then
-            MsgBox("အမျိုးအစား ထည့်ပါ။")
+            'MsgBox("အမျိုးအစား ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("အမျိုးအစား ထည့်ပါ။")
+                .ShowDialog()
+            End With
             cboCatg.Focus()
             Exit Sub
         End If
         If cboUnit.Text = "" Then
-            MsgBox("အရောင်း unit ထည့်ပါ။")
+            'MsgBox("အရောင်း unit ထည့်ပါ။")
+            With FrmNoData
+                .data_ = ("အရောင်း unit ထည့်ပါ။")
+                .ShowDialog()
+            End With
             cboUnit.Focus()
             Exit Sub
         End If
         Dim CrtQty As Double = ChangeNumber(txtQty.Text)
 
         If CrtQty <= 0 Then
-            MsgBox("Invalid Qty!")
+            With FrmNoData
+                .data_ = "Invalid Qty!"
+                .ShowDialog()
+            End With
+            'MsgBox("Invalid Qty!")
             Exit Sub
         End If
         SaveItem()
@@ -165,7 +185,6 @@ Public Class FrmConversionItem
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveItemConversation", jsonToSend)
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
-
                 Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & cboBarcode.Text &
                                         "' and Store = '" & LoginStore & "' LIMIT 1")
                 Dim ExcuteSLite As String = ""
@@ -208,7 +227,7 @@ Public Class FrmConversionItem
                 UC_Sale.dt_Src.Rows.Clear()
                 UC_Sale.CustID = 0
                 UC_Sale.CustName = ""
-                UC_Sale.lbl_CustomerName.Text = ""
+                'UC_Sale.lbl_CustomerName.Text = ""
                 'MsgBox("Save Complete!")
 
                 'txtClrs
@@ -227,8 +246,16 @@ Public Class FrmConversionItem
 
                 Me.Close()
             End If
-            MsgBox(responseDict("message").ToString())
+            'MsgBox(responseDict("message").ToString())
+            With FrmNoData
+                .data_ = responseDict("message").ToString()
+                .ShowDialog()
+            End With
         Else
+            With FrmNoData
+                .data_ = "No message received."
+                .ShowDialog()
+            End With
             MsgBox("No message received.")
         End If
         'Catch Ex As Exception
@@ -243,12 +270,8 @@ Public Class FrmConversionItem
         End Select
     End Sub
 
-
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Me.Close()
-    End Sub
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Save_Conv_item()
     End Sub
+
 End Class

@@ -5,6 +5,7 @@ Imports System.Reflection.Emit
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerList
+    Public isSelect As Boolean
     Private Sub LoadCustCatg()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -18,14 +19,7 @@ Public Class FrmCustomerList
         cboCategory.DataSource = ds.Tables("A")
         cboCategory.DisplayMember = "Category"
     End Sub
-    Private Sub LoadTextFiles()
-        Dim fl As String = Application.StartupPath & "\Division.txt"
-        If System.IO.File.Exists(fl) Then
-            Dim lines As String() = File.ReadAllLines(fl)
-            FrmAddCustomer.cboDivision.Items.Clear()
-            FrmAddCustomer.cboDivision.Items.AddRange(lines)
-        End If
-    End Sub
+
     Private Sub txtSCName_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtSCName.TextChanged
         If cboSearchType.Text <> "" Then
             If txtSCName.Text <> "" Then
@@ -125,7 +119,7 @@ Public Class FrmCustomerList
         End With
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadTextFiles()
+
         LoadCustomer("")
         DesignDGV(DGV_AllList)
         txtSCName.Text = ""
@@ -187,10 +181,10 @@ Public Class FrmCustomerList
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
             e.RowIndex >= 0 Then
                 Dim CAid As Integer = DGV_AllList.CurrentRow.Cells(4).Value
-                If e.ColumnIndex = 8 Then
+                If e.ColumnIndex = 9 Then
                     GetCredit(CAid)
                 End If
-                If e.ColumnIndex = 7 Then
+                If e.ColumnIndex = 8 Then
                     GetPoint(CAid)
                 End If
             End If
@@ -215,7 +209,7 @@ Public Class FrmCustomerList
                 Exit Sub
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                DGV_AllList.CurrentRow.Cells(8).Value = dt.Rows(0).Item("Amt").ToString
+                DGV_AllList.CurrentRow.Cells(9).Value = dt.Rows(0).Item("Amt").ToString
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -238,7 +232,7 @@ Public Class FrmCustomerList
                 Exit Sub
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                DGV_AllList.CurrentRow.Cells(7).Value = dt.Rows(0).Item("PointAmt").ToString
+                DGV_AllList.CurrentRow.Cells(8).Value = dt.Rows(0).Item("PointAmt").ToString
             End If
         Catch Ex As Exception
             MsgBox(Ex.Message)
@@ -246,13 +240,14 @@ Public Class FrmCustomerList
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadCustomer(ByVal v1 As String)
+        DGV_AllList.Columns(10).Visible = isSelect
         DGV_AllList.Columns(8).Visible = is_PointUsed
         DGV_AllList.Rows.Clear()
         Dim dt As DataTable
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town,Division From TblCProfile " & v1, con_off)
+        da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town,Division,Category From TblCProfile " & v1, con_off)
         da.Fill(ds, "A")
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
@@ -266,8 +261,10 @@ Public Class FrmCustomerList
                     DGV_AllList.Rows(j).Cells(4).Value = .Item("AID")
                     DGV_AllList.Rows(j).Cells(5).Value = .Item("Town").ToString
                     DGV_AllList.Rows(j).Cells(6).Value = .Item("Division").ToString
-                    DGV_AllList.Rows(j).Cells(7).Value = "Point"
-                    DGV_AllList.Rows(j).Cells(8).Value = "အကြွေး"
+                    DGV_AllList.Rows(j).Cells(7).Value = .Item("Category").ToString
+
+                    DGV_AllList.Rows(j).Cells(8).Value = "Point"
+                    DGV_AllList.Rows(j).Cells(9).Value = "အကြွေး"
                     DGV_AllList.Rows(j).Height = 30
                     DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
 

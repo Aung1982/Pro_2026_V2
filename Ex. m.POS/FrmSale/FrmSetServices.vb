@@ -6,18 +6,21 @@ Public Class FrmSetServices
     Dim Cls As UCSale = New UCSale
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .BorderStyle = BorderStyle.None
+            .BorderStyle = BorderStyle.Fixed3D
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125) ' Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) 'Color.Black
+
+            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
 
             .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(125, 125, 125)
+
             .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
@@ -72,25 +75,32 @@ Public Class FrmSetServices
         load_()
         LoadUnit()
         LoadNewSrvName()
-        Me.ControlBox = False
+        'Me.ControlBox = False
         cboStaffName.SelectedIndex = 0
         DesignDGV(DGV_SubSrv)
         cboService.SelectedIndex = 0
-        Me.ControlBox = False
+        'Me.ControlBox = False
     End Sub
     Private Sub SaleDgv_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrv.CellClick
         Try
-            Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
-            Select Case result
-                Case DialogResult.Cancel
+            With FrmYesNoDiaglo
+                .lblStatus.Text = "ဖျက်မည် Press(Yes)!"
+                If .isYes Then
+                    DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+                End If
+            End With
 
-                Case DialogResult.Yes
-                    Try
-                        DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
-                    Catch ex As Exception
+            'Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+            'Select Case result
+            '    Case DialogResult.Cancel
 
-                    End Try
-            End Select
+            '    Case DialogResult.Yes
+            '        Try
+            '            DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+            '        Catch ex As Exception
+
+            '        End Try
+            'End Select
         Catch ex As Exception
 
         End Try
@@ -163,32 +173,48 @@ Public Class FrmSetServices
         If cboSubServices.Text <> "" Then
             txtAmount.Text = GetString_to_Double_off("Select Price From TblServicesSub Where SubName = '" & cboSubServices.Text & "' LIMIT 1")
         Else
-            txtAmount.Text = ""
+            txtAmount.Text = "0"
         End If
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         If cboSubServices.Text = "" Then
-            MsgBox("Select SubService Name!")
+            'MsgBox("Select SubService Name!")
+            With FrmNoData
+                .data_ = ("Select SubService Name!")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         If cboService.Text = "" Then
-            MsgBox("Select Service Name!")
+            'MsgBox("Select Service Name!")
+            With FrmNoData
+                .data_ = ("Select Service Name!")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         If cboUnit.Text = "" Then
-            MsgBox("Select Unit Name!")
+            'MsgBox("Select Unit Name!")
+            With FrmNoData
+                .data_ = ("Select Unit Name!")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         Dim qty As Double = ChangeNumber(txtQty.Text)
         If qty <= 0 Then
-            MsgBox("အရေအတွက်မှားနေပါသည်။")
+            'MsgBox("အရေအတွက်မှားနေပါသည်။")
+            With FrmNoData
+                .data_ = ("အရေအတွက်မှားနေပါသည်။")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         AddDGV()
         GetAmt()
         cboSubServices.SelectedIndex = 0
-        txtAmount.Text = ""
+        txtAmount.Text = "0"
     End Sub
     Private Sub AddDGV()
         Dim num As Integer = DGV_SubSrv.Rows.Count
@@ -235,9 +261,13 @@ Public Class FrmSetServices
         LoadNewSrvName()
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs)
         If DGV_SubSrv.Rows.Count > 0 Then
-            MsgBox("Data များရှိနေပါသည် ပိတ်မရပါ။")
+            With FrmNoData
+                .data_ = ("Data များရှိနေပါသည် ပိတ်မရပါ။")
+                .ShowDialog()
+            End With
+            'MsgBox("Data များရှိနေပါသည် ပိတ်မရပါ။")
             Exit Sub
         Else
             Me.Close()
@@ -248,15 +278,23 @@ Public Class FrmSetServices
     Private Sub DGV_SubSrv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrv.CellDoubleClick
 
         Try
-            Dim d2 As Integer = MessageBox.Show("ဖျက်မည်? Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
-                GetAmt()
-            End If
+            With FrmYesNoDiaglo
+                .lblStatus.Text = "ဖျက်မည်? Press(Yes)"
+                If .isYes Then
+                    DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+                    GetAmt()
+                End If
+            End With
+            'Dim d2 As Integer = MessageBox.Show("ဖျက်မည်? Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            'If d2 = 6 Then
+            '    DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+            '    GetAmt()
+            'End If
         Catch ex As Exception
 
         End Try
     End Sub
+
 
     'Private Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
 

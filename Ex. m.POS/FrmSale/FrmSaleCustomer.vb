@@ -3,7 +3,6 @@
 Public Class FrmSaleCustomer
     Private _toolTip As New ToolTip()
     Dim UC_Sale As UCSale = New UCSale
-    'Dim UC_ShopClose As UCCloseShop = New UCCloseShop
     Private isDisKDownAmt As Double
     Private isDiscountKDownAmt As Double
     Dim town_ As String
@@ -22,8 +21,7 @@ Public Class FrmSaleCustomer
 
     Private Sub CustTxtClrs()
         txtPrvReamin.Text = "0"
-        txtAddress.Text = ""
-        txtPhNo.Text = ""
+ 
         txtLimit.Text = ""
     End Sub
     Private Sub CashLabelStd()
@@ -108,7 +106,10 @@ Public Class FrmSaleCustomer
     End Sub
     Private Sub SaveToPurchase()
         If UCSale.dt_Src.Rows.Count = 0 Then
-            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            With FrmNoData
+                .data_ = "စာရင်းသွင်းရန် Data မရှိပါ"
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         If cboBankAcc.Text = "" Then
@@ -432,28 +433,7 @@ Public Class FrmSaleCustomer
             MsgBox(Ex.Message)
         End Try
         Me.Cursor = Cursors.Arrow
-        'Try
-        '    Dim dt As DataTable
-        '    dt = Await Api_DtTable(HttpPrefix & "/api/Sale/LoadCustomer_SaleCustomer/" & DbName & "/" & UC_Sale.U.CustID & "/" & RegKey)
-        '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-        '        txtSCName.Text = dt.Rows(0).Item("CName").ToString
-        '        txtAddress.Text = dt.Rows(0).Item("Address").ToString
-        '        txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
-        '        txtPrvReamin.Text = Tp(dt.Rows(0).Item("Amt").ToString)
-        '        txtLimit.Text = dt.Rows(0).Item("limitAmt").ToString
-        '        town_ = dt.Rows(0).Item("Town").ToString
-        '        dividion_ = dt.Rows(0).Item("Division").ToString
-        '        FrmCustPointSet.PrvPoint = dt.Rows(0).Item("PrvPoint")
-        '    Else
-        '        MsgBox("Invalid Customer!")
-        '        Me.Close()
-        '    End If
-
-        'Catch ex As Exception
-        '    MsgBox(ex.Message)
-        'End Try
     End Sub
-
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button4.Click
         If UC_Sale.U.CustID = 0 Then
             MsgBox("Select Customer။")
@@ -465,8 +445,6 @@ Public Class FrmSaleCustomer
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         FrmCustPointSet.ShowDialog()
     End Sub
-
-
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Me.Close()
     End Sub

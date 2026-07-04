@@ -214,7 +214,17 @@ Public Class FrmDeshboard
         Catch ex As Exception
         End Try
     End Function
+    Private Sub LoadTextFiles()
+        Dim fl As String = Application.StartupPath & "\Division.txt"
+        If System.IO.File.Exists(fl) Then
+            Dim lines As String() = File.ReadAllLines(fl)
+            FrmAddCustomer.cboDivision.Items.Clear()
+            FrmAddCustomer.cboDivision.Items.AddRange(lines)
 
+            frmSupplierSub.cboDivision.Items.Clear()
+            frmSupplierSub.cboDivision.Items.AddRange(lines)
+        End If
+    End Sub
     Private Async Sub FrmDeshboard_LoadAsync(sender As Object, e As EventArgs) Handles Me.Load
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.des_connected ' img_cont
@@ -235,7 +245,7 @@ Public Class FrmDeshboard
         GetPrinters(FrmSalePrinterSetting.cboPrinterName)
         CreateDGV_2(8)
         CreateDGV(8)
-
+        LoadTextFiles()
         'If Intr_Condi = True Then
         '    If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
         '    If LoginStore = "" Then LoginStore = "Nothing"

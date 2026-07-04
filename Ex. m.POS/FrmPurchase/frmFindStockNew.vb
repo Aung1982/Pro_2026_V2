@@ -32,11 +32,6 @@ Public Class frmFindStockNew
             DGVStock.Columns(8).DefaultCellStyle.Format = "N0"
         End If
 
-        'If is_SalePPrice Then
-        '    DGVStock.Columns(5).Visible = True
-        'Else
-        '    DGVStock.Columns(5).Visible = False
-        'End If
         If chkStockQty.Checked Then
             DGVStock.Columns(4).Visible = True
         Else
@@ -191,7 +186,7 @@ Public Class frmFindStockNew
                         DataGridView2.Rows(j).Cells(0).Value = .Item("Barcode").ToString
                         DataGridView2.Rows(j).Cells(1).Value = .Item("StockName").ToString
                         DataGridView2.Rows(j).Cells(2).Value = .Item("Catg").ToString
-                        DataGridView2.Rows(j).Height = 25
+                        DataGridView2.Rows(j).Height = 45
                     End With
                 Next
             Else
@@ -248,18 +243,21 @@ Public Class frmFindStockNew
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .BorderStyle = BorderStyle.None
+            .BorderStyle = BorderStyle.Fixed3D
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black ' Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
+
+            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
 
             .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(225, 225, 225)
+
             .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
@@ -269,7 +267,7 @@ Public Class frmFindStockNew
             .RowHeadersVisible = False
             .AllowUserToAddRows = False
             .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         End With
     End Sub
 

@@ -51,7 +51,8 @@ Public Class FrmSplesh
                         End
                 End Select
             Else
-                InitApiBaseUrl("excellentsoftmm.com:8030")
+                InitApiBaseUrl("excellentsoftmm.com")
+                'InitApiBaseUrl("excellentsoftmm.com:8030")
             End If
         End If
         FrmDeshboard.isConnected = False
