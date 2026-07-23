@@ -5,28 +5,16 @@ Public Class FrmFindSVr
     Private Sub FrmFindSVr_Load(sender As Object, e As EventArgs) Handles Me.Load
         IniLoadData()
     End Sub
-
     Private Sub IniLoadData()
-        'Dim dt As New DataTable
-        'dt.Columns.Add("AID", GetType(Integer))
-        'dt.Columns.Add("ShopName", GetType(String))
-        'dt.Rows.Add(1, "All")
-        'dt.Rows.Add(2, "ရန်ကုန်")
-        'dt.Rows.Add(3, "မန္တလေး")
-        'dt.Rows.Add(4, "ပြည်")
-        'LoadShop(dt)
-
         LoadShop(Store_Table)
-
         BtnDtBackColor()
-        btnDtToday.BackColor = Color.FromArgb(255, 102, 0)
+        btnDtToday.BackColor = Color.FromArgb(26, 92, 107)
         btnDtToday.ForeColor = Color.White
-
         cboSearchType.SelectedIndex = 0
 
-
+        txtSDate.Enabled = False
+        txtEDate.Enabled = False
     End Sub
-
     Private Sub BtnDtBackColor()
         btnDtToday.BackColor = Color.FromArgb(230, 230, 230)
         btnDtToday.ForeColor = Color.Black
@@ -39,51 +27,104 @@ Public Class FrmFindSVr
 
         btnDtCustom.BackColor = Color.FromArgb(230, 230, 230)
         btnDtCustom.ForeColor = Color.Black
+
     End Sub
     Private Sub LoadShop(dt As DataTable)
+
         pnlShop.Controls.Clear()
         pnlShop.AutoScroll = True
 
-        Dim TopPos As Integer = 21
+        Const ItemWidth As Integer = 110
+        Const ItemHeight As Integer = 44
+        Const MarginX As Integer = 8
+        Const MarginY As Integer = 8
+        Const StartLeft As Integer = 27
+        Const StartTop As Integer = 8
+        Dim Col As Integer = 0
+        Dim Row As Integer = 0
         Dim i As Integer = 1
+
         For Each dr As DataRow In dt.Rows
             Dim lbl As New Label
             With lbl
-                .Name = "Slt" + i.ToString()
-                If dr("Store").ToString() = "" Then
+                .Name = "Slt" & i
+                If dr("Store").ToString = "" Then
                     .Text = "All"
                 Else
-                    .Text = dr("Store").ToString()
+                    .Text = dr("Store").ToString
                 End If
-                .Tag = i.ToString
+                .Tag = dr("Store").ToString
+
+                .Width = ItemWidth
+                .Height = ItemHeight
                 .AutoSize = False
-                .Width = 129 ' pnlShop.ClientSize.Width - 25
-                .Height = 33
-                .Left = 6
-                'If i <> 1 Then
-                .Top = TopPos
-                'Else
-                '.Top = 3
-                'End If
+                '==========================
+                .Left = StartLeft + (Col * (ItemWidth + MarginX))
+                .Top = StartTop + (Row * (ItemHeight + MarginY))
                 .TextAlign = ContentAlignment.MiddleCenter
-                'If i <> 1 Then
-                If LoginStore = dr("Store").ToString() Then
-                    .BackColor = Color.FromArgb(255, 102, 0)
+                .Cursor = Cursors.Hand
+                If LoginStore = dr("Store").ToString Then
+                    .BackColor = Color.FromArgb(26, 92, 107)
                     .ForeColor = Color.White
                 Else
-                    .BackColor = Color.FromArgb(230, 230, 230)
+                    .BackColor = Color.White ' FromArgb(230, 230, 230)
                     .ForeColor = Color.Black
                 End If
-
-                .Cursor = Cursors.Hand
-                .Margin = New Padding(3)
-                i += 1
+                .BorderStyle = BorderStyle.None
+                'Pyidaungsu, 11.25pt
+                .Font = New Font("Pyidaungsu", 11, FontStyle.Regular)
             End With
             AddHandler lbl.Click, AddressOf Shop_Click
             pnlShop.Controls.Add(lbl)
-            TopPos += 54
+            i += 1
+            '==========================
+            ' Next Column
+            '==========================
+            Col += 1
+            If Col = 4 Then
+                Col = 0
+                Row += 1
+            End If
         Next
+
     End Sub
+    'Private Sub LoadShop(dt As DataTable)
+    '    pnlShop.Controls.Clear()
+    '    pnlShop.AutoScroll = True
+    '    Dim TopPos As Integer = 21
+    '    Dim i As Integer = 1
+    '    For Each dr As DataRow In dt.Rows
+    '        Dim lbl As New Label
+    '        With lbl
+    '            .Name = "Slt" + i.ToString()
+    '            If dr("Store").ToString() = "" Then
+    '                .Text = "All"
+    '            Else
+    '                .Text = dr("Store").ToString()
+    '            End If
+    '            .Tag = i.ToString
+    '            .AutoSize = False
+    '            .Width = 129
+    '            .Height = 33
+    '            .Left = 6
+    '            .Top = TopPos
+    '            .TextAlign = ContentAlignment.MiddleCenter
+    '            If LoginStore = dr("Store").ToString() Then
+    '                .BackColor = Color.FromArgb(26, 92, 107)
+    '                .ForeColor = Color.White
+    '            Else
+    '                .BackColor = Color.FromArgb(230, 230, 230)
+    '                .ForeColor = Color.Black
+    '            End If
+    '            .Cursor = Cursors.Hand
+    '            .Margin = New Padding(3)
+    '            i += 1
+    '        End With
+    '        AddHandler lbl.Click, AddressOf Shop_Click
+    '        pnlShop.Controls.Add(lbl)
+    '        TopPos += 54
+    '    Next
+    'End Sub
     Private Sub Shop_Click(sender As Object, e As EventArgs)
         'အားလုံးကို Normal ပြန်လုပ်
         For Each ctl As Control In pnlShop.Controls
@@ -94,14 +135,14 @@ Public Class FrmFindSVr
         Next
         'Click လုပ်ထားတာကို Selected
         Dim lbl As Label = CType(sender, Label)
-        lbl.BackColor = Color.FromArgb(255, 102, 0)
+        lbl.BackColor = Color.FromArgb(26, 92, 107)
         lbl.ForeColor = Color.White
     End Sub
     Private Function getStore() As String
         Dim ShopName As String = ""
         For Each ctl As Control In pnlShop.Controls
             If TypeOf ctl Is Label Then
-                If ctl.BackColor = Color.FromArgb(255, 102, 0) Then
+                If ctl.BackColor = Color.FromArgb(26, 92, 107) Then
                     ShopName = ctl.Text
                     Exit For
                 End If
@@ -114,7 +155,7 @@ Public Class FrmFindSVr
         Dim dtName As String = ""
         For Each ctl As Control In pnlDate.Controls
             If TypeOf ctl Is Label Then
-                If ctl.BackColor = Color.FromArgb(255, 102, 0) Then
+                If ctl.BackColor = Color.FromArgb(26, 92, 107) Then
                     dtName = ctl.Text
                     Exit For
                 End If
@@ -123,7 +164,6 @@ Public Class FrmFindSVr
         If dtName = "" Then dtName = "Today"
         Return dtName
     End Function
-
     Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles Button4.Click
 
         Dim Sdt As String = ""
@@ -159,23 +199,31 @@ Public Class FrmFindSVr
 
         'data_ As String, ByVal store_ As String, ByVal serData As String, ByVal dte1 As String, ByVal dte2 As String)
         Dim ShopName As String = getStore()
+        '        UCPVr.FindVrNo(cboSearchType.Text, ShopName, Sdt, Edt, txtData.Text)
+        '    Public Sub FindVrNo(ByVal data_ As String, ByVal store_ As String, ByVal serData As String, ByVal dte1 As String, ByVal dte2 As String)
         UCSVr.FindVrNo(txtData.Text, ShopName, cboSearchType.Text, Sdt, Edt)
         Me.Close()
     End Sub
-
     Private Sub btnDtToday_Click(sender As Object, e As EventArgs) Handles btnDtToday.Click, btnDtWeek.Click, btnDtMonth.Click, btnDtCustom.Click
         BtnDtBackColor()
         Dim lbl As Label = CType(sender, Label)
-        lbl.BackColor = Color.FromArgb(255, 102, 0)
+        lbl.BackColor = Color.FromArgb(26, 92, 107)
         lbl.ForeColor = Color.White
-    End Sub
 
+        If lbl.Text = "Custom" Then
+            txtSDate.Enabled = True
+            txtEDate.Enabled = True
+        Else
+            txtSDate.Enabled = False
+            txtEDate.Enabled = False
+        End If
+
+    End Sub
     Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
         IniLoadData()
     End Sub
-
     Private Sub cboSearchType_TextChanged(sender As Object, e As EventArgs) Handles cboSearchType.TextChanged
-        If cboSearchType.Text = "အမည်" Then
+        If cboSearchType.Text = "Customer" Then
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter

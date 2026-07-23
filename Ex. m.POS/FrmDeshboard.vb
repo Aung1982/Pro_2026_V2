@@ -4,7 +4,7 @@ Imports System.IO
 Public Class FrmDeshboard
 
     Dim UC_ItemOut As UCItemOut = New UCItemOut
-    Dim UC_Purchase As UC_P2 = New UC_P2
+    Dim UC_Purchase As UCPurchase = New UCPurchase
     Dim UC_PurchaseOut As UC_POut2 = New UC_POut2
     Dim UC_Sale As UCSale = New UCSale
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
@@ -16,9 +16,9 @@ Public Class FrmDeshboard
     Dim UC_Shop As UCShop = New UCShop
     Dim UC_ShopOut As UCShopOut = New UCShopOut
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
-    Dim UC_Bonus As UCBonus = New UCBonus
+    'Dim UCP2 As UC_P2 = New UC_P2
     Dim UC_CashBook As UCCashBook = New UCCashBook
-    Dim UC_ItemRegister As UCRegisterItem = New UCRegisterItem
+    'Dim UC_ItemRegister As UCRegisterItem = New UCRegisterItem
     Dim UC_SalePrice As UCItemSetPrice = New UCItemSetPrice
     Public dwn_DefineStore As Integer
     Public chkDownTimer_2 As Timer
@@ -50,7 +50,7 @@ Public Class FrmDeshboard
             Return False
         End If
     End Function
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnPurchase.Click, lblPurchase.Click, icoPurchase.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnPurchase.Click, icoPurchase.Click, lblPurchase.Click
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -59,17 +59,6 @@ Public Class FrmDeshboard
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
-
-        'Dim ChkInt As String = ChkLoginUserStd()
-        'If ChkInt <> "" Then
-        '    If ChkInt = "Internet connection မရပါ။" Then
-        '        MsgBox(ChkInt)
-        '        Exit Sub
-        '    Else
-        '        MsgBox(ChkInt)
-        '        End
-        '    End If
-        'End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -88,7 +77,7 @@ Public Class FrmDeshboard
         UC_PurchaseOut.lblPurchase.ForeColor = Color.White
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click, lblSale.Click, icoSale.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click, icoSale.Click, lblSale.Click
 
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -125,34 +114,34 @@ Public Class FrmDeshboard
         btnSale.BackColor = N_Clr
         btnPurchase.BackColor = N_Clr
         btnItemReg.BackColor = N_Clr
-        btnBonus.BackColor = N_Clr
+        'btnBonus.BackColor = N_Clr
     End Sub
     Private Function ChkData_Purchase() As Boolean
         Try
             If Intr_Condi = True Then
-                If UC_P2.dt_Src.Rows.Count > 0 Then
+                If UC_Purchase.dt_Src.Rows.Count > 0 Then
                     Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
                     Select Case result
                         Case DialogResult.Cancel
                             Return False
                         Case DialogResult.Yes
                             Dim CName As String = ""
-                            If UC_P2.lbl_CustomerName.Text = "" Then
-                                Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                            'If UC_Purchase.lbl_CustomerName.Text = "" Then
+                            Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                                 If d2 = 6 Then
                                     With FrmPurchaseDraftPName
                                         .ShowDialog()
                                         CName = .txtSearch.Text
                                     End With
                                 End If
-                            Else
-                                CName = UC_P2.lbl_CustomerName.Text
-                            End If
-                            UC_P2.U.SaveDraft(CName)
+                            'Else
+                            '    CName = UC_P2.lbl_CustomerName.Text
+                            'End If
+                            UC_Purchase.U.SaveDraft(CName)
                             Return True
                         Case DialogResult.No
-                            UC_P2.dt_Src.Rows.Clear()
-                            UC_P2.Dgv.Rows.Clear()
+                            UC_Purchase.dt_Src.Rows.Clear()
+                            UC_Purchase.Dgv.Rows.Clear()
                             Return True
                         Case Else
                             Return True
@@ -226,6 +215,7 @@ Public Class FrmDeshboard
         End If
     End Sub
     Private Async Sub FrmDeshboard_LoadAsync(sender As Object, e As EventArgs) Handles Me.Load
+        btnOption.Visible = False
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.des_connected ' img_cont
             lblConnectionStd.Text = "Connected"
@@ -358,7 +348,7 @@ Public Class FrmDeshboard
             FontPathMap(key) = fpath
         Next
     End Sub
-    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click, lblSetting.Click, icoSetting.Click
+    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click, icoSetting.Click, lblSetting.Click
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -392,7 +382,7 @@ Public Class FrmDeshboard
         btnOption.Visible = False
     End Sub
 
-    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles btnReport.Click, lblReport.Click, icoReport.Click
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles btnReport.Click, icoReport.Click, lblReport.Click
         If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
@@ -419,7 +409,7 @@ Public Class FrmDeshboard
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub
-    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnAccounting.Click, lblCashBook.Click, icoCashBook.Click
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnAccounting.Click, icoCashBook.Click, lblCashBook.Click
 
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -455,7 +445,7 @@ Public Class FrmDeshboard
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub
-    Private Sub Button14_Click(sender As Object, e As EventArgs) Handles btnHome.Click, lblShop.Click, icoShop.Click
+    Private Sub Button14_Click(sender As Object, e As EventArgs) Handles btnHome.Click, icoShop.Click, lblShop.Click
         If LoginStore <> "" Then
             If ChkData_Purchase() = False Then Exit Sub
             If ChkData_Sale() = False Then Exit Sub
@@ -482,7 +472,7 @@ Public Class FrmDeshboard
     End Sub
 
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles btnItemReg.Click, lblItem.Click, icoItem.Click
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles btnItemReg.Click, icoItem.Click, lblStock.Click
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -558,19 +548,7 @@ Public Class FrmDeshboard
     '    '    End If
     '    'End If
     'End Sub
-    Private Sub btnBonus_Click(sender As Object, e As EventArgs) Handles btnBonus.Click
-        If Intr_Condi = False Then
-            MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
-            Exit Sub
-        End If
-        If ChkData_Purchase() = False Then Exit Sub
-        If ChkData_Sale() = False Then Exit Sub
-        SetClr()
-        btnBonus.BackColor = Sl_MainLeft
-        UCFormPanel(UC_Bonus, Panel_Main)
-        UCFormPanel(UC_ShopOut, Panel_Out)
-        UC_Bonus.loadIni()
-    End Sub
+
 
     Private Sub Timer2_Tick(sender As Object, e As EventArgs) Handles Timer2.Tick
         If Intr_Condi = True Then
@@ -661,6 +639,7 @@ Public Class FrmDeshboard
         FrmSetExRate.ShowDialog()
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
+
 
 
     'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing

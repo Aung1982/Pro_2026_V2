@@ -2,6 +2,7 @@
 Imports System.Net
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
+Imports Spire.Pdf.HtmlConverter
 
 Public Class UCDraft
     Public Shared U As UCDraft
@@ -9,6 +10,8 @@ Public Class UCDraft
     Public Shared Dgv_Draft As DataGridView
     Public Shared Dgv_All As DataGridView
     Public Shared Dgv_Item As DataGridView
+    Public Shared Dgv_Service As DataGridView
+
     Public Shared AddCtrlStd As Boolean
     Private d_vrNo As String
     Dim V_lbl() As String
@@ -29,9 +32,9 @@ Public Class UCDraft
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(238, 238, 238)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
             .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
@@ -42,28 +45,6 @@ Public Class UCDraft
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
             .RowTemplate.Height = 45
-        End With
-    End Sub
-
-    Private Sub DesignDGV_bg_w(ByVal dgv As DataGridView)
-        With dgv
-            .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
     Public Async Sub CallDraft(ByVal val As String, ByVal isService As String)
@@ -98,17 +79,17 @@ Public Class UCDraft
                         Dgv_Draft.Rows(j).Cells(6).Value = .Item("CName").ToString
                         Dgv_Draft.Rows(j).Cells(7).Value = .Item("S_AID").ToString
                         Dgv_Draft.Rows(j).Cells(8).Value = .Item("OdType").ToString
-
                         If .Item("LinkItem").ToString = "" Then
                             Dgv_Draft.Rows(j).Cells(9).Value = "Sale"
                         Else
                             Dgv_Draft.Rows(j).Cells(9).Value = "Services"
                         End If
-
+                        'LinkItem,LinkQty,LinkRemark,LinkStaff
                         Dgv_Draft.Rows(j).Cells(10).Value = .Item("LinkItem").ToString
                         Dgv_Draft.Rows(j).Cells(11).Value = .Item("LinkQty").ToString
                         Dgv_Draft.Rows(j).Cells(12).Value = .Item("LinkRemark").ToString
                         Dgv_Draft.Rows(j).Cells(13).Value = .Item("LinkStaff").ToString
+                        Dgv_Draft.Rows(j).Height = 40
                     End With
                 Next
                 Rpt_Print_Label = cboSearchType.Text
@@ -210,57 +191,7 @@ Public Class UCDraft
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub LoadAllService(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String, ByVal rmk As String, ByVal sta_ As String)
-        Try
-            Label2.Text = "အမည်"
-            Label3.Visible = True
-            Dgv_All.Rows.Clear()
 
-            Dim Qty_() As String = qty.Split("§")
-            Dim IMEI() As String = itm.Split("§")
-            Dim remark() As String = rmk.Split("§")
-            If IMEI.Count > 0 Then
-                For j As Integer = 0 To IMEI.Count - 2
-                    If IMEI(j).ToString <> "" Then
-                        Dgv_All.Rows.Add()
-                        Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
-                        Dgv_All.Rows(j).Cells(0).Value = j + 1
-                        Dgv_All.Rows(j).Cells(1).Value = "Services"
-                        If remark(j).ToString <> "" Then
-                            Dgv_All.Rows(j).Cells(2).Value = IMEI(j).ToString & ", " & remark(j).ToString
-                        Else
-                            Dgv_All.Rows(j).Cells(2).Value = IMEI(j).ToString
-                        End If
-                        Dgv_All.Rows(j).Cells(3).Value = ""
-                        Dgv_All.Rows(j).Cells(4).Value = Qty_(j).ToString & " x pcs"
-                        Dgv_All.Rows(j).Cells(5).Value = 0
-                        Dgv_All.Rows(j).Cells(6).Value = 0
-                        Dgv_All.Rows(j).Cells(7).Value = 0
-                        Dgv_All.Rows(j).Cells(8).Value = ""
-                        Dgv_All.Rows(j).Cells(9).Value = ""
-                        Dgv_All.Rows(j).Height = 40
-
-                    End If
-                Next
-            End If
-
-
-            'BCode,StockName,Qty,
-
-            Dgv_All.Columns(1).Visible = False
-            Dgv_All.Columns(2).Width = 280
-            lblAmount.Text = Tp(0)
-            lblName.Text = N_
-
-            Rpt_Print_Label = "Services" 'cboSearchType.Text
-            Rpt_Print_Dgv = Dgv_All
-
-
-        Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
-        End Try
-
-    End Sub
     Private Sub LoadCustomer(ByVal id_ As String)
         Dim dt As DataTable
         Dim ds As New DataSet
@@ -289,13 +220,13 @@ Public Class UCDraft
             Dgv_All.Columns(7).DefaultCellStyle.Format = "N0"
         End If
     End Sub
-
     Public Sub LoadIni()
         CtrlAdd()
         d_vrNo = ""
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False
+        Dgv_Service.Visible = False
 
         cboSearchType.SelectedIndex = 0
         CallDraft("0", "")
@@ -328,7 +259,9 @@ Public Class UCDraft
         cboSearchType.SelectedIndex = 0
 
         InClr()
-        btnPreOrder.BackColor = Color.White
+
+        btnPreOrder.ForeColor = Color.White
+        btnPreOrder.Font = Ft11b
         'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
         DgvMoney()
         load_StaffName()
@@ -338,10 +271,31 @@ Public Class UCDraft
         Dgv_Draft = Me.DGV_AllList
         Dgv_All = Me.DetailsDgv
         Dgv_Item = Me.DGVStock
+        Dgv_Service = Me.DgvService
         If Dgv_Draft Is Nothing Then Exit Sub   ' 🔒 safety
         'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
         RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
+
         AddHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
+
+        RemoveHandler Dgv_Draft.CellFormatting, AddressOf DgvVr_CellFormatting
+        RemoveHandler Dgv_Draft.CellClick, AddressOf DgvVr_CellClick
+
+        AddHandler Dgv_Draft.CellFormatting, AddressOf DgvVr_CellFormatting
+        AddHandler Dgv_Draft.CellClick, AddressOf DgvVr_CellClick
+    End Sub
+    Private Sub DgvVr_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) 'Handles DgvVr.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If Dgv_Draft.Columns(e.ColumnIndex).Name = "Column15" Then
+            e.Value = My.Resources.Resources.details_in_dgv
+            e.FormattingApplied = True
+        End If
+    End Sub
+    Private Sub DgvVr_CellClick(sender As Object, e As DataGridViewCellEventArgs) 'Handles DgvVr.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If Dgv_Draft.Columns(e.ColumnIndex).Name = "Column15" Then
+            GetDetails()
+        End If
     End Sub
 
     Private Sub SetToSale()
@@ -370,7 +324,6 @@ Public Class UCDraft
             MsgBox("Not aviliable!")
         End If
     End Sub
-
     Private Sub ViewDetails()
         Try
             LoadAllDraft(Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
@@ -407,29 +360,30 @@ Public Class UCDraft
         End Try
         d_vrNo = ""
     End Sub
-
     Public Sub InClr()
-        btnPreOrder.BackColor = Color.FromArgb(216, 216, 216)
-        btnOrder.BackColor = Color.FromArgb(216, 216, 216)
-        btnService.BackColor = Color.FromArgb(216, 216, 216)
-        btnPreODetails.BackColor = Color.FromArgb(216, 216, 216)
-        btnODetails.BackColor = Color.FromArgb(216, 216, 216)
-        'lblSale.ForeColor = Color.Black
-        'lblDraft.ForeColor = Color.Black 216, 216, 216
-        'lblVr.ForeColor = Color.Black
+        btnPreOrder.ForeColor = Color.FromArgb(188, 188, 188)
+        btnOrder.ForeColor = Color.FromArgb(188, 188, 188)
+        btnService.ForeColor = Color.FromArgb(188, 188, 188)
+        btnPreODetails.ForeColor = Color.FromArgb(188, 188, 188)
+        btnODetails.ForeColor = Color.FromArgb(188, 188, 188)
+        btnSrvDetails.ForeColor = Color.FromArgb(188, 188, 188)
+
+        btnPreOrder.Font = Ft11
+        btnOrder.Font = Ft11
+        btnService.Font = Ft11
+        btnPreODetails.Font = Ft11
+        btnODetails.Font = Ft11
+        btnSrvDetails.Font = Ft11
     End Sub
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
         DesignDGV(DGVStock)
         DesignDGV(DetailsDgv)
-        'btnChat.BackgroundImage = img_Chat
+        DesignDGV(DgvService)
 
         lblAmount.Text = "0"
         lblName.Text = ""
     End Sub
-
-
-
     Public Async Sub CallDraftByItem(ByVal val As String)
         Try
             Dim jsonObject As New JObject()
@@ -444,7 +398,10 @@ Public Class UCDraft
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                With FrmNoData
+                    .data_ = "Error: " & api.Message & " (Code: " & api.ErrorCode & ")"
+                    .ShowDialog()
+                End With
                 Exit Sub
             End If
             With Dgv_Item
@@ -468,10 +425,117 @@ Public Class UCDraft
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
         End Try
+    End Sub
+    Public Async Sub CallDraftByItem_AllServices(ByVal val As String)
+        Try
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("type") = val
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/CallDraftByItem_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
+            If api.Success Then
+                dt = api.Table
+            Else
+                With FrmNoData
+                    .data_ = "Error: " & api.Message & " (Code: " & api.ErrorCode & ")"
+                    .ShowDialog()
+                End With
+                Exit Sub
+            End If
+            StringToDgv(dt)
+            ' LinkItem,LinkQty,LinkRemark,LinkStaff
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub StringToDgv(ByVal dt_ As DataTable)
+        Dim temp_dt As DataTable = New DataTable()
+
+        temp_dt.Columns.AddRange(New DataColumn() {
+          New DataColumn("Row", GetType(String)),
+          New DataColumn("LinkItem", GetType(String)),
+          New DataColumn("LinkQty", GetType(String)),
+           New DataColumn("LinkRemark", GetType(String)),
+          New DataColumn("LinkStaff", GetType(String))})
+
+        DgvService.Rows.Clear()
+        Dim d As Integer = 0
+        For i As Integer = 0 To dt_.Rows.Count - 1
+            Dim lnkItem As String = dt_.Rows(i).Item("LinkItem").ToString
+            Dim lnkQty As String = dt_.Rows(i).Item("LinkQty").ToString
+            Dim lnkRmk As String = dt_.Rows(i).Item("LinkRemark").ToString
+            Dim lnkStaff As String = dt_.Rows(i).Item("LinkStaff").ToString
+            '==============
+            Dim itm() As String = lnkItem.Split("§")
+            Dim qty() As String = lnkQty.Split("§")
+            Dim rmk() As String = lnkRmk.Split("§")
+            Dim stf() As String = lnkStaff.Split("§")
+            If itm.Count > 0 Then
+                For j As Integer = 0 To itm.Count - 2
+                    If itm(j).ToString <> "" Then
+                        DgvService.Rows.Add()
+                        'Dgv_All.Rows(d).DefaultCellStyle.Font = Ft11
+                        DgvService.Rows(d).Cells(0).Value = j + 1
+                        DgvService.Rows(d).Cells(1).Value = itm(j).ToString
+                        DgvService.Rows(d).Cells(2).Value = qty(j).ToString & " x pcs"
+                        DgvService.Rows(d).Cells(3).Value = rmk(j).ToString
+                        DgvService.Rows(d).Cells(4).Value = stf(j).ToString
+                        DgvService.Rows(d).Height = 35
+                    End If
+                Next
+            End If
+        Next
+    End Sub
+    Public Sub LoadAllService(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String, ByVal rmk As String, ByVal sta_ As String)
+        Try
+            Label2.Text = "အမည်"
+            Label3.Visible = True
+            Dgv_All.Rows.Clear()
+
+            Dim Qty_() As String = qty.Split("§")
+            Dim IMEI() As String = itm.Split("§")
+            Dim remark() As String = rmk.Split("§")
+            If IMEI.Count > 0 Then
+                For j As Integer = 0 To IMEI.Count - 2
+                    If IMEI(j).ToString <> "" Then
+                        Dgv_All.Rows.Add()
+                        Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+                        Dgv_All.Rows(j).Cells(0).Value = j + 1
+                        Dgv_All.Rows(j).Cells(1).Value = "Services"
+                        If remark(j).ToString <> "" Then
+                            Dgv_All.Rows(j).Cells(2).Value = IMEI(j).ToString & ", " & remark(j).ToString
+                        Else
+                            Dgv_All.Rows(j).Cells(2).Value = IMEI(j).ToString
+                        End If
+                        Dgv_All.Rows(j).Cells(3).Value = ""
+                        Dgv_All.Rows(j).Cells(4).Value = Qty_(j).ToString & " x pcs"
+                        Dgv_All.Rows(j).Cells(5).Value = 0
+                        Dgv_All.Rows(j).Cells(6).Value = 0
+                        Dgv_All.Rows(j).Cells(7).Value = 0
+                        Dgv_All.Rows(j).Cells(8).Value = ""
+                        Dgv_All.Rows(j).Cells(9).Value = ""
+                        Dgv_All.Rows(j).Height = 40
+                    End If
+                Next
+            End If
+            'BCode,StockName,Qty,
+            Dgv_All.Columns(1).Visible = False
+            Dgv_All.Columns(2).Width = 280
+            lblAmount.Text = Tp(0)
+            lblName.Text = N_
+
+            Rpt_Print_Label = "Services" 'cboSearchType.Text
+            Rpt_Print_Dgv = Dgv_All
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
 
     End Sub
-
-    Private Sub DGV_AllList_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
+    Private Sub GetDetails()
         Try
             d_vrNo = DGV_AllList.CurrentRow.Cells(1).Value.ToString
             Dim isSale As String = Dgv_Draft.CurrentRow.Cells(9).Value.ToString
@@ -489,19 +553,44 @@ Public Class UCDraft
             Else
                 LoadAllDraft(d_vrNo)
             End If
-
         Catch ex As Exception
 
         End Try
     End Sub
+    'Private Sub DGV_AllList_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
+    '    Try
+    '        d_vrNo = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+    '        Dim isSale As String = Dgv_Draft.CurrentRow.Cells(9).Value.ToString
+    '        If isSale = "Services" Then
+    '            'd_vrNo = "Services"
+    '            Dim imei_ As String = Dgv_Draft.CurrentRow.Cells(9).Value.ToString
+    '            Dim v_ As String = Dgv_Draft.CurrentRow.Cells(1).Value.ToString
+    '            Dim cName_ As String = Dgv_Draft.CurrentRow.Cells(6).Value.ToString
+    '            Dim cAID_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
+    '            Dim i_ As String = Dgv_Draft.CurrentRow.Cells(10).Value.ToString
+    '            Dim q_ As String = Dgv_Draft.CurrentRow.Cells(11).Value.ToString
+    '            Dim rmk_ As String = Dgv_Draft.CurrentRow.Cells(12).Value.ToString
+    '            Dim staff_ As String = Dgv_Draft.CurrentRow.Cells(13).Value.ToString
+    '            LoadAllService(v_, cName_, cAID_, i_, q_, rmk_, staff_)
+    '        Else
+    '            LoadAllDraft(d_vrNo)
+    '        End If
+
+    '    Catch ex As Exception
+
+    '    End Try
+    'End Sub
 
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles BtnDelete.Click ', Label4.Click
         Dele()
     End Sub
-
     Private Sub SetToSale_By_VrNo()
         If d_vrNo = "" Then
-            MsgBox("Select voucher first!")
+
+            With FrmNoData
+                .data_ = ("Select voucher first!")
+                .ShowDialog()
+            End With
             Exit Sub
         End If
         Dim pos As Integer = 0
@@ -534,7 +623,6 @@ Public Class UCDraft
             Exit Sub
         End If
     End Sub
-
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles BtnOpen.Click
         SetToSale_By_VrNo()
     End Sub
@@ -696,13 +784,14 @@ Public Class UCDraft
                 Dgv_Draft.Visible = True
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
-
+                Dgv_Service.Visible = False
                 CallDraft("0", "")
             'Case "အော်ဒါကောက် / Service" '"အော်ဒါကောက်"
             Case "အော်ဒါကောက်" '"အော်ဒါကောက်"
                 Dgv_Draft.Visible = True
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
+                Dgv_Service.Visible = False
                 CallDraft("1", "")
             'Case "Distribution Order"
             '    Dgv_Draft.Visible = True
@@ -729,47 +818,62 @@ Public Class UCDraft
 
     Private Sub btnOrder_Click(sender As Object, e As EventArgs) Handles btnOrder.Click
         InClr()
-        btnOrder.BackColor = Color.White
+        btnOrder.ForeColor = Color.White
+        btnOrder.Font = Ft11b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False
+        Dgv_Service.Visible = False
         CallDraft("1", "")
     End Sub
 
     Private Sub btnService_Click(sender As Object, e As EventArgs) Handles btnService.Click
         InClr()
-        btnService.BackColor = Color.White
-
+        btnService.ForeColor = Color.White
+        btnService.Font = Ft11b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False
+        Dgv_Service.Visible = False
         CallDraft("0", "1")
     End Sub
 
     Private Sub btnPreODetails_Click(sender As Object, e As EventArgs) Handles btnPreODetails.Click
         InClr()
-        btnPreODetails.BackColor = Color.White
 
+        btnPreODetails.ForeColor = Color.White
+        btnPreODetails.Font = Ft11b
         Dgv_Draft.Visible = False
         DGV_AllList.Visible = False
         Dgv_Item.Visible = True
+        Dgv_Service.Visible = False
         CallDraftByItem("0")
     End Sub
 
     Private Sub btnODetails_Click(sender As Object, e As EventArgs) Handles btnODetails.Click
         InClr()
-        btnODetails.BackColor = Color.White
-
+        btnODetails.ForeColor = Color.White
+        btnODetails.Font = Ft11b
         Dgv_Draft.Visible = False
         DGV_AllList.Visible = False
         Dgv_Item.Visible = True
+        Dgv_Service.Visible = False
         CallDraftByItem("1")
     End Sub
-
+    Private Sub btnSrvDetails_Click(sender As Object, e As EventArgs) Handles btnSrvDetails.Click
+        InClr()
+        btnSrvDetails.ForeColor = Color.White
+        btnSrvDetails.Font = Ft11b
+        Dgv_Draft.Visible = False
+        DGV_AllList.Visible = False
+        Dgv_Item.Visible = False
+        Dgv_Service.Visible = True
+        CallDraftByItem_AllServices("2")
+    End Sub
     Private Sub btnPreOrder_Click(sender As Object, e As EventArgs) Handles btnPreOrder.Click
         InClr()
-        btnPreOrder.BackColor = Color.White
-
+        btnPreOrder.ForeColor = Color.White
+        btnPreOrder.Font = Ft11b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False

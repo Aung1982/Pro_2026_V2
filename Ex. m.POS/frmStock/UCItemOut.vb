@@ -3,10 +3,10 @@
 Public Class UCItemOut
     Public Shared U As UCItemOut
 
-    Dim UC_Edit As UCRegisterItem = New UCRegisterItem
     Dim UC_SalePrice As UCItemSetPrice = New UCItemSetPrice
     Dim UC_History As UCItemHistory = New UCItemHistory
     Dim UC_StockBalance As UCStockBalance = New UCStockBalance
+    Dim UC_ItemPromotion As UCItemPromotion = New UCItemPromotion
     Dim Do_Dgv As String
 
     Public Sub New()
@@ -18,15 +18,15 @@ Public Class UCItemOut
         U = Me
     End Sub
     Public Sub InClr()
-        'imgItem.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-
         pnlPrice.BackColor = Color.White
         pnlStock.BackColor = Color.White
         pnlHistory.BackColor = Color.White
+        pnlPromotion.BackColor = Color.White
 
         lblPrice.ForeColor = Color.Black
         lblStock.ForeColor = Color.Black
         lblHistory.ForeColor = Color.Black
+        lblPromotion.ForeColor = Color.Black
     End Sub
     Public Sub LoadIni()
         'LoadCatg()
@@ -38,18 +38,6 @@ Public Class UCItemOut
         FrmDeshboard.btnOption.Visible = True
     End Sub
 
-    Private Sub lblCust_Click(sender As Object, e As EventArgs) Handles lblItem.Click
-        If P_stk_Stock = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
-
-        InClr()
-        'imgItem.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        FrmDeshboard.UCFormPanel(UC_Edit, FrmDeshboard.Panel_Main)
-        UC_Edit.LoadIni()
-
-    End Sub
 
     Private Sub lblSalePrice_Click(sender As Object, e As EventArgs) Handles lblPrice.Click
         If P_stk_Price = 0 Then
@@ -86,11 +74,23 @@ Public Class UCItemOut
             Exit Sub
         End If
         InClr()
-        'imgSB.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
         pnlStock.BackColor = Sl_Clr
         lblStock.ForeColor = Color.White
         FrmDeshboard.UCFormPanel(UC_StockBalance, FrmDeshboard.Panel_Main)
         UC_StockBalance.LoadIni()
     End Sub
 
+    Private Sub lblPromotion_Click(sender As Object, e As EventArgs) Handles lblPromotion.Click
+        If P_stk_Lgr = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+        InClr()
+
+        pnlPromotion.BackColor = Sl_Clr
+        lblPromotion.ForeColor = Color.White
+        FrmDeshboard.UCFormPanel(UC_ItemPromotion, FrmDeshboard.Panel_Main)
+        UC_ItemPromotion.LoadIni()
+    End Sub
 End Class

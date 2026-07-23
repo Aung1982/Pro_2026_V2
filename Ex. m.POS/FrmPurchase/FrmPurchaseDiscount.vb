@@ -1,5 +1,5 @@
 ﻿Public Class FrmPurchaseDiscount
-    Dim UC_Purchase As UC_P2 = New UC_P2
+    Dim UC_Purchase As UCPurchase = New UCPurchase
     Private _toolTip As New ToolTip()
     Public Shared SetBank As Boolean
     Private Sub ToolTpLoad()
@@ -22,8 +22,8 @@
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         Dim SubTotal_ As Double = ChangeNumber(lblSubTotal.Text)
         Dim DisRate As Double = (100 * Discount_) / SubTotal_
-        For i As Integer = 0 To UC_P2.dt_Src.Rows.Count - 1
-            With UC_P2.dt_Src.Rows(i)
+        For i As Integer = 0 To UC_Purchase.dt_Src.Rows.Count - 1
+            With UC_Purchase.dt_Src.Rows(i)
                 If .Item("isFOC") = 0 Then
                     Dim d_s As Double = (.Item("BPrice") * DisRate) / 100
                     .Item("BDis") = d_s
@@ -44,8 +44,8 @@
         Dim Discount_ As Double = 0
         Dim SubTotal_ As Double = ChangeNumber(lblSubTotal.Text)
         Dim DisRate As Double = ChangeNumber(txtDisP.Text)
-        For i As Integer = 0 To UC_P2.dt_Src.Rows.Count - 1
-            With UC_P2.dt_Src.Rows(i)
+        For i As Integer = 0 To UC_Purchase.dt_Src.Rows.Count - 1
+            With UC_Purchase.dt_Src.Rows(i)
                 If .Item("isFOC") = 0 Then
                     Dim d_s As Double = (.Item("BPrice") * DisRate) / 100
                     .Item("BDis") = d_s

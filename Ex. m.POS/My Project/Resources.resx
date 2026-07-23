@@ -118,137 +118,146 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="db_Sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\db_Sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Yuan" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Yuan.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="US" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\US.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="book_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\book_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="lg_vr" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\lg_vr.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="m_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\m_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="connect" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\connect.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="added_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\bin\Debug\xData\xAppImg\added_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="manual_book" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\manual_book.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="edit_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\edit_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="empty_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\empty_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SaleInOption" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\SaleInOption.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="add_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\bin\Debug\xData\xAppImg\add_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Barcode" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Barcode.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_add_data_white_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_add_data_white_small.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_is_connected" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_is_connected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_credit_sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\bin\Debug\xData\xAppImg\sale_credit_sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="m_enter" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\m_enter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_reteng" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_reteng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="purchase_down_33" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\purchase_down_33.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="db_purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\db_purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="isConnected" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\isConnected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_printer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_printer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="deli_img" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\deli_img.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Stock_Adjust" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Stock_Adjust.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="purchase_down" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\purchase_down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="new Main logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\new Main logo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="OTP Send" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\OTP Send.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Splesh_Professional" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Splesh_Professional.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_add_data_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_add_data_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_add_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_add_data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_connected" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_connected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="close_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\close_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_search" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_search.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_customer_select" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_customer_select1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Dollar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Dollar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="bg_btn_cancel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bg_btn_cancel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="sale_menu" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sale_menu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Cross_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Cross_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="manual_book" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\manual_book.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="db_cashbook" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\db_cashbook.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="m1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\m1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="sale_select2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_select2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="LastBCodeW" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LastBCodeW.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="des_sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="close" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Splesh_Excellent_POS" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Splesh_Excellent_POS.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="lg_vr" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\lg_vr.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="lg_pos" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\lg_pos.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_aichat" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_aichat.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Stock_Adjust" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Stock_Adjust.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="printer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\printer1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Close-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Close-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_credit_sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\bin\Debug\xData\xAppImg\sale_credit_sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-Purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="close_btn_black" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\close_btn_black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="add_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\bin\Debug\xData\xAppImg\add_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_add_data_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_add_data_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="expDate_in_dgv-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\expDate_in_dgv-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Edit_Dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Edit_Dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Plus-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Plus-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_select_empty" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_select_empty.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="new Main logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\new Main logo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Dollar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Dollar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="D" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\D.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="succcess" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\bin\Debug\xData\xAppImg\succcess.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="lg_pro" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\lg_pro.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="plus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\bin\Debug\xData\xAppImg\Sale\plus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="edit_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\edit_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="journal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\journal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="purchase_down_33" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\purchase_down_33.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="db_setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\db_setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="chat1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\chat1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Splesh_version" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Splesh_version.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_enter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_enter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="purchase_down" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\purchase_down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="barcode_last" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\barcode_last.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_report" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Warrning" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Warrning.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="S_Noti" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\S_Noti.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_printer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_printer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Splesh_since_2009" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Splesh_since_2009.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="staff2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\staff2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_staff_minus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_staff_minus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Sale_Save" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Sale_Save.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="b_view_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\b_view_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Newsignin" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Newsignin.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="db_stock" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\db_stock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -256,229 +265,295 @@
   <data name="printsetting" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\printsetting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Serch_Last" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Serch_Last.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Barcode" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Barcode.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Opening" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Opening.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="draft_refresh" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\draft_refresh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="lg_pro" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\lg_pro.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="db_setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\db_setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="db_home" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\db_home.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_home" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_home.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="gray_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\gray_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Newsignin" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Newsignin.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Yuan" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Yuan.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="plus" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\bin\Debug\xData\xAppImg\Sale\plus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="bg_btn_ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\bg_btn_ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="lg_pos" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\lg_pos.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="radio_yes" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\radio_yes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="gray_plus" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\gray_plus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="find_icon1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\find_icon1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Minus" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Minus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_select_empty" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_select_empty.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Edit_Dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Edit_Dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_enter" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_enter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_cashbook" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_cashbook.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="find_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\find_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="close" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="m1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\m1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="delete_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\delete_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="bg_btn_cancel" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\bg_btn_cancel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="dgv_in_select" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\dgv_in_select.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="bg_org_ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\bg_org_ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Cash_Book_test" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Cash_Book_test.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="b_view_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\b_view_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Splesh_since_2009" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Splesh_since_2009.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="db_report" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\db_report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="book_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\book_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="radio_no" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\radio_no.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="calender" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\calender.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="close_btn_black" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\close_btn_black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_search_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_search_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Sale_Save" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Sale_Save.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="connect_no" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\connect_no.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="new Main logo Transparent" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\new Main logo Transparent.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_staff_add" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_staff_add.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_staff_minus" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_staff_minus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="staff2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\staff2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="draft_delete" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\draft_delete.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_report" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="des_aichat" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_aichat.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Down" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="login_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\login_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Baht" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Baht.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="chat1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\chat1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Login_Excellent_POS" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Login_Excellent_POS.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="LastBCode" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\LastBCode.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_customer1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="printer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\printer1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Splesh_version" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Splesh_version.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="CreditLoss" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\CreditLoss.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Edit_last_edit" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Edit_last_edit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Serch_Source_png" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Serch_Source_png.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="login_pro_img" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\login_pro_img.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="LastBCodeW" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\LastBCodeW.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="db_home" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\db_home.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="delete_in_dgv-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\delete_in_dgv-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_search" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_search.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="gray_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\gray_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-Shop" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Shop.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="find_icon1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\find_icon1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-Stock" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Stock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="isConnected" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\isConnected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-CashBook" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-CashBook.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="connect_no" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\connect_no.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="printer_pro" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\printer_pro.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="log0_pos" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\log0_pos.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="details_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\details_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="+ -" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\+ -.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="save_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\save_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="imei_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\imei_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="delete_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\delete_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="D" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\D.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="login_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\login_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="pro_barcode" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pro_barcode.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="OTP Send" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\OTP Send.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="des_stock" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_stock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Splesh_Excellent_POS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Splesh_Excellent_POS.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="journal" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\journal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Cash_Book_test" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Cash_Book_test.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_connected" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_connected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-Sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="radio_no" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\radio_no.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_select2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_select2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="draft_delete" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\draft_delete.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CreditLoss" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CreditLoss.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_add_data_white_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_add_data_white_small.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Serarch-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Serarch-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LastBCode" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LastBCode.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_staff_add" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_staff_add.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_add_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_add_data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_search_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_search_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Cross_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Cross_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Minus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Minus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="del_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\del_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="S_Noti" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\S_Noti.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="db_Sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\db_Sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="save_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\save_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_home" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_home.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Search 135 x 53" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Search 135 x 53.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="log0_pos" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\log0_pos.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="info-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\info-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="+ -" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\+ -.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Serch_Last" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Serch_Last.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="deli_img" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\deli_img.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Serch_Source_png_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Serch_Source_png_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="radio_yes" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\radio_yes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Opening" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Opening.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="US" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\US.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="imei_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\imei_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-Report" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="close_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\close_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Barcode-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Barcode-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SaleInOption" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\SaleInOption.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="db_cashbook" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\db_cashbook.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="db_report" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\db_report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="m_enter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\m_enter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Baht" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Baht.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_reteng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_reteng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="book_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\book_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="draft_refresh" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\draft_refresh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="delete_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\delete_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bg_org_ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bg_org_ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_customer_select" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_customer_select1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-Setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="find_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\find_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Banner_7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Banner_7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="delete_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\delete_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_is_connected" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_is_connected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Edit_last_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Edit_last_small.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="details_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\details_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Banner-Dsb-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Banner-Dsb-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="db_purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\db_purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sale_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_customer1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="m_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\m_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="delete-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\delete-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="connect" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\connect.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bg_btn_ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bg_btn_ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="dgv_in_select" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\dgv_in_select.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="btn-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\btn-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="new Main logo Transparent" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\new Main logo Transparent.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Splesh_Professional" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Splesh_Professional.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Login_Excellent_POS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Login_Excellent_POS.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_stock" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_stock.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="gray_plus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\gray_plus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Down" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="book_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\book_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_cashbook" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_cashbook.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="calender" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\calender.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nav-item-Shop" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-item-Shop.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="empty_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\empty_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Edit_last_edit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Edit_last_edit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="added_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\bin\Debug\xData\xAppImg\added_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="imei_in_dgv-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\imei_in_dgv-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

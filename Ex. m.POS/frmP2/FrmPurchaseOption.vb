@@ -3,7 +3,7 @@ Imports Spire.Xls
 
 Public Class FrmPurchaseOption
     Dim UC_Out As UC_POut2 = New UC_POut2
-    Dim UCP2 As UC_P2 = New UC_P2
+    Dim UCP2 As UCPurchase = New UCPurchase
 
     'Private Sub btnUsed_Click(sender As Object, e As EventArgs)
     '    Me.Close()
@@ -200,20 +200,7 @@ Public Class FrmPurchaseOption
                         If ckStk = "" Then
                             MsgBox("Barcode: " & DataGridView2.Rows(i).Cells(0).Value.ToString & "  ကို register လုပ်မရပါ။")
                         Else
-
-                            'Dim CrStd As Integer = 0
-                            'Dim Rdr As Double = ChangeNumber(.Cells(2).Value.ToString)
-                            'Dim Q1U As Double = ChangeNumber(.Cells(3).Value.ToString)
-                            'Dim Q2U As Double = ChangeNumber(.Cells(4).Value.ToString)
-                            'Dim Q3U As Double = ChangeNumber(.Cells(5).Value.ToString)
-                            'Dim Q4U As Double = ChangeNumber(.Cells(6).Value.ToString)
                             Dim Qty As Double = ChangeNumber(.Cells(2).Value.ToString)
-                            'If Q1U > 0 Or Q2U > 0 Or Q3U > 0 Or Q4U > 0 Then
-                            '    Qty = GetPUnit(SUnit, Q1U, Q2U, Q3U, Q4U)
-                            'Else
-                            '    Qty = ChangeNumber(.Cells(3 + 4).Value.ToString)
-                            'End If
-
                             Dim BPrice As Double = ChangeNumber(.Cells(3).Value.ToString)
                             Dim BDisPer As Double = 0
                             Dim BDis As Double = ChangeNumber(.Cells(4).Value.ToString)
@@ -236,7 +223,7 @@ Public Class FrmPurchaseOption
                             End If
 
                             Dim PrvImei As String = ""
-                            UC_P2.dt_Src.Rows.Add(New Object() {UC_P2.dt_Src.Rows.Count + 1, bCode, SName, SCatg, 0, pUnit, BPrice, 0, BDis, 0, 0, 0, 0, 0, 0,
+                            UCP2.dt_Src.Rows.Add(New Object() {UCP2.dt_Src.Rows.Count + 1, bCode, SName, SCatg, 0, pUnit, BPrice, 0, BDis, 0, 0, 0, 0, 0, 0,
                         0, 0, 0, 0, 0, 0, Qty, "", LoginStore, CrySaleItem, (BPrice - BDis) * Qty, SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, 0, 0})
                         End If
                     End With
@@ -247,9 +234,9 @@ Public Class FrmPurchaseOption
                 DataGridView2.Rows.RemoveAt(0)
             Next
             DataGridView2.DataSource = Nothing
-            If UC_P2.dt_Src.Rows.Count > 0 Then
-                UC_P2.U.AddingToDgv()
-                UC_P2.U.Cal_Total()
+            If UCP2.dt_Src.Rows.Count > 0 Then
+                UCP2.U.AddingToDgv()
+                UCP2.U.Cal_Total()
             End If
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
@@ -278,7 +265,7 @@ Public Class FrmPurchaseOption
         '    Exit Sub
         'End If
         Me.Close()
-        If UC_P2.dt_Src.Rows.Count = 0 Then
+        If UCP2.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
@@ -303,7 +290,7 @@ Public Class FrmPurchaseOption
         'For i As Integer = 0 To UC_P2.Dgv.Rows.Count - 1
         '    Total_ += UC_P2.Dgv.Rows(i).Cells(5).Value
         'Next
-        UC_P2.U.toCash()
+        UCP2.U.toCash()
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -340,20 +327,20 @@ Public Class FrmPurchaseOption
         End If
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click 'Draft
         Me.Close()
         Dim CName As String = ""
-        If UCP2.lbl_CustomerName.Text = "" Then
-            Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                With FrmPurchaseDraftPName
-                    .ShowDialog()
-                    CName = .txtSearch.Text
-                End With
-            End If
-        Else
-            CName = UCP2.lbl_CustomerName.Text
+        'If UCP2.lbl_CustomerName.Text = "" Then
+        Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+        If d2 = 6 Then
+            With FrmPurchaseDraftPName
+                .ShowDialog()
+                CName = .txtSearch.Text
+            End With
         End If
+        'Else
+        '    CName = UCP2.lbl_CustomerName.Text
+        'End If
 
         UCP2.SaveDraft(CName)
     End Sub
@@ -361,7 +348,7 @@ Public Class FrmPurchaseOption
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
         Me.Close()
 
-        If UC_P2.dt_Src.Rows.Count > 0 Then
+        If UCP2.dt_Src.Rows.Count > 0 Then
             With FrmBarcodeSelect
                 '.DGPurchase.Rows.Clear()
                 'For j As Integer = 0 To UC_P2.Dgv.Rows.Count - 2
@@ -380,16 +367,14 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
-        If UC_POut2.Chk_Consig.Checked = True Then
+        If UCP2.Chk_Consig.Checked = True Then
             MsgBox("Consign ဖြင့်စာရင်းသွင်းရန်ပြုလုပ်ထားသဖြင့် စာရင်းဖွင့်စာရင်းသွင်းမရပါ။")
             Exit Sub
         End If
-        If UC_P2.dt_Src.Rows.Count = 0 Then
+        If UCP2.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
-        'UC_POut2.Chk_PurByCury.Enabled = True
-
         Me.Close()
 
         Dim PayAmt As Double = ChangeNumber(UCP2.lbl_Total.Text)

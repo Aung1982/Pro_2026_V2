@@ -128,7 +128,7 @@ Partial Class FrmAddServiceItem
         '
         'txtItem
         '
-        Me.txtItem.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtItem.BackColor = System.Drawing.Color.White
         Me.txtItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtItem.ForeColor = System.Drawing.Color.Black
@@ -139,7 +139,7 @@ Partial Class FrmAddServiceItem
         '
         'txtQty
         '
-        Me.txtQty.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtQty.BackColor = System.Drawing.Color.White
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
@@ -163,7 +163,7 @@ Partial Class FrmAddServiceItem
         '
         'txtCName
         '
-        Me.txtCName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtCName.BackColor = System.Drawing.Color.White
         Me.txtCName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCName.Enabled = False
         Me.txtCName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
@@ -175,7 +175,7 @@ Partial Class FrmAddServiceItem
         '
         'btnServices
         '
-        Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnServices.Location = New System.Drawing.Point(338, 102)
@@ -188,7 +188,7 @@ Partial Class FrmAddServiceItem
         '
         Me.cboStaffName.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboStaffName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboStaffName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.cboStaffName.BackColor = System.Drawing.Color.White
         Me.cboStaffName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStaffName.ForeColor = System.Drawing.Color.Black
@@ -244,7 +244,7 @@ Partial Class FrmAddServiceItem
         '
         'txtRemark
         '
-        Me.txtRemark.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
@@ -266,7 +266,7 @@ Partial Class FrmAddServiceItem
         '
         'PictureBox2
         '
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox2.Location = New System.Drawing.Point(338, 44)
@@ -278,7 +278,7 @@ Partial Class FrmAddServiceItem
         'Button4
         '
         Me.Button4.BackColor = System.Drawing.Color.Transparent
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -313,14 +313,14 @@ Partial Class FrmAddServiceItem
         '
         'Button1
         '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Location = New System.Drawing.Point(156, 326)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(179, 37)
+        Me.Button1.Size = New System.Drawing.Size(179, 44)
         Me.Button1.TabIndex = 3543
         Me.Button1.Text = "Add"
         Me.Button1.UseVisualStyleBackColor = False

@@ -4,35 +4,6 @@ Imports Newtonsoft.Json.Linq
 
 Public Class FrmPurchaseEditExpire
 #Region "Text Over lay"
-    'Expire Date
-    'Private Sub txtExpDay_TextChanged(sender As Object, e As EventArgs) Handles txtExpDay.TextChanged
-    '    If (txtExpDay.Text = "ရက်") Then
-    '        txtExpDay.ForeColor = Color.Silver
-    '        txtExpDay.Font = Ft12_I
-    '    Else
-    '        txtExpDay.ForeColor = Color.Black
-    '        txtExpDay.Font = Ft14b
-    '    End If
-    'End Sub
-    'Private Sub txtExpMonth_TextChanged(sender As Object, e As EventArgs) Handles txtExpMonth.TextChanged
-    '    If (txtExpMonth.Text = "လ") Then
-    '        txtExpMonth.ForeColor = Color.Silver
-    '        txtExpMonth.Font = Ft12_I
-    '    Else
-    '        txtExpMonth.ForeColor = Color.Black
-    '        txtExpMonth.Font = Ft14b
-    '    End If
-    'End Sub
-    'Private Sub txtExpYear_TextChanged(sender As Object, e As EventArgs) Handles txtExpYear.TextChanged
-    '    If (txtExpYear.Text = "နှစ်") Then
-    '        txtExpYear.ForeColor = Color.Silver
-    '        txtExpYear.Font = Ft12_I
-    '    Else
-    '        txtExpYear.ForeColor = Color.Black
-    '        txtExpYear.Font = Ft14b
-    '    End If
-    'End Sub
-
     Private Sub txtExpDay_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpDay.MouseDown
         If txtExpDay.Text = "ရက်" Then
             txtExpDay.Text = ""
@@ -73,7 +44,6 @@ Public Class FrmPurchaseEditExpire
                 Exit Sub
             End If
             St_Dt = New Date(txtExpYear.Text, txtExpMonth.Text, txtExpDay.Text)
-
             Dim eQty As Double = ChangeNumber(txtPQty.Text)
             'Dim ex_q As String = "Update TblPurchase Set ExpDate = '" & St_Dt & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
             '    ex_q = ex_q & GetPPrice_EditPPrice(txtSID.Text, eQty, txtStore.Text, St_Dt)
@@ -133,14 +103,6 @@ Public Class FrmPurchaseEditExpire
         Dim ed_Dt As String = ExpDt
         If txtOrgExpDate.Text <> "" Then
             Dim expClm As String = txtOrgExpDate.Text
-
-            'Try
-            '    Dim dtd() As String = txtOrgExpDate.Text.Split("/")
-            '    Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-            '    expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
-            'Catch ex As Exception
-            '    expClm = txtOrgExpDate.Text
-            'End Try
             eDt = " and ExpDate ='" & expClm & "'"
         Else
             eDt = ""

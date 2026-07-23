@@ -419,40 +419,6 @@ Public Class FrmSaleByCustomer
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
         FrmSetDueDate.ShowDialog()
     End Sub
-    '=======================
-    'Private Async Sub LoadCust()
-    '    Try
-    '        Dim jsonObject As New JObject()
-    '        jsonObject("RegKey") = RegKey
-    '        jsonObject("CAID") = UC_Sale.U.CustID
-    '        Dim jsonToSend As String = jsonObject.ToString()
-    '        Dim dt As DataTable
-    '        Me.Cursor = Cursors.WaitCursor
-    '        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/GetCustPoint", jsonToSend)
-    '        If api.Success Then
-    '            dt = api.Table
-    '        Else
-    '            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-    '            Exit Sub
-    '        End If
-    '        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-    '            txtSCName.Text = dt.Rows(0).Item("Name_").ToString
-    '            txtAddress.Text = dt.Rows(0).Item("Address").ToString
-    '            txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
-    '            txtPrvReamin.Text = Tp(dt.Rows(0).Item("Amt").ToString)
-    '            txtLimit.Text = dt.Rows(0).Item("limitAmt").ToString
-    '            town_ = dt.Rows(0).Item("TwnDivi").ToString
-    '            dividion_ = dt.Rows(0).Item("Division").ToString
-    '            FrmCustPointSet.PrvPoint = dt.Rows(0).Item("PointAmt")
-    '        Else
-    '            MsgBox("Invalid Customer!")
-    '            Me.Close()
-    '        End If
-    '    Catch Ex As Exception
-    '        MsgBox(Ex.Message)
-    '    End Try
-    '    Me.Cursor = Cursors.Arrow
-    'End Sub
 
     Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
         If txtSCName.Text <> "" Then

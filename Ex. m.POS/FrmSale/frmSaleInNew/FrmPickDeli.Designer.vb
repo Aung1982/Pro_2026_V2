@@ -52,9 +52,13 @@ Partial Class FrmPickDeli
         Me.lblCustomer = New System.Windows.Forms.Label()
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
+        Me.pnlDate = New System.Windows.Forms.Panel()
+        Me.chkRemoveDeli = New System.Windows.Forms.CheckBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Button3 = New System.Windows.Forms.Button()
         CType(Me.DGVDeliPick, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlDate.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtDeliRemark
@@ -63,11 +67,12 @@ Partial Class FrmPickDeli
         Me.txtDeliRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtDeliRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtDeliRemark.ForeColor = System.Drawing.Color.Black
-        Me.txtDeliRemark.Location = New System.Drawing.Point(247, 58)
+        Me.txtDeliRemark.Location = New System.Drawing.Point(719, 12)
         Me.txtDeliRemark.Multiline = True
         Me.txtDeliRemark.Name = "txtDeliRemark"
-        Me.txtDeliRemark.Size = New System.Drawing.Size(116, 34)
+        Me.txtDeliRemark.Size = New System.Drawing.Size(37, 34)
         Me.txtDeliRemark.TabIndex = 4
+        Me.txtDeliRemark.Visible = False
         '
         'cboDeliMen
         '
@@ -78,9 +83,9 @@ Partial Class FrmPickDeli
         Me.cboDeliMen.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboDeliMen.ForeColor = System.Drawing.Color.Black
         Me.cboDeliMen.FormattingEnabled = True
-        Me.cboDeliMen.Location = New System.Drawing.Point(127, 58)
+        Me.cboDeliMen.Location = New System.Drawing.Point(136, 135)
         Me.cboDeliMen.Name = "cboDeliMen"
-        Me.cboDeliMen.Size = New System.Drawing.Size(116, 34)
+        Me.cboDeliMen.Size = New System.Drawing.Size(185, 34)
         Me.cboDeliMen.TabIndex = 2
         '
         'cboDeli
@@ -92,9 +97,9 @@ Partial Class FrmPickDeli
         Me.cboDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDeli.ForeColor = System.Drawing.Color.Black
         Me.cboDeli.FormattingEnabled = True
-        Me.cboDeli.Location = New System.Drawing.Point(8, 58)
+        Me.cboDeli.Location = New System.Drawing.Point(136, 79)
         Me.cboDeli.Name = "cboDeli"
-        Me.cboDeli.Size = New System.Drawing.Size(116, 34)
+        Me.cboDeli.Size = New System.Drawing.Size(185, 34)
         Me.cboDeli.TabIndex = 1
         '
         'DGVDeliPick
@@ -127,7 +132,7 @@ Partial Class FrmPickDeli
         Me.DGVDeliPick.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVDeliPick.EnableHeadersVisualStyles = False
         Me.DGVDeliPick.GridColor = System.Drawing.Color.White
-        Me.DGVDeliPick.Location = New System.Drawing.Point(8, 98)
+        Me.DGVDeliPick.Location = New System.Drawing.Point(648, 136)
         Me.DGVDeliPick.Name = "DGVDeliPick"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -139,8 +144,9 @@ Partial Class FrmPickDeli
         Me.DGVDeliPick.RowHeadersDefaultCellStyle = DataGridViewCellStyle5
         Me.DGVDeliPick.RowHeadersVisible = False
         Me.DGVDeliPick.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGVDeliPick.Size = New System.Drawing.Size(355, 503)
+        Me.DGVDeliPick.Size = New System.Drawing.Size(73, 33)
         Me.DGVDeliPick.TabIndex = 3522
+        Me.DGVDeliPick.Visible = False
         '
         'DataGridViewTextBoxColumn19
         '
@@ -250,88 +256,124 @@ Partial Class FrmPickDeli
         Me.Label12.AutoSize = True
         Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label12.Location = New System.Drawing.Point(12, 19)
+        Me.Label12.Location = New System.Drawing.Point(592, 85)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(90, 26)
         Me.Label12.TabIndex = 3468
         Me.Label12.Text = "ဝယ်သူအမည်"
+        Me.Label12.Visible = False
         '
         'lblCustomer
         '
         Me.lblCustomer.AutoSize = True
         Me.lblCustomer.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCustomer.ForeColor = System.Drawing.Color.Black
-        Me.lblCustomer.Location = New System.Drawing.Point(110, 19)
+        Me.lblCustomer.Location = New System.Drawing.Point(690, 85)
         Me.lblCustomer.Name = "lblCustomer"
         Me.lblCustomer.Size = New System.Drawing.Size(54, 26)
         Me.lblCustomer.TabIndex = 3523
         Me.lblCustomer.Text = "Mg Mg"
+        Me.lblCustomer.Visible = False
         '
         'lblTotal
         '
         Me.lblTotal.AutoSize = True
         Me.lblTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblTotal.Location = New System.Drawing.Point(292, 19)
+        Me.lblTotal.Location = New System.Drawing.Point(674, 39)
         Me.lblTotal.Name = "lblTotal"
         Me.lblTotal.Size = New System.Drawing.Size(58, 26)
         Me.lblTotal.TabIndex = 3525
         Me.lblTotal.Text = "100,000"
+        Me.lblTotal.Visible = False
         '
         'Label3
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(214, 19)
+        Me.Label3.Location = New System.Drawing.Point(596, 39)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(72, 26)
         Me.Label3.TabIndex = 3524
         Me.Label3.Text = "ကျသင့်ငွေ"
+        Me.Label3.Visible = False
         '
-        'Label4
+        'pnlDate
         '
-        Me.Label4.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(287, 609)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(42, 26)
-        Me.Label4.TabIndex = 3545
-        Me.Label4.Text = "Save"
+        Me.pnlDate.BackColor = System.Drawing.Color.White
+        Me.pnlDate.Controls.Add(Me.chkRemoveDeli)
+        Me.pnlDate.Controls.Add(Me.Label1)
+        Me.pnlDate.Controls.Add(Me.Label2)
+        Me.pnlDate.Controls.Add(Me.cboDeli)
+        Me.pnlDate.Controls.Add(Me.cboDeliMen)
+        Me.pnlDate.Location = New System.Drawing.Point(12, 32)
+        Me.pnlDate.Name = "pnlDate"
+        Me.pnlDate.Size = New System.Drawing.Size(542, 240)
+        Me.pnlDate.TabIndex = 3546
         '
-        'Button4
+        'chkRemoveDeli
         '
-        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(336, 607)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(30, 30)
-        Me.Button4.TabIndex = 3544
-        Me.Button4.UseVisualStyleBackColor = True
+        Me.chkRemoveDeli.AutoSize = True
+        Me.chkRemoveDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkRemoveDeli.ForeColor = System.Drawing.Color.Red
+        Me.chkRemoveDeli.Location = New System.Drawing.Point(340, 81)
+        Me.chkRemoveDeli.Name = "chkRemoveDeli"
+        Me.chkRemoveDeli.Size = New System.Drawing.Size(135, 30)
+        Me.chkRemoveDeli.TabIndex = 3471
+        Me.chkRemoveDeli.Text = "Remove Delivery"
+        Me.chkRemoveDeli.UseVisualStyleBackColor = True
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(85, 147)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(45, 26)
+        Me.Label1.TabIndex = 3470
+        Me.Label1.Text = "Rider"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(68, 81)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(62, 26)
+        Me.Label2.TabIndex = 3469
+        Me.Label2.Text = "Delivery"
+        '
+        'Button3
+        '
+        Me.Button3.BackColor = System.Drawing.Color.FromArgb(CType(CType(13, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(66, Byte), Integer))
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button3.Location = New System.Drawing.Point(190, 296)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(189, 40)
+        Me.Button3.TabIndex = 3575
+        Me.Button3.Text = "Ok"
+        Me.Button3.UseVisualStyleBackColor = False
         '
         'FrmPickDeli
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(372, 641)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Button4)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.ClientSize = New System.Drawing.Size(566, 352)
+        Me.Controls.Add(Me.Button3)
+        Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.lblTotal)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.lblCustomer)
         Me.Controls.Add(Me.DGVDeliPick)
         Me.Controls.Add(Me.txtDeliRemark)
         Me.Controls.Add(Me.Label12)
-        Me.Controls.Add(Me.cboDeli)
-        Me.Controls.Add(Me.cboDeliMen)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
@@ -342,8 +384,10 @@ Partial Class FrmPickDeli
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Pick Delivery"
+        Me.Text = "Delivery and Rider"
         CType(Me.DGVDeliPick, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlDate.ResumeLayout(False)
+        Me.pnlDate.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -356,8 +400,6 @@ Partial Class FrmPickDeli
     Friend WithEvents lblCustomer As Label
     Friend WithEvents lblTotal As Label
     Friend WithEvents Label3 As Label
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Button4 As Button
     Friend WithEvents DataGridViewTextBoxColumn19 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn21 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn24 As DataGridViewTextBoxColumn
@@ -374,4 +416,9 @@ Partial Class FrmPickDeli
     Friend WithEvents Column22 As DataGridViewTextBoxColumn
     Friend WithEvents Column23 As DataGridViewCheckBoxColumn
     Friend WithEvents Column24 As DataGridViewTextBoxColumn
+    Friend WithEvents pnlDate As Panel
+    Friend WithEvents chkRemoveDeli As CheckBox
+    Friend WithEvents Label1 As Label
+    Friend WithEvents Label2 As Label
+    Friend WithEvents Button3 As Button
 End Class

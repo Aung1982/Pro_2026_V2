@@ -23,7 +23,6 @@ Partial Class UC_POut2
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(UC_POut2))
-        Me.lblSubTotal = New System.Windows.Forms.Label()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
         Me.lblDraft = New System.Windows.Forms.Label()
@@ -32,28 +31,11 @@ Partial Class UC_POut2
         Me.pnlPurchase = New System.Windows.Forms.Panel()
         Me.pnlDraft = New System.Windows.Forms.Panel()
         Me.pnlVou = New System.Windows.Forms.Panel()
-        Me.ChkConsig = New System.Windows.Forms.CheckBox()
-        Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
-        Me.lblF11 = New System.Windows.Forms.Label()
-        Me.lblDiscount = New System.Windows.Forms.Label()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlPurchase.SuspendLayout()
         Me.pnlDraft.SuspendLayout()
         Me.pnlVou.SuspendLayout()
         Me.SuspendLayout()
-        '
-        'lblSubTotal
-        '
-        Me.lblSubTotal.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold)
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.White
-        Me.lblSubTotal.Location = New System.Drawing.Point(747, 26)
-        Me.lblSubTotal.Name = "lblSubTotal"
-        Me.lblSubTotal.Size = New System.Drawing.Size(10, 36)
-        Me.lblSubTotal.TabIndex = 3225
-        Me.lblSubTotal.Text = "25000"
-        Me.lblSubTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.lblSubTotal.Visible = False
         '
         'PrintPreviewDialog1
         '
@@ -142,67 +124,15 @@ Partial Class UC_POut2
         Me.pnlVou.Size = New System.Drawing.Size(122, 39)
         Me.pnlVou.TabIndex = 3434
         '
-        'ChkConsig
-        '
-        Me.ChkConsig.AutoSize = True
-        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.ChkConsig.Location = New System.Drawing.Point(159, 18)
-        Me.ChkConsig.Name = "ChkConsig"
-        Me.ChkConsig.Size = New System.Drawing.Size(82, 30)
-        Me.ChkConsig.TabIndex = 3500
-        Me.ChkConsig.Text = "Consign"
-        Me.ChkConsig.UseVisualStyleBackColor = True
-        '
-        'ChkPurByCury
-        '
-        Me.ChkPurByCury.AutoSize = True
-        Me.ChkPurByCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.ChkPurByCury.Location = New System.Drawing.Point(280, 18)
-        Me.ChkPurByCury.Name = "ChkPurByCury"
-        Me.ChkPurByCury.Size = New System.Drawing.Size(87, 30)
-        Me.ChkPurByCury.TabIndex = 3501
-        Me.ChkPurByCury.Text = "Currency"
-        Me.ChkPurByCury.UseVisualStyleBackColor = True
-        '
-        'lblF11
-        '
-        Me.lblF11.AutoSize = True
-        Me.lblF11.BackColor = System.Drawing.Color.Transparent
-        Me.lblF11.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblF11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblF11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.lblF11.Location = New System.Drawing.Point(93, 20)
-        Me.lblF11.Name = "lblF11"
-        Me.lblF11.Size = New System.Drawing.Size(33, 26)
-        Me.lblF11.TabIndex = 3503
-        Me.lblF11.Text = "F11"
-        '
-        'lblDiscount
-        '
-        Me.lblDiscount.AutoSize = True
-        Me.lblDiscount.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblDiscount.ForeColor = System.Drawing.Color.Black
-        Me.lblDiscount.Location = New System.Drawing.Point(20, 20)
-        Me.lblDiscount.Name = "lblDiscount"
-        Me.lblDiscount.Size = New System.Drawing.Size(67, 26)
-        Me.lblDiscount.TabIndex = 3502
-        Me.lblDiscount.Text = "Discount"
-        '
         'UC_POut2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.lblF11)
-        Me.Controls.Add(Me.lblDiscount)
-        Me.Controls.Add(Me.ChkPurByCury)
-        Me.Controls.Add(Me.ChkConsig)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Controls.Add(Me.pnlVou)
         Me.Controls.Add(Me.pnlDraft)
         Me.Controls.Add(Me.pnlPurchase)
         Me.Controls.Add(Me.DataGridView2)
-        Me.Controls.Add(Me.lblSubTotal)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UC_POut2"
@@ -215,10 +145,8 @@ Partial Class UC_POut2
         Me.pnlVou.ResumeLayout(False)
         Me.pnlVou.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
-    Friend WithEvents lblSubTotal As Label
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents DataGridView2 As DataGridView
     Friend WithEvents lblDraft As Label
@@ -227,8 +155,4 @@ Partial Class UC_POut2
     Friend WithEvents pnlPurchase As Panel
     Friend WithEvents pnlDraft As Panel
     Friend WithEvents pnlVou As Panel
-    Friend WithEvents ChkConsig As CheckBox
-    Friend WithEvents ChkPurByCury As CheckBox
-    Friend WithEvents lblF11 As Label
-    Friend WithEvents lblDiscount As Label
 End Class

@@ -185,71 +185,111 @@ Module ConnModules
 #Region "ChangeMyanmarZawgiToNumber"
     Public Function ChangeNumber(ByVal k As String) As Double
         Try
+            If String.IsNullOrWhiteSpace(k) Then Return 0
+
             Dim t As String = ""
-            Dim i As Byte = 0
-            For i = 1 To Len(CStr(k))
+
+            For i As Integer = 1 To Len(CStr(k))
                 Select Case Microsoft.VisualBasic.Mid(CStr(k), i, 1)
-                    Case "၀"
-                        t = t & 0
-                    Case "၁"
-                        t = t & 1
-                    Case "၂"
-                        t = t & 2
-                    Case "၃"
-                        t = t & 3
-                    Case "၄"
-                        t = t & 4
-                    Case "၅"
-                        t = t & 5
-                    Case "၆"
-                        t = t & 6
-                    Case "၇"
-                        t = t & 7
-                    Case "၈"
-                        t = t & 8
-                    Case "၉"
-                        t = t & 9
-                        ' ENG
-                    Case "1"
-                        t = t & 1
-                    Case "2"
-                        t = t & 2
-                    Case "3"
-                        t = t & 3
-                    Case "4"
-                        t = t & 4
-                    Case "5"
-                        t = t & 5
-                    Case "6"
-                        t = t & 6
-                    Case "7"
-                        t = t & 7
-                    Case "8"
-                        t = t & 8
-                    Case "9"
-                        t = t & 9
-                    Case "0"
-                        t = t & 0
+                    Case "၀" : t &= "0"
+                    Case "၁" : t &= "1"
+                    Case "၂" : t &= "2"
+                    Case "၃" : t &= "3"
+                    Case "၄" : t &= "4"
+                    Case "၅" : t &= "5"
+                    Case "၆" : t &= "6"
+                    Case "၇" : t &= "7"
+                    Case "၈" : t &= "8"
+                    Case "၉" : t &= "9"
+
+                    Case "0" To "9"
+                        t &= Microsoft.VisualBasic.Mid(CStr(k), i, 1)
+
                     Case "."
-                        t = t & "."
+                        If Not t.Contains(".") Then t &= "."
+
                     Case "-"
-                        t = t & "-"
+                        If t = "" Then t &= "-"
                 End Select
-            Next i
-            If t <> "" Then
-                If t = "." Then
-                    ChangeNumber = "0"
-                Else
-                    ChangeNumber = t
-                End If
-                ChangeNumber = t
-            Else
-                ChangeNumber = "0"
+            Next
+
+            If t = "" OrElse t = "." OrElse t = "-" OrElse t = "-." Then
+                Return 0
             End If
+
+            Return CDbl(t)
+
         Catch ex As Exception
-            ChangeNumber = "0"
+            Return 0
         End Try
     End Function
+    'Public Function ChangeNumber(ByVal k As String) As Double
+    '    Try
+    '        Dim t As String = ""
+    '        Dim i As Byte = 0
+    '        For i = 1 To Len(CStr(k))
+    '            Select Case Microsoft.VisualBasic.Mid(CStr(k), i, 1)
+    '                Case "၀"
+    '                    t = t & 0
+    '                Case "၁"
+    '                    t = t & 1
+    '                Case "၂"
+    '                    t = t & 2
+    '                Case "၃"
+    '                    t = t & 3
+    '                Case "၄"
+    '                    t = t & 4
+    '                Case "၅"
+    '                    t = t & 5
+    '                Case "၆"
+    '                    t = t & 6
+    '                Case "၇"
+    '                    t = t & 7
+    '                Case "၈"
+    '                    t = t & 8
+    '                Case "၉"
+    '                    t = t & 9
+    '                    ' ENG
+    '                Case "1"
+    '                    t = t & 1
+    '                Case "2"
+    '                    t = t & 2
+    '                Case "3"
+    '                    t = t & 3
+    '                Case "4"
+    '                    t = t & 4
+    '                Case "5"
+    '                    t = t & 5
+    '                Case "6"
+    '                    t = t & 6
+    '                Case "7"
+    '                    t = t & 7
+    '                Case "8"
+    '                    t = t & 8
+    '                Case "9"
+    '                    t = t & 9
+    '                Case "0"
+    '                    t = t & 0
+    '                Case "."
+    '                    t = t & "."
+    '                Case "-"
+    '                    t = t & "-"
+    '            End Select
+    '        Next i
+    '        If t <> "" Then
+    '            If t = "." Then
+    '                ChangeNumber = "0"
+    '            Else
+    '                ChangeNumber = t
+    '            End If
+    '            ChangeNumber = t
+    '        Else
+    '            ChangeNumber = "0"
+    '        End If
+    '    Catch ex As Exception
+    '        ChangeNumber = "0"
+    '    End Try
+    'End Function
 #End Region
     Public Function ChangePhNoNumber(ByVal k As String) As String
         Try

@@ -1322,5 +1322,9 @@ Public Class UCCashBook
     Private Sub ToolStripMenuItem39_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem39.Click
         FrmStopDepItem.ShowDialog()
     End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmCashIn.ShowDialog()
+    End Sub
 End Class
 

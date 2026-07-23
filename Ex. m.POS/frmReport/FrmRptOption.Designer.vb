@@ -55,7 +55,7 @@ Partial Class FrmRptOption
         DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle1
-        Me.DataGridView7.Location = New System.Drawing.Point(165, 259)
+        Me.DataGridView7.Location = New System.Drawing.Point(81, 147)
         Me.DataGridView7.Name = "DataGridView7"
         Me.DataGridView7.RowHeadersWidth = 51
         DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
@@ -142,7 +142,7 @@ Partial Class FrmRptOption
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(559, 162)
+        Me.ClientSize = New System.Drawing.Size(551, 161)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.DataGridView7)
         Me.Controls.Add(Me.Button2)

@@ -6,7 +6,6 @@
     Private Sub txtSearch_KeyDown(sender As Object, e As KeyEventArgs) Handles txtSearch.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
-
                 Me.Close()
         End Select
     End Sub
@@ -16,5 +15,9 @@
         txtSearch.Text = txtSearch.Text.Replace(vbCrLf, " ")
         txtSearch.Text = txtSearch.Text.Replace("'", "")
         txtSearch.Text = txtSearch.Text.Replace("""", "")
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        Me.Close()
     End Sub
 End Class

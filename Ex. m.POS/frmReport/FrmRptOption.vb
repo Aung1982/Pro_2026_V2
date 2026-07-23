@@ -11,46 +11,7 @@ Public Class FrmRptOption
         End Try
 
     End Sub
-    'Dim PrtLabel As String = UCRptOut.Do_Dgv
-    'Select Case UCRptOut.Do_Dgv
-    '    Case "Sale1"
-    '        Exp_Excel(UCRpt_PS.Dgv_Sale)
-    '    Case "Sale2"
-    '        Exp_Excel(UCRpt_PS.Dgv_SaleBSelling)
-    '    Case "Sale3"
-    '        Exp_Excel(UCRpt_PS.Dgv_Sale2)
-    '    Case "Sale4"
-    '        Exp_Excel(UCRpt_PS.Dgv_Sale3)
-    '    Case "Sale5"
-    '        Exp_Excel(UCRpt_PS.Dgv_Sale4)
-    '    Case "Purchase"
-    '        Exp_Excel(UCRpt_PS.Dgv_Purchase)
-    '    Case "Stock"
-    '        Exp_Excel(UCRpt_PS.Dgv_Stock)
 
-    '    Case "In", "Out"
-    '        Exp_Excel(UCRptInOut.Dgv_InOut)
-
-    '    Case "Balance"
-    '        Exp_Excel(UCRptBalance.Dgv_Balance)
-    '    Case "Profit"
-    '        Exp_Excel(UCRptBalance.Dgv_Balance)
-    '    Case "Supplier"
-    '        Exp_Excel(UCSupCust.Dgv_Sup)
-    '        Exp_Excel(UCSupCust.Dgv_Sup2)
-
-    '    Case "Customer"
-    '        Exp_Excel(UCSupCust.Dgv_Cust)
-    '        Exp_Excel(UCSupCust.Dgv_Cust2)
-
-    '    Case "SupplierAll", "CustomerAll"
-    '        Exp_Excel(UCSupCust.Dgv_All)
-
-    '    Case "Expire"
-    '        Exp_Excel(UCRpt_PS.Dgv_Expired)
-    'End Select
-
-    'Me.Close()
 
     Public Sub printbonus_1(ByVal Title_ As String)
         GridPrinter = Nothing
@@ -87,7 +48,6 @@ Public Class FrmRptOption
             End If
         End With
     End Sub
-
     Public Sub exam_DGV_1() ' ByVal lst() As Integer, ByVal work_Std() As Boolean)
         Dim dt As New DataTable
         ReDim AlignBoday(Rpt_Print_Dgv.Columns.Count - 1)
@@ -188,80 +148,7 @@ Public Class FrmRptOption
         End Try
 
     End Sub
-    'Dim PrtLabel As String = ""
-    'Select Case UCRptOut.Do_Dgv
-    '    Case "Sale1"
-    '        PrtLabel = "အရောင်းစာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Sale)
-    '    Case "Sale2"
-    '        PrtLabel = "အရောင်းစာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_SaleBSelling)
-    '    Case "Sale3"
-    '        PrtLabel = "အရောင်းစာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Sale2)
-    '    Case "Sale4"
-    '        PrtLabel = "အရောင်းစာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Sale3)
-    '    Case "Sale5"
-    '        PrtLabel = "အရောင်းစာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Sale4)
-    '    Case "Purchase"
-    '        PrtLabel = "အဝယ်စာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Purchase)
-    '    Case "Stock"
-    '        PrtLabel = "လက်ကျန်စာရင်း"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Stock)
 
-    '    Case "Expire"
-    '        PrtLabel = "Expired Stock"
-    '        exam_DGV_1(UCRpt_PS.Dgv_Expired)
-
-    '    Case "In"
-    '        PrtLabel = "အခြားဝင်ငွေ"
-    '        exam_DGV_1(UCRptInOut.Dgv_InOut)
-
-    '    Case "Out"
-    '        PrtLabel = "အသုံးစာရိတ်"
-    '        exam_DGV_1(UCRptInOut.Dgv_InOut)
-
-    '    Case "Balance"
-    '        PrtLabel = "စာရင်းချုပ်"
-    '        exam_DGV_1(UCRptBalance.Dgv_Balance)
-
-    '    Case "Profit"
-    '        PrtLabel = "အရှုံးအမြတ် " & UCRptBalance.lbl_Profit.Text
-    '        exam_DGV_1(UCRptBalance.Dgv_Balance)
-
-    '    Case "Supplier"
-    '        PrtLabel = "ကုန်သွင်းသူ အမည်၊ " & UCSupCust.Srh_Name.Text & " (ပစ္စည်း စာရင်း)"
-    '        exam_DGV_1(UCSupCust.Dgv_Sup)
-    '        printbonus_1(PrtLabel & ", Date: " & LoginDate)
-
-    '        PrtLabel = "ကုန်သွင်းသူ အမည်၊ " & UCSupCust.Srh_Name.Text & " (ပေးငွေ စာရင်း)"
-    '        exam_DGV_1(UCSupCust.Dgv_Sup2)
-    '        printbonus_1(PrtLabel & ", Date: " & LoginDate)
-    '        Exit Sub
-    '        'Exp_Excel(UCSupCust.Dgv_Sup2)
-
-    '    Case "Customer"
-    '        PrtLabel = "ဝယ်သူ အမည်၊ " & UCSupCust.Srh_Name.Text & " (ပစ္စည်းယူ စာရင်း)"
-    '        exam_DGV_1(UCSupCust.Dgv_Cust)
-    '        printbonus_1(PrtLabel & ", Date: " & LoginDate)
-
-    '        'PrtLabel = "ဝယ်သူ စာရင်း (ငွေသွင်း)"
-    '        PrtLabel = "ဝယ်သူ အမည်၊ " & UCSupCust.Srh_Name.Text & " (သွင်းငွေ စာရင်း)"
-    '        exam_DGV_1(UCSupCust.Dgv_Cust2)
-    '        printbonus_1(PrtLabel & ", Date: " & LoginDate)
-    '        Exit Sub
-    '        'Exp_Excel(UCSupCust.Dgv_Cust2)
-
-    '    Case "SupplierAll", "CustomerAll"
-    '        PrtLabel = "အသေးစိတ် အချက်အလက်"
-    '        exam_DGV_1(UCSupCust.Dgv_All)
-    'End Select
-    'Me.Close()
-    ''exam_DGV_1(DGV_AllList)
-    '
 
     Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs)
         If e.KeyCode = Keys.Escape Then

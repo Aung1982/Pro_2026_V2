@@ -32,7 +32,7 @@ Public Class FrmSupplierInList
                         DGV_AllList.Rows(j).Cells(5).Value = True
                     End If
                     DGV_AllList.Rows(j).Cells(6).Value = .Item("isConsign")
-                    DGV_AllList.Rows(j).Height = 30
+                    DGV_AllList.Rows(j).Height = 45
                     DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
 
                 End With
@@ -53,27 +53,10 @@ Public Class FrmSupplierInList
                 End Select
                 Dim x As String = ""
                 If filter <> "" Then x = " and isConsign = '" & filter & "'"
-
                 Dim Catg_ As String = ""
-                If cboCategory.Text <> "" Then
-                    Catg_ = " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
-                End If
 
                 LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & Catg_ & x & " order by SName")
-            Else
-                Dim x As String = ""
-                If filter <> "" Then x = " Where isConsign = '" & filter & "'"
 
-                'Dim Catg_ As String = ""
-                If cboCategory.Text <> "" Then
-                    If x = "" Then
-                        x = x & " WHERE UPPER(Category) = UPPER('" & cboCategory.Text & "') "
-                    Else
-                        x = x & " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
-                    End If
-                End If
-
-                LoadCustomer(x)
             End If
         End If
     End Sub
@@ -101,9 +84,9 @@ Public Class FrmSupplierInList
                 FrmConsignPaid.CName = txtSCName.Text
                 FrmConsignPaid.SAID = cAID
 
-                UC_P2.CustName = txtSCName.Text
-                UC_P2.CustID = cAID
-                UC_P2.ConsigID = DGV_AllList.CurrentRow.Cells(6).Value
+                'UC_P2.CustName = txtSCName.Text
+                'UC_P2.CustID = cAID
+                'UC_P2.ConsigID = DGV_AllList.CurrentRow.Cells(6).Value
                 Me.Close()
             End If
         Catch ex As Exception
@@ -114,30 +97,30 @@ Public Class FrmSupplierInList
         Select Case e.KeyData
             Case Keys.Enter
                 Try
-                    txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
-                    txtSCName.Focus()
-                    Dim cAID As Integer = DGV_AllList.CurrentRow.Cells(3).Value
-                    If cAID > 0 Then
-                        FrmSupplierIn.CName = txtSCName.Text
-                        FrmSupplierIn.SAID = cAID
+                    'txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
+                    'txtSCName.Focus()
+                    'Dim cAID As Integer = DGV_AllList.CurrentRow.Cells(3).Value
+                    'If cAID > 0 Then
+                    '    FrmSupplierIn.CName = txtSCName.Text
+                    '    FrmSupplierIn.SAID = cAID
 
-                        FrmSupplierOut.CName = txtSCName.Text
-                        FrmSupplierOut.SAID = cAID
+                    '    FrmSupplierOut.CName = txtSCName.Text
+                    '    FrmSupplierOut.SAID = cAID
 
-                        FrmSupplierPaidByVouOnly.CName = txtSCName.Text
-                        FrmSupplierPaidByVouOnly.SAID = cAID
+                    '    FrmSupplierPaidByVouOnly.CName = txtSCName.Text
+                    '    FrmSupplierPaidByVouOnly.SAID = cAID
 
-                        FrmSupplierOutPaidConsign.CName = txtSCName.Text
-                        FrmSupplierOutPaidConsign.SAID = cAID
+                    '    FrmSupplierOutPaidConsign.CName = txtSCName.Text
+                    '    FrmSupplierOutPaidConsign.SAID = cAID
 
-                        FrmConsignPaid.CName = txtSCName.Text
-                        FrmConsignPaid.SAID = cAID
+                    '    FrmConsignPaid.CName = txtSCName.Text
+                    '    FrmConsignPaid.SAID = cAID
 
-                        UC_P2.CustName = txtSCName.Text
-                        UC_P2.CustID = cAID
-                        UC_P2.ConsigID = DGV_AllList.CurrentRow.Cells(6).Value
-                        Me.Close()
-                    End If
+                    '    UC_P2.CustName = txtSCName.Text
+                    '    UC_P2.CustID = cAID
+                    '    UC_P2.ConsigID = DGV_AllList.CurrentRow.Cells(6).Value
+                    '    Me.Close()
+                    'End If
                 Catch ex As Exception
                 End Try
             Case Keys.Up
@@ -154,28 +137,28 @@ Public Class FrmSupplierInList
                     DGV_AllList.Rows(0).Selected = True
                 End If
             Case Keys.Enter
-                Dim cAID() As Integer = GetString_to_ID_off2Val("Select AID,isConsign From TblSProfile Where SName = '" &
-                                               txtSCName.Text & "' LIMIT 1")
+                'Dim cAID() As Integer = GetString_to_ID_off2Val("Select AID,isConsign From TblSProfile Where SName = '" &
+                '                               txtSCName.Text & "' LIMIT 1")
 
-                FrmSupplierIn.CName = txtSCName.Text
-                FrmSupplierIn.SAID = cAID(0)
+                'FrmSupplierIn.CName = txtSCName.Text
+                'FrmSupplierIn.SAID = cAID(0)
 
-                FrmSupplierOut.CName = txtSCName.Text
-                FrmSupplierOut.SAID = cAID(0)
+                'FrmSupplierOut.CName = txtSCName.Text
+                'FrmSupplierOut.SAID = cAID(0)
 
-                FrmSupplierPaidByVouOnly.CName = txtSCName.Text
-                FrmSupplierPaidByVouOnly.SAID = cAID(0)
+                'FrmSupplierPaidByVouOnly.CName = txtSCName.Text
+                'FrmSupplierPaidByVouOnly.SAID = cAID(0)
 
-                FrmSupplierOutPaidConsign.CName = txtSCName.Text
-                FrmSupplierOutPaidConsign.SAID = cAID(0)
+                'FrmSupplierOutPaidConsign.CName = txtSCName.Text
+                'FrmSupplierOutPaidConsign.SAID = cAID(0)
 
-                FrmConsignPaid.CName = txtSCName.Text
-                FrmConsignPaid.SAID = cAID(0)
+                'FrmConsignPaid.CName = txtSCName.Text
+                'FrmConsignPaid.SAID = cAID(0)
 
-                UC_P2.CustName = txtSCName.Text
-                UC_P2.CustID = cAID(0)
-                UC_P2.ConsigID = cAID(1)
-                Me.Close()
+                'UC_P2.CustName = txtSCName.Text
+                'UC_P2.CustID = cAID(0)
+                'UC_P2.ConsigID = cAID(1)
+                'Me.Close()
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -206,15 +189,6 @@ Public Class FrmSupplierInList
         cboCategory.DataSource = ds.Tables("A")
         cboCategory.DisplayMember = "Category"
     End Sub
-    'Private Sub LoadTextFiles()
-    '    Dim fl As String = Application.StartupPath & "\Division.txt"
-    '    If System.IO.File.Exists(fl) Then
-    '        Dim lines As String() = File.ReadAllLines(fl)
-    '        frmSupplierSub.cboDivision.Items.Clear()
-    '        frmSupplierSub.cboDivision.Items.AddRange(lines)
-    '    End If
-    'End Sub
-
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         frmSupplierSub.ShowDialog()
@@ -223,23 +197,22 @@ Public Class FrmSupplierInList
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
 
             .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 45
         End With
     End Sub
 
@@ -297,14 +270,14 @@ Public Class FrmSupplierInList
             e.FormattingApplied = True
 
         ElseIf DGV_AllList.Columns(e.ColumnIndex).Name = "Column6" Then
-            e.Value = My.Resources.Resources.book_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub
     Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellClick
         If e.RowIndex < 0 Then Exit Sub
         If DGV_AllList.Columns(e.ColumnIndex).Name = "Column5" Then
-            SelectData()
+            'SelectData()
         ElseIf DGV_AllList.Columns(e.ColumnIndex).Name = "Column6" Then
             Try
                 Edit_Profile()

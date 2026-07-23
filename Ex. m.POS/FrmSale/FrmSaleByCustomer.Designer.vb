@@ -49,7 +49,6 @@ Partial Class FrmSaleByCustomer
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.txtDiscount = New System.Windows.Forms.TextBox()
         Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.txtPrvReamin = New System.Windows.Forms.TextBox()
         Me.txtRemain = New System.Windows.Forms.TextBox()
         Me.lblRemain = New System.Windows.Forms.Label()
@@ -69,6 +68,7 @@ Partial Class FrmSaleByCustomer
         Me.ChkDisPercent = New System.Windows.Forms.CheckBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.Panel3.SuspendLayout()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
@@ -123,12 +123,12 @@ Partial Class FrmSaleByCustomer
         'txtCash
         '
         Me.txtCash.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtCash.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtCash.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCash.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtCash.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtCash.ForeColor = System.Drawing.Color.Black
         Me.txtCash.Location = New System.Drawing.Point(156, 118)
         Me.txtCash.Name = "txtCash"
-        Me.txtCash.Size = New System.Drawing.Size(173, 37)
+        Me.txtCash.Size = New System.Drawing.Size(173, 33)
         Me.txtCash.TabIndex = 3594
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -137,7 +137,7 @@ Partial Class FrmSaleByCustomer
         Me.txtTotal.BackColor = System.Drawing.Color.White
         Me.txtTotal.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 26.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.txtTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.txtTotal.Location = New System.Drawing.Point(156, 22)
         Me.txtTotal.Name = "txtTotal"
         Me.txtTotal.ReadOnly = True
@@ -175,12 +175,12 @@ Partial Class FrmSaleByCustomer
         Me.cboBankAcc.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboBankAcc.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.cboBankAcc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBankAcc.ForeColor = System.Drawing.Color.Black
         Me.cboBankAcc.FormattingEnabled = True
         Me.cboBankAcc.Location = New System.Drawing.Point(156, 182)
         Me.cboBankAcc.Name = "cboBankAcc"
-        Me.cboBankAcc.Size = New System.Drawing.Size(173, 35)
+        Me.cboBankAcc.Size = New System.Drawing.Size(173, 34)
         Me.cboBankAcc.TabIndex = 3593
         '
         'Label2
@@ -208,7 +208,7 @@ Partial Class FrmSaleByCustomer
         'btnOption
         '
         Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Location = New System.Drawing.Point(343, 333)
@@ -372,13 +372,13 @@ Partial Class FrmSaleByCustomer
         '
         'txtDiscount
         '
-        Me.txtDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer))
-        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
+        Me.txtDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtDiscount.ForeColor = System.Drawing.Color.Black
         Me.txtDiscount.Location = New System.Drawing.Point(144, 76)
         Me.txtDiscount.Name = "txtDiscount"
-        Me.txtDiscount.Size = New System.Drawing.Size(173, 37)
+        Me.txtDiscount.Size = New System.Drawing.Size(173, 33)
         Me.txtDiscount.TabIndex = 1
         Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -391,21 +391,6 @@ Partial Class FrmSaleByCustomer
         Me.Button1.TabIndex = 3602
         Me.Button1.Text = "P*"
         Me.Button1.UseVisualStyleBackColor = True
-        '
-        'Button4
-        '
-        Me.Button4.BackColor = System.Drawing.Color.Transparent
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(339, 454)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(189, 40)
-        Me.Button4.TabIndex = 7
-        Me.Button4.Text = "OK"
-        Me.Button4.UseVisualStyleBackColor = False
         '
         'txtPrvReamin
         '
@@ -495,7 +480,7 @@ Partial Class FrmSaleByCustomer
         'PictureBox1
         '
         Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.Location = New System.Drawing.Point(327, 25)
@@ -506,11 +491,11 @@ Partial Class FrmSaleByCustomer
         '
         'cboSeller
         '
-        Me.cboSeller.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.cboSeller.BackColor = System.Drawing.Color.White
         Me.cboSeller.ForeColor = System.Drawing.Color.Black
         Me.cboSeller.FormattingEnabled = True
         Me.cboSeller.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
-        Me.cboSeller.Location = New System.Drawing.Point(147, 206)
+        Me.cboSeller.Location = New System.Drawing.Point(147, 209)
         Me.cboSeller.Name = "cboSeller"
         Me.cboSeller.Size = New System.Drawing.Size(173, 34)
         Me.cboSeller.TabIndex = 3528
@@ -540,12 +525,12 @@ Partial Class FrmSaleByCustomer
         'txtPoint
         '
         Me.txtPoint.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtPoint.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtPoint.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
+        Me.txtPoint.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtPoint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtPoint.ForeColor = System.Drawing.Color.Black
         Me.txtPoint.Location = New System.Drawing.Point(147, 146)
         Me.txtPoint.Name = "txtPoint"
-        Me.txtPoint.Size = New System.Drawing.Size(173, 37)
+        Me.txtPoint.Size = New System.Drawing.Size(173, 33)
         Me.txtPoint.TabIndex = 3524
         Me.txtPoint.Text = "0"
         Me.txtPoint.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -575,6 +560,7 @@ Partial Class FrmSaleByCustomer
         '
         Me.txtSCName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.txtSCName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSCName.ForeColor = System.Drawing.Color.Black
         Me.txtSCName.FormattingEnabled = True
         Me.txtSCName.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
@@ -639,6 +625,21 @@ Partial Class FrmSaleByCustomer
         Me.Label6.Size = New System.Drawing.Size(67, 26)
         Me.Label6.TabIndex = 3487
         Me.Label6.Text = "Discount"
+        '
+        'Button4
+        '
+        Me.Button4.BackColor = System.Drawing.Color.Transparent
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(339, 454)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(189, 44)
+        Me.Button4.TabIndex = 7
+        Me.Button4.Text = "OK"
+        Me.Button4.UseVisualStyleBackColor = False
         '
         'FrmSaleByCustomer
         '

@@ -3,6 +3,7 @@ Imports System.Data.SQLite
 
 Public Class FrmSelectBarcode
     Dim UCPOut2 As UC_POut2 = New UC_POut2
+    Dim UC_Purchase As UCPurchase = New UCPurchase
     Private Sub Button16_Click(sender As Object, e As EventArgs) Handles btnHome.Click
         FrmRegisterBCode.ShowDialog()
         Me.Close()
@@ -54,7 +55,7 @@ Public Class FrmSelectBarcode
     End Function
     Private Sub AddDGV()
         Dim Qury As String = ""
-        Dim PCur As Boolean = UCPOut2.U.Chk_PurByCury.Checked
+        Dim PCur As Boolean = UC_Purchase.Chk_PurByCury.Checked
         For i As Integer = 1 To DataGridView2.RowCount - 2
             If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" Then 'And DataGridView2.Rows(i).Cells(1).Value.ToString <> "" And DataGridView2.Rows(i).Cells(2).Value.ToString <> "" Then
                 With DataGridView2.Rows(i)
@@ -217,7 +218,7 @@ Public Class FrmSelectBarcode
                         'If is_ImeiUsed = True Then
                         '    PrvImei = PurchasedIMEI
                         'End If
-                        UC_P2.dt_Src.Rows.Add(New Object() {UC_P2.dt_Src.Rows.Count + 1, bCode, SName,
+                        UCPurchase.dt_Src.Rows.Add(New Object() {UCPurchase.dt_Src.Rows.Count + 1, bCode, SName,
                     SCatg, Rdr, pUnit, BPrice, 0, 0, s1, s2, s3, s4, s5, s6,
                     s7, s8, s9, s10, s11, s12, Qty, "", LoginStore,
                     CrStd, (BPrice - BDis) * Qty, SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, 0, 0})
@@ -238,14 +239,11 @@ Public Class FrmSelectBarcode
             DataGridView2.Rows.RemoveAt(0)
         Next
         DataGridView2.DataSource = Nothing
-        If UC_P2.dt_Src.Rows.Count > 0 Then
-            UC_P2.U.AddingToDgv()
-            UC_P2.U.Cal_Total()
+        If UCPurchase.dt_Src.Rows.Count > 0 Then
+            UCPurchase.U.AddingToDgv()
+            UCPurchase.U.Cal_Total()
         End If
         Me.Close()
     End Sub
 
-    Private Sub btnHome_Click(sender As Object, e As EventArgs) Handles btnHome.Click
-
-    End Sub
 End Class

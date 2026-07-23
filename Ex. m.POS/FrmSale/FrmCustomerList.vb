@@ -33,16 +33,16 @@ Public Class FrmCustomerList
                         fit = "Town"
                 End Select
                 Dim Catg_ As String = ""
-                If cboCategory.Text <> "" Then
-                    Catg_ = " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
-                End If
+                'If cboCategory.Text <> "" Then
+                '    Catg_ = " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
+                'End If
                 LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & Catg_ & " order by CName")
-            Else
-                Dim Catg_ As String = ""
-                If cboCategory.Text <> "" Then
-                    Catg_ = " WHERE UPPER(Category) = UPPER('" & cboCategory.Text & "')"
-                End If
-                LoadCustomer(Catg_)
+                'Else
+                '    Dim Catg_ As String = ""
+                '    If cboCategory.Text <> "" Then
+                '        Catg_ = " WHERE UPPER(Category) = UPPER('" & cboCategory.Text & "')"
+                '    End If
+                '    LoadCustomer(Catg_)
             End If
         End If
     End Sub
@@ -102,20 +102,22 @@ Public Class FrmCustomerList
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
+
             .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 45
         End With
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -124,7 +126,7 @@ Public Class FrmCustomerList
         DesignDGV(DGV_AllList)
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
-        LoadCustCatg()
+        'LoadCustCatg()
     End Sub
 
     Private Async Sub Edit_Profile()
@@ -265,7 +267,7 @@ Public Class FrmCustomerList
 
                     DGV_AllList.Rows(j).Cells(8).Value = "Point"
                     DGV_AllList.Rows(j).Cells(9).Value = "အကြွေး"
-                    DGV_AllList.Rows(j).Height = 30
+                    DGV_AllList.Rows(j).Height = 45
                     DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
 
                 End With
@@ -279,14 +281,14 @@ Public Class FrmCustomerList
             e.FormattingApplied = True
 
         ElseIf DGV_AllList.Columns(e.ColumnIndex).Name = "Column7" Then
-            e.Value = My.Resources.Resources.book_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub
     Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellClick
         If e.RowIndex < 0 Then Exit Sub
         If DGV_AllList.Columns(e.ColumnIndex).Name = "Column6" Then
-            SelectData()
+            'SelectData()
         ElseIf DGV_AllList.Columns(e.ColumnIndex).Name = "Column7" Then
             Try
                 Edit_Profile()

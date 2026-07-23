@@ -1,218 +1,81 @@
 ﻿Imports System.Data.SQLite
+Imports System.Drawing.Printing
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCItemHistory
     Dim U As UCItemHistory
-    Dim Dgv_history As DataGridView
-    'Dim Dgv_RptStkAdj, Dgv_Conv, Dgv_IMEI As DataGridView
+    Public Shared Dgv_history, Dgv_His2 As DataGridView
     Dim Sr_Type As String
+    Private GridPrinter As DataGridPrinter
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
-            'Throw New Exception("UCRegisterItem must be created on STA thread")
             Exit Sub
         End If
         InitializeComponent()
         U = Me
-
-        'InitializeComponent()
-        'U = Me
     End Sub
-    Private Sub DgvDesign2(ByVal dgv As DataGridView)
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247)  ' Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
-        End With
-    End Sub
-    Private Sub DesignDGV_Bw(ByVal dgv As DataGridView)
-        With dgv
-            .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.Fixed3D
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-            '.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            '.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            '.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            '.ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White '  Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
 
             .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.White '  Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247)  ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 45
         End With
     End Sub
 
     Public Sub LoadIni()
-        Dgv_history = Me.DgvHistory
-        LoadShop()
-        CboHistoryStore.Text = LoginStore
-        AddComboNormal()
+        CtrlAdd()
+        lblSearchInfo.Text = ""
+        'AddComboNormal()
     End Sub
-
-
     Private Sub UCItemHistory_Load(sender As Object, e As EventArgs) Handles Me.Load
-        DesignDGV_Bw(DgvHistory)
-        DgvDesign2(DgvHis2)
+        DesignDGV(DgvHis2)
+        DesignDGV(DgvHistory)
         LoadIni()
-
     End Sub
-
-    Private Sub cboDoTypeHistory_DropDownClosed(sender As Object, e As EventArgs) Handles cboDoTypeHistory.TextChanged
-        Select Case cboDoTypeHistory.Text
-            Case "Barcode"
-                'Dim qy As String = " Where Store = N'" & LoginStore & "'"
-                Dim qyLite As String = " Where Store = '" & CboHistoryStore.Text & "'"
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & " Group By Barcode", con_off)
-                da.Fill(ds, "A")
-                Dim R As DataRow = ds.Tables("A").NewRow
-                R("Barcode") = ""
-                ds.Tables("A").Rows.InsertAt(R, 0)
-                CboSerchHistory.DataSource = ds.Tables("A")
-                CboSerchHistory.DisplayMember = "Barcode"
-            Case "အမည်"
-                Dim qy As String = ""
-                Dim qyLite As String = ""
-                'qy = " Where Store = N'" & LoginStore & "'"
-                qyLite = " Where Store = '" & CboHistoryStore.Text & "'"
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select StockName From TblStock  " & qyLite & " Group By StockName", con_off)
-                da.Fill(ds, "A")
-                Dim R As DataRow = ds.Tables("A").NewRow
-                R("StockName") = ""
-                ds.Tables("A").Rows.InsertAt(R, 0)
-                CboSerchHistory.DataSource = ds.Tables("A")
-                CboSerchHistory.DisplayMember = "StockName"
-            Case "အမျိုးအစား"
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select Catg From TblCatg Group By Catg", con_off)
-                da.Fill(ds, "A")
-                Dim R As DataRow = ds.Tables("A").NewRow
-                R("Catg") = ""
-                ds.Tables("A").Rows.InsertAt(R, 0)
-                CboSerchHistory.DataSource = ds.Tables("A")
-                CboSerchHistory.DisplayMember = "Catg"
-            Case "အမျိုးအစားခွဲ"
-                Dim qy As String = ""
-                Dim qyLite As String = ""
-                'qy = " Where Store = N'" & LoginStore & "'"
-                qyLite = " Where Store = '" & CboHistoryStore.Text & "'"
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select SubCatg From TblStock  " & qyLite & " Group By SubCatg", con_off)
-                da.Fill(ds, "A")
-                Dim R As DataRow = ds.Tables("A").NewRow
-                R("SubCatg") = ""
-                ds.Tables("A").Rows.InsertAt(R, 0)
-                CboSerchHistory.DataSource = ds.Tables("A")
-                CboSerchHistory.DisplayMember = "SubCatg"
-            Case "Brand"
-                Dim qy As String = ""
-                Dim qyLite As String = ""
-                'qy = " Where Store = N'" & LoginStore & "'"
-                qyLite = " Where Store = '" & CboHistoryStore.Text & "'"
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select BrdnName From TblStock  " & qyLite & " Group By BrdnName", con_off)
-                da.Fill(ds, "A")
-                Dim R As DataRow = ds.Tables("A").NewRow
-                R("BrdnName") = ""
-                ds.Tables("A").Rows.InsertAt(R, 0)
-                CboSerchHistory.DataSource = ds.Tables("A")
-                CboSerchHistory.DisplayMember = "BrdnName"
-        End Select
-    End Sub
-    Public Sub AddComboNormal()
-        AllStoreLoad()
-
-    End Sub
-
-    Private Sub LoadShop()
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-        da.Fill(ds, "A")
-        CboHistoryStore.DataSource = ds.Tables("A")
-        CboHistoryStore.DisplayMember = "Store"
-    End Sub
-    'Private Sub Load_Store()
-    '    Dim ds As New DataSet
-    '    ds = New DataSet()
-    '    Dim da As SQLiteDataAdapter
-    '    da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-    '    da.Fill(ds, "A")
-    '    cboDoType.Items.Clear()
-    '    For i As Integer = 0 To ds.Tables("A").Rows.Count - 1
-    '        If ds.Tables("A").Rows(i).Item("Store").ToString <> "" Then cboDoType.Items.Add(ds.Tables("A").Rows(i).Item("Store").ToString)
-    '    Next
+    'Public Sub AddComboNormal()
+    '    AllStoreLoad()
     'End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
-        If cboDoTypeHistory.Text = "" Then
-            MsgBox("Select barcode!")
-            Exit Sub
-        End If
-        If CboSerchHistory.Text = "" Then
-            MsgBox("Select Data!")
-            Exit Sub
-        End If
-        StockHistoryForFind()
-    End Sub
-
-    Public Async Sub StockHistoryForFind()
+    Public Sub Find_StockHistory(ByVal HistoryStore As String, ByVal DoType As String, ByVal SerchData As String)
         Me.Cursor = Cursors.WaitCursor
         Try
-            DgvHis2.Rows.Clear()
-            'Dim bc_ As String = CboSerchHistory.Text
-            'Dim st_ As String = cboDoTypeHistory.Text
+            Dgv_His2.Rows.Clear()
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("LoginStore") = CboHistoryStore.Text
-            jsonObject("cboDoType") = cboDoTypeHistory.Text
-            jsonObject("CboBlcSerch") = CboSerchHistory.Text
-
+            jsonObject("LoginStore") = HistoryStore ' CboHistoryStore.Text
+            jsonObject("cboDoType") = DoType 'cboDoTypeHistory.Text
+            jsonObject("CboBlcSerch") = SerchData ' CboSerchHistory.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/SearchStk_For_History", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Stock/SearchStk_For_History", jsonToSend)
             Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                With FrmNoData
+                    .data_ = api.ErrorCode
+                    .ShowDialog()
+                End With
                 Exit Sub
             End If
-            'Barcode,StockName,Catg,SubCatg,BrdnName,Store,UName,AID
             If dt.Rows.Count > 0 Then
-                With DgvHis2
+                lblSearchInfo.Text = HistoryStore & " " & DoType & " " & SerchData
+                With Dgv_His2
                     For j As Integer = 0 To dt.Rows().Count - 1
                         .Rows.Add()
                         .Rows(j).Cells(0).Value = j + 1
@@ -225,17 +88,51 @@ Public Class UCItemHistory
                         .Rows(j).Cells(7).Value = dt.Rows(j).Item("UName").ToString
                         .Rows(j).Cells(8).Value = dt.Rows(j).Item("AID").ToString
                     Next
-
                 End With
             End If
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
-            MsgBox("Error: " & ex.Message)
+            With FrmNoData
+                .data_ = (ex.Message)
+                .ShowDialog()
+            End With
+
         End Try
     End Sub
-    Public Async Sub StockHistory(ByVal bcode As String, ByVal store As String)
 
+    Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
+        FindHistory_2.ShowDialog()
+    End Sub
+    Public Sub CtrlAdd()
+        Dgv_history = Me.DgvHistory
+        Dgv_His2 = Me.DgvHis2
+
+        RemoveHandler Dgv_His2.CellFormatting, AddressOf Dgv_His2_CellFormatting
+        RemoveHandler Dgv_His2.CellClick, AddressOf Dgv_His2_CellClick
+
+        AddHandler Dgv_His2.CellFormatting, AddressOf Dgv_His2_CellFormatting
+        AddHandler Dgv_His2.CellClick, AddressOf Dgv_His2_CellClick
+
+    End Sub
+    Private Sub Dgv_His2_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) 'Handles DgvVr.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If Dgv_His2.Columns(e.ColumnIndex).Name = "Column5" Then
+            e.Value = My.Resources.Resources.details_in_dgv
+            e.FormattingApplied = True
+        End If
+    End Sub
+    Private Sub Dgv_His2_CellClick(sender As Object, e As DataGridViewCellEventArgs) 'Handles DgvVr.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If Dgv_His2.Columns(e.ColumnIndex).Name = "Column5" Then
+            StockHistory()
+        End If
+    End Sub
+    Public Async Sub StockHistory()
         Try
+            Dim bcode As String = Dgv_His2.CurrentRow.Cells(1).Value.ToString
+            Dim store As String = Dgv_His2.CurrentRow.Cells(6).Value.ToString
+            lblStockName.Text = Dgv_His2.CurrentRow.Cells(2).Value.ToString
+
             Dgv_history.Rows.Clear()
             Dim InQty As Double = 0
             Dim OutQty As Double = 0
@@ -251,7 +148,10 @@ Public Class UCItemHistory
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                With FrmNoData
+                    .data_ = api.ErrorCode
+                    .ShowDialog()
+                End With
                 Exit Sub
             End If
             If dt.Rows.Count > 0 Then
@@ -274,15 +174,16 @@ Public Class UCItemHistory
                                 OutQty += .Item("OutQty")
                             End With
                         Next
+                        Dgv_history.Columns(3).HeaderText = InQty
+                        Dgv_history.Columns(4).HeaderText = OutQty
+
                         Dgv_history.Rows.Add()
                         Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(2).Value = "Total"
                         Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Value = InQty
                         Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Value = OutQty
                         Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Style.Font = Ft11b
                         Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Style.Font = Ft11b
-
                         Dim rQty As Double = 0
-
                         Dim jsonObj As New JObject()
                         jsonObj("RegKey") = RegKey
                         jsonObj("Store") = store
@@ -310,18 +211,144 @@ Public Class UCItemHistory
             End If
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
-            MsgBox("Error: " & ex.Message)
+            With FrmNoData
+                .data_ = ex.Message
+                .ShowDialog()
+            End With
         End Try
     End Sub
 
-    Private Sub DgvHis2_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvHis2.CellDoubleClick
-        Try
-            If DgvHis2.CurrentRow.Cells(1).Value.ToString <> "" And DgvHis2.CurrentRow.Cells(6).Value.ToString <> "" Then
-                StockHistory(DgvHis2.CurrentRow.Cells(1).Value.ToString, DgvHis2.CurrentRow.Cells(6).Value.ToString)
-            Else
-                MsgBox("Select data first!")
+    '==========================
+    Public Sub printbonus_1(ByVal Title_ As String)
+        GridPrinter = Nothing
+        If GridPrinter Is Nothing Then
+            GridPrinter = New DataGridPrinter(Me.DataGridView7)
+        End If
+        With GridPrinter
+            .HeaderText = Title_ ' "ROOM ITEM(Light Food)"
+            .HeaderHeightPercent = CInt(4)
+            .FooterHeightPercent = CInt(4)
+            .InterSectionSpacingPercent = CInt(1)
+            .HeaderPen = New Pen(Color.Black)
+            .FooterPen = New Pen(Color.Black)
+            .GridPen = New Pen(Color.Black)
+            'Page Setup
+            Dim a As New System.Drawing.Printing.PaperSize("A4", 827, 1169)
+            a.PaperName = Paper_Kind
+            Dim ps As New PageSettings
+            ps.PaperSize = a
+            ps.Landscape = Paper_Lansc
+            ps.Margins.Top = Paper_Top
+            ps.Margins.Bottom = Paper_Bottom
+            ps.Margins.Left = Paper_Left
+            ps.Margins.Right = Paper_Right
+            .PrintDocument.DefaultPageSettings = ps
+            'End Page Set Up
+            .PrintDocument.PrinterSettings.PrinterName = x_PrinterName
+        End With
+        With Me.PrintPreviewDialog1
+            'PrintPreviewDialog1.window
+            .Document = GridPrinter.PrintDocument
+            If .ShowDialog = DialogResult.OK Then
+                GridPrinter.Print()
             End If
+        End With
+    End Sub
+    Public Sub exam_DGV_1() ' ByVal lst() As Integer, ByVal work_Std() As Boolean)
+        Dim dt As New DataTable
+        ReDim AlignBoday(Rpt_Print_Dgv.Columns.Count - 1)
+        For j As Integer = 0 To Rpt_Print_Dgv.Columns.Count - 1
+            If Rpt_Print_Dgv.Columns(j).Visible = True Then
+                dt.Columns.Add(Rpt_Print_Dgv.Columns(j).HeaderText, GetType(String))
+                If Rpt_Print_Dgv.Columns(j).DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight Then
+                    AlignBoday(j) = 1
+                Else
+                    AlignBoday(j) = 0
+                End If
+            End If
+            'If work_Std(j) = True Then dt.Columns.Add(Dgv.Columns(j).HeaderText, GetType(String))
+        Next
 
+        For i As Integer = 0 To Rpt_Print_Dgv.Rows.Count - 1
+            Dim StRow As DataRow = dt.NewRow()
+            Dim k As Integer = 0
+            For j As Integer = 0 To Rpt_Print_Dgv.Columns.Count - 1
+                If Rpt_Print_Dgv.Columns(j).Visible = True Then
+                    StRow(k) = Rpt_Print_Dgv.Rows(i).Cells(j).Value & " "
+                    k += 1
+                End If
+            Next
+            dt.Rows.Add(StRow)
+        Next
+
+        With Me.DataGridView7
+            .DataSource = dt
+            Dim k As Integer = 0
+            For j As Integer = 0 To Rpt_Print_Dgv.Columns.Count - 1
+                If Rpt_Print_Dgv.Columns(j).Visible = True Then
+                    .Columns(k).Width = Rpt_Print_Dgv.Columns(j).Width
+                    k += 1
+                End If
+            Next
+        End With
+    End Sub
+    Private Sub Exp_Excel() 'ByVal Dgv As DataGridView)
+        'ExplorereVisible()
+        Dim SD As New SaveFileDialog()
+        SD.Filter = "Excel (*.xlsx)|*.xlsx"
+        If SD.ShowDialog() = DialogResult.OK Then
+            If SD.FileName <> "" Then
+
+                Dim TemPDgv As New DataGridView
+                Dim PrCount As Integer = 0
+                For i As Integer = 0 To Rpt_Print_Dgv.Columns.Count - 1
+                    If Rpt_Print_Dgv.Columns(i).Visible = True Then
+                        PrCount += 1
+                    End If
+                Next
+
+                Dim Clm As Integer = 0
+                TemPDgv.ColumnCount = PrCount  ' Dgv.Columns.Count
+                For i As Integer = 0 To Rpt_Print_Dgv.Columns.Count - 1
+                    If Rpt_Print_Dgv.Columns(i).Visible = True Then
+                        TemPDgv.Columns(Clm).HeaderText = Rpt_Print_Dgv.Columns(i).HeaderText
+                        Clm += 1
+                    End If
+                Next
+
+                For cc As Integer = 0 To Rpt_Print_Dgv.Rows.Count - 1
+                    Dim AddClm As Integer = 0
+                    TemPDgv.Rows.Add()
+                    For j As Integer = 0 To Rpt_Print_Dgv.Columns.Count - 1
+                        If Rpt_Print_Dgv.Columns(j).Visible = True Then
+
+                            TemPDgv.Rows(cc).Cells(AddClm).Value = Rpt_Print_Dgv.Rows(cc).Cells(j).Value
+                            'End If
+                            AddClm += 1
+                        End If
+                    Next
+                    'End If
+                Next
+
+                Cls_Global.dgv = TemPDgv
+                FrmExportToExcelProgrss.File_Name = SD.FileName
+                FrmExportToExcelProgrss.ShowDialog()
+
+            End If
+        End If
+    End Sub
+
+    Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
+        Try
+            Exp_Excel()
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Try
+            exam_DGV_1()
+            printbonus_1(Rpt_Print_Label)
         Catch ex As Exception
 
         End Try

@@ -7,7 +7,7 @@
 
     Private Sub FrmSetRntRmk_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtRmk.Text = ""
-        Me.ControlBox = False
+        'Me.ControlBox = False
     End Sub
 
     Private Sub txtRmk_KeyDown(sender As Object, e As KeyEventArgs) Handles txtRmk.KeyDown
@@ -22,7 +22,7 @@
         txtRmk.Text = UnUsedRemove(txtRmk.Text)
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs)
         isReturn = False
         Me.Close()
     End Sub

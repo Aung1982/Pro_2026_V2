@@ -1,6 +1,6 @@
 ﻿Public Class Frm_Sale_In_Used_Dmg
     Dim UC_Sale As UCSale = New UCSale
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         Dim rmk As String = ""
         Select Case Me.Text

@@ -39,7 +39,6 @@ Public Class FrmRefundCashBank
         Catch ex As Exception
             CB()
         End Try
-
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         Try
@@ -48,10 +47,10 @@ Public Class FrmRefundCashBank
 
         End Try
 
-        Me.ControlBox = False
+        'Me.ControlBox = False
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs)
         isReturn = False
         Me.Close()
     End Sub

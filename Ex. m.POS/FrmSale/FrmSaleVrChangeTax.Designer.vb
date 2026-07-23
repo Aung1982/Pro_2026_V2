@@ -75,12 +75,12 @@ Partial Class FrmSaleVrChangeTax
         'txtDiscount
         '
         Me.txtDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
+        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtDiscount.ForeColor = System.Drawing.Color.Black
         Me.txtDiscount.Location = New System.Drawing.Point(144, 72)
         Me.txtDiscount.Name = "txtDiscount"
-        Me.txtDiscount.Size = New System.Drawing.Size(175, 37)
+        Me.txtDiscount.Size = New System.Drawing.Size(175, 33)
         Me.txtDiscount.TabIndex = 3476
         Me.txtDiscount.Text = "0"
         Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -101,7 +101,7 @@ Partial Class FrmSaleVrChangeTax
         Me.txtTotal.BackColor = System.Drawing.Color.White
         Me.txtTotal.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 26.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.txtTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.txtTotal.Location = New System.Drawing.Point(140, 60)
         Me.txtTotal.Name = "txtTotal"
         Me.txtTotal.ReadOnly = True
@@ -159,13 +159,13 @@ Partial Class FrmSaleVrChangeTax
         '
         'txtCash
         '
-        Me.txtCash.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtCash.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtCash.BackColor = System.Drawing.Color.White
+        Me.txtCash.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCash.Font = New System.Drawing.Font("Pyidaungsu", 26.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCash.ForeColor = System.Drawing.Color.Black
         Me.txtCash.Location = New System.Drawing.Point(140, 159)
         Me.txtCash.Name = "txtCash"
-        Me.txtCash.Size = New System.Drawing.Size(223, 61)
+        Me.txtCash.Size = New System.Drawing.Size(223, 68)
         Me.txtCash.TabIndex = 2
         Me.txtCash.Text = "0"
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -229,14 +229,14 @@ Partial Class FrmSaleVrChangeTax
         'Button3
         '
         Me.Button3.BackColor = System.Drawing.Color.Transparent
-        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button3.Location = New System.Drawing.Point(343, 453)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(189, 40)
+        Me.Button3.Size = New System.Drawing.Size(189, 44)
         Me.Button3.TabIndex = 7
         Me.Button3.Text = "OK"
         Me.Button3.UseVisualStyleBackColor = False
@@ -321,7 +321,7 @@ Partial Class FrmSaleVrChangeTax
         'btnOption
         '
         Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Location = New System.Drawing.Point(325, 36)
@@ -367,12 +367,12 @@ Partial Class FrmSaleVrChangeTax
         'txtPoint
         '
         Me.txtPoint.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtPoint.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtPoint.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
+        Me.txtPoint.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtPoint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPoint.ForeColor = System.Drawing.Color.Black
         Me.txtPoint.Location = New System.Drawing.Point(144, 132)
         Me.txtPoint.Name = "txtPoint"
-        Me.txtPoint.Size = New System.Drawing.Size(175, 37)
+        Me.txtPoint.Size = New System.Drawing.Size(175, 33)
         Me.txtPoint.TabIndex = 3524
         Me.txtPoint.Text = "0"
         Me.txtPoint.TextAlign = System.Windows.Forms.HorizontalAlignment.Right

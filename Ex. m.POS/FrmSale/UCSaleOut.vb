@@ -142,14 +142,12 @@ Public Class UCSaleOut
         FrmDeshboard.Option_Select = ""
         FrmDeshboard.btnOption.Visible = False
 
+        UC_Reprint.LoadIni()
         'UC_Reprint.LoadIni()
         pnlVou.BackColor = Sl_Clr
         lblVr.ForeColor = Color.White
 
-
     End Sub
 
-    Private Sub Label4_Click(sender As Object, e As EventArgs)
-        FrmSaleDiscount.ShowDialog()
-    End Sub
+
 End Class

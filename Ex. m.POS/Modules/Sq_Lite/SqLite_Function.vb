@@ -11,7 +11,7 @@ Module SqLite_Function
     Public Store_AccLogin As String = ""
     Public CAccount_AccLogin As String = ""
     Public Store_TableForTransfer As DataTable = Nothing
-    Dim UC_Pur As UC_P2 = New UC_P2
+    Dim UC_Pur As UCPurchase = New UCPurchase
     Public Function Get_DeliOff() As DataTable
         Try
             Dim dt As DataTable
@@ -907,7 +907,9 @@ Module SqLite_Function
                   "Delete From   TblExpSubTitle;" +
                     "Delete From   TblCashBookTitle;" +
                "Delete From    TblPurchasePrice;" +
-                "Delete From    TblCashBookSubTitle;"
+                "Delete From    TblCashBookSubTitle;" +
+                  "Delete From    TblPromotion;"
+                'TblPromotion PromotionID,rKey,Store,Barcode,StartDate,EndDate,DiscountP1,DiscountP2,DiscountP3
                 '"Delete From    TblBnkProfile;" +
                 If CreateTBL_Off(dl) Then
                     Dim exSlite As String = ""

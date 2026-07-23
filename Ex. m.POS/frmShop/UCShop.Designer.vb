@@ -337,6 +337,7 @@ Partial Class UCShop
         Me.Label4.Size = New System.Drawing.Size(69, 22)
         Me.Label4.TabIndex = 3430
         Me.Label4.Text = "User Guide"
+        Me.Label4.Visible = False
         '
         'PictureBox1
         '
@@ -349,6 +350,7 @@ Partial Class UCShop
         Me.PictureBox1.Size = New System.Drawing.Size(43, 43)
         Me.PictureBox1.TabIndex = 3429
         Me.PictureBox1.TabStop = False
+        Me.PictureBox1.Visible = False
         '
         'btnOption
         '
@@ -398,6 +400,7 @@ Partial Class UCShop
         Me.Label5.Size = New System.Drawing.Size(61, 22)
         Me.Label5.TabIndex = 3431
         Me.Label5.Text = "Feedback"
+        Me.Label5.Visible = False
         '
         'UCShop
         '

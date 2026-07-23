@@ -47,17 +47,11 @@ Public Class FrmAddPUnit
             MsgBox(responseDictnew("message").ToString)
         End If
     End Sub
-
-
     Private Sub txtName_KeyDown(sender As Object, e As KeyEventArgs) Handles txtUnit.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
                 doStore()
         End Select
-    End Sub
-
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Me.Close()
     End Sub
     Private Sub Dele()
 
@@ -98,6 +92,6 @@ Public Class FrmAddPUnit
     End Sub
 
     Private Sub FrmAddPUnit_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.ControlBox = False
+        'Me.ControlBox = False
     End Sub
 End Class

@@ -155,8 +155,7 @@ Public Class FrmSsOption
 
     Private Sub btnDiscount_Click(sender As Object, e As EventArgs) Handles btnDiscount.Click
         Me.Close()
-        FrmSaleDiscount.ShowDialog()
-
+        'FrmSaleDiscount.ShowDialog()
     End Sub
 
     Private Sub btnCrdSale_Click(sender As Object, e As EventArgs) Handles btnCrdSale.Click
@@ -415,7 +414,7 @@ Public Class FrmSsOption
             Exit Sub
         End If
         If UC_Sale.CustID <> 0 Then
-            FrmCustPointSet_Cash.ShowDialog()
+            'FrmCustPointSet_Cash.ShowDialog()
         Else
             MsgBox("Customer ရွေးချယ်ပါ။")
         End If

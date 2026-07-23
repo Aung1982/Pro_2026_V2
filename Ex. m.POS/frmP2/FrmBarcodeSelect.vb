@@ -43,13 +43,13 @@
     Private Sub FrmBarcodeSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGPurchase)
         DGPurchase.Rows.Clear()
-        For j As Integer = 0 To UC_P2.Dgv.Rows.Count - 1
+        For j As Integer = 0 To UCPurchase.Dgv.Rows.Count - 1
             DGPurchase.Rows.Add()
             DGPurchase.Rows(j).Cells(0).Value = True
-            DGPurchase.Rows(j).Cells(1).Value = UC_P2.Dgv.Rows(j).Cells(1).Value
-            DGPurchase.Rows(j).Cells(2).Value = UC_P2.Dgv.Rows(j).Cells(2).Value
-            DGPurchase.Rows(j).Cells(3).Value = UC_P2.Dgv.Rows(j).Cells(3).Value
-            DGPurchase.Rows(j).Cells(4).Value = UC_P2.Dgv.Rows(j).Cells(8).Value
+            DGPurchase.Rows(j).Cells(1).Value = UCPurchase.Dgv.Rows(j).Cells(1).Value
+            DGPurchase.Rows(j).Cells(2).Value = UCPurchase.Dgv.Rows(j).Cells(2).Value
+            DGPurchase.Rows(j).Cells(3).Value = UCPurchase.Dgv.Rows(j).Cells(3).Value
+            DGPurchase.Rows(j).Cells(4).Value = UCPurchase.Dgv.Rows(j).Cells(8).Value
         Next
     End Sub
 End Class

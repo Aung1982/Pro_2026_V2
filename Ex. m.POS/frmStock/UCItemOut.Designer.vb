@@ -22,31 +22,19 @@ Partial Class UCItemOut
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.lblItem = New System.Windows.Forms.Label()
         Me.lblHistory = New System.Windows.Forms.Label()
         Me.lblStock = New System.Windows.Forms.Label()
         Me.lblPrice = New System.Windows.Forms.Label()
         Me.pnlPrice = New System.Windows.Forms.Panel()
         Me.pnlStock = New System.Windows.Forms.Panel()
         Me.pnlHistory = New System.Windows.Forms.Panel()
+        Me.pnlPromotion = New System.Windows.Forms.Panel()
+        Me.lblPromotion = New System.Windows.Forms.Label()
         Me.pnlPrice.SuspendLayout()
         Me.pnlStock.SuspendLayout()
         Me.pnlHistory.SuspendLayout()
+        Me.pnlPromotion.SuspendLayout()
         Me.SuspendLayout()
-        '
-        'lblItem
-        '
-        Me.lblItem.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblItem.AutoSize = True
-        Me.lblItem.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblItem.ForeColor = System.Drawing.Color.Black
-        Me.lblItem.Location = New System.Drawing.Point(181, 13)
-        Me.lblItem.Name = "lblItem"
-        Me.lblItem.Size = New System.Drawing.Size(74, 26)
-        Me.lblItem.TabIndex = 3313
-        Me.lblItem.Text = "ကုန်ပစ္စည်း"
-        Me.lblItem.Visible = False
         '
         'lblHistory
         '
@@ -91,7 +79,7 @@ Partial Class UCItemOut
         '
         Me.pnlPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPrice.Controls.Add(Me.lblPrice)
-        Me.pnlPrice.Location = New System.Drawing.Point(916, 14)
+        Me.pnlPrice.Location = New System.Drawing.Point(797, 14)
         Me.pnlPrice.Name = "pnlPrice"
         Me.pnlPrice.Size = New System.Drawing.Size(115, 39)
         Me.pnlPrice.TabIndex = 3435
@@ -100,7 +88,7 @@ Partial Class UCItemOut
         '
         Me.pnlStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlStock.Controls.Add(Me.lblStock)
-        Me.pnlStock.Location = New System.Drawing.Point(1035, 14)
+        Me.pnlStock.Location = New System.Drawing.Point(916, 14)
         Me.pnlStock.Name = "pnlStock"
         Me.pnlStock.Size = New System.Drawing.Size(115, 39)
         Me.pnlStock.TabIndex = 3436
@@ -114,15 +102,37 @@ Partial Class UCItemOut
         Me.pnlHistory.Size = New System.Drawing.Size(115, 39)
         Me.pnlHistory.TabIndex = 3437
         '
+        'pnlPromotion
+        '
+        Me.pnlPromotion.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPromotion.Controls.Add(Me.lblPromotion)
+        Me.pnlPromotion.Location = New System.Drawing.Point(1035, 14)
+        Me.pnlPromotion.Name = "pnlPromotion"
+        Me.pnlPromotion.Size = New System.Drawing.Size(115, 39)
+        Me.pnlPromotion.TabIndex = 3438
+        '
+        'lblPromotion
+        '
+        Me.lblPromotion.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblPromotion.AutoSize = True
+        Me.lblPromotion.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblPromotion.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPromotion.ForeColor = System.Drawing.Color.Black
+        Me.lblPromotion.Location = New System.Drawing.Point(17, 6)
+        Me.lblPromotion.Name = "lblPromotion"
+        Me.lblPromotion.Size = New System.Drawing.Size(79, 26)
+        Me.lblPromotion.TabIndex = 3318
+        Me.lblPromotion.Text = "Promotion"
+        '
         'UCItemOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.pnlPromotion)
         Me.Controls.Add(Me.pnlHistory)
         Me.Controls.Add(Me.pnlStock)
         Me.Controls.Add(Me.pnlPrice)
-        Me.Controls.Add(Me.lblItem)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCItemOut"
@@ -133,15 +143,17 @@ Partial Class UCItemOut
         Me.pnlStock.PerformLayout()
         Me.pnlHistory.ResumeLayout(False)
         Me.pnlHistory.PerformLayout()
+        Me.pnlPromotion.ResumeLayout(False)
+        Me.pnlPromotion.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
-    Friend WithEvents lblItem As Label
     Friend WithEvents lblHistory As Label
     Friend WithEvents lblStock As Label
     Friend WithEvents lblPrice As Label
     Friend WithEvents pnlPrice As Panel
     Friend WithEvents pnlStock As Panel
     Friend WithEvents pnlHistory As Panel
+    Friend WithEvents pnlPromotion As Panel
+    Friend WithEvents lblPromotion As Label
 End Class

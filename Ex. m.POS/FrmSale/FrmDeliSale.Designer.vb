@@ -289,12 +289,12 @@ Partial Class FrmDeliSale
         'txtDiscount
         '
         Me.txtDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer))
-        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
+        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtDiscount.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.txtDiscount.Location = New System.Drawing.Point(144, 75)
         Me.txtDiscount.Name = "txtDiscount"
-        Me.txtDiscount.Size = New System.Drawing.Size(173, 37)
+        Me.txtDiscount.Size = New System.Drawing.Size(173, 33)
         Me.txtDiscount.TabIndex = 1
         Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -329,7 +329,7 @@ Partial Class FrmDeliSale
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.Transparent
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -450,12 +450,12 @@ Partial Class FrmDeliSale
         'txtPoint
         '
         Me.txtPoint.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtPoint.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtPoint.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
+        Me.txtPoint.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtPoint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtPoint.ForeColor = System.Drawing.Color.Black
         Me.txtPoint.Location = New System.Drawing.Point(147, 146)
         Me.txtPoint.Name = "txtPoint"
-        Me.txtPoint.Size = New System.Drawing.Size(173, 37)
+        Me.txtPoint.Size = New System.Drawing.Size(173, 33)
         Me.txtPoint.TabIndex = 3524
         Me.txtPoint.Text = "0"
         Me.txtPoint.TextAlign = System.Windows.Forms.HorizontalAlignment.Right

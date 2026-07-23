@@ -445,6 +445,22 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'TblPromotion PromotionID,rKey,Store,Barcode,StartDate,EndDate,DiscountP1,DiscountP2,DiscountP3
+        Dim pmo1 As String = "CREATE TABLE IF NOT EXISTS TblPromotion (
+    PromotionID INTEGER NOT NULL, rKey  EXT NOT NULL COLLATE NOCASE,Store   EXT NOT NULL COLLATE NOCASE,
+    Barcode TEXT NOT NULL COLLATE NOCASE,StartDate   TEXT NOT NULL,EndDate   TEXT NOT NULL,
+    DiscountP1  REAL NOT NULL DEFAULT 0,DiscountP2  REAL NOT NULL DEFAULT 0,DiscountP3  REAL NOT NULL DEFAULT 0,
+    PRIMARY KEY   (rKey, Store, Barcode ),
+    CHECK (length(StartDate) = 10 AND StartDate GLOB   '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' ),
+    CHECK (length(EndDate) = 10  AND EndDate GLOB     '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    CHECK  (EndDate >= StartDate), CHECK  (DiscountP1 >= 0  AND DiscountP1 <= 100 ),
+    CHECK (DiscountP2 >= 0 AND DiscountP2 <= 100 ),CHECK (DiscountP3 >= 0 AND DiscountP3 <= 100 ),
+    CHECK (DiscountP1 > 0 OR DiscountP2 > 0  OR DiscountP3 > 0));"
+        If CreateTBL_Off(pmo1) = False Then
+            MsgBox("Erorr")
+            End
+        End If
+
     End Sub
     Private Sub SetIni()
         RegKey = ""
