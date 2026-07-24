@@ -11,7 +11,7 @@ Public Class UC_StaffIn
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select CName From TblOProfile Where Type = 'Staff'", con_off)
+        da = New SQLiteDataAdapter("Select CName From TblOProfile Where Type = '" + FrmCashIn._activeCashInCode + "'", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("CName") = ""
@@ -117,14 +117,14 @@ Public Class UC_StaffIn
     End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmOtherUserList.type = FrmCashIn._activeCashInCode
         OAID = 0
         FrmOtherUserAdd.ShowDialog()
         LoadCustCatg()
     End Sub
     Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
-        ' "Select CName From TblOProfile Where Type = 'Staff'"
         If txtSCName.Text <> "" Then
-            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = 'Staff'")
+            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = '" + FrmCashIn._activeCashInCode + "'")
         Else
             OAID = 0
         End If

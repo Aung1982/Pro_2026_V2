@@ -256,6 +256,7 @@ Public Class frmOtherIn
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         OAID = 0
         OName = ""
+
         FrmOtherUserList.type = "Other"
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName

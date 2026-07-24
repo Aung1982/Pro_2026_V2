@@ -628,7 +628,6 @@ Public Class UCCashBook
         MstLedger.Hide()
     End Sub
 
-
     Private Sub OtherToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles OtherToolStripMenuItem1.Click
         FrmPayYanShiPaid.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး (Paid Accrued Expenses)"
         FrmPayYanShiPaid.ShowDialog()
@@ -1325,6 +1324,14 @@ Public Class UCCashBook
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmCashIn.ShowDialog()
+    End Sub
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        FrmCashOut.ShowDialog()
+    End Sub
+
+    Private Sub MstMinus_ItemClicked(sender As Object, e As ToolStripItemClickedEventArgs) Handles MstMinus.ItemClicked
+
     End Sub
 End Class
 

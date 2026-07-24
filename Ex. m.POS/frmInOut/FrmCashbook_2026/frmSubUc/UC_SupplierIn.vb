@@ -18,6 +18,7 @@ Public Class UC_SupplierIn
         Me.txtSCName.DisplayMember = "SName"
     End Sub
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmOtherUserList.type = FrmCashIn._activeCashInCode
         SAID = 0
         frmSupplierSub.ShowDialog()
         LoadCustCatg()
@@ -142,14 +143,10 @@ Public Class UC_SupplierIn
     End Sub
     Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
         If txtSCName.Text <> "" Then
-            SAID = GetString_to_ID_off("Select AID From TblSProfile Where SName = '" & txtSCName.Text & "'")
-            'If CAID = 0 Then
-            '    MsgBox("Invalid Customer!")
-            'End If
+            SAID = GetString_to_ID_off("Select AID From TblSProfile Where SName = '" & txtSCName.Text & "' and isConsign = 0")
         Else
             SAID = 0
         End If
-        Me.Cursor = Cursors.Arrow
     End Sub
 End Class
 

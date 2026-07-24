@@ -31,7 +31,7 @@ Public Class UC_ReceivedAdvancePayment
     End Sub
 
     Private Sub UC_AccountReceivable_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadIni()
+
     End Sub
 
     Public Sub LoadIni()
@@ -44,8 +44,3 @@ Public Class UC_ReceivedAdvancePayment
     End Sub
 
 End Class
-
-
-
-
-

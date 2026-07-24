@@ -6,6 +6,7 @@ Public Class UC_CustomerIn
     Public CAID As Integer
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
+        FrmOtherUserList.type = FrmCashIn._activeCashInCode
         CAID = 0
         FrmAddCustomer.ShowDialog()
         LoadCustCatg()

@@ -281,7 +281,3 @@ Public Class FrmBankLoneForPaid
         Me.Close()
     End Sub
 End Class
-
-
-
-

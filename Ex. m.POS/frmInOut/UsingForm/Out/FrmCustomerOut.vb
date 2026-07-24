@@ -52,72 +52,7 @@ Public Class FrmCustomerOut
         End If
         Me.ControlBox = False
     End Sub
-    'Private Sub Dele()
-    '    Try
-    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-    '        If aid <> "" Then
-    '            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-    '            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-    '            Dim jsonObjectnew As New JObject()
-    '            jsonObjectnew("aid") = aid
-    '            jsonObjectnew("cash") = cash.ToString
-    '            jsonObjectnew("bank") = bank.ToString
-    '            jsonObjectnew("MeText") = Me.Text
-    '            jsonObjectnew("RegAcNo") = RegAcNo
-    '            jsonObjectnew("RegKey") = RegKey
-    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
-    '            If responseDictnew.ContainsKey("message") Then
-    '                If responseDictnew("std") = 0 Then
-    '                    loadToday()
-    '                End If
-    '                MsgBox(responseDictnew("message").ToString)
-    '            End If
-    '        End If
-    '    Catch ex As Exception
 
-    '    End Try
-    'End Sub
-    'Private Sub Edit()
-    '    Try
-    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-    '        Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-    '        Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-
-    '        If aid <> "" Then
-    '            With FrmEditInCashAccount
-    '                If bank > 0 Then
-    '                    .txtAmt.Text = Tp(bank)
-    '                Else
-    '                    .txtAmt.Text = Tp(cash)
-    '                End If
-    '                .ShowDialog()
-    '                Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-
-    '                Dim jsonObjectnew As New JObject()
-    '                jsonObjectnew("aid") = aid
-    '                jsonObjectnew("cash") = cash.ToString
-    '                jsonObjectnew("bank") = bank.ToString
-    '                jsonObjectnew("eAmt") = eAmt.ToString
-    '                jsonObjectnew("MeText") = Me.Text
-    '                jsonObjectnew("RegAcNo") = RegAcNo
-    '                jsonObjectnew("RegKey") = RegKey
-    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerOut", jsonToSendnew)
-    '                If responseDictnew.ContainsKey("message") Then
-    '                    If responseDictnew("std") = 0 Then
-    '                        loadToday()
-    '                        txtClrs()
-    '                        cboCashBank.SelectedText = 0
-    '                    End If
-    '                    MsgBox(responseDictnew("message").ToString)
-    '                End If
-    '            End With
-    '        End If
-    '    Catch ex As Exception
-
-    '    End Try
-    'End Sub
     Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")

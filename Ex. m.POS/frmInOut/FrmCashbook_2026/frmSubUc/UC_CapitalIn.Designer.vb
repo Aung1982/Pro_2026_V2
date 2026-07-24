@@ -35,7 +35,7 @@ Partial Class UC_CapitalIn
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(82, 324)
+        Me.Label5.Location = New System.Drawing.Point(86, 198)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(73, 26)
         Me.Label5.TabIndex = 3509
@@ -49,7 +49,7 @@ Partial Class UC_CapitalIn
         Me.cboCashAccount.ForeColor = System.Drawing.Color.Black
         Me.cboCashAccount.FormattingEnabled = True
         Me.cboCashAccount.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.cboCashAccount.Location = New System.Drawing.Point(161, 173)
+        Me.cboCashAccount.Location = New System.Drawing.Point(165, 47)
         Me.cboCashAccount.Name = "cboCashAccount"
         Me.cboCashAccount.Size = New System.Drawing.Size(190, 34)
         Me.cboCashAccount.TabIndex = 3505
@@ -59,7 +59,7 @@ Partial Class UC_CapitalIn
         Me.txtTranAmount.BackColor = System.Drawing.Color.White
         Me.txtTranAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTranAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtTranAmount.Location = New System.Drawing.Point(161, 321)
+        Me.txtTranAmount.Location = New System.Drawing.Point(165, 195)
         Me.txtTranAmount.Name = "txtTranAmount"
         Me.txtTranAmount.Size = New System.Drawing.Size(190, 33)
         Me.txtTranAmount.TabIndex = 3507
@@ -73,7 +73,7 @@ Partial Class UC_CapitalIn
         Me.cboAccount.ForeColor = System.Drawing.Color.Black
         Me.cboAccount.FormattingEnabled = True
         Me.cboAccount.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.cboAccount.Location = New System.Drawing.Point(161, 247)
+        Me.cboAccount.Location = New System.Drawing.Point(165, 121)
         Me.cboAccount.Name = "cboAccount"
         Me.cboAccount.Size = New System.Drawing.Size(190, 34)
         Me.cboAccount.TabIndex = 3506
@@ -83,7 +83,7 @@ Partial Class UC_CapitalIn
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(85, 251)
+        Me.Label2.Location = New System.Drawing.Point(89, 125)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(70, 26)
         Me.Label2.TabIndex = 3510
@@ -94,7 +94,7 @@ Partial Class UC_CapitalIn
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(12, 176)
+        Me.Label4.Location = New System.Drawing.Point(16, 50)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(143, 26)
         Me.Label4.TabIndex = 3508

@@ -39,9 +39,9 @@ Public Class FrmOtherUserList
                     Case "ဖုန်းနံပါတ်"
                         fit = "PhNo"
                 End Select
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') and Type = '" & type & "' order by CName")
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') and Type = '" & Type & "' order by CName")
             Else
-                LoadCustomer(" Where Type = '" & type & "'   order by CName")
+                LoadCustomer(" Where Type = '" & Type & "'   order by CName")
             End If
         End If
     End Sub
@@ -234,7 +234,7 @@ Public Class FrmOtherUserList
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadCustomer("  Where Type = '" & type & "'   order by CName")
+        LoadCustomer("  Where Type = '" & Type & "'   order by CName")
 
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
@@ -268,7 +268,7 @@ Public Class FrmOtherUserList
                     .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
-                    LoadCustomer(" Where Type = '" & type & "'   order by CName")
+                    LoadCustomer(" Where Type = '" & Type & "'   order by CName")
                     Exit Sub
                 End If
             End With
@@ -276,9 +276,6 @@ Public Class FrmOtherUserList
 
         End Try
     End Sub
-
-
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmOtherUserAdd.txtClrs()
         FrmOtherUserAdd.ShowDialog()

@@ -25,7 +25,7 @@ Partial Class UC_SaYanBack
         Me.pnlContent = New System.Windows.Forms.Panel()
         Me.btnCustomer = New System.Windows.Forms.Label()
         Me.pnlPeople = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.btnOther = New System.Windows.Forms.Label()
         Me.pnlPeople.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -54,25 +54,25 @@ Partial Class UC_SaYanBack
         'pnlPeople
         '
         Me.pnlPeople.BackColor = System.Drawing.Color.FromArgb(CType(CType(209, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(209, Byte), Integer))
-        Me.pnlPeople.Controls.Add(Me.Label1)
+        Me.pnlPeople.Controls.Add(Me.btnOther)
         Me.pnlPeople.Controls.Add(Me.btnCustomer)
         Me.pnlPeople.Location = New System.Drawing.Point(1, 1)
         Me.pnlPeople.Name = "pnlPeople"
         Me.pnlPeople.Size = New System.Drawing.Size(398, 44)
         Me.pnlPeople.TabIndex = 3553
         '
-        'Label1
+        'btnOther
         '
-        Me.Label1.BackColor = System.Drawing.Color.White
-        Me.Label1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(150, 1)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(98, 42)
-        Me.Label1.TabIndex = 1
-        Me.Label1.Text = "Other"
-        Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.btnOther.BackColor = System.Drawing.Color.White
+        Me.btnOther.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOther.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnOther.ForeColor = System.Drawing.Color.Black
+        Me.btnOther.Location = New System.Drawing.Point(100, 1)
+        Me.btnOther.Name = "btnOther"
+        Me.btnOther.Size = New System.Drawing.Size(98, 42)
+        Me.btnOther.TabIndex = 1
+        Me.btnOther.Text = "Other"
+        Me.btnOther.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'UC_SaYanBack
         '
@@ -93,5 +93,5 @@ Partial Class UC_SaYanBack
     Friend WithEvents pnlContent As Panel
     Friend WithEvents btnCustomer As Label
     Friend WithEvents pnlPeople As Panel
-    Friend WithEvents Label1 As Label
+    Friend WithEvents btnOther As Label
 End Class

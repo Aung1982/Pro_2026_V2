@@ -14,6 +14,11 @@ Public Class UC_BankLoneIn
         LoadCustCatg()
     End Sub
     Public Sub DoAction()
+        If String.IsNullOrWhiteSpace(FrmCashIn._activeCashInCode) Then
+            MessageBox.Show("ငွေအဝင်အမျိုးအစား အရင်ရွေးပါ။", "Cash In", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Exit Sub
+        End If
+
         If cboCashBank.Text = "" Then
             MsgBox("invalid account!")
             Exit Sub
@@ -69,15 +74,17 @@ Public Class UC_BankLoneIn
     End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmOtherUserList.type = FrmCashIn._activeCashInCode
         OAID = 0
         FrmOtherUserAdd.ShowDialog()
         LoadCustCatg()
     End Sub
+
     Private Sub LoadCustCatg()
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select CName From TblOProfile Where Type = 'Bank'", con_off)
+        da = New SQLiteDataAdapter("Select CName From TblOProfile Where Type = '" + FrmCashIn._activeCashInCode + "'", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("CName") = ""
@@ -87,7 +94,7 @@ Public Class UC_BankLoneIn
     End Sub
     Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
         If txtSCName.Text <> "" Then
-            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = 'Bank'")
+            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = '" + FrmCashIn._activeCashInCode + "'")
         Else
             OAID = 0
         End If

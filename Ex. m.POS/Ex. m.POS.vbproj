@@ -432,10 +432,28 @@
     <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_CustomerIn.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_AccruedIncome.Designer.vb">
+      <DependentUpon>UC_AccruedIncome.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_AccruedIncome.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\UC_OtherIncome.Designer.vb">
       <DependentUpon>UC_OtherIncome.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\UC_OtherIncome.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_OtherPayable.Designer.vb">
+      <DependentUpon>UC_OtherPayable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_OtherPayable.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_Pre-received_Income.Designer.vb">
+      <DependentUpon>UC_Pre-received_Income.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_Pre-received_Income.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\UC_ReceivedAdvancePayment.Designer.vb">
@@ -448,6 +466,102 @@
       <DependentUpon>UC_SaYanBack.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\UC_SaYanBack.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_YaShi_PayYanShi_Expense.Designer.vb">
+      <DependentUpon>UC_YaShi_PayYanShi_Expense.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\UC_YaShi_PayYanShi_Expense.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\FrmCashOut.Designer.vb">
+      <DependentUpon>FrmCashOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\FrmCashOut.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_CustomerOut.Designer.vb">
+      <DependentUpon>UC_CustomerOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_CustomerOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_OtherOut.Designer.vb">
+      <DependentUpon>UC_OtherOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_OtherOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_StaffOut.Designer.vb">
+      <DependentUpon>UC_StaffOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_StaffOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_SupplierOut.Designer.vb">
+      <DependentUpon>UC_SupplierOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_SupplierOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_AdvancePayment.Designer.vb">
+      <DependentUpon>UC_AdvancePayment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_AdvancePayment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_CashDrawing.Designer.vb">
+      <DependentUpon>UC_CashDrawing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_CashDrawing.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_InternalTransferPaid.Designer.vb">
+      <DependentUpon>UC_InternalTransferPaid.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_InternalTransferPaid.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_OtherReceivable.Designer.vb">
+      <DependentUpon>UC_OtherReceivable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_OtherReceivable.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidOtherPayable.Designer.vb">
+      <DependentUpon>UC_PaidOtherPayable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidOtherPayable.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidtoConsignment.Designer.vb">
+      <DependentUpon>UC_PaidtoConsignment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidtoConsignment.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidToSupplier.Designer.vb">
+      <DependentUpon>UC_PaidToSupplier.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidToSupplier.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PrepaidExpenses.Designer.vb">
+      <DependentUpon>UC_PrepaidExpenses.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PrepaidExpenses.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidAdvanceReceived.Designer.vb">
+      <DependentUpon>UC_RepaidAdvanceReceived.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidAdvanceReceived.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidLoan.Designer.vb">
+      <DependentUpon>UC_RepaidLoan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidLoan.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmDeperationRecord.Designer.vb">
@@ -1847,14 +1961,71 @@
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_CustomerIn.resx">
       <DependentUpon>UC_CustomerIn.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_AccruedIncome.resx">
+      <DependentUpon>UC_AccruedIncome.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_OtherIncome.resx">
       <DependentUpon>UC_OtherIncome.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_OtherPayable.resx">
+      <DependentUpon>UC_OtherPayable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_Pre-received_Income.resx">
+      <DependentUpon>UC_Pre-received_Income.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_ReceivedAdvancePayment.resx">
       <DependentUpon>UC_ReceivedAdvancePayment.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_SaYanBack.resx">
       <DependentUpon>UC_SaYanBack.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026\UC_YaShi_PayYanShi_Expense.resx">
+      <DependentUpon>UC_YaShi_PayYanShi_Expense.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\FrmCashOut.resx">
+      <DependentUpon>FrmCashOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_CustomerOut.resx">
+      <DependentUpon>UC_CustomerOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_OtherOut.resx">
+      <DependentUpon>UC_OtherOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_StaffOut.resx">
+      <DependentUpon>UC_StaffOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_SupplierOut.resx">
+      <DependentUpon>UC_SupplierOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_AdvancePayment.resx">
+      <DependentUpon>UC_AdvancePayment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_CashDrawing.resx">
+      <DependentUpon>UC_CashDrawing.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_InternalTransferPaid.resx">
+      <DependentUpon>UC_InternalTransferPaid.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_OtherReceivable.resx">
+      <DependentUpon>UC_OtherReceivable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PaidOtherPayable.resx">
+      <DependentUpon>UC_PaidOtherPayable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PaidtoConsignment.resx">
+      <DependentUpon>UC_PaidtoConsignment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PaidToSupplier.resx">
+      <DependentUpon>UC_PaidToSupplier.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PrepaidExpenses.resx">
+      <DependentUpon>UC_PrepaidExpenses.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidAdvanceReceived.resx">
+      <DependentUpon>UC_RepaidAdvanceReceived.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidLoan.resx">
+      <DependentUpon>UC_RepaidLoan.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmDeperationRecord.resx">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>

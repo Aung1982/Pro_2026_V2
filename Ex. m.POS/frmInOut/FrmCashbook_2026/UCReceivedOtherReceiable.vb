@@ -90,7 +90,7 @@ Public Class UCReceivedOtherReceiable
         _ucOtherIn.DoAction()
     End Sub
     Private Sub UC_AccountReceivable_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadIni()
+
     End Sub
 
     Public Sub LoadIni()

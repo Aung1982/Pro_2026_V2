@@ -153,12 +153,13 @@ Partial Class UCCashBook
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.btnOpening = New System.Windows.Forms.PictureBox()
         Me.btnFind = New System.Windows.Forms.PictureBox()
         Me.btnIn = New System.Windows.Forms.PictureBox()
         Me.BtnOut = New System.Windows.Forms.PictureBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.pnlCashBook.SuspendLayout()
         CType(Me.DgvCB, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MstOpening.SuspendLayout()
@@ -167,12 +168,13 @@ Partial Class UCCashBook
         Me.MstPlus.SuspendLayout()
         Me.PnlOpening.SuspendLayout()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnFind, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnIn, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'pnlCashBook
@@ -315,7 +317,7 @@ Partial Class UCCashBook
         Me.MstMinus.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
         Me.MstMinus.Location = New System.Drawing.Point(410, 115)
         Me.MstMinus.Name = "MstMinus"
-        Me.MstMinus.Size = New System.Drawing.Size(379, 513)
+        Me.MstMinus.Size = New System.Drawing.Size(379, 532)
         Me.MstMinus.TabIndex = 3543
         '
         'ToolStripMenuItem2
@@ -776,40 +778,40 @@ Partial Class UCCashBook
         'CustomerSiteBackMenuItem
         '
         Me.CustomerSiteBackMenuItem.Name = "CustomerSiteBackMenuItem"
-        Me.CustomerSiteBackMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.CustomerSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.CustomerSiteBackMenuItem.Text = "Customer"
         '
         'ToolStripSeparator15
         '
         Me.ToolStripSeparator15.Name = "ToolStripSeparator15"
-        Me.ToolStripSeparator15.Size = New System.Drawing.Size(177, 6)
+        Me.ToolStripSeparator15.Size = New System.Drawing.Size(141, 6)
         '
         'SupplierSiteBackMenuItem
         '
         Me.SupplierSiteBackMenuItem.Name = "SupplierSiteBackMenuItem"
-        Me.SupplierSiteBackMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.SupplierSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.SupplierSiteBackMenuItem.Text = "Supplier"
         '
         'ToolStripSeparator13
         '
         Me.ToolStripSeparator13.Name = "ToolStripSeparator13"
-        Me.ToolStripSeparator13.Size = New System.Drawing.Size(177, 6)
+        Me.ToolStripSeparator13.Size = New System.Drawing.Size(141, 6)
         '
         'StaffSiteBackToolStripMenuItem
         '
         Me.StaffSiteBackToolStripMenuItem.Name = "StaffSiteBackToolStripMenuItem"
-        Me.StaffSiteBackToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.StaffSiteBackToolStripMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.StaffSiteBackToolStripMenuItem.Text = "ဝန်ထမ်း"
         '
         'ToolStripSeparator14
         '
         Me.ToolStripSeparator14.Name = "ToolStripSeparator14"
-        Me.ToolStripSeparator14.Size = New System.Drawing.Size(177, 6)
+        Me.ToolStripSeparator14.Size = New System.Drawing.Size(141, 6)
         '
         'OtherSiteBackMenuItem
         '
         Me.OtherSiteBackMenuItem.Name = "OtherSiteBackMenuItem"
-        Me.OtherSiteBackMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.OtherSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.OtherSiteBackMenuItem.Text = "Other"
         '
         'BankLoanToolStripMenuItem
@@ -1179,6 +1181,30 @@ Partial Class UCCashBook
         Me.Panel4.Size = New System.Drawing.Size(333, 2)
         Me.Panel4.TabIndex = 3536
         '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_minus
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(703, 3)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox2.TabIndex = 3560
+        Me.PictureBox2.TabStop = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(633, 3)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3559
+        Me.PictureBox1.TabStop = False
+        '
         'PictureBox4
         '
         Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -1242,23 +1268,12 @@ Partial Class UCCashBook
         Me.BtnOut.TabIndex = 3553
         Me.BtnOut.TabStop = False
         '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(633, 3)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox1.TabIndex = 3559
-        Me.PictureBox1.TabStop = False
-        '
         'UCCashBook
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.lblDate)
@@ -1296,12 +1311,13 @@ Partial Class UCCashBook
         Me.MstPlus.PerformLayout()
         Me.PnlOpening.ResumeLayout(False)
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnFind, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnIn, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1436,4 +1452,5 @@ Partial Class UCCashBook
     Friend WithEvents ToolStripSeparator19 As ToolStripSeparator
     Friend WithEvents ToolStripMenuItem39 As ToolStripMenuItem
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents PictureBox2 As PictureBox
 End Class

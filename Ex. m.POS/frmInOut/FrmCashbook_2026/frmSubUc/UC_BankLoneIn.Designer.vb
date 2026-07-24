@@ -40,7 +40,7 @@ Partial Class UC_BankLoneIn
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(313, 307)
+        Me.Label6.Location = New System.Drawing.Point(308, 221)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(25, 26)
         Me.Label6.TabIndex = 3598
@@ -54,7 +54,7 @@ Partial Class UC_BankLoneIn
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
         Me.cboCashBank.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.cboCashBank.Location = New System.Drawing.Point(143, 183)
+        Me.cboCashBank.Location = New System.Drawing.Point(138, 97)
         Me.cboCashBank.Name = "cboCashBank"
         Me.cboCashBank.Size = New System.Drawing.Size(165, 34)
         Me.cboCashBank.TabIndex = 3590
@@ -64,7 +64,7 @@ Partial Class UC_BankLoneIn
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(68, 188)
+        Me.Label3.Location = New System.Drawing.Point(63, 102)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(70, 26)
         Me.Label3.TabIndex = 3594
@@ -75,7 +75,7 @@ Partial Class UC_BankLoneIn
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(55, 132)
+        Me.Label7.Location = New System.Drawing.Point(50, 46)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(83, 26)
         Me.Label7.TabIndex = 3593
@@ -86,7 +86,7 @@ Partial Class UC_BankLoneIn
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(74, 245)
+        Me.Label4.Location = New System.Drawing.Point(69, 159)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3595
@@ -97,7 +97,7 @@ Partial Class UC_BankLoneIn
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(143, 242)
+        Me.txtRemark.Location = New System.Drawing.Point(138, 156)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(165, 33)
         Me.txtRemark.TabIndex = 3591
@@ -107,7 +107,7 @@ Partial Class UC_BankLoneIn
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(65, 305)
+        Me.Label5.Location = New System.Drawing.Point(60, 219)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(73, 26)
         Me.Label5.TabIndex = 3596
@@ -118,7 +118,7 @@ Partial Class UC_BankLoneIn
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(143, 302)
+        Me.txtAmount.Location = New System.Drawing.Point(138, 216)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(165, 33)
         Me.txtAmount.TabIndex = 3592
@@ -129,7 +129,7 @@ Partial Class UC_BankLoneIn
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(310, 133)
+        Me.PictureBox1.Location = New System.Drawing.Point(305, 47)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(24, 24)
         Me.PictureBox1.TabIndex = 3597
@@ -142,7 +142,7 @@ Partial Class UC_BankLoneIn
         Me.txtSCName.ForeColor = System.Drawing.Color.Black
         Me.txtSCName.FormattingEnabled = True
         Me.txtSCName.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
-        Me.txtSCName.Location = New System.Drawing.Point(142, 129)
+        Me.txtSCName.Location = New System.Drawing.Point(137, 43)
         Me.txtSCName.Name = "txtSCName"
         Me.txtSCName.Size = New System.Drawing.Size(165, 34)
         Me.txtSCName.TabIndex = 3650

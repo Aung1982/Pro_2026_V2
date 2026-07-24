@@ -29,7 +29,7 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("OpnAmt") = "0"
             jsonObjectnew("isOpening") = "0"
-            jsonObjectnew("Type") = FrmOtherUserList.type
+            jsonObjectnew("Type") = FrmCashIn._activeCashInCode ' FrmOtherUserList.type
 
             jsonObjectnew("txtTown") = ""
             jsonObjectnew("cboDivision") = ""

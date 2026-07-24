@@ -16,7 +16,7 @@
         '_activeCashInCode = key
     End Sub
 
-    Private Sub Shop_Click(sender As Object, e As EventArgs) Handles btnCustomer.Click, btnCod.Click, btnStaff.Click, btnOther.Click
+    Private Sub Shop_Click(sender As Object, e As EventArgs) Handles btnCustomer.Click, btnCod.Click
         'အားလုံးကို Normal ပြန်လုပ်
         For Each ctl As Control In pnlPeople.Controls
             If TypeOf ctl Is Label Then

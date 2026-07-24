@@ -307,6 +307,7 @@ Public Class FrmPayYanShiPaid
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         OAID = 0
         OName = ""
+
         FrmOtherUserList.type = GetDoType_Cust()
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName

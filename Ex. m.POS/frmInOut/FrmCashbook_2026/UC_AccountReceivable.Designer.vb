@@ -23,51 +23,23 @@ Partial Class UC_AccountReceivable
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.pnlPeople = New System.Windows.Forms.Panel()
-        Me.btnOther = New System.Windows.Forms.Label()
-        Me.btnStaff = New System.Windows.Forms.Label()
         Me.btnCod = New System.Windows.Forms.Label()
         Me.btnCustomer = New System.Windows.Forms.Label()
         Me.pnlContent = New System.Windows.Forms.Panel()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.pnlPeople.SuspendLayout()
+        Me.pnlContent.SuspendLayout()
         Me.SuspendLayout()
         '
         'pnlPeople
         '
         Me.pnlPeople.BackColor = System.Drawing.Color.FromArgb(CType(CType(209, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(209, Byte), Integer))
-        Me.pnlPeople.Controls.Add(Me.btnOther)
-        Me.pnlPeople.Controls.Add(Me.btnStaff)
         Me.pnlPeople.Controls.Add(Me.btnCod)
         Me.pnlPeople.Controls.Add(Me.btnCustomer)
         Me.pnlPeople.Location = New System.Drawing.Point(1, 0)
         Me.pnlPeople.Name = "pnlPeople"
         Me.pnlPeople.Size = New System.Drawing.Size(398, 44)
         Me.pnlPeople.TabIndex = 3547
-        '
-        'btnOther
-        '
-        Me.btnOther.BackColor = System.Drawing.Color.White
-        Me.btnOther.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOther.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnOther.ForeColor = System.Drawing.Color.Black
-        Me.btnOther.Location = New System.Drawing.Point(298, 1)
-        Me.btnOther.Name = "btnOther"
-        Me.btnOther.Size = New System.Drawing.Size(98, 42)
-        Me.btnOther.TabIndex = 3
-        Me.btnOther.Text = "Other"
-        Me.btnOther.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'btnStaff
-        '
-        Me.btnStaff.BackColor = System.Drawing.Color.White
-        Me.btnStaff.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStaff.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnStaff.ForeColor = System.Drawing.Color.Black
-        Me.btnStaff.Location = New System.Drawing.Point(199, 1)
-        Me.btnStaff.Name = "btnStaff"
-        Me.btnStaff.Size = New System.Drawing.Size(98, 42)
-        Me.btnStaff.TabIndex = 2
-        Me.btnStaff.Text = "ဝန်ထမ်း"
-        Me.btnStaff.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'btnCod
         '
@@ -99,10 +71,21 @@ Partial Class UC_AccountReceivable
         '
         Me.pnlContent.BackColor = System.Drawing.Color.White
         Me.pnlContent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlContent.Controls.Add(Me.Label1)
         Me.pnlContent.Location = New System.Drawing.Point(1, 48)
         Me.pnlContent.Name = "pnlContent"
         Me.pnlContent.Size = New System.Drawing.Size(398, 351)
         Me.pnlContent.TabIndex = 3548
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.ForeColor = System.Drawing.Color.Red
+        Me.Label1.Location = New System.Drawing.Point(155, 186)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(39, 26)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "ကျန်"
         '
         'UC_AccountReceivable
         '
@@ -116,13 +99,14 @@ Partial Class UC_AccountReceivable
         Me.Name = "UC_AccountReceivable"
         Me.Size = New System.Drawing.Size(400, 400)
         Me.pnlPeople.ResumeLayout(False)
+        Me.pnlContent.ResumeLayout(False)
+        Me.pnlContent.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
     Friend WithEvents pnlPeople As Panel
-    Friend WithEvents btnOther As Label
-    Friend WithEvents btnStaff As Label
     Friend WithEvents btnCod As Label
     Friend WithEvents btnCustomer As Label
     Friend WithEvents pnlContent As Panel
+    Friend WithEvents Label1 As Label
 End Class

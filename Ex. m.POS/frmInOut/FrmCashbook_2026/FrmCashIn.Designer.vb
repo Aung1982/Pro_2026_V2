@@ -25,15 +25,15 @@ Partial Class FrmCashIn
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCashIn))
         Me.pnlRightContent = New System.Windows.Forms.Panel()
         Me.pnlLeftMenu = New System.Windows.Forms.Panel()
-        Me.Panel8 = New System.Windows.Forms.Panel()
-        Me.TextBox8 = New System.Windows.Forms.TextBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Panel9 = New System.Windows.Forms.Panel()
-        Me.TextBox9 = New System.Windows.Forms.TextBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Panel10 = New System.Windows.Forms.Panel()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
-        Me.Label10 = New System.Windows.Forms.Label()
+        Me.pnlAccruedIncome = New System.Windows.Forms.Panel()
+        Me.txtAccruedIncome = New System.Windows.Forms.TextBox()
+        Me.lblAccruedIncome = New System.Windows.Forms.Label()
+        Me.pnlPre_received_Income = New System.Windows.Forms.Panel()
+        Me.txtPre_received_Income = New System.Windows.Forms.TextBox()
+        Me.lblPre_received_Income = New System.Windows.Forms.Label()
+        Me.pnlReceivedAccruedIncome = New System.Windows.Forms.Panel()
+        Me.txtReceivedAccruedIncome = New System.Windows.Forms.TextBox()
+        Me.lblReceivedAccruedIncome = New System.Windows.Forms.Label()
         Me.pnlCapital = New System.Windows.Forms.Panel()
         Me.txtCapital = New System.Windows.Forms.TextBox()
         Me.lblCapital = New System.Windows.Forms.Label()
@@ -43,12 +43,12 @@ Partial Class FrmCashIn
         Me.pnlBankLone = New System.Windows.Forms.Panel()
         Me.txtBankLone = New System.Windows.Forms.TextBox()
         Me.lblBankLone = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.TextBox5 = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
+        Me.pnlSaYanBack = New System.Windows.Forms.Panel()
+        Me.txtSaYanBack = New System.Windows.Forms.TextBox()
+        Me.lblSaYanBack = New System.Windows.Forms.Label()
+        Me.pnlOtherPayable = New System.Windows.Forms.Panel()
+        Me.txtOtherPayable = New System.Windows.Forms.TextBox()
+        Me.lblOtherPayable = New System.Windows.Forms.Label()
         Me.pnlSaYanYa = New System.Windows.Forms.Panel()
         Me.txtSaYanYa = New System.Windows.Forms.TextBox()
         Me.lblSaYanYa = New System.Windows.Forms.Label()
@@ -60,14 +60,14 @@ Partial Class FrmCashIn
         Me.lblGetCredit = New System.Windows.Forms.Label()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.pnlLeftMenu.SuspendLayout()
-        Me.Panel8.SuspendLayout()
-        Me.Panel9.SuspendLayout()
-        Me.Panel10.SuspendLayout()
+        Me.pnlAccruedIncome.SuspendLayout()
+        Me.pnlPre_received_Income.SuspendLayout()
+        Me.pnlReceivedAccruedIncome.SuspendLayout()
         Me.pnlCapital.SuspendLayout()
         Me.pnlRecevedOtherReceiable.SuspendLayout()
         Me.pnlBankLone.SuspendLayout()
-        Me.Panel2.SuspendLayout()
-        Me.Panel5.SuspendLayout()
+        Me.pnlSaYanBack.SuspendLayout()
+        Me.pnlOtherPayable.SuspendLayout()
         Me.pnlSaYanYa.SuspendLayout()
         Me.pnlOtherIncome.SuspendLayout()
         Me.pnlGetCredit.SuspendLayout()
@@ -83,14 +83,14 @@ Partial Class FrmCashIn
         '
         'pnlLeftMenu
         '
-        Me.pnlLeftMenu.Controls.Add(Me.Panel8)
-        Me.pnlLeftMenu.Controls.Add(Me.Panel9)
-        Me.pnlLeftMenu.Controls.Add(Me.Panel10)
+        Me.pnlLeftMenu.Controls.Add(Me.pnlAccruedIncome)
+        Me.pnlLeftMenu.Controls.Add(Me.pnlPre_received_Income)
+        Me.pnlLeftMenu.Controls.Add(Me.pnlReceivedAccruedIncome)
         Me.pnlLeftMenu.Controls.Add(Me.pnlCapital)
         Me.pnlLeftMenu.Controls.Add(Me.pnlRecevedOtherReceiable)
         Me.pnlLeftMenu.Controls.Add(Me.pnlBankLone)
-        Me.pnlLeftMenu.Controls.Add(Me.Panel2)
-        Me.pnlLeftMenu.Controls.Add(Me.Panel5)
+        Me.pnlLeftMenu.Controls.Add(Me.pnlSaYanBack)
+        Me.pnlLeftMenu.Controls.Add(Me.pnlOtherPayable)
         Me.pnlLeftMenu.Controls.Add(Me.pnlSaYanYa)
         Me.pnlLeftMenu.Controls.Add(Me.pnlOtherIncome)
         Me.pnlLeftMenu.Controls.Add(Me.pnlGetCredit)
@@ -99,122 +99,122 @@ Partial Class FrmCashIn
         Me.pnlLeftMenu.Size = New System.Drawing.Size(374, 400)
         Me.pnlLeftMenu.TabIndex = 2
         '
-        'Panel8
+        'pnlAccruedIncome
         '
-        Me.Panel8.BackColor = System.Drawing.Color.White
-        Me.Panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel8.Controls.Add(Me.TextBox8)
-        Me.Panel8.Controls.Add(Me.Label8)
-        Me.Panel8.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel8.Location = New System.Drawing.Point(0, 293)
-        Me.Panel8.Name = "Panel8"
-        Me.Panel8.Size = New System.Drawing.Size(180, 53)
-        Me.Panel8.TabIndex = 11
+        Me.pnlAccruedIncome.BackColor = System.Drawing.Color.White
+        Me.pnlAccruedIncome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlAccruedIncome.Controls.Add(Me.txtAccruedIncome)
+        Me.pnlAccruedIncome.Controls.Add(Me.lblAccruedIncome)
+        Me.pnlAccruedIncome.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlAccruedIncome.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.pnlAccruedIncome.Location = New System.Drawing.Point(0, 293)
+        Me.pnlAccruedIncome.Name = "pnlAccruedIncome"
+        Me.pnlAccruedIncome.Size = New System.Drawing.Size(180, 53)
+        Me.pnlAccruedIncome.TabIndex = 11
         '
-        'TextBox8
+        'txtAccruedIncome
         '
-        Me.TextBox8.BackColor = System.Drawing.Color.White
-        Me.TextBox8.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox8.Enabled = False
-        Me.TextBox8.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.TextBox8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
-        Me.TextBox8.Location = New System.Drawing.Point(1, 28)
-        Me.TextBox8.Name = "TextBox8"
-        Me.TextBox8.ReadOnly = True
-        Me.TextBox8.Size = New System.Drawing.Size(176, 23)
-        Me.TextBox8.TabIndex = 3
-        Me.TextBox8.Text = "Accrued Income"
-        Me.TextBox8.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtAccruedIncome.BackColor = System.Drawing.Color.White
+        Me.txtAccruedIncome.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtAccruedIncome.Enabled = False
+        Me.txtAccruedIncome.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.txtAccruedIncome.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
+        Me.txtAccruedIncome.Location = New System.Drawing.Point(1, 28)
+        Me.txtAccruedIncome.Name = "txtAccruedIncome"
+        Me.txtAccruedIncome.ReadOnly = True
+        Me.txtAccruedIncome.Size = New System.Drawing.Size(176, 23)
+        Me.txtAccruedIncome.TabIndex = 3
+        Me.txtAccruedIncome.Text = "Accrued Income"
+        Me.txtAccruedIncome.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
-        'Label8
+        'lblAccruedIncome
         '
-        Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.Black
-        Me.Label8.Location = New System.Drawing.Point(16, 2)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(147, 22)
-        Me.Label8.TabIndex = 0
-        Me.Label8.Text = "ရရန်ရှိဝင်ငွေ (စာရင်းသွင်း)"
+        Me.lblAccruedIncome.AutoSize = True
+        Me.lblAccruedIncome.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAccruedIncome.ForeColor = System.Drawing.Color.Black
+        Me.lblAccruedIncome.Location = New System.Drawing.Point(16, 2)
+        Me.lblAccruedIncome.Name = "lblAccruedIncome"
+        Me.lblAccruedIncome.Size = New System.Drawing.Size(147, 22)
+        Me.lblAccruedIncome.TabIndex = 0
+        Me.lblAccruedIncome.Text = "ရရန်ရှိဝင်ငွေ (စာရင်းသွင်း)"
         '
-        'Panel9
+        'pnlPre_received_Income
         '
-        Me.Panel9.BackColor = System.Drawing.Color.White
-        Me.Panel9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel9.Controls.Add(Me.TextBox9)
-        Me.Panel9.Controls.Add(Me.Label9)
-        Me.Panel9.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel9.Location = New System.Drawing.Point(184, 234)
-        Me.Panel9.Name = "Panel9"
-        Me.Panel9.Size = New System.Drawing.Size(180, 53)
-        Me.Panel9.TabIndex = 10
+        Me.pnlPre_received_Income.BackColor = System.Drawing.Color.White
+        Me.pnlPre_received_Income.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlPre_received_Income.Controls.Add(Me.txtPre_received_Income)
+        Me.pnlPre_received_Income.Controls.Add(Me.lblPre_received_Income)
+        Me.pnlPre_received_Income.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlPre_received_Income.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.pnlPre_received_Income.Location = New System.Drawing.Point(184, 234)
+        Me.pnlPre_received_Income.Name = "pnlPre_received_Income"
+        Me.pnlPre_received_Income.Size = New System.Drawing.Size(180, 53)
+        Me.pnlPre_received_Income.TabIndex = 10
         '
-        'TextBox9
+        'txtPre_received_Income
         '
-        Me.TextBox9.BackColor = System.Drawing.Color.White
-        Me.TextBox9.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox9.Enabled = False
-        Me.TextBox9.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.TextBox9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
-        Me.TextBox9.Location = New System.Drawing.Point(1, 26)
-        Me.TextBox9.Name = "TextBox9"
-        Me.TextBox9.ReadOnly = True
-        Me.TextBox9.Size = New System.Drawing.Size(176, 23)
-        Me.TextBox9.TabIndex = 4
-        Me.TextBox9.Text = "Pre-received Income"
-        Me.TextBox9.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtPre_received_Income.BackColor = System.Drawing.Color.White
+        Me.txtPre_received_Income.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtPre_received_Income.Enabled = False
+        Me.txtPre_received_Income.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.txtPre_received_Income.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
+        Me.txtPre_received_Income.Location = New System.Drawing.Point(1, 26)
+        Me.txtPre_received_Income.Name = "txtPre_received_Income"
+        Me.txtPre_received_Income.ReadOnly = True
+        Me.txtPre_received_Income.Size = New System.Drawing.Size(176, 23)
+        Me.txtPre_received_Income.TabIndex = 4
+        Me.txtPre_received_Income.Text = "Pre-received Income"
+        Me.txtPre_received_Income.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
-        'Label9
+        'lblPre_received_Income
         '
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(44, 2)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(91, 22)
-        Me.Label9.TabIndex = 0
-        Me.Label9.Text = "ကြိုတင်ရဝင်ငွေ"
+        Me.lblPre_received_Income.AutoSize = True
+        Me.lblPre_received_Income.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPre_received_Income.ForeColor = System.Drawing.Color.Black
+        Me.lblPre_received_Income.Location = New System.Drawing.Point(44, 2)
+        Me.lblPre_received_Income.Name = "lblPre_received_Income"
+        Me.lblPre_received_Income.Size = New System.Drawing.Size(91, 22)
+        Me.lblPre_received_Income.TabIndex = 0
+        Me.lblPre_received_Income.Text = "ကြိုတင်ရဝင်ငွေ"
         '
-        'Panel10
+        'pnlReceivedAccruedIncome
         '
-        Me.Panel10.BackColor = System.Drawing.Color.White
-        Me.Panel10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel10.Controls.Add(Me.TextBox10)
-        Me.Panel10.Controls.Add(Me.Label10)
-        Me.Panel10.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel10.Location = New System.Drawing.Point(0, 234)
-        Me.Panel10.Name = "Panel10"
-        Me.Panel10.Size = New System.Drawing.Size(180, 53)
-        Me.Panel10.TabIndex = 9
+        Me.pnlReceivedAccruedIncome.BackColor = System.Drawing.Color.White
+        Me.pnlReceivedAccruedIncome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlReceivedAccruedIncome.Controls.Add(Me.txtReceivedAccruedIncome)
+        Me.pnlReceivedAccruedIncome.Controls.Add(Me.lblReceivedAccruedIncome)
+        Me.pnlReceivedAccruedIncome.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlReceivedAccruedIncome.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.pnlReceivedAccruedIncome.Location = New System.Drawing.Point(0, 234)
+        Me.pnlReceivedAccruedIncome.Name = "pnlReceivedAccruedIncome"
+        Me.pnlReceivedAccruedIncome.Size = New System.Drawing.Size(180, 53)
+        Me.pnlReceivedAccruedIncome.TabIndex = 9
         '
-        'TextBox10
+        'txtReceivedAccruedIncome
         '
-        Me.TextBox10.BackColor = System.Drawing.Color.White
-        Me.TextBox10.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox10.Enabled = False
-        Me.TextBox10.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.TextBox10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
-        Me.TextBox10.Location = New System.Drawing.Point(1, 28)
-        Me.TextBox10.Name = "TextBox10"
-        Me.TextBox10.ReadOnly = True
-        Me.TextBox10.Size = New System.Drawing.Size(176, 23)
-        Me.TextBox10.TabIndex = 3
-        Me.TextBox10.Text = "Account Receivable"
-        Me.TextBox10.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtReceivedAccruedIncome.BackColor = System.Drawing.Color.White
+        Me.txtReceivedAccruedIncome.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtReceivedAccruedIncome.Enabled = False
+        Me.txtReceivedAccruedIncome.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.txtReceivedAccruedIncome.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
+        Me.txtReceivedAccruedIncome.Location = New System.Drawing.Point(1, 28)
+        Me.txtReceivedAccruedIncome.Name = "txtReceivedAccruedIncome"
+        Me.txtReceivedAccruedIncome.ReadOnly = True
+        Me.txtReceivedAccruedIncome.Size = New System.Drawing.Size(176, 23)
+        Me.txtReceivedAccruedIncome.TabIndex = 3
+        Me.txtReceivedAccruedIncome.Text = "Received Accrued Income"
+        Me.txtReceivedAccruedIncome.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
-        'Label10
+        'lblReceivedAccruedIncome
         '
-        Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(41, 2)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(96, 22)
-        Me.Label10.TabIndex = 0
-        Me.Label10.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
+        Me.lblReceivedAccruedIncome.AutoSize = True
+        Me.lblReceivedAccruedIncome.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblReceivedAccruedIncome.ForeColor = System.Drawing.Color.Black
+        Me.lblReceivedAccruedIncome.Location = New System.Drawing.Point(41, 2)
+        Me.lblReceivedAccruedIncome.Name = "lblReceivedAccruedIncome"
+        Me.lblReceivedAccruedIncome.Size = New System.Drawing.Size(96, 22)
+        Me.lblReceivedAccruedIncome.TabIndex = 0
+        Me.lblReceivedAccruedIncome.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
         '
         'pnlCapital
         '
@@ -333,83 +333,83 @@ Partial Class FrmCashIn
         Me.lblBankLone.TabIndex = 0
         Me.lblBankLone.Text = "ဘဏ်ချေးငွေ (ရ)"
         '
-        'Panel2
+        'pnlSaYanBack
         '
-        Me.Panel2.BackColor = System.Drawing.Color.White
-        Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel2.Controls.Add(Me.TextBox2)
-        Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel2.Location = New System.Drawing.Point(0, 59)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(180, 53)
-        Me.Panel2.TabIndex = 3
+        Me.pnlSaYanBack.BackColor = System.Drawing.Color.White
+        Me.pnlSaYanBack.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlSaYanBack.Controls.Add(Me.txtSaYanBack)
+        Me.pnlSaYanBack.Controls.Add(Me.lblSaYanBack)
+        Me.pnlSaYanBack.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlSaYanBack.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.pnlSaYanBack.Location = New System.Drawing.Point(0, 59)
+        Me.pnlSaYanBack.Name = "pnlSaYanBack"
+        Me.pnlSaYanBack.Size = New System.Drawing.Size(180, 53)
+        Me.pnlSaYanBack.TabIndex = 3
         '
-        'TextBox2
+        'txtSaYanBack
         '
-        Me.TextBox2.BackColor = System.Drawing.Color.White
-        Me.TextBox2.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox2.Enabled = False
-        Me.TextBox2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.TextBox2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
-        Me.TextBox2.Location = New System.Drawing.Point(1, 28)
-        Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.ReadOnly = True
-        Me.TextBox2.Size = New System.Drawing.Size(176, 23)
-        Me.TextBox2.TabIndex = 3
-        Me.TextBox2.Text = " Receivable Advance Payment"
-        Me.TextBox2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtSaYanBack.BackColor = System.Drawing.Color.White
+        Me.txtSaYanBack.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtSaYanBack.Enabled = False
+        Me.txtSaYanBack.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.txtSaYanBack.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
+        Me.txtSaYanBack.Location = New System.Drawing.Point(1, 28)
+        Me.txtSaYanBack.Name = "txtSaYanBack"
+        Me.txtSaYanBack.ReadOnly = True
+        Me.txtSaYanBack.Size = New System.Drawing.Size(176, 23)
+        Me.txtSaYanBack.TabIndex = 3
+        Me.txtSaYanBack.Text = " Receivable Advance Payment"
+        Me.txtSaYanBack.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
-        'Label2
+        'lblSaYanBack
         '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.Black
-        Me.Label2.Location = New System.Drawing.Point(36, 2)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(106, 22)
-        Me.Label2.TabIndex = 0
-        Me.Label2.Text = "စရံပြန်အမ်းငွေ (ရ)"
+        Me.lblSaYanBack.AutoSize = True
+        Me.lblSaYanBack.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaYanBack.ForeColor = System.Drawing.Color.Black
+        Me.lblSaYanBack.Location = New System.Drawing.Point(36, 2)
+        Me.lblSaYanBack.Name = "lblSaYanBack"
+        Me.lblSaYanBack.Size = New System.Drawing.Size(106, 22)
+        Me.lblSaYanBack.TabIndex = 0
+        Me.lblSaYanBack.Text = "စရံပြန်အမ်းငွေ (ရ)"
         '
-        'Panel5
+        'pnlOtherPayable
         '
-        Me.Panel5.BackColor = System.Drawing.Color.White
-        Me.Panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel5.Controls.Add(Me.TextBox5)
-        Me.Panel5.Controls.Add(Me.Label5)
-        Me.Panel5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel5.Location = New System.Drawing.Point(184, 117)
-        Me.Panel5.Name = "Panel5"
-        Me.Panel5.Size = New System.Drawing.Size(180, 53)
-        Me.Panel5.TabIndex = 6
+        Me.pnlOtherPayable.BackColor = System.Drawing.Color.White
+        Me.pnlOtherPayable.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlOtherPayable.Controls.Add(Me.txtOtherPayable)
+        Me.pnlOtherPayable.Controls.Add(Me.lblOtherPayable)
+        Me.pnlOtherPayable.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlOtherPayable.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.pnlOtherPayable.Location = New System.Drawing.Point(184, 117)
+        Me.pnlOtherPayable.Name = "pnlOtherPayable"
+        Me.pnlOtherPayable.Size = New System.Drawing.Size(180, 53)
+        Me.pnlOtherPayable.TabIndex = 6
         '
-        'TextBox5
+        'txtOtherPayable
         '
-        Me.TextBox5.BackColor = System.Drawing.Color.White
-        Me.TextBox5.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox5.Enabled = False
-        Me.TextBox5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.TextBox5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
-        Me.TextBox5.Location = New System.Drawing.Point(1, 26)
-        Me.TextBox5.Name = "TextBox5"
-        Me.TextBox5.ReadOnly = True
-        Me.TextBox5.Size = New System.Drawing.Size(176, 23)
-        Me.TextBox5.TabIndex = 4
-        Me.TextBox5.Text = "Other Payable"
-        Me.TextBox5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtOtherPayable.BackColor = System.Drawing.Color.White
+        Me.txtOtherPayable.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtOtherPayable.Enabled = False
+        Me.txtOtherPayable.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.txtOtherPayable.ForeColor = System.Drawing.Color.FromArgb(CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer), CType(CType(188, Byte), Integer))
+        Me.txtOtherPayable.Location = New System.Drawing.Point(1, 26)
+        Me.txtOtherPayable.Name = "txtOtherPayable"
+        Me.txtOtherPayable.ReadOnly = True
+        Me.txtOtherPayable.Size = New System.Drawing.Size(176, 23)
+        Me.txtOtherPayable.TabIndex = 4
+        Me.txtOtherPayable.Text = "Other Payable"
+        Me.txtOtherPayable.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
-        'Label5
+        'lblOtherPayable
         '
-        Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.Black
-        Me.Label5.Location = New System.Drawing.Point(46, 2)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(86, 22)
-        Me.Label5.TabIndex = 0
-        Me.Label5.Text = "အခြားပေးရန်ရှိ"
+        Me.lblOtherPayable.AutoSize = True
+        Me.lblOtherPayable.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblOtherPayable.ForeColor = System.Drawing.Color.Black
+        Me.lblOtherPayable.Location = New System.Drawing.Point(46, 2)
+        Me.lblOtherPayable.Name = "lblOtherPayable"
+        Me.lblOtherPayable.Size = New System.Drawing.Size(86, 22)
+        Me.lblOtherPayable.TabIndex = 0
+        Me.lblOtherPayable.Text = "အခြားပေးရန်ရှိ"
         '
         'pnlSaYanYa
         '
@@ -565,22 +565,22 @@ Partial Class FrmCashIn
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ငွေအဝင်"
         Me.pnlLeftMenu.ResumeLayout(False)
-        Me.Panel8.ResumeLayout(False)
-        Me.Panel8.PerformLayout()
-        Me.Panel9.ResumeLayout(False)
-        Me.Panel9.PerformLayout()
-        Me.Panel10.ResumeLayout(False)
-        Me.Panel10.PerformLayout()
+        Me.pnlAccruedIncome.ResumeLayout(False)
+        Me.pnlAccruedIncome.PerformLayout()
+        Me.pnlPre_received_Income.ResumeLayout(False)
+        Me.pnlPre_received_Income.PerformLayout()
+        Me.pnlReceivedAccruedIncome.ResumeLayout(False)
+        Me.pnlReceivedAccruedIncome.PerformLayout()
         Me.pnlCapital.ResumeLayout(False)
         Me.pnlCapital.PerformLayout()
         Me.pnlRecevedOtherReceiable.ResumeLayout(False)
         Me.pnlRecevedOtherReceiable.PerformLayout()
         Me.pnlBankLone.ResumeLayout(False)
         Me.pnlBankLone.PerformLayout()
-        Me.Panel2.ResumeLayout(False)
-        Me.Panel2.PerformLayout()
-        Me.Panel5.ResumeLayout(False)
-        Me.Panel5.PerformLayout()
+        Me.pnlSaYanBack.ResumeLayout(False)
+        Me.pnlSaYanBack.PerformLayout()
+        Me.pnlOtherPayable.ResumeLayout(False)
+        Me.pnlOtherPayable.PerformLayout()
         Me.pnlSaYanYa.ResumeLayout(False)
         Me.pnlSaYanYa.PerformLayout()
         Me.pnlOtherIncome.ResumeLayout(False)
@@ -599,15 +599,15 @@ Partial Class FrmCashIn
     Friend WithEvents txtGetCredit As TextBox
     Friend WithEvents txtSaYanYa As TextBox
     Friend WithEvents Button4 As Button
-    Friend WithEvents Panel8 As Panel
-    Friend WithEvents TextBox8 As TextBox
-    Friend WithEvents Label8 As Label
-    Friend WithEvents Panel9 As Panel
-    Friend WithEvents TextBox9 As TextBox
-    Friend WithEvents Label9 As Label
-    Friend WithEvents Panel10 As Panel
-    Friend WithEvents TextBox10 As TextBox
-    Friend WithEvents Label10 As Label
+    Friend WithEvents pnlAccruedIncome As Panel
+    Friend WithEvents txtAccruedIncome As TextBox
+    Friend WithEvents lblAccruedIncome As Label
+    Friend WithEvents pnlPre_received_Income As Panel
+    Friend WithEvents txtPre_received_Income As TextBox
+    Friend WithEvents lblPre_received_Income As Label
+    Friend WithEvents pnlReceivedAccruedIncome As Panel
+    Friend WithEvents txtReceivedAccruedIncome As TextBox
+    Friend WithEvents lblReceivedAccruedIncome As Label
     Friend WithEvents pnlCapital As Panel
     Friend WithEvents txtCapital As TextBox
     Friend WithEvents lblCapital As Label
@@ -617,12 +617,12 @@ Partial Class FrmCashIn
     Friend WithEvents pnlBankLone As Panel
     Friend WithEvents txtBankLone As TextBox
     Friend WithEvents lblBankLone As Label
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents TextBox2 As TextBox
-    Friend WithEvents Label2 As Label
-    Friend WithEvents Panel5 As Panel
-    Friend WithEvents TextBox5 As TextBox
-    Friend WithEvents Label5 As Label
+    Friend WithEvents pnlSaYanBack As Panel
+    Friend WithEvents txtSaYanBack As TextBox
+    Friend WithEvents lblSaYanBack As Label
+    Friend WithEvents pnlOtherPayable As Panel
+    Friend WithEvents txtOtherPayable As TextBox
+    Friend WithEvents lblOtherPayable As Label
     Friend WithEvents pnlOtherIncome As Panel
     Friend WithEvents txtOtherIncome As TextBox
     Friend WithEvents lblOtherIncome As Label
