@@ -90,14 +90,10 @@ Public Class UC_OtherOut
     'Private Function GetDoType() As String
     '    Dim rtn As String = ""
     '    Select Case Me.Text
-    '        Case "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
-    '            rtn = "CInYaYanShiNote"
-
     '        Case "ခေတ္တချေးငွေပေး (Other Receivable)"
-    '            rtn = "COutSitePay"
-
-    '        Case "စရံငွေပြန်အမ်း (Repaid  Advance Received)"
-    '            rtn = "COutSaYanBack"
+    '            rtn = "OthOutSitePay"
+    '        Case "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+    '            rtn = "OthOutPaidOtherPayable"
     '    End Select
     '    Return rtn
     'End Function

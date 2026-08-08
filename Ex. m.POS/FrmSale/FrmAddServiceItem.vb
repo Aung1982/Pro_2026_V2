@@ -8,52 +8,99 @@ Public Class FrmAddServiceItem
     Public CAID As Integer
     Public CName, CPh, CAddress As String
     Public DraftNo As String
+
+    Private Sub LoadCustCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
+        da.Fill(ds, "A")
+        '"Select  AID,CName,PhNo,Address,Town,Division From TblCProfile "
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("CName") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        txtSCName.DataSource = ds.Tables("A")
+        txtSCName.DisplayMember = "CName"
+    End Sub
+
+    'Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
+    '    If txtSCName.Text <> "" Then
+    '        If Intr_Condi = True Then
+    '            cData_Online()
+    '        Else
+    '            cData_Offline()
+    '        End If
+
+
+    '    End If
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
+
+    Private Sub cData_Offline()
+        Try
+            CAID = 0
+            CName = ""
+            CAddress = ""
+            CPh = ""
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select * From TblCProfile Where CName = '" & txtSCName.Text & "'", con_off)
+            da.Fill(ds, "A")
+            dt = ds.Tables("A")
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                CAID = dt.Rows(0).Item("AID")
+                '    Public CName, CPh, CAddress As String
+                'lblCDetails.Text = dt.Rows(0).Item("Category").ToString & " " & dt.Rows(0).Item("PhNo").ToString & " " & dt.Rows(0).Item("Town").ToString
+                CName = txtSCName.Text
+                CAddress = dt.Rows(0).Item("Address").ToString
+                CPh = dt.Rows(0).Item("PhNo").ToString
+                'town_ = dt.Rows(0).Item("Town").ToString
+                'dividion_ = dt.Rows(0).Item("Division").ToString
+                'CashLabelStd_off()
+
+            End If
+        Catch ex As Exception
+
+            With FrmNoData
+                .data_ = ex.Message
+                .ShowDialog()
+            End With
+            Exit Sub
+            'MsgBox(ex.Message)
+        End Try
+    End Sub
+
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-        CAID = 0
-        CName = ""
-        CPh = ""
-        CAddress = ""
-
-        FrmCustomerInList.isDeli = False
-        'FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
-
-        FrmCustomerInList.ShowDialog()
-        txtCName.Text = CName
-        'txtAddress.Text = CAddress
+        FrmAddCustomer.ShowDialog()
+        LoadCustCatg()
     End Sub
 
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .BorderStyle = BorderStyle.Fixed3D
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125) ' Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) 'Color.Black
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
 
-            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(125, 125, 125)
-
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
-
-            .RowHeadersVisible = False
-            .AllowUserToAddRows = False
-            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            .RowTemplate.Height = 68
         End With
     End Sub
 
     Private Sub FrmAddServiceItem_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(SaleDgv)
+        LoadCustCatg()
         'load_()
     End Sub
 
@@ -115,6 +162,7 @@ Public Class FrmAddServiceItem
             End With
             Exit Sub
         End If
+        cData_Offline()
         If CAID = 0 Then
             'MsgBox("Customer အမည် ထည့်ပါ။")
             With FrmNoData
@@ -140,7 +188,7 @@ Public Class FrmAddServiceItem
         jsonObject("LoginStore") = LoginStore
         jsonObject("LoginUser") = RegAcNo
         jsonObject("CID") = CAID.ToString
-        jsonObject("CName") = CName
+        jsonObject("CName") = CName ' txtSCName.Text
         jsonObject("Staff") = cboStaffName.Text
 
         jsonObject("address") = JArray.FromObject(orderList)
@@ -155,7 +203,7 @@ Public Class FrmAddServiceItem
                 CName = ""
                 CPh = ""
                 CAddress = ""
-                txtCName.Text = ""
+                txtSCName.Text = ""
             End If
             With FrmNoData
                 .data_ = (responseDictnew1("message").ToString)
@@ -199,10 +247,6 @@ Public Class FrmAddServiceItem
 
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs)
-
-    End Sub
-
     Private Sub Print()
         If chkPrint.Checked = True Then
             AddToVrDGV()
@@ -243,7 +287,7 @@ Public Class FrmAddServiceItem
 
             Dim V_lbl() As String
             ReDim V_lbl(11)
-            V_lbl(0) = txtCName.Text
+            V_lbl(0) = CName ' txtCName.Text
             V_lbl(1) = CAddress ' txtAddress.Text
             V_lbl(2) = CPh ' txtPh.Text
             V_lbl(3) = "( - )" 'txtVr.Text
@@ -254,7 +298,7 @@ Public Class FrmAddServiceItem
             V_lbl(8) = ""
             V_lbl(9) = ""
             V_lbl(10) = ""
-            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, 0, x_CrPrintStyle, x_VrInDis)
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, CName, 0, x_CrPrintStyle, x_VrInDis)
         End If
     End Sub
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click

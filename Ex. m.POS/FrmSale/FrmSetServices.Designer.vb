@@ -22,10 +22,10 @@ Partial Class FrmSetServices
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSetServices))
         Me.cboService = New System.Windows.Forms.ComboBox()
         Me.txtUnit = New System.Windows.Forms.TextBox()
@@ -68,12 +68,12 @@ Partial Class FrmSetServices
         Me.cboService.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboService.BackColor = System.Drawing.Color.White
         Me.cboService.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboService.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboService.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboService.ForeColor = System.Drawing.Color.Black
         Me.cboService.FormattingEnabled = True
-        Me.cboService.Location = New System.Drawing.Point(143, 95)
+        Me.cboService.Location = New System.Drawing.Point(143, 94)
         Me.cboService.Name = "cboService"
-        Me.cboService.Size = New System.Drawing.Size(175, 34)
+        Me.cboService.Size = New System.Drawing.Size(189, 41)
         Me.cboService.TabIndex = 1
         '
         'txtUnit
@@ -91,11 +91,11 @@ Partial Class FrmSetServices
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(59, 99)
+        Me.Label10.Location = New System.Drawing.Point(48, 99)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(78, 26)
+        Me.Label10.Size = New System.Drawing.Size(89, 30)
         Me.Label10.TabIndex = 63
         Me.Label10.Text = "အမျိုးအစား"
         '
@@ -105,22 +105,22 @@ Partial Class FrmSetServices
         Me.cboSubServices.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboSubServices.BackColor = System.Drawing.Color.White
         Me.cboSubServices.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSubServices.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSubServices.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSubServices.ForeColor = System.Drawing.Color.Black
         Me.cboSubServices.FormattingEnabled = True
-        Me.cboSubServices.Location = New System.Drawing.Point(143, 156)
+        Me.cboSubServices.Location = New System.Drawing.Point(143, 164)
         Me.cboSubServices.Name = "cboSubServices"
-        Me.cboSubServices.Size = New System.Drawing.Size(175, 34)
+        Me.cboSubServices.Size = New System.Drawing.Size(189, 41)
         Me.cboSubServices.TabIndex = 2
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(57, 160)
+        Me.Label1.Location = New System.Drawing.Point(48, 169)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(80, 26)
+        Me.Label1.Size = New System.Drawing.Size(89, 30)
         Me.Label1.TabIndex = 65
         Me.Label1.Text = "ဝန်ဆောင်မှု"
         '
@@ -128,11 +128,11 @@ Partial Class FrmSetServices
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAmount.ForeColor = System.Drawing.Color.Black
-        Me.txtAmount.Location = New System.Drawing.Point(143, 277)
+        Me.txtAmount.Location = New System.Drawing.Point(143, 295)
         Me.txtAmount.Name = "txtAmount"
-        Me.txtAmount.Size = New System.Drawing.Size(108, 33)
+        Me.txtAmount.Size = New System.Drawing.Size(108, 40)
         Me.txtAmount.TabIndex = 2
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -143,41 +143,41 @@ Partial Class FrmSetServices
         Me.DGV_SubSrv.BackgroundColor = System.Drawing.Color.White
         Me.DGV_SubSrv.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.DGV_SubSrv.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle5.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle5.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        DataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.White
-        DataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        DataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DGV_SubSrv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle5
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DGV_SubSrv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DGV_SubSrv.ColumnHeadersHeight = 50
         Me.DGV_SubSrv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DGV_SubSrv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn5, Me.Column1, Me.Column3, Me.Column2, Me.Column5, Me.Column4})
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle7.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle7.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle7.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.White
-        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.DGV_SubSrv.DefaultCellStyle = DataGridViewCellStyle7
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle3.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DGV_SubSrv.DefaultCellStyle = DataGridViewCellStyle3
         Me.DGV_SubSrv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGV_SubSrv.EnableHeadersVisualStyles = False
         Me.DGV_SubSrv.GridColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.DGV_SubSrv.Location = New System.Drawing.Point(444, 35)
+        Me.DGV_SubSrv.Location = New System.Drawing.Point(448, 0)
         Me.DGV_SubSrv.Name = "DGV_SubSrv"
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DGV_SubSrv.RowHeadersDefaultCellStyle = DataGridViewCellStyle8
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle4.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DGV_SubSrv.RowHeadersDefaultCellStyle = DataGridViewCellStyle4
         Me.DGV_SubSrv.RowHeadersVisible = False
         Me.DGV_SubSrv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGV_SubSrv.Size = New System.Drawing.Size(416, 405)
+        Me.DGV_SubSrv.Size = New System.Drawing.Size(438, 439)
         Me.DGV_SubSrv.TabIndex = 3374
         '
         'DataGridViewTextBoxColumn1
@@ -207,8 +207,8 @@ Partial Class FrmSetServices
         '
         'Column2
         '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle6
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
         Me.Column2.HeaderText = "ကျသင့်ငွေ"
         Me.Column2.Name = "Column2"
         Me.Column2.Width = 90
@@ -229,7 +229,7 @@ Partial Class FrmSetServices
         Me.txtTotalAmt.BackColor = System.Drawing.Color.White
         Me.txtTotalAmt.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtTotalAmt.Font = New System.Drawing.Font("Pyidaungsu", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTotalAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.txtTotalAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.txtTotalAmt.Location = New System.Drawing.Point(143, 17)
         Me.txtTotalAmt.Name = "txtTotalAmt"
         Me.txtTotalAmt.ReadOnly = True
@@ -244,22 +244,22 @@ Partial Class FrmSetServices
         Me.cboStaffName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboStaffName.BackColor = System.Drawing.Color.White
         Me.cboStaffName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStaffName.ForeColor = System.Drawing.Color.Black
         Me.cboStaffName.FormattingEnabled = True
-        Me.cboStaffName.Location = New System.Drawing.Point(143, 217)
+        Me.cboStaffName.Location = New System.Drawing.Point(143, 232)
         Me.cboStaffName.Name = "cboStaffName"
-        Me.cboStaffName.Size = New System.Drawing.Size(175, 34)
+        Me.cboStaffName.Size = New System.Drawing.Size(189, 41)
         Me.cboStaffName.TabIndex = 3
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(40, 221)
+        Me.Label3.Location = New System.Drawing.Point(27, 237)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(97, 26)
+        Me.Label3.Size = New System.Drawing.Size(110, 30)
         Me.Label3.TabIndex = 3379
         Me.Label3.Text = "ဝန်ထမ်းအမည်"
         '
@@ -280,11 +280,11 @@ Partial Class FrmSetServices
         Me.txtQty.BackColor = System.Drawing.Color.White
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtQty.Enabled = False
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
-        Me.txtQty.Location = New System.Drawing.Point(290, 277)
+        Me.txtQty.Location = New System.Drawing.Point(304, 295)
         Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(28, 33)
+        Me.txtQty.Size = New System.Drawing.Size(28, 40)
         Me.txtQty.TabIndex = 3
         Me.txtQty.Text = "1"
         '
@@ -304,22 +304,22 @@ Partial Class FrmSetServices
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(57, 278)
+        Me.Label4.Location = New System.Drawing.Point(48, 300)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(80, 26)
+        Me.Label4.Size = New System.Drawing.Size(89, 30)
         Me.Label4.TabIndex = 3384
         Me.Label4.Text = "ဝန်ဆောင်ခ"
         '
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(257, 280)
+        Me.Label6.Location = New System.Drawing.Point(257, 300)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(29, 22)
+        Me.Label6.Size = New System.Drawing.Size(38, 30)
         Me.Label6.TabIndex = 3386
         Me.Label6.Text = "Qty"
         '
@@ -329,11 +329,11 @@ Partial Class FrmSetServices
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(344, 456)
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(345, 450)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(189, 44)
+        Me.Button4.Size = New System.Drawing.Size(189, 50)
         Me.Button4.TabIndex = 7
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
@@ -343,7 +343,7 @@ Partial Class FrmSetServices
         Me.PictureBox2.BackgroundImage = CType(resources.GetObject("PictureBox2.BackgroundImage"), System.Drawing.Image)
         Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(322, 100)
+        Me.PictureBox2.Location = New System.Drawing.Point(336, 102)
         Me.PictureBox2.Name = "PictureBox2"
         Me.PictureBox2.Size = New System.Drawing.Size(25, 25)
         Me.PictureBox2.TabIndex = 3466
@@ -354,7 +354,7 @@ Partial Class FrmSetServices
         Me.PictureBox1.BackgroundImage = CType(resources.GetObject("PictureBox1.BackgroundImage"), System.Drawing.Image)
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(322, 161)
+        Me.PictureBox1.Location = New System.Drawing.Point(336, 172)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(25, 25)
         Me.PictureBox1.TabIndex = 3465
@@ -365,7 +365,7 @@ Partial Class FrmSetServices
         Me.btnServices.BackgroundImage = CType(resources.GetObject("btnServices.BackgroundImage"), System.Drawing.Image)
         Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnServices.Location = New System.Drawing.Point(322, 222)
+        Me.btnServices.Location = New System.Drawing.Point(336, 240)
         Me.btnServices.Name = "btnServices"
         Me.btnServices.Size = New System.Drawing.Size(25, 25)
         Me.btnServices.TabIndex = 3381
@@ -389,9 +389,9 @@ Partial Class FrmSetServices
         Me.Panel3.Controls.Add(Me.txtAmount)
         Me.Panel3.Controls.Add(Me.Label3)
         Me.Panel3.Controls.Add(Me.btnServices)
-        Me.Panel3.Location = New System.Drawing.Point(22, 35)
+        Me.Panel3.Location = New System.Drawing.Point(0, 0)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(416, 405)
+        Me.Panel3.Size = New System.Drawing.Size(438, 439)
         Me.Panel3.TabIndex = 3589
         '
         'Button1
@@ -399,11 +399,11 @@ Partial Class FrmSetServices
         Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(129, 325)
+        Me.Button1.Location = New System.Drawing.Point(129, 353)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(179, 44)
+        Me.Button1.Size = New System.Drawing.Size(179, 50)
         Me.Button1.TabIndex = 9
         Me.Button1.Text = "Add"
         Me.Button1.UseVisualStyleBackColor = False
@@ -412,7 +412,7 @@ Partial Class FrmSetServices
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(887, 511)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Button4)

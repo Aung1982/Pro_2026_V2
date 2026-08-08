@@ -58,9 +58,9 @@ Partial Class FrmYesNoDiaglo
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.lblStatus)
         Me.Panel1.Controls.Add(Me.PictureBox1)
-        Me.Panel1.Location = New System.Drawing.Point(13, 9)
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(333, 123)
         Me.Panel1.TabIndex = 3579
         '
         'Button4
@@ -70,10 +70,10 @@ Partial Class FrmYesNoDiaglo
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(185, 130)
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(185, 127)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(107, 35)
+        Me.Button4.Size = New System.Drawing.Size(105, 40)
         Me.Button4.TabIndex = 7
         Me.Button4.Text = "Yes"
         Me.Button4.UseVisualStyleBackColor = False
@@ -84,10 +84,10 @@ Partial Class FrmYesNoDiaglo
         Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.ForeColor = System.Drawing.Color.Black
-        Me.Button2.Location = New System.Drawing.Point(38, 130)
+        Me.Button2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button2.Location = New System.Drawing.Point(38, 127)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(107, 35)
+        Me.Button2.Size = New System.Drawing.Size(105, 40)
         Me.Button2.TabIndex = 8
         Me.Button2.Text = "No"
         Me.Button2.UseVisualStyleBackColor = False
@@ -96,7 +96,7 @@ Partial Class FrmYesNoDiaglo
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(334, 171)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Panel1)

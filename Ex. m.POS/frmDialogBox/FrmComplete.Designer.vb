@@ -36,17 +36,17 @@ Partial Class FrmComplete
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.lblData)
         Me.Panel1.Controls.Add(Me.PictureBox1)
-        Me.Panel1.Location = New System.Drawing.Point(11, 6)
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(333, 123)
         Me.Panel1.TabIndex = 3572
         '
         'lblData
         '
         Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblData.Location = New System.Drawing.Point(3, 67)
+        Me.lblData.Location = New System.Drawing.Point(3, 50)
         Me.lblData.Name = "lblData"
-        Me.lblData.Size = New System.Drawing.Size(304, 36)
+        Me.lblData.Size = New System.Drawing.Size(327, 72)
         Me.lblData.TabIndex = 3574
         Me.lblData.Text = "Complete!"
         Me.lblData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -55,7 +55,7 @@ Partial Class FrmComplete
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.ok
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(131, 17)
+        Me.PictureBox1.Location = New System.Drawing.Point(146, 10)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(38, 38)
         Me.PictureBox1.TabIndex = 3573
@@ -68,10 +68,10 @@ Partial Class FrmComplete
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(108, 130)
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(113, 128)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(107, 35)
+        Me.Button4.Size = New System.Drawing.Size(105, 40)
         Me.Button4.TabIndex = 7
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
@@ -80,7 +80,7 @@ Partial Class FrmComplete
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(334, 171)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Panel1)

@@ -214,6 +214,13 @@ Public Class UC_YaShi_PayYanShi_Expense
         Me.txtSCName.DataSource = ds.Tables("A")
         Me.txtSCName.DisplayMember = "CName"
     End Sub
+    Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
+        If txtSCName.Text <> "" Then
+            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = '" & FrmCashIn._activeCashInCode & "'")
+        Else
+            OAID = 0
+        End If
+    End Sub
     'Private Function GetDoType() As String
     '    Dim rtn As String = ""
     '    Select Case Me.Text

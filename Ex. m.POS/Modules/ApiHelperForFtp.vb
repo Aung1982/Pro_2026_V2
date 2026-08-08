@@ -37,7 +37,7 @@ Module ApiHelperForFtp
         Dim ftpHost_ As String = GetFtpHostFromDomain(HttpPrefix)
 
         If ftpHost_ = "" Then
-            Throw New Exception("FTP Host မမှန်ပါ။")
+            'Throw New Exception("FTP Host မမှန်ပါ။")
         End If
 
         '1. App Start တိုင်း FTPS ကို အရင်စမ်း
@@ -68,7 +68,7 @@ Module ApiHelperForFtp
         End If
         FtpHost = ""
         FtpEnableSsl = False
-        Throw New Exception("FTP Server Connection Failed")
+        'Throw New Exception("FTP Server Connection Failed")
     End Sub
     Private Function TestFtp(ByVal ftpHost As String, ByVal enableSsl As Boolean) As Boolean
         Try

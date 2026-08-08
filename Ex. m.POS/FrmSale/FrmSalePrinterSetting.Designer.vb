@@ -39,107 +39,107 @@ Partial Class FrmSalePrinterSetting
         '
         'CboPVrStyle
         '
-        Me.CboPVrStyle.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.CboPVrStyle.BackColor = System.Drawing.Color.White
         Me.CboPVrStyle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.CboPVrStyle.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CboPVrStyle.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.CboPVrStyle.ForeColor = System.Drawing.Color.Black
         Me.CboPVrStyle.FormattingEnabled = True
         Me.CboPVrStyle.Items.AddRange(New Object() {"Normal", "Simple"})
-        Me.CboPVrStyle.Location = New System.Drawing.Point(229, 182)
+        Me.CboPVrStyle.Location = New System.Drawing.Point(245, 185)
         Me.CboPVrStyle.Name = "CboPVrStyle"
-        Me.CboPVrStyle.Size = New System.Drawing.Size(165, 34)
+        Me.CboPVrStyle.Size = New System.Drawing.Size(165, 41)
         Me.CboPVrStyle.TabIndex = 3405
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(125, 186)
+        Me.Label3.Location = New System.Drawing.Point(129, 189)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(98, 26)
+        Me.Label3.Size = New System.Drawing.Size(111, 30)
         Me.Label3.TabIndex = 3406
         Me.Label3.Text = "Voucher Style"
         '
         'CboPVrSize
         '
-        Me.CboPVrSize.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.CboPVrSize.BackColor = System.Drawing.Color.White
         Me.CboPVrSize.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.CboPVrSize.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CboPVrSize.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.CboPVrSize.ForeColor = System.Drawing.Color.Black
         Me.CboPVrSize.FormattingEnabled = True
         Me.CboPVrSize.Items.AddRange(New Object() {"", "A4", "A5", "4 in Paper", "3 in Slip", "2 in Slip"})
-        Me.CboPVrSize.Location = New System.Drawing.Point(229, 121)
+        Me.CboPVrSize.Location = New System.Drawing.Point(245, 114)
         Me.CboPVrSize.Name = "CboPVrSize"
-        Me.CboPVrSize.Size = New System.Drawing.Size(165, 34)
+        Me.CboPVrSize.Size = New System.Drawing.Size(165, 41)
         Me.CboPVrSize.TabIndex = 3399
         '
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(126, 125)
+        Me.Label14.Location = New System.Drawing.Point(130, 118)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(97, 26)
+        Me.Label14.Size = New System.Drawing.Size(110, 30)
         Me.Label14.TabIndex = 3401
         Me.Label14.Text = "Voucher Type"
         '
         'cboPrinterName
         '
-        Me.cboPrinterName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.cboPrinterName.BackColor = System.Drawing.Color.White
         Me.cboPrinterName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboPrinterName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPrinterName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboPrinterName.ForeColor = System.Drawing.Color.Black
         Me.cboPrinterName.FormattingEnabled = True
-        Me.cboPrinterName.Location = New System.Drawing.Point(229, 63)
+        Me.cboPrinterName.Location = New System.Drawing.Point(245, 42)
         Me.cboPrinterName.Name = "cboPrinterName"
-        Me.cboPrinterName.Size = New System.Drawing.Size(165, 34)
+        Me.cboPrinterName.Size = New System.Drawing.Size(165, 41)
         Me.cboPrinterName.TabIndex = 3398
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(127, 67)
+        Me.Label10.Location = New System.Drawing.Point(131, 46)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(96, 26)
+        Me.Label10.Size = New System.Drawing.Size(109, 30)
         Me.Label10.TabIndex = 3400
         Me.Label10.Text = "Printer Name"
         '
         'txtCopy
         '
-        Me.txtCopy.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtCopy.BackColor = System.Drawing.Color.White
         Me.txtCopy.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtCopy.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCopy.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCopy.ForeColor = System.Drawing.Color.Black
-        Me.txtCopy.Location = New System.Drawing.Point(229, 245)
+        Me.txtCopy.Location = New System.Drawing.Point(245, 266)
         Me.txtCopy.Name = "txtCopy"
-        Me.txtCopy.Size = New System.Drawing.Size(34, 33)
+        Me.txtCopy.Size = New System.Drawing.Size(34, 40)
         Me.txtCopy.TabIndex = 3404
         Me.txtCopy.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(179, 248)
+        Me.Label1.Location = New System.Drawing.Point(191, 269)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(44, 26)
+        Me.Label1.Size = New System.Drawing.Size(49, 30)
         Me.Label1.TabIndex = 3403
         Me.Label1.Text = "Copy"
         '
         'ChkPrintPrv
         '
         Me.ChkPrintPrv.AutoSize = True
-        Me.ChkPrintPrv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkPrintPrv.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkPrintPrv.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.ChkPrintPrv.Location = New System.Drawing.Point(132, 309)
+        Me.ChkPrintPrv.Location = New System.Drawing.Point(112, 330)
         Me.ChkPrintPrv.Name = "ChkPrintPrv"
         Me.ChkPrintPrv.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.ChkPrintPrv.Size = New System.Drawing.Size(116, 30)
+        Me.ChkPrintPrv.Size = New System.Drawing.Size(128, 34)
         Me.ChkPrintPrv.TabIndex = 3402
         Me.ChkPrintPrv.Text = "Print Preview"
         Me.ChkPrintPrv.UseVisualStyleBackColor = True
@@ -150,11 +150,11 @@ Partial Class FrmSalePrinterSetting
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(182, 454)
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(182, 445)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(189, 40)
+        Me.Button4.Size = New System.Drawing.Size(189, 50)
         Me.Button4.TabIndex = 7
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
@@ -171,16 +171,16 @@ Partial Class FrmSalePrinterSetting
         Me.Panel3.Controls.Add(Me.CboPVrSize)
         Me.Panel3.Controls.Add(Me.cboPrinterName)
         Me.Panel3.Controls.Add(Me.Label14)
-        Me.Panel3.Location = New System.Drawing.Point(5, 12)
+        Me.Panel3.Location = New System.Drawing.Point(1, 0)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(545, 424)
+        Me.Panel3.Size = New System.Drawing.Size(558, 424)
         Me.Panel3.TabIndex = 3590
         '
         'FrmSalePrinterSetting
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(559, 512)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Button4)

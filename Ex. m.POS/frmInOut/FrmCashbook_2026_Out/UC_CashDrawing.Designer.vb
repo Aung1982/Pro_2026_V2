@@ -36,11 +36,11 @@ Partial Class UC_CashDrawing
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(307, 226)
+        Me.Label6.Location = New System.Drawing.Point(308, 256)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(25, 26)
+        Me.Label6.Size = New System.Drawing.Size(28, 30)
         Me.Label6.TabIndex = 3563
         Me.Label6.Text = "ks"
         '
@@ -48,34 +48,34 @@ Partial Class UC_CashDrawing
         '
         Me.cboCashBank.BackColor = System.Drawing.Color.White
         Me.cboCashBank.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
         Me.cboCashBank.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
         Me.cboCashBank.Location = New System.Drawing.Point(140, 42)
         Me.cboCashBank.Name = "cboCashBank"
-        Me.cboCashBank.Size = New System.Drawing.Size(165, 34)
+        Me.cboCashBank.Size = New System.Drawing.Size(165, 41)
         Me.cboCashBank.TabIndex = 3555
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(67, 45)
+        Me.Label3.Location = New System.Drawing.Point(59, 45)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(70, 26)
+        Me.Label3.Size = New System.Drawing.Size(78, 30)
         Me.Label3.TabIndex = 3559
         Me.Label3.Text = "ငွေပေးပုံစံ"
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(73, 164)
+        Me.Label4.Location = New System.Drawing.Point(65, 186)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(64, 26)
+        Me.Label4.Size = New System.Drawing.Size(72, 30)
         Me.Label4.TabIndex = 3560
         Me.Label4.Text = "မှတ်ချက်"
         '
@@ -84,33 +84,33 @@ Partial Class UC_CashDrawing
         Me.cboAbout.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboAbout.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboAbout.BackColor = System.Drawing.Color.White
-        Me.cboAbout.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboAbout.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAbout.ForeColor = System.Drawing.Color.Black
         Me.cboAbout.FormattingEnabled = True
-        Me.cboAbout.Location = New System.Drawing.Point(140, 100)
+        Me.cboAbout.Location = New System.Drawing.Point(140, 112)
         Me.cboAbout.Name = "cboAbout"
-        Me.cboAbout.Size = New System.Drawing.Size(165, 34)
+        Me.cboAbout.Size = New System.Drawing.Size(165, 41)
         Me.cboAbout.TabIndex = 3556
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(33, 103)
+        Me.Label2.Location = New System.Drawing.Point(20, 115)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(104, 26)
+        Me.Label2.Size = New System.Drawing.Size(117, 30)
         Me.Label2.TabIndex = 3561
         Me.Label2.Text = "အကြောင်းအရာ"
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(64, 226)
+        Me.Label5.Location = New System.Drawing.Point(56, 255)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(73, 26)
+        Me.Label5.Size = New System.Drawing.Size(81, 30)
         Me.Label5.TabIndex = 3562
         Me.Label5.Text = "ငွေပမာဏ"
         '
@@ -118,10 +118,10 @@ Partial Class UC_CashDrawing
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(140, 222)
+        Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAmount.Location = New System.Drawing.Point(140, 251)
         Me.txtAmount.Name = "txtAmount"
-        Me.txtAmount.Size = New System.Drawing.Size(165, 33)
+        Me.txtAmount.Size = New System.Drawing.Size(165, 40)
         Me.txtAmount.TabIndex = 3558
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -129,10 +129,10 @@ Partial Class UC_CashDrawing
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(140, 160)
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemark.Location = New System.Drawing.Point(140, 182)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(165, 33)
+        Me.txtRemark.Size = New System.Drawing.Size(165, 40)
         Me.txtRemark.TabIndex = 3557
         '
         'UC_CashDrawing
@@ -152,7 +152,7 @@ Partial Class UC_CashDrawing
         Me.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
         Me.Name = "UC_CashDrawing"
-        Me.Size = New System.Drawing.Size(398, 462)
+        Me.Size = New System.Drawing.Size(397, 590)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

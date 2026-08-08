@@ -49,11 +49,11 @@ Partial Class FrmEmptyVoucherPrint
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button3.Location = New System.Drawing.Point(350, 453)
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button3.Location = New System.Drawing.Point(348, 450)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(189, 44)
+        Me.Button3.Size = New System.Drawing.Size(189, 50)
         Me.Button3.TabIndex = 7
         Me.Button3.Text = "Print"
         Me.Button3.UseVisualStyleBackColor = False
@@ -89,7 +89,7 @@ Partial Class FrmEmptyVoucherPrint
         Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.SaleDgv.EnableHeadersVisualStyles = False
         Me.SaleDgv.GridColor = System.Drawing.Color.White
-        Me.SaleDgv.Location = New System.Drawing.Point(444, 35)
+        Me.SaleDgv.Location = New System.Drawing.Point(446, 0)
         Me.SaleDgv.Name = "SaleDgv"
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -103,7 +103,7 @@ Partial Class FrmEmptyVoucherPrint
         Me.SaleDgv.RowHeadersWidth = 51
         Me.SaleDgv.RowTemplate.Height = 28
         Me.SaleDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.SaleDgv.Size = New System.Drawing.Size(416, 405)
+        Me.SaleDgv.Size = New System.Drawing.Size(438, 439)
         Me.SaleDgv.TabIndex = 3574
         '
         'Column1
@@ -123,57 +123,57 @@ Partial Class FrmEmptyVoucherPrint
         '
         Me.cboType.BackColor = System.Drawing.Color.White
         Me.cboType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboType.ForeColor = System.Drawing.Color.Black
         Me.cboType.FormattingEnabled = True
         Me.cboType.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other", "ဝန်ထမ်း"})
-        Me.cboType.Location = New System.Drawing.Point(129, 51)
+        Me.cboType.Location = New System.Drawing.Point(129, 44)
         Me.cboType.Name = "cboType"
-        Me.cboType.Size = New System.Drawing.Size(206, 34)
+        Me.cboType.Size = New System.Drawing.Size(206, 41)
         Me.cboType.TabIndex = 3575
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(66, 54)
+        Me.Label10.Location = New System.Drawing.Point(66, 49)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(53, 26)
+        Me.Label10.Size = New System.Drawing.Size(59, 30)
         Me.Label10.TabIndex = 3576
         Me.Label10.Text = "Profile"
         '
         'cboName
         '
         Me.cboName.BackColor = System.Drawing.Color.White
-        Me.cboName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboName.ForeColor = System.Drawing.Color.Black
         Me.cboName.FormattingEnabled = True
         Me.cboName.Items.AddRange(New Object() {"All", "အမည်", "Due Date"})
-        Me.cboName.Location = New System.Drawing.Point(129, 111)
+        Me.cboName.Location = New System.Drawing.Point(129, 110)
         Me.cboName.Name = "cboName"
-        Me.cboName.Size = New System.Drawing.Size(206, 34)
+        Me.cboName.Size = New System.Drawing.Size(206, 41)
         Me.cboName.TabIndex = 3577
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(69, 114)
+        Me.Label1.Location = New System.Drawing.Point(69, 115)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(50, 26)
+        Me.Label1.Size = New System.Drawing.Size(57, 30)
         Me.Label1.TabIndex = 3578
         Me.Label1.Text = "အမည်"
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(36, 173)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(83, 26)
+        Me.Label2.Size = New System.Drawing.Size(93, 30)
         Me.Label2.TabIndex = 3580
         Me.Label2.Text = "Description"
         '
@@ -181,9 +181,9 @@ Partial Class FrmEmptyVoucherPrint
         '
         Me.txtItem.BackColor = System.Drawing.Color.White
         Me.txtItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtItem.ForeColor = System.Drawing.Color.Black
-        Me.txtItem.Location = New System.Drawing.Point(129, 171)
+        Me.txtItem.Location = New System.Drawing.Point(129, 173)
         Me.txtItem.Multiline = True
         Me.txtItem.Name = "txtItem"
         Me.txtItem.Size = New System.Drawing.Size(206, 148)
@@ -199,21 +199,21 @@ Partial Class FrmEmptyVoucherPrint
         Me.Panel3.Controls.Add(Me.Label10)
         Me.Panel3.Controls.Add(Me.txtItem)
         Me.Panel3.Controls.Add(Me.Label1)
-        Me.Panel3.Location = New System.Drawing.Point(22, 35)
+        Me.Panel3.Location = New System.Drawing.Point(0, 0)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(416, 405)
+        Me.Panel3.Size = New System.Drawing.Size(438, 439)
         Me.Panel3.TabIndex = 3590
         '
         'Button1
         '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(129, 341)
+        Me.Button1.Location = New System.Drawing.Point(138, 331)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(179, 37)
+        Me.Button1.Size = New System.Drawing.Size(179, 50)
         Me.Button1.TabIndex = 9
         Me.Button1.Text = "Add"
         Me.Button1.UseVisualStyleBackColor = False
@@ -222,7 +222,7 @@ Partial Class FrmEmptyVoucherPrint
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(887, 511)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Button3)

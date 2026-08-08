@@ -35,21 +35,21 @@ Partial Class FrmRefundCashBank
         Me.cboBankName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboBankName.BackColor = System.Drawing.Color.White
         Me.cboBankName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBankName.ForeColor = System.Drawing.Color.Black
         Me.cboBankName.FormattingEnabled = True
-        Me.cboBankName.Location = New System.Drawing.Point(60, 46)
+        Me.cboBankName.Location = New System.Drawing.Point(80, 45)
         Me.cboBankName.Name = "cboBankName"
-        Me.cboBankName.Size = New System.Drawing.Size(173, 34)
+        Me.cboBankName.Size = New System.Drawing.Size(173, 41)
         Me.cboBankName.TabIndex = 9
         '
         'Panel1
         '
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.cboBankName)
-        Me.Panel1.Location = New System.Drawing.Point(12, 10)
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(333, 123)
         Me.Panel1.TabIndex = 3421
         '
         'Button1
@@ -60,9 +60,9 @@ Partial Class FrmRefundCashBank
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button1.Location = New System.Drawing.Point(116, 132)
+        Me.Button1.Location = New System.Drawing.Point(116, 127)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(105, 35)
+        Me.Button1.Size = New System.Drawing.Size(105, 40)
         Me.Button1.TabIndex = 7
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False

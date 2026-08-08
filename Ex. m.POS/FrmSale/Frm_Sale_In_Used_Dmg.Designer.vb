@@ -35,35 +35,37 @@ Partial Class Frm_Sale_In_Used_Dmg
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
-        Me.txtRemark.Location = New System.Drawing.Point(117, 37)
+        Me.txtRemark.Location = New System.Drawing.Point(139, 35)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(286, 33)
+        Me.txtRemark.Size = New System.Drawing.Size(286, 40)
         Me.txtRemark.TabIndex = 3564
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(47, 40)
+        Me.Label5.Location = New System.Drawing.Point(61, 40)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(64, 26)
+        Me.Label5.Size = New System.Drawing.Size(72, 30)
         Me.Label5.TabIndex = 3563
         Me.Label5.Text = "မှတ်ချက်"
         Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'lblRemark
         '
-        Me.lblRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRemark.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblRemark.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblRemark.Location = New System.Drawing.Point(61, 88)
+        Me.lblRemark.Location = New System.Drawing.Point(12, 78)
         Me.lblRemark.Name = "lblRemark"
-        Me.lblRemark.Size = New System.Drawing.Size(386, 117)
+        Me.lblRemark.Size = New System.Drawing.Size(484, 125)
         Me.lblRemark.TabIndex = 3567
-        Me.lblRemark.Text = "ကိုယ့်ဆိုင်အတွက် လိုအပ်လို့သုံးလိုက်သော ရောင်းကုန်ပစ္စည်းအား" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "စာရင်းသွင်းခြင်းဖြစ" &
-    "်သည်။ ဝယ်သူ (သို့) အခြားတစ်ဦးဦးအတွက် သုံးမည်ဆိုပါက အရောင်းတွင် စာရင်းသွင်းရမည်။"
+        Me.lblRemark.Text = "ရောင်းချရန် မဖြစ်နိုင်တော့သော ပျက်စီးသွားသော ကုန်ပစ္စည်းအား" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "စာရင်းသွင်းခြင်းဖြစ်" &
+    "သည်။ ပြုပြင်လိုက်လို့ ပြန်ကောင်းသွားပြီး ပြန်လည်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ရောင်းချလိုပါက စာရင်းဖွင့်အနေဖ" &
+    "ြင့် ဆိုင်ထဲပြန်ထည့်နိုင်သည်။"
+        Me.lblRemark.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'Panel2
         '
@@ -71,9 +73,9 @@ Partial Class Frm_Sale_In_Used_Dmg
         Me.Panel2.Controls.Add(Me.lblRemark)
         Me.Panel2.Controls.Add(Me.Label5)
         Me.Panel2.Controls.Add(Me.txtRemark)
-        Me.Panel2.Location = New System.Drawing.Point(12, 25)
+        Me.Panel2.Location = New System.Drawing.Point(0, 1)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(470, 229)
+        Me.Panel2.Size = New System.Drawing.Size(499, 222)
         Me.Panel2.TabIndex = 3573
         '
         'Button3
@@ -82,11 +84,11 @@ Partial Class Frm_Sale_In_Used_Dmg
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button3.Location = New System.Drawing.Point(165, 262)
+        Me.Button3.Location = New System.Drawing.Point(164, 237)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(189, 44)
+        Me.Button3.Size = New System.Drawing.Size(189, 50)
         Me.Button3.TabIndex = 3574
         Me.Button3.Text = "OK"
         Me.Button3.UseVisualStyleBackColor = False
@@ -95,8 +97,8 @@ Partial Class Frm_Sale_In_Used_Dmg
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(503, 318)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.ClientSize = New System.Drawing.Size(497, 301)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Panel2)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

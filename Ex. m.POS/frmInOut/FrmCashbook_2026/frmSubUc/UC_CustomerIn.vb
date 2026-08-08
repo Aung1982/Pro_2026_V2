@@ -155,9 +155,7 @@ Public Class UC_CustomerIn
     Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
         If txtSCName.Text <> "" Then
             CAID = GetString_to_ID_off("Select AID From TblCProfile Where CName = '" & txtSCName.Text & "'")
-            'If CAID = 0 Then
-            '    MsgBox("Invalid Customer!")
-            'End If
+
         Else
             CAID = 0
         End If

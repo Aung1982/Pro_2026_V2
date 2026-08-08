@@ -6,31 +6,22 @@ Public Class FrmSetServices
     Dim Cls As UCSale = New UCSale
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .BorderStyle = BorderStyle.Fixed3D
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125) ' Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) 'Color.Black
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
 
-            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(125, 125, 125)
-
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
-
-            .RowHeadersVisible = False
-            .AllowUserToAddRows = False
-            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            .RowTemplate.Height = 68
         End With
     End Sub
     Private Sub cboService_DropDownClosed(sender As Object, e As EventArgs) Handles cboService.DropDownClosed
@@ -118,8 +109,6 @@ Public Class FrmSetServices
         cboUnit.DataSource = ds.Tables("A")
         cboUnit.DisplayMember = "UName"
     End Sub
-
-
     Private Sub SrvAID_TextChanged(sender As Object, e As EventArgs) Handles SrvAID.TextChanged
         txtAmount.Text = ""
         txtTotalAmt.Text = ""

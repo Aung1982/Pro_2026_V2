@@ -4,9 +4,9 @@ Imports Newtonsoft.Json.Linq
 Public Class FrmCashBookRecord
         Public Shared Dgv_CA As DataGridView
         Private Sub FrmCashAccountRecord_Load(sender As Object, e As EventArgs) Handles Me.Load
-            DesignDGV(DgvCA)
-            Dgv_CA = Me.DgvCA
-            DgvDesignByDgvCA()
+        DesignDGV(DgvCA)
+        Dgv_CA = Me.DgvCA
+        DgvDesignByDgvCA()
         LoadTitle()
         Dgv_CA.DataSource = Nothing
         cboDate.SelectedIndex = 0

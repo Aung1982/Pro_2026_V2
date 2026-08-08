@@ -33,10 +33,10 @@ Partial Class FrmIMEIEditPurchase
         '
         'txtImei
         '
-        Me.txtImei.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtImei.Location = New System.Drawing.Point(78, 37)
+        Me.txtImei.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtImei.Location = New System.Drawing.Point(78, 48)
         Me.txtImei.Name = "txtImei"
-        Me.txtImei.Size = New System.Drawing.Size(178, 33)
+        Me.txtImei.Size = New System.Drawing.Size(178, 40)
         Me.txtImei.TabIndex = 3167
         '
         'txtVNo
@@ -44,7 +44,7 @@ Partial Class FrmIMEIEditPurchase
         Me.txtVNo.AutoSize = True
         Me.txtVNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtVNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.txtVNo.Location = New System.Drawing.Point(284, 37)
+        Me.txtVNo.Location = New System.Drawing.Point(284, 48)
         Me.txtVNo.Name = "txtVNo"
         Me.txtVNo.Size = New System.Drawing.Size(0, 26)
         Me.txtVNo.TabIndex = 3434
@@ -57,10 +57,10 @@ Partial Class FrmIMEIEditPurchase
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(115, 132)
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(116, 127)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(107, 35)
+        Me.Button4.Size = New System.Drawing.Size(107, 40)
         Me.Button4.TabIndex = 3572
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
@@ -71,9 +71,9 @@ Partial Class FrmIMEIEditPurchase
         Me.Panel1.Controls.Add(Me.txtBarcode)
         Me.Panel1.Controls.Add(Me.txtImei)
         Me.Panel1.Controls.Add(Me.txtVNo)
-        Me.Panel1.Location = New System.Drawing.Point(13, 9)
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(337, 123)
         Me.Panel1.TabIndex = 3573
         '
         'txtBarcode
@@ -81,7 +81,7 @@ Partial Class FrmIMEIEditPurchase
         Me.txtBarcode.AutoSize = True
         Me.txtBarcode.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtBarcode.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.txtBarcode.Location = New System.Drawing.Point(284, 80)
+        Me.txtBarcode.Location = New System.Drawing.Point(284, 91)
         Me.txtBarcode.Name = "txtBarcode"
         Me.txtBarcode.Size = New System.Drawing.Size(0, 26)
         Me.txtBarcode.TabIndex = 3435
@@ -91,7 +91,7 @@ Partial Class FrmIMEIEditPurchase
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(334, 171)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Panel1)

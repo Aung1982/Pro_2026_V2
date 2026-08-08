@@ -7,6 +7,7 @@ Public Class UC_PrepaidExpenses
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
     End Sub
+
     Public Sub LoadIni()
         Me.btnCustomer.BackColor = Color.FromArgb(26, 92, 107)
         Me.btnCustomer.ForeColor = Color.White

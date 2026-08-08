@@ -47,7 +47,6 @@ Partial Class FrmCPaidByVr
         Me.Label6 = New System.Windows.Forms.Label()
         Me.txtCash = New System.Windows.Forms.TextBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.UiGroupBox1.SuspendLayout()
         Me.Panel1.SuspendLayout()
@@ -243,7 +242,7 @@ Partial Class FrmCPaidByVr
         Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBankName.ForeColor = System.Drawing.Color.Black
         Me.cboBankName.FormattingEnabled = True
-        Me.cboBankName.Location = New System.Drawing.Point(221, 80)
+        Me.cboBankName.Location = New System.Drawing.Point(208, 125)
         Me.cboBankName.Name = "cboBankName"
         Me.cboBankName.Size = New System.Drawing.Size(165, 34)
         Me.cboBankName.TabIndex = 2
@@ -254,7 +253,7 @@ Partial Class FrmCPaidByVr
         Me.lblBankName.Enabled = False
         Me.lblBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblBankName.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblBankName.Location = New System.Drawing.Point(145, 84)
+        Me.lblBankName.Location = New System.Drawing.Point(132, 129)
         Me.lblBankName.Name = "lblBankName"
         Me.lblBankName.Size = New System.Drawing.Size(70, 26)
         Me.lblBankName.TabIndex = 3475
@@ -265,7 +264,7 @@ Partial Class FrmCPaidByVr
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(143, 35)
+        Me.Label3.Location = New System.Drawing.Point(130, 62)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(72, 26)
         Me.Label3.TabIndex = 3209
@@ -277,7 +276,7 @@ Partial Class FrmCPaidByVr
         Me.txtTotal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTotal.Enabled = False
         Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTotal.Location = New System.Drawing.Point(221, 32)
+        Me.txtTotal.Location = New System.Drawing.Point(208, 59)
         Me.txtTotal.Name = "txtTotal"
         Me.txtTotal.Size = New System.Drawing.Size(165, 33)
         Me.txtTotal.TabIndex = 3208
@@ -288,7 +287,7 @@ Partial Class FrmCPaidByVr
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(143, 134)
+        Me.Label6.Location = New System.Drawing.Point(130, 200)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(72, 26)
         Me.Label6.TabIndex = 26
@@ -299,7 +298,7 @@ Partial Class FrmCPaidByVr
         Me.txtCash.BackColor = System.Drawing.Color.White
         Me.txtCash.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCash.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCash.Location = New System.Drawing.Point(221, 131)
+        Me.txtCash.Location = New System.Drawing.Point(208, 197)
         Me.txtCash.Name = "txtCash"
         Me.txtCash.Size = New System.Drawing.Size(165, 33)
         Me.txtCash.TabIndex = 1
@@ -308,38 +307,23 @@ Partial Class FrmCPaidByVr
         'Panel1
         '
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.Button1)
-        Me.Panel1.Location = New System.Drawing.Point(-1, 218)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 280)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(562, 72)
+        Me.Panel1.Size = New System.Drawing.Size(529, 72)
         Me.Panel1.TabIndex = 3544
-        '
-        'Button2
-        '
-        Me.Button2.BackColor = System.Drawing.Color.Transparent
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.ForeColor = System.Drawing.Color.Black
-        Me.Button2.Location = New System.Drawing.Point(46, 19)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(189, 40)
-        Me.Button2.TabIndex = 8
-        Me.Button2.Text = "Cancel"
-        Me.Button2.UseVisualStyleBackColor = False
         '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.Transparent
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button1.Location = New System.Drawing.Point(325, 19)
+        Me.Button1.Location = New System.Drawing.Point(209, 16)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(189, 40)
+        Me.Button1.Size = New System.Drawing.Size(143, 44)
         Me.Button1.TabIndex = 7
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
@@ -349,7 +333,7 @@ Partial Class FrmCPaidByVr
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(559, 289)
+        Me.ClientSize = New System.Drawing.Size(524, 352)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.UiGroupBox1)
         Me.Controls.Add(Me.cboBankName)
@@ -368,7 +352,7 @@ Partial Class FrmCPaidByVr
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ဘောင်ချာလိုက်ငွေပေးချေရန်"
+        Me.Text = "အကြွေးရငွေ"
         Me.UiGroupBox1.ResumeLayout(False)
         Me.UiGroupBox1.PerformLayout()
         Me.Panel1.ResumeLayout(False)
@@ -401,6 +385,5 @@ Partial Class FrmCPaidByVr
     Friend WithEvents DmAID As TextBox
     Friend WithEvents DAID As TextBox
     Friend WithEvents Panel1 As Panel
-    Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
 End Class

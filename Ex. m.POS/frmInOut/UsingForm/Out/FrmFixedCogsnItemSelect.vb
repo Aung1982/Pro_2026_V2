@@ -2,6 +2,41 @@
 Imports Seagull.BarTender.Print
 
 Public Class FrmFixedCogsnItemSelect
+    Private _targetUC As UC_FixedAssets_ConsignPaid
+    Public Sub New()
+        InitializeComponent()
+    End Sub
+
+    Public Sub New(targetUC As UC_FixedAssets_ConsignPaid)
+        Me.New()
+        _targetUC = targetUC
+    End Sub
+
+    Private Sub DataGridView2_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
+        Try
+            If e.RowIndex < 0 Then Exit Sub
+
+            If _targetUC Is Nothing Then
+                MessageBox.Show("Data ပို့မည့် UserControl မတွေ့ပါ။", "Fixed Asset", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+            Dim row As DataGridViewRow = DgvRow.Rows(e.RowIndex)
+            With _targetUC
+                .txtOName.Text = Convert.ToString(row.Cells(3).Value)
+                .txtAmount.Text = Tp(ChangeNumber(Convert.ToString(row.Cells(6).Value)))
+                .txtPaidAmt.Text = Tp(ChangeNumber(Convert.ToString(row.Cells(7).Value)))
+                .FixCgnAID = ChangeNumber(Convert.ToString(row.Cells(8).Value))
+                .OthAID = ChangeNumber(Convert.ToString(row.Cells(9).Value))
+                .txtCgnItm.Text = Convert.ToString(row.Cells(2).Value)
+                .txtRemark.Text = Convert.ToString(row.Cells(4).Value)
+            End With
+
+            Me.DialogResult = DialogResult.OK
+            Me.Close()
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+        End Try
+    End Sub
 
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
@@ -21,24 +56,33 @@ Public Class FrmFixedCogsnItemSelect
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
-        Try
+    'Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
+    '    Try
 
-            With FrmFixedConsignPaid
-                .txtOName.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
-                .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString))
-                .txtPaidAmt.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(7).Value.ToString))
-                .FixCgnAID = ChangeNumber(DgvRow.CurrentRow.Cells(8).Value.ToString)
-                .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(9).Value.ToString)
-                .txtCgnItm.Text = DgvRow.CurrentRow.Cells(2).Value.ToString
-                .txtRemark.Text = DgvRow.CurrentRow.Cells(4).Value.ToString()
-                Me.Close()
-            End With
-
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
+    '        With FrmFixedConsignPaid
+    '            .txtOName.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '            .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString))
+    '            .txtPaidAmt.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(7).Value.ToString))
+    '            .FixCgnAID = ChangeNumber(DgvRow.CurrentRow.Cells(8).Value.ToString)
+    '            .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(9).Value.ToString)
+    '            .txtCgnItm.Text = DgvRow.CurrentRow.Cells(2).Value.ToString
+    '            .txtRemark.Text = DgvRow.CurrentRow.Cells(4).Value.ToString()
+    '            Me.Close()
+    '        End With
+    '        With UC_FixedAssets_ConsignPaid
+    '            .txtOName.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '            .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString))
+    '            .txtPaidAmt.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(7).Value.ToString))
+    '            .FixCgnAID = ChangeNumber(DgvRow.CurrentRow.Cells(8).Value.ToString)
+    '            .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(9).Value.ToString)
+    '            .txtCgnItm.Text = DgvRow.CurrentRow.Cells(2).Value.ToString
+    '            .txtRemark.Text = DgvRow.CurrentRow.Cells(4).Value.ToString()
+    '            Me.Close()
+    '        End With
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
     Private Sub FrmFixedCogsnItemSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
         If x_VrInPoint = True Then
             DgvRow.Columns(5).DefaultCellStyle.Format = "N2"

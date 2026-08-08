@@ -54,7 +54,7 @@ Public Class UC_OtherReceivable
                 _ucStaffOut.LoadIni()
 
             Case "Other"
-                FrmCashIn._activeCashInCode = "COutSitePay"
+                FrmCashIn._activeCashInCode = "OthOutSitePay"
                 ShowCashInControl("Other", Function() _ucOtherOut)
                 _ucOtherOut.LoadIni()
         End Select

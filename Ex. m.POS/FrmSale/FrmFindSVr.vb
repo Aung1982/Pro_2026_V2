@@ -1,6 +1,6 @@
 ﻿Imports System.Data.SQLite
 
-Public Class FrmFindSVr
+Public Class frmFindSVr
     Dim UCSVr As UC_SVr = New UC_SVr
     Private Sub FrmFindSVr_Load(sender As Object, e As EventArgs) Handles Me.Load
         IniLoadData()
@@ -12,20 +12,20 @@ Public Class FrmFindSVr
         btnDtToday.ForeColor = Color.White
         cboSearchType.SelectedIndex = 0
 
-        txtSDate.Enabled = False
-        txtEDate.Enabled = False
+        Panel2.Visible = False
+        Label2.Visible = False
     End Sub
     Private Sub BtnDtBackColor()
-        btnDtToday.BackColor = Color.FromArgb(230, 230, 230)
+        btnDtToday.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnDtToday.ForeColor = Color.Black
 
-        btnDtWeek.BackColor = Color.FromArgb(230, 230, 230)
+        btnDtWeek.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnDtWeek.ForeColor = Color.Black
 
-        btnDtMonth.BackColor = Color.FromArgb(230, 230, 230)
+        btnDtMonth.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnDtMonth.ForeColor = Color.Black
 
-        btnDtCustom.BackColor = Color.FromArgb(230, 230, 230)
+        btnDtCustom.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnDtCustom.ForeColor = Color.Black
 
     End Sub
@@ -113,7 +113,7 @@ Public Class FrmFindSVr
     '                .BackColor = Color.FromArgb(26, 92, 107)
     '                .ForeColor = Color.White
     '            Else
-    '                .BackColor = Color.FromArgb(230, 230, 230)
+    '                .BackColor =Color.White '  Color.FromArgb(230, 230, 230)
     '                .ForeColor = Color.Black
     '            End If
     '            .Cursor = Cursors.Hand
@@ -129,7 +129,7 @@ Public Class FrmFindSVr
         'အားလုံးကို Normal ပြန်လုပ်
         For Each ctl As Control In pnlShop.Controls
             If TypeOf ctl Is Label Then
-                ctl.BackColor = Color.FromArgb(230, 230, 230)
+                ctl.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
                 ctl.ForeColor = Color.Black
             End If
         Next
@@ -211,11 +211,14 @@ Public Class FrmFindSVr
         lbl.ForeColor = Color.White
 
         If lbl.Text = "Custom" Then
-            txtSDate.Enabled = True
-            txtEDate.Enabled = True
+
+            Panel2.Visible = True
+            Label2.Visible = True
         Else
-            txtSDate.Enabled = False
-            txtEDate.Enabled = False
+            Panel2.Visible = False
+            Label2.Visible = False
+            'txtSDate.Enabled = False
+            'txtEDate.Enabled = False
         End If
 
     End Sub

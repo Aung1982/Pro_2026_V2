@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports System.Security.Cryptography
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_AccruedIncome
@@ -96,6 +97,13 @@ Public Class UC_AccruedIncome
         ds.Tables("A").Rows.InsertAt(R, 0)
         Me.txtSCName.DataSource = ds.Tables("A")
         Me.txtSCName.DisplayMember = "CName"
+    End Sub
+    Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
+        If txtSCName.Text <> "" Then
+            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = '" & FrmCashIn._activeCashInCode & "'")
+        Else
+            OAID = 0
+        End If
     End Sub
 End Class
 

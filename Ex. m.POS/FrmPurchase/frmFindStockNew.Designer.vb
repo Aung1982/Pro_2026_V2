@@ -145,12 +145,12 @@ Partial Class frmFindStockNew
         '
         Me.chkStockQty.AutoSize = True
         Me.chkStockQty.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chkStockQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkStockQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.chkStockQty.Location = New System.Drawing.Point(778, 12)
         Me.chkStockQty.Name = "chkStockQty"
         Me.chkStockQty.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.chkStockQty.Size = New System.Drawing.Size(90, 30)
+        Me.chkStockQty.Size = New System.Drawing.Size(99, 34)
         Me.chkStockQty.TabIndex = 3578
         Me.chkStockQty.Text = "လက်ကျန်"
         Me.chkStockQty.UseVisualStyleBackColor = False
@@ -159,12 +159,12 @@ Partial Class frmFindStockNew
         '
         Me.chkPPrice.AutoSize = True
         Me.chkPPrice.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chkPPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPPrice.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPPrice.Location = New System.Drawing.Point(618, 10)
+        Me.chkPPrice.Location = New System.Drawing.Point(618, 12)
         Me.chkPPrice.Name = "chkPPrice"
         Me.chkPPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.chkPPrice.Size = New System.Drawing.Size(80, 30)
+        Me.chkPPrice.Size = New System.Drawing.Size(88, 34)
         Me.chkPPrice.TabIndex = 3577
         Me.chkPPrice.Text = "ဝယ်ဈေး"
         Me.chkPPrice.UseVisualStyleBackColor = False
@@ -173,11 +173,11 @@ Partial Class frmFindStockNew
         '
         Me.chkPrice2.AutoSize = True
         Me.chkPrice2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrice2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice2.Location = New System.Drawing.Point(480, 12)
+        Me.chkPrice2.Location = New System.Drawing.Point(495, 12)
         Me.chkPrice2.Name = "chkPrice2"
-        Me.chkPrice2.Size = New System.Drawing.Size(58, 30)
+        Me.chkPrice2.Size = New System.Drawing.Size(63, 34)
         Me.chkPrice2.TabIndex = 3576
         Me.chkPrice2.Text = "ကား"
         Me.chkPrice2.UseVisualStyleBackColor = False
@@ -186,27 +186,26 @@ Partial Class frmFindStockNew
         '
         Me.chkPrice1.AutoSize = True
         Me.chkPrice1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrice1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice1.Location = New System.Drawing.Point(433, 12)
+        Me.chkPrice1.Location = New System.Drawing.Point(444, 12)
         Me.chkPrice1.Name = "chkPrice1"
-        Me.chkPrice1.Size = New System.Drawing.Size(47, 30)
+        Me.chkPrice1.Size = New System.Drawing.Size(50, 34)
         Me.chkPrice1.TabIndex = 3575
         Me.chkPrice1.Text = "လီ"
         Me.chkPrice1.UseVisualStyleBackColor = False
         '
         'cboSearchType
         '
-        Me.cboSearchType.BackColor = System.Drawing.Color.WhiteSmoke
+        Me.cboSearchType.BackColor = System.Drawing.Color.White
         Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSearchType.FlatStyle = System.Windows.Forms.FlatStyle.Popup
-        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"အမည်", "Barcode", "အမျိုးအစား", "အတိုကောက်"})
         Me.cboSearchType.Location = New System.Drawing.Point(12, 10)
         Me.cboSearchType.Name = "cboSearchType"
-        Me.cboSearchType.Size = New System.Drawing.Size(112, 34)
+        Me.cboSearchType.Size = New System.Drawing.Size(112, 38)
         Me.cboSearchType.TabIndex = 3574
         '
         'TxtName
@@ -214,10 +213,10 @@ Partial Class frmFindStockNew
         Me.TxtName.AcceptsTab = True
         Me.TxtName.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TxtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TxtName.Location = New System.Drawing.Point(130, 11)
         Me.TxtName.Name = "TxtName"
-        Me.TxtName.Size = New System.Drawing.Size(194, 33)
+        Me.TxtName.Size = New System.Drawing.Size(194, 37)
         Me.TxtName.TabIndex = 3571
         '
         'Column1
@@ -397,11 +396,11 @@ Partial Class frmFindStockNew
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(347, 14)
+        Me.Label2.Location = New System.Drawing.Point(350, 13)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(74, 26)
+        Me.Label2.Size = New System.Drawing.Size(84, 30)
         Me.Label2.TabIndex = 3579
         Me.Label2.Text = "ရောင်းဈေး"
         Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft

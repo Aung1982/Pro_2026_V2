@@ -15,22 +15,22 @@ Public Class FindHistory_2
 
     End Sub
     Private Sub BtnDtBackColor()
-        btnItmAll.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmAll.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmAll.ForeColor = Color.Black
 
-        btnItmBarcode.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmBarcode.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmBarcode.ForeColor = Color.Black
 
-        btnItmName.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmName.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmName.ForeColor = Color.Black
 
-        btnItmCatg.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmCatg.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmCatg.ForeColor = Color.Black
 
-        btnItmBrand.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmBrand.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmBrand.ForeColor = Color.Black
 
-        btnItmSubCatg.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmSubCatg.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmSubCatg.ForeColor = Color.Black
     End Sub
     Private Sub LoadShop(dt As DataTable)
@@ -97,7 +97,7 @@ Public Class FindHistory_2
         'အားလုံးကို Normal ပြန်လုပ်
         For Each ctl As Control In pnlShop.Controls
             If TypeOf ctl Is Label Then
-                ctl.BackColor = Color.FromArgb(230, 230, 230)
+                ctl.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
                 ctl.ForeColor = Color.Black
             End If
         Next
@@ -204,70 +204,5 @@ Public Class FindHistory_2
     Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
         IniLoadData()
     End Sub
-    'Private Sub cboSearchType_TextChanged(sender As Object, e As EventArgs) Handles cboSearchType.TextChanged
-    '    If cboSearchType.Text = "Customer" Then
-    '        Dim ds As New DataSet
-    '        ds = New DataSet()
-    '        Dim da As SQLiteDataAdapter
-    '        da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
-    '        da.Fill(ds, "E")
-    '        Dim R As DataRow = ds.Tables("E").NewRow
-    '        R("CName") = ""
-    '        ds.Tables("E").Rows.InsertAt(R, 0)
-    '        txtData.DataSource = ds.Tables("E")
-    '        txtData.DisplayMember = "CName"
-    '    Else
-    '        txtData.DataSource = Nothing
-    '    End If
-    'End Sub
-    ''=======================================================================================
-    'Private Sub btnItmAll_Click(sender As Object, e As EventArgs) Handles btnItmAll.Click, btnItmBarcode.Click, btnItmName.Click, btnItmCatg.Click, btnItmSubCatg.Click, btnItmBrand.Click
-    '    BtnItmBackColor()
-    '    Dim lbl As Label = CType(sender, Label)
-    '    lbl.BackColor = Color.FromArgb(255, 102, 0)
-    '    lbl.ForeColor = Color.White
-    '    txtData.DataSource = Nothing
-    '    pnlCatg.Controls.Clear()
-    '    Dim sto As String = getStore()
-    '    Select Case lbl.Text
-    '        Case "Barcode"
-    '            Dim qyLite As String = " Where Store = '" & sto & "'"
-    '            Dim ds As New DataSet
-    '            ds = New DataSet()
-    '            Dim da As SQLiteDataAdapter
-    '            da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & " Group By Barcode", con_off)
-    '            da.Fill(ds, "A")
-    '            Dim R As DataRow = ds.Tables("A").NewRow
-    '            R("Barcode") = ""
-    '            ds.Tables("A").Rows.InsertAt(R, 0)
-    '            txtData.DataSource = ds.Tables("A")
-    '            txtData.DisplayMember = "Barcode"
 
-    '        Case "အမည်"
-    '            Dim qy As String = ""
-    '            Dim qyLite As String = ""
-    '            qyLite = " Where Store = '" & sto & "'"
-    '            Dim ds As New DataSet
-    '            ds = New DataSet()
-    '            Dim da As SQLiteDataAdapter
-    '            da = New SQLiteDataAdapter("Select StockName From TblStock  " & qyLite & " Group By StockName", con_off)
-    '            da.Fill(ds, "A")
-    '            Dim R As DataRow = ds.Tables("A").NewRow
-    '            R("StockName") = ""
-    '            ds.Tables("A").Rows.InsertAt(R, 0)
-    '            txtData.DataSource = ds.Tables("A")
-    '            txtData.DisplayMember = "StockName"
-
-    '        Case "အမျိုးအစား"
-    '            LoadCatg("Select Catg as Itm From TblCatg  Where Catg <>''", lbl.Text)
-
-    '        Case "အမျိုးအစားခွဲ"
-    '            Dim qyLite As String = " Where Store = '" & sto & "'"
-    '            LoadCatg("Select SubCatg as Itm From TblStock  " & qyLite & " Group By SubCatg", lbl.Text)
-
-    '        Case "Brand"
-    '            Dim qyLite As String = " Where Store = '" & sto & "'"
-    '            LoadCatg("Select BrdnName as Itm From TblStock  " & qyLite & " and BrdnName <> ''  Group By BrdnName", lbl.Text)
-    '    End Select
-    'End Sub
 End Class

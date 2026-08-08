@@ -30,8 +30,8 @@ Public Class UCDraft
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
@@ -44,7 +44,7 @@ Public Class UCDraft
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 45
+            .RowTemplate.Height = 68
         End With
     End Sub
     Public Async Sub CallDraft(ByVal val As String, ByVal isService As String)
@@ -153,7 +153,7 @@ Public Class UCDraft
             If itm <> "" Then
                 With FrmAddServiceItem
                     .DraftNo = DrfNo
-                    .txtCName.Text = N_
+                    .txtSCName.Text = N_
                     .CAID = ChangeNumber(id_)
                     '.cboStaffName.SelectedText = sta_
                     .cboStaffName.SelectedIndex = .cboStaffName.FindStringExact(sta_)
@@ -261,10 +261,11 @@ Public Class UCDraft
         InClr()
 
         btnPreOrder.ForeColor = Color.White
-        btnPreOrder.Font = Ft11b
+        btnPreOrder.Font = Ft14b
         'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
         DgvMoney()
         load_StaffName()
+        'DesignDGV(Dgv_All)
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -368,19 +369,18 @@ Public Class UCDraft
         btnODetails.ForeColor = Color.FromArgb(188, 188, 188)
         btnSrvDetails.ForeColor = Color.FromArgb(188, 188, 188)
 
-        btnPreOrder.Font = Ft11
-        btnOrder.Font = Ft11
-        btnService.Font = Ft11
-        btnPreODetails.Font = Ft11
-        btnODetails.Font = Ft11
-        btnSrvDetails.Font = Ft11
+        btnPreOrder.Font = Ft14
+        btnOrder.Font = Ft14
+        btnService.Font = Ft14
+        btnPreODetails.Font = Ft14
+        btnODetails.Font = Ft14
+        btnSrvDetails.Font = Ft14
     End Sub
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
         DesignDGV(DGVStock)
         DesignDGV(DetailsDgv)
         DesignDGV(DgvService)
-
         lblAmount.Text = "0"
         lblName.Text = ""
     End Sub
@@ -653,7 +653,7 @@ Public Class UCDraft
                 For j = 0 To dt.Rows.Count - 1
                     'BCode,StockName,Qty,
                     Dgv_All.Rows.Add()
-                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft14
                     Dgv_All.Rows(j).Cells(0).Value = j + 1
                     Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("BCode").ToString
                     Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
@@ -819,7 +819,7 @@ Public Class UCDraft
     Private Sub btnOrder_Click(sender As Object, e As EventArgs) Handles btnOrder.Click
         InClr()
         btnOrder.ForeColor = Color.White
-        btnOrder.Font = Ft11b
+        btnOrder.Font = Ft14b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False
@@ -830,7 +830,7 @@ Public Class UCDraft
     Private Sub btnService_Click(sender As Object, e As EventArgs) Handles btnService.Click
         InClr()
         btnService.ForeColor = Color.White
-        btnService.Font = Ft11b
+        btnService.Font = Ft14b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False
@@ -842,7 +842,7 @@ Public Class UCDraft
         InClr()
 
         btnPreODetails.ForeColor = Color.White
-        btnPreODetails.Font = Ft11b
+        btnPreODetails.Font = Ft14b
         Dgv_Draft.Visible = False
         DGV_AllList.Visible = False
         Dgv_Item.Visible = True
@@ -853,7 +853,7 @@ Public Class UCDraft
     Private Sub btnODetails_Click(sender As Object, e As EventArgs) Handles btnODetails.Click
         InClr()
         btnODetails.ForeColor = Color.White
-        btnODetails.Font = Ft11b
+        btnODetails.Font = Ft14b
         Dgv_Draft.Visible = False
         DGV_AllList.Visible = False
         Dgv_Item.Visible = True
@@ -863,7 +863,7 @@ Public Class UCDraft
     Private Sub btnSrvDetails_Click(sender As Object, e As EventArgs) Handles btnSrvDetails.Click
         InClr()
         btnSrvDetails.ForeColor = Color.White
-        btnSrvDetails.Font = Ft11b
+        btnSrvDetails.Font = Ft14b
         Dgv_Draft.Visible = False
         DGV_AllList.Visible = False
         Dgv_Item.Visible = False
@@ -873,7 +873,7 @@ Public Class UCDraft
     Private Sub btnPreOrder_Click(sender As Object, e As EventArgs) Handles btnPreOrder.Click
         InClr()
         btnPreOrder.ForeColor = Color.White
-        btnPreOrder.Font = Ft11b
+        btnPreOrder.Font = Ft14b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False

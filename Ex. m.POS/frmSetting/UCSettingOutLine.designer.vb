@@ -46,11 +46,11 @@ Partial Class UCSettingOutLine
         Me.lblShopDetails.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblShopDetails.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblShopDetails.ForeColor = System.Drawing.Color.Black
-        Me.lblShopDetails.Location = New System.Drawing.Point(2, 6)
+        Me.lblShopDetails.Location = New System.Drawing.Point(8, 6)
         Me.lblShopDetails.Name = "lblShopDetails"
-        Me.lblShopDetails.Size = New System.Drawing.Size(99, 26)
+        Me.lblShopDetails.Size = New System.Drawing.Size(84, 26)
         Me.lblShopDetails.TabIndex = 3221
-        Me.lblShopDetails.Text = "အချက်အလက်"
+        Me.lblShopDetails.Text = "Shop Setup"
         '
         'lblPermission
         '
@@ -72,11 +72,11 @@ Partial Class UCSettingOutLine
         Me.lblLog.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblLog.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblLog.ForeColor = System.Drawing.Color.Black
-        Me.lblLog.Location = New System.Drawing.Point(9, 6)
+        Me.lblLog.Location = New System.Drawing.Point(20, 6)
         Me.lblLog.Name = "lblLog"
-        Me.lblLog.Size = New System.Drawing.Size(86, 26)
+        Me.lblLog.Size = New System.Drawing.Size(62, 26)
         Me.lblLog.TabIndex = 3243
-        Me.lblLog.Text = "Activity Log"
+        Me.lblLog.Text = "MyShop"
         '
         'lblPrtVr
         '
@@ -85,7 +85,7 @@ Partial Class UCSettingOutLine
         Me.lblPrtVr.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPrtVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPrtVr.ForeColor = System.Drawing.Color.Black
-        Me.lblPrtVr.Location = New System.Drawing.Point(23, 6)
+        Me.lblPrtVr.Location = New System.Drawing.Point(24, 6)
         Me.lblPrtVr.Name = "lblPrtVr"
         Me.lblPrtVr.Size = New System.Drawing.Size(55, 26)
         Me.lblPrtVr.TabIndex = 3247
@@ -113,7 +113,7 @@ Partial Class UCSettingOutLine
         '
         Me.pnlLog.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlLog.Controls.Add(Me.lblLog)
-        Me.pnlLog.Location = New System.Drawing.Point(1057, 14)
+        Me.pnlLog.Location = New System.Drawing.Point(1165, 13)
         Me.pnlLog.Name = "pnlLog"
         Me.pnlLog.Size = New System.Drawing.Size(104, 39)
         Me.pnlLog.TabIndex = 3435
@@ -122,7 +122,7 @@ Partial Class UCSettingOutLine
         '
         Me.pnlPrtVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPrtVr.Controls.Add(Me.lblPrtVr)
-        Me.pnlPrtVr.Location = New System.Drawing.Point(1165, 14)
+        Me.pnlPrtVr.Location = New System.Drawing.Point(1058, 14)
         Me.pnlPrtVr.Name = "pnlPrtVr"
         Me.pnlPrtVr.Size = New System.Drawing.Size(104, 39)
         Me.pnlPrtVr.TabIndex = 3435
@@ -143,17 +143,17 @@ Partial Class UCSettingOutLine
         Me.lblCashAccount.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCashAccount.ForeColor = System.Drawing.Color.Black
-        Me.lblCashAccount.Location = New System.Drawing.Point(2, 6)
+        Me.lblCashAccount.Location = New System.Drawing.Point(17, 6)
         Me.lblCashAccount.Name = "lblCashAccount"
-        Me.lblCashAccount.Size = New System.Drawing.Size(98, 26)
+        Me.lblCashAccount.Size = New System.Drawing.Size(68, 26)
         Me.lblCashAccount.TabIndex = 3221
-        Me.lblCashAccount.Text = "Cash Account"
+        Me.lblCashAccount.Text = "စာရင်းဖွင့်"
         '
         'UCSettingOutLine
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.White
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Controls.Add(Me.pnlCashAccount)
         Me.Controls.Add(Me.pnlPrtVr)
         Me.Controls.Add(Me.pnlLog)

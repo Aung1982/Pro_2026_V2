@@ -233,8 +233,11 @@ Public Class UCCashAccount
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         With FrmAddAccount
+            .txtBankAccount.Text = ""
+            .txtOName.Text = ""
             .AID.Text = ""
-            .OldAccount = ""
+            .txtAmount.Text = ""
+            .txtBlc_AID.Text = ""
             .ShowDialog()
         End With
     End Sub
@@ -557,7 +560,7 @@ Public Class UCCashAccount
                 With FrmAddAccount
                     '.txtCAName.Text = txtCA_Name.Text
                     .txtOName.Text = DGV_CBName.CurrentRow.Cells(0).Value.ToString
-                    .txtAccount.Text = DGV_CBName.CurrentRow.Cells(0).Value.ToString
+                    .txtBankAccount.Text = DGV_CBName.CurrentRow.Cells(0).Value.ToString
                     .OldAccount = DGV_CBName.CurrentRow.Cells(0).Value.ToString
                     'CA_AID = DGV_CBName.CurrentRow.Cells(2).Value
                     .AID.Text = DGV_CBName.CurrentRow.Cells(1).Value

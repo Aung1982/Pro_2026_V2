@@ -458,6 +458,7 @@ Public Class FrmOpeningProfile
         cboName.DataSource = ds.Tables("E")
         cboName.DisplayMember = "CName"
     End Sub
+
     Private Sub LoadSupplier()
         cboName.DataSource = Nothing
         Dim ds As New DataSet
@@ -493,7 +494,6 @@ Public Class FrmOpeningProfile
         cboName.DataSource = ds.Tables("E")
         cboName.DisplayMember = "CName"
     End Sub
-
 
     Private Async Sub GetCustomer()
         Try

@@ -86,7 +86,7 @@ Partial Class FrmDeshboard
         Me.Panel_Main.BackColor = System.Drawing.Color.White
         Me.Panel_Main.Location = New System.Drawing.Point(86, 0)
         Me.Panel_Main.Name = "Panel_Main"
-        Me.Panel_Main.Size = New System.Drawing.Size(1178, 665)
+        Me.Panel_Main.Size = New System.Drawing.Size(1818, 950)
         Me.Panel_Main.TabIndex = 3185
         '
         'Panel_Out
@@ -94,9 +94,9 @@ Partial Class FrmDeshboard
         Me.Panel_Out.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel_Out.BackColor = System.Drawing.Color.White
-        Me.Panel_Out.Location = New System.Drawing.Point(86, 664)
+        Me.Panel_Out.Location = New System.Drawing.Point(86, 949)
         Me.Panel_Out.Name = "Panel_Out"
-        Me.Panel_Out.Size = New System.Drawing.Size(1178, 65)
+        Me.Panel_Out.Size = New System.Drawing.Size(1818, 93)
         Me.Panel_Out.TabIndex = 3186
         '
         'Timer1
@@ -158,7 +158,7 @@ Partial Class FrmDeshboard
         Me.btnPurchase.Controls.Add(Me.icoPurchase)
         Me.btnPurchase.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnPurchase.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.btnPurchase.Location = New System.Drawing.Point(1, 257)
+        Me.btnPurchase.Location = New System.Drawing.Point(1, 259)
         Me.btnPurchase.Name = "btnPurchase"
         Me.btnPurchase.Size = New System.Drawing.Size(85, 60)
         Me.btnPurchase.TabIndex = 3418
@@ -166,16 +166,17 @@ Partial Class FrmDeshboard
         'lblPurchase
         '
         Me.lblPurchase.AutoSize = True
+        Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblPurchase.ForeColor = System.Drawing.Color.White
-        Me.lblPurchase.Location = New System.Drawing.Point(23, 36)
+        Me.lblPurchase.Location = New System.Drawing.Point(21, 35)
         Me.lblPurchase.Name = "lblPurchase"
-        Me.lblPurchase.Size = New System.Drawing.Size(41, 21)
+        Me.lblPurchase.Size = New System.Drawing.Size(47, 24)
         Me.lblPurchase.TabIndex = 3421
         Me.lblPurchase.Text = "အဝယ်"
         '
         'icoPurchase
         '
-        Me.icoPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_Purchase
+        Me.icoPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_purchase
         Me.icoPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoPurchase.Location = New System.Drawing.Point(0, 0)
         Me.icoPurchase.Name = "icoPurchase"
@@ -190,7 +191,7 @@ Partial Class FrmDeshboard
         Me.btnAccounting.Controls.Add(Me.icoCashBook)
         Me.btnAccounting.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnAccounting.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.btnAccounting.Location = New System.Drawing.Point(1, 377)
+        Me.btnAccounting.Location = New System.Drawing.Point(1, 411)
         Me.btnAccounting.Name = "btnAccounting"
         Me.btnAccounting.Size = New System.Drawing.Size(85, 60)
         Me.btnAccounting.TabIndex = 3420
@@ -198,16 +199,17 @@ Partial Class FrmDeshboard
         'lblCashBook
         '
         Me.lblCashBook.AutoSize = True
+        Me.lblCashBook.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblCashBook.ForeColor = System.Drawing.Color.White
-        Me.lblCashBook.Location = New System.Drawing.Point(15, 36)
+        Me.lblCashBook.Location = New System.Drawing.Point(13, 35)
         Me.lblCashBook.Name = "lblCashBook"
-        Me.lblCashBook.Size = New System.Drawing.Size(54, 21)
+        Me.lblCashBook.Size = New System.Drawing.Size(62, 24)
         Me.lblCashBook.TabIndex = 3423
         Me.lblCashBook.Text = "ငွေစာရင်း"
         '
         'icoCashBook
         '
-        Me.icoCashBook.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_CashBook
+        Me.icoCashBook.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_cashbook
         Me.icoCashBook.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoCashBook.Location = New System.Drawing.Point(0, 0)
         Me.icoCashBook.Name = "icoCashBook"
@@ -222,7 +224,7 @@ Partial Class FrmDeshboard
         Me.btnReport.Controls.Add(Me.icoReport)
         Me.btnReport.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnReport.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.btnReport.Location = New System.Drawing.Point(1, 437)
+        Me.btnReport.Location = New System.Drawing.Point(1, 487)
         Me.btnReport.Name = "btnReport"
         Me.btnReport.Size = New System.Drawing.Size(85, 60)
         Me.btnReport.TabIndex = 3421
@@ -230,16 +232,17 @@ Partial Class FrmDeshboard
         'lblReport
         '
         Me.lblReport.AutoSize = True
+        Me.lblReport.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblReport.ForeColor = System.Drawing.Color.White
-        Me.lblReport.Location = New System.Drawing.Point(20, 36)
+        Me.lblReport.Location = New System.Drawing.Point(19, 35)
         Me.lblReport.Name = "lblReport"
-        Me.lblReport.Size = New System.Drawing.Size(45, 21)
+        Me.lblReport.Size = New System.Drawing.Size(51, 24)
         Me.lblReport.TabIndex = 3424
         Me.lblReport.Text = "Report"
         '
         'icoReport
         '
-        Me.icoReport.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_Report
+        Me.icoReport.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_report
         Me.icoReport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoReport.Location = New System.Drawing.Point(0, 0)
         Me.icoReport.Name = "icoReport"
@@ -254,7 +257,7 @@ Partial Class FrmDeshboard
         Me.BtnSetting.Controls.Add(Me.icoSetting)
         Me.BtnSetting.Cursor = System.Windows.Forms.Cursors.Hand
         Me.BtnSetting.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.BtnSetting.Location = New System.Drawing.Point(1, 497)
+        Me.BtnSetting.Location = New System.Drawing.Point(1, 563)
         Me.BtnSetting.Name = "BtnSetting"
         Me.BtnSetting.Size = New System.Drawing.Size(85, 60)
         Me.BtnSetting.TabIndex = 3422
@@ -262,16 +265,17 @@ Partial Class FrmDeshboard
         'lblSetting
         '
         Me.lblSetting.AutoSize = True
+        Me.lblSetting.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblSetting.ForeColor = System.Drawing.Color.White
-        Me.lblSetting.Location = New System.Drawing.Point(19, 34)
+        Me.lblSetting.Location = New System.Drawing.Point(18, 34)
         Me.lblSetting.Name = "lblSetting"
-        Me.lblSetting.Size = New System.Drawing.Size(46, 21)
+        Me.lblSetting.Size = New System.Drawing.Size(52, 24)
         Me.lblSetting.TabIndex = 3425
         Me.lblSetting.Text = "Setting"
         '
         'icoSetting
         '
-        Me.icoSetting.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_Setting
+        Me.icoSetting.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_setting
         Me.icoSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoSetting.Location = New System.Drawing.Point(0, 0)
         Me.icoSetting.Name = "icoSetting"
@@ -286,7 +290,7 @@ Partial Class FrmDeshboard
         Me.btnItemReg.Controls.Add(Me.icoItem)
         Me.btnItemReg.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnItemReg.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.btnItemReg.Location = New System.Drawing.Point(1, 317)
+        Me.btnItemReg.Location = New System.Drawing.Point(1, 335)
         Me.btnItemReg.Name = "btnItemReg"
         Me.btnItemReg.Size = New System.Drawing.Size(85, 60)
         Me.btnItemReg.TabIndex = 3423
@@ -294,16 +298,17 @@ Partial Class FrmDeshboard
         'lblStock
         '
         Me.lblStock.AutoSize = True
+        Me.lblStock.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblStock.ForeColor = System.Drawing.Color.White
-        Me.lblStock.Location = New System.Drawing.Point(13, 36)
+        Me.lblStock.Location = New System.Drawing.Point(9, 35)
         Me.lblStock.Name = "lblStock"
-        Me.lblStock.Size = New System.Drawing.Size(59, 21)
+        Me.lblStock.Size = New System.Drawing.Size(70, 24)
         Me.lblStock.TabIndex = 3422
         Me.lblStock.Text = "ကုန်ပစ္စည်း"
         '
         'icoItem
         '
-        Me.icoItem.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_Stock
+        Me.icoItem.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_stock
         Me.icoItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoItem.Location = New System.Drawing.Point(0, 0)
         Me.icoItem.Name = "icoItem"
@@ -318,7 +323,7 @@ Partial Class FrmDeshboard
         Me.btnSale.Controls.Add(Me.icoSale)
         Me.btnSale.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSale.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.btnSale.Location = New System.Drawing.Point(1, 197)
+        Me.btnSale.Location = New System.Drawing.Point(1, 183)
         Me.btnSale.Name = "btnSale"
         Me.btnSale.Size = New System.Drawing.Size(85, 60)
         Me.btnSale.TabIndex = 3424
@@ -326,16 +331,17 @@ Partial Class FrmDeshboard
         'lblSale
         '
         Me.lblSale.AutoSize = True
+        Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblSale.ForeColor = System.Drawing.Color.White
-        Me.lblSale.Location = New System.Drawing.Point(18, 36)
+        Me.lblSale.Location = New System.Drawing.Point(15, 35)
         Me.lblSale.Name = "lblSale"
-        Me.lblSale.Size = New System.Drawing.Size(51, 21)
+        Me.lblSale.Size = New System.Drawing.Size(58, 24)
         Me.lblSale.TabIndex = 3420
         Me.lblSale.Text = "အရောင်း"
         '
         'icoSale
         '
-        Me.icoSale.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_Sale
+        Me.icoSale.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_sale
         Me.icoSale.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoSale.Location = New System.Drawing.Point(0, 0)
         Me.icoSale.Name = "icoSale"
@@ -350,7 +356,7 @@ Partial Class FrmDeshboard
         Me.btnHome.Controls.Add(Me.icoShop)
         Me.btnHome.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnHome.ForeColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer), CType(CType(94, Byte), Integer))
-        Me.btnHome.Location = New System.Drawing.Point(1, 137)
+        Me.btnHome.Location = New System.Drawing.Point(1, 107)
         Me.btnHome.Name = "btnHome"
         Me.btnHome.Size = New System.Drawing.Size(85, 60)
         Me.btnHome.TabIndex = 3425
@@ -358,16 +364,17 @@ Partial Class FrmDeshboard
         'lblShop
         '
         Me.lblShop.AutoSize = True
+        Me.lblShop.Font = New System.Drawing.Font("Pyidaungsu", 10.0!)
         Me.lblShop.ForeColor = System.Drawing.Color.White
-        Me.lblShop.Location = New System.Drawing.Point(28, 36)
+        Me.lblShop.Location = New System.Drawing.Point(28, 35)
         Me.lblShop.Name = "lblShop"
-        Me.lblShop.Size = New System.Drawing.Size(29, 21)
+        Me.lblShop.Size = New System.Drawing.Size(33, 24)
         Me.lblShop.TabIndex = 0
         Me.lblShop.Text = "ဆိုင်"
         '
         'icoShop
         '
-        Me.icoShop.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.nav_Shop
+        Me.icoShop.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_shop
         Me.icoShop.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.icoShop.Location = New System.Drawing.Point(0, 0)
         Me.icoShop.Name = "icoShop"
@@ -380,7 +387,7 @@ Partial Class FrmDeshboard
         Me.lblConnectionStd.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.lblConnectionStd.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblConnectionStd.ForeColor = System.Drawing.Color.White
-        Me.lblConnectionStd.Location = New System.Drawing.Point(1, 701)
+        Me.lblConnectionStd.Location = New System.Drawing.Point(2, 1013)
         Me.lblConnectionStd.Name = "lblConnectionStd"
         Me.lblConnectionStd.Size = New System.Drawing.Size(82, 22)
         Me.lblConnectionStd.TabIndex = 3430
@@ -394,7 +401,7 @@ Partial Class FrmDeshboard
         Me.lblExRate.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblExRate.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblExRate.ForeColor = System.Drawing.Color.White
-        Me.lblExRate.Location = New System.Drawing.Point(19, 643)
+        Me.lblExRate.Location = New System.Drawing.Point(19, 928)
         Me.lblExRate.Name = "lblExRate"
         Me.lblExRate.Size = New System.Drawing.Size(49, 22)
         Me.lblExRate.TabIndex = 3432
@@ -407,7 +414,7 @@ Partial Class FrmDeshboard
         Me.lblCurrency.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCurrency.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCurrency.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.lblCurrency.Location = New System.Drawing.Point(27, 617)
+        Me.lblCurrency.Location = New System.Drawing.Point(27, 889)
         Me.lblCurrency.Name = "lblCurrency"
         Me.lblCurrency.Size = New System.Drawing.Size(33, 22)
         Me.lblCurrency.TabIndex = 3433
@@ -430,7 +437,7 @@ Partial Class FrmDeshboard
         Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_enter
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(27, 582)
+        Me.btnOption.Location = New System.Drawing.Point(28, 854)
         Me.btnOption.Name = "btnOption"
         Me.btnOption.Size = New System.Drawing.Size(30, 30)
         Me.btnOption.TabIndex = 3426
@@ -441,15 +448,15 @@ Partial Class FrmDeshboard
         '
         Me.btnConnection.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.btnConnection.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.btnConnection.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_is_connected
+        Me.btnConnection.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._nv_cloud
         Me.btnConnection.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnConnection.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnConnection.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnConnection.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.btnConnection.Location = New System.Drawing.Point(33, 677)
+        Me.btnConnection.Location = New System.Drawing.Point(27, 981)
         Me.btnConnection.Margin = New System.Windows.Forms.Padding(4)
         Me.btnConnection.Name = "btnConnection"
-        Me.btnConnection.Size = New System.Drawing.Size(20, 16)
+        Me.btnConnection.Size = New System.Drawing.Size(32, 21)
         Me.btnConnection.TabIndex = 3413
         Me.btnConnection.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.btnConnection.UseVisualStyleBackColor = False
@@ -459,7 +466,7 @@ Partial Class FrmDeshboard
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(1264, 729)
+        Me.ClientSize = New System.Drawing.Size(1904, 1041)
         Me.Controls.Add(Me.lblCurrency)
         Me.Controls.Add(Me.lblExRate)
         Me.Controls.Add(Me.lblConnectionStd)

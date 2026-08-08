@@ -109,12 +109,12 @@ Partial Class UCItemPromotion
         Me.BtnSave.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.BtnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.BtnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.BtnSave.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
+        Me.BtnSave.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.BtnSave.ForeColor = System.Drawing.Color.White
         Me.BtnSave.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.BtnSave.Location = New System.Drawing.Point(292, 478)
+        Me.BtnSave.Location = New System.Drawing.Point(292, 699)
         Me.BtnSave.Name = "BtnSave"
-        Me.BtnSave.Size = New System.Drawing.Size(288, 53)
+        Me.BtnSave.Size = New System.Drawing.Size(285, 74)
         Me.BtnSave.TabIndex = 3556
         Me.BtnSave.Text = "Save"
         Me.BtnSave.UseVisualStyleBackColor = False
@@ -125,12 +125,12 @@ Partial Class UCItemPromotion
         Me.btnStopPromotion.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.btnStopPromotion.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStopPromotion.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnStopPromotion.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
+        Me.btnStopPromotion.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnStopPromotion.ForeColor = System.Drawing.Color.White
         Me.btnStopPromotion.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.btnStopPromotion.Location = New System.Drawing.Point(3, 478)
+        Me.btnStopPromotion.Location = New System.Drawing.Point(3, 699)
         Me.btnStopPromotion.Name = "btnStopPromotion"
-        Me.btnStopPromotion.Size = New System.Drawing.Size(288, 53)
+        Me.btnStopPromotion.Size = New System.Drawing.Size(285, 74)
         Me.btnStopPromotion.TabIndex = 3555
         Me.btnStopPromotion.Text = "Stock Promotion"
         Me.btnStopPromotion.UseVisualStyleBackColor = False
@@ -155,17 +155,18 @@ Partial Class UCItemPromotion
         Me.Panel1.Controls.Add(Me.Panel2)
         Me.Panel1.Controls.Add(Me.BtnSave)
         Me.Panel1.Controls.Add(Me.btnStopPromotion)
-        Me.Panel1.Location = New System.Drawing.Point(591, 96)
+        Me.Panel1.Location = New System.Drawing.Point(893, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(584, 536)
+        Me.Panel1.Size = New System.Drawing.Size(880, 776)
         Me.Panel1.TabIndex = 3567
         '
         'chkPrice3
         '
         Me.chkPrice3.AutoSize = True
-        Me.chkPrice3.Location = New System.Drawing.Point(365, 407)
+        Me.chkPrice3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice3.Location = New System.Drawing.Point(533, 478)
         Me.chkPrice3.Name = "chkPrice3"
-        Me.chkPrice3.Size = New System.Drawing.Size(102, 30)
+        Me.chkPrice3.Size = New System.Drawing.Size(112, 34)
         Me.chkPrice3.TabIndex = 3569
         Me.chkPrice3.Text = "လက်ကား-၂"
         Me.chkPrice3.UseVisualStyleBackColor = True
@@ -173,9 +174,10 @@ Partial Class UCItemPromotion
         'chkPrice2
         '
         Me.chkPrice2.AutoSize = True
-        Me.chkPrice2.Location = New System.Drawing.Point(220, 407)
+        Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice2.Location = New System.Drawing.Point(388, 478)
         Me.chkPrice2.Name = "chkPrice2"
-        Me.chkPrice2.Size = New System.Drawing.Size(104, 30)
+        Me.chkPrice2.Size = New System.Drawing.Size(114, 34)
         Me.chkPrice2.TabIndex = 3568
         Me.chkPrice2.Text = "လက်ကား-၁"
         Me.chkPrice2.UseVisualStyleBackColor = True
@@ -183,9 +185,10 @@ Partial Class UCItemPromotion
         'chkPrice1
         '
         Me.chkPrice1.AutoSize = True
-        Me.chkPrice1.Location = New System.Drawing.Point(84, 407)
+        Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice1.Location = New System.Drawing.Point(252, 478)
         Me.chkPrice1.Name = "chkPrice1"
-        Me.chkPrice1.Size = New System.Drawing.Size(79, 30)
+        Me.chkPrice1.Size = New System.Drawing.Size(86, 34)
         Me.chkPrice1.TabIndex = 3567
         Me.chkPrice1.Text = "လက်လီ"
         Me.chkPrice1.UseVisualStyleBackColor = True
@@ -195,41 +198,41 @@ Partial Class UCItemPromotion
         Me.Label6.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label6.AutoSize = True
         Me.Label6.BackColor = System.Drawing.Color.Transparent
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(84, 364)
+        Me.Label6.Location = New System.Drawing.Point(473, 438)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(147, 26)
+        Me.Label6.Size = New System.Drawing.Size(189, 33)
         Me.Label6.TabIndex = 3566
         Me.Label6.Text = "Promotion ပေးမည့်ပုံစံ"
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(330, 285)
+        Me.Label5.Location = New System.Drawing.Point(532, 354)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(24, 26)
+        Me.Label5.Size = New System.Drawing.Size(27, 30)
         Me.Label5.TabIndex = 3565
         Me.Label5.Text = "%"
         '
         'txtPercent
         '
-        Me.txtPercent.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPercent.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPercent.ForeColor = System.Drawing.Color.Black
-        Me.txtPercent.Location = New System.Drawing.Point(224, 279)
+        Me.txtPercent.Location = New System.Drawing.Point(426, 349)
         Me.txtPercent.Name = "txtPercent"
-        Me.txtPercent.Size = New System.Drawing.Size(100, 35)
+        Me.txtPercent.Size = New System.Drawing.Size(100, 40)
         Me.txtPercent.TabIndex = 3564
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(84, 285)
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Location = New System.Drawing.Point(252, 354)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(131, 26)
+        Me.Label3.Size = New System.Drawing.Size(149, 30)
         Me.Label3.TabIndex = 3563
         Me.Label3.Text = "လျှော့မည့်ရာချိုင်နှုန်း"
         '
@@ -238,43 +241,43 @@ Partial Class UCItemPromotion
         Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.Transparent
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(84, 242)
+        Me.Label2.Location = New System.Drawing.Point(497, 289)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(129, 26)
+        Me.Label2.Size = New System.Drawing.Size(165, 33)
         Me.Label2.TabIndex = 3562
         Me.Label2.Text = "ပေးမည့် Promotion"
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(253, 179)
+        Me.Label4.Location = New System.Drawing.Point(421, 231)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(28, 26)
+        Me.Label4.Size = New System.Drawing.Size(31, 30)
         Me.Label4.TabIndex = 3561
         Me.Label4.Text = "To"
         '
         'txtEDate
         '
         Me.txtEDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(324, 176)
+        Me.txtEDate.Location = New System.Drawing.Point(492, 226)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(110, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(125, 40)
         Me.txtEDate.TabIndex = 3560
         '
         'txtSDate
         '
         Me.txtSDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(84, 176)
+        Me.txtSDate.Location = New System.Drawing.Point(252, 226)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(110, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(125, 40)
         Me.txtSDate.TabIndex = 3559
         '
         'Label1
@@ -282,11 +285,11 @@ Partial Class UCItemPromotion
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
         Me.Label1.BackColor = System.Drawing.Color.Transparent
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(84, 141)
+        Me.Label1.Location = New System.Drawing.Point(448, 173)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(168, 26)
+        Me.Label1.Size = New System.Drawing.Size(214, 33)
         Me.Label1.TabIndex = 3529
         Me.Label1.Text = "Promotion ပေးမည့်ကာလ"
         '
@@ -298,7 +301,7 @@ Partial Class UCItemPromotion
         Me.Panel2.Controls.Add(Me.lblSearch)
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(584, 90)
+        Me.Panel2.Size = New System.Drawing.Size(880, 70)
         Me.Panel2.TabIndex = 3558
         '
         'lblEditType
@@ -306,11 +309,11 @@ Partial Class UCItemPromotion
         Me.lblEditType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblEditType.AutoSize = True
         Me.lblEditType.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
-        Me.lblEditType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblEditType.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblEditType.ForeColor = System.Drawing.Color.Black
-        Me.lblEditType.Location = New System.Drawing.Point(360, 33)
+        Me.lblEditType.Location = New System.Drawing.Point(473, 19)
         Me.lblEditType.Name = "lblEditType"
-        Me.lblEditType.Size = New System.Drawing.Size(168, 26)
+        Me.lblEditType.Size = New System.Drawing.Size(215, 33)
         Me.lblEditType.TabIndex = 3528
         Me.lblEditType.Text = "အုပ်စုတစ်ခုလုံး promotion"
         '
@@ -321,7 +324,7 @@ Partial Class UCItemPromotion
         Me.lblName.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
         Me.lblName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblName.ForeColor = System.Drawing.Color.Black
-        Me.lblName.Location = New System.Drawing.Point(115, 33)
+        Me.lblName.Location = New System.Drawing.Point(81, 27)
         Me.lblName.Name = "lblName"
         Me.lblName.Size = New System.Drawing.Size(0, 26)
         Me.lblName.TabIndex = 3510
@@ -331,11 +334,11 @@ Partial Class UCItemPromotion
         Me.lblSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSearch.AutoSize = True
         Me.lblSearch.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
-        Me.lblSearch.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSearch.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSearch.ForeColor = System.Drawing.Color.Black
-        Me.lblSearch.Location = New System.Drawing.Point(39, 33)
+        Me.lblSearch.Location = New System.Drawing.Point(87, 19)
         Me.lblSearch.Name = "lblSearch"
-        Me.lblSearch.Size = New System.Drawing.Size(158, 26)
+        Me.lblSearch.Size = New System.Drawing.Size(204, 33)
         Me.lblSearch.TabIndex = 3509
         Me.lblSearch.Text = "ရန်ကုန်ဆိုင် အချိုရည်များ"
         '
@@ -345,9 +348,10 @@ Partial Class UCItemPromotion
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlHistory.Controls.Add(Me.DgvPromotion)
-        Me.pnlHistory.Location = New System.Drawing.Point(0, 96)
+        Me.pnlHistory.Controls.Add(Me.Panel1)
+        Me.pnlHistory.Location = New System.Drawing.Point(14, 142)
         Me.pnlHistory.Name = "pnlHistory"
-        Me.pnlHistory.Size = New System.Drawing.Size(1178, 537)
+        Me.pnlHistory.Size = New System.Drawing.Size(1774, 777)
         Me.pnlHistory.TabIndex = 3566
         '
         'DgvPromotion
@@ -368,7 +372,7 @@ Partial Class UCItemPromotion
         DataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvPromotion.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle3
-        Me.DgvPromotion.ColumnHeadersHeight = 45
+        Me.DgvPromotion.ColumnHeadersHeight = 70
         Me.DgvPromotion.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvPromotion.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn23, Me.DataGridViewTextBoxColumn24, Me.DataGridViewTextBoxColumn25, Me.Column1, Me.Column2, Me.Column3, Me.DataGridViewTextBoxColumn26, Me.DataGridViewTextBoxColumn28, Me.Column4, Me.colDiscountPercent, Me.Column5})
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -382,7 +386,7 @@ Partial Class UCItemPromotion
         Me.DgvPromotion.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvPromotion.EnableHeadersVisualStyles = False
         Me.DgvPromotion.GridColor = System.Drawing.Color.White
-        Me.DgvPromotion.Location = New System.Drawing.Point(0, 1)
+        Me.DgvPromotion.Location = New System.Drawing.Point(1, 1)
         Me.DgvPromotion.Name = "DgvPromotion"
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -395,7 +399,7 @@ Partial Class UCItemPromotion
         Me.DgvPromotion.RowHeadersVisible = False
         Me.DgvPromotion.RowHeadersWidth = 51
         Me.DgvPromotion.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvPromotion.Size = New System.Drawing.Size(584, 535)
+        Me.DgvPromotion.Size = New System.Drawing.Size(880, 775)
         Me.DgvPromotion.TabIndex = 3501
         '
         'btnSearch
@@ -404,9 +408,9 @@ Partial Class UCItemPromotion
         Me.btnSearch.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Serarch_7_2026
         Me.btnSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnSearch.Location = New System.Drawing.Point(3, 41)
+        Me.btnSearch.Location = New System.Drawing.Point(14, 66)
         Me.btnSearch.Name = "btnSearch"
-        Me.btnSearch.Size = New System.Drawing.Size(135, 53)
+        Me.btnSearch.Size = New System.Drawing.Size(209, 74)
         Me.btnSearch.TabIndex = 3568
         Me.btnSearch.TabStop = False
         '
@@ -415,12 +419,13 @@ Partial Class UCItemPromotion
         Me.DataGridViewTextBoxColumn23.HeaderText = "စဉ်"
         Me.DataGridViewTextBoxColumn23.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn23.Name = "DataGridViewTextBoxColumn23"
-        Me.DataGridViewTextBoxColumn23.Width = 50
+        Me.DataGridViewTextBoxColumn23.Width = 65
         '
         'DataGridViewTextBoxColumn24
         '
         Me.DataGridViewTextBoxColumn24.HeaderText = "Barcode"
         Me.DataGridViewTextBoxColumn24.Name = "DataGridViewTextBoxColumn24"
+        Me.DataGridViewTextBoxColumn24.Width = 150
         '
         'DataGridViewTextBoxColumn25
         '
@@ -432,7 +437,7 @@ Partial Class UCItemPromotion
         '
         Me.Column1.HeaderText = "အမျိုးအစား"
         Me.Column1.Name = "Column1"
-        Me.Column1.Width = 120
+        Me.Column1.Width = 180
         '
         'Column2
         '
@@ -473,7 +478,7 @@ Partial Class UCItemPromotion
         Me.colDiscountPercent.DefaultCellStyle = DataGridViewCellStyle4
         Me.colDiscountPercent.HeaderText = "Promotion"
         Me.colDiscountPercent.Name = "colDiscountPercent"
-        Me.colDiscountPercent.Width = 80
+        Me.colDiscountPercent.Width = 90
         '
         'Column5
         '
@@ -481,7 +486,7 @@ Partial Class UCItemPromotion
         Me.Column5.Name = "Column5"
         Me.Column5.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Column5.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Column5.Width = 50
+        Me.Column5.Width = 60
         '
         'UCItemPromotion
         '
@@ -489,13 +494,12 @@ Partial Class UCItemPromotion
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Controls.Add(Me.DataGridView7)
-        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.pnlHistory)
         Me.Controls.Add(Me.btnSearch)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
         Me.Name = "UCItemPromotion"
-        Me.Size = New System.Drawing.Size(1178, 635)
+        Me.Size = New System.Drawing.Size(1800, 920)
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()

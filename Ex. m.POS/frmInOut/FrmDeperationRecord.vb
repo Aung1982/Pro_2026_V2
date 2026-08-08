@@ -1,7 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmDeperationRecord
-    Private isFixed As Boolean
+    'Private isFixed As Boolean
     Private Sub FrmDeperationRecord_Load(sender As Object, e As EventArgs) Handles Me.Load
         cboSearchType.SelectedIndex = 0
         'chkPeroid.Checked = True
@@ -15,7 +15,7 @@ Public Class FrmDeperationRecord
             DGV_AllList.Columns(5).DefaultCellStyle.Format = "N0"
             DGV_AllList.Columns(6).DefaultCellStyle.Format = "N0"
         End If
-        isFixed = False
+        'isFixed = False
     End Sub
     Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
         If cboDate.Text = "Custom" Then
@@ -105,8 +105,6 @@ Public Class FrmDeperationRecord
                 edDate = mth.ToString("yyyy-MM-dd")
         End Select
 
-        'Dim isLive As String = ""
-        'If chkPeroid.Checked Then isLive = "1"
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -125,16 +123,13 @@ Public Class FrmDeperationRecord
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-            isFixed = False
+            'isFixed = False
             If cboSearchType.Text = "ပုံသေပိုင်ပစ္စည်း" Then
                 DGV_AllList.Columns(9).Visible = True
             Else
                 DGV_AllList.Columns(9).Visible = False
             End If
-            'With DGV_AllList
-            '    .DataSource = Nothing
             DGV_AllList.Rows.Clear()
-
             If dt.Rows().Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
                     DGV_AllList.Rows.Add()
@@ -161,7 +156,7 @@ Public Class FrmDeperationRecord
 
                 DGV_AllList.DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 DGV_AllList.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                If cboSearchType.Text = "ပုံသေပိုင်ပစ္စည်း" Then isFixed = True
+                'If cboSearchType.Text = "ပုံသေပိုင်ပစ္စည်း" Then isFixed = True
             End If
             'End With
         Catch ex As Exception

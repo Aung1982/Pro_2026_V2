@@ -34,7 +34,7 @@ Partial Class FrmWarrningDialog
         'lblData
         '
         Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblData.Location = New System.Drawing.Point(3, 53)
+        Me.lblData.Location = New System.Drawing.Point(14, 53)
         Me.lblData.Name = "lblData"
         Me.lblData.Size = New System.Drawing.Size(304, 62)
         Me.lblData.TabIndex = 3577
@@ -46,16 +46,16 @@ Partial Class FrmWarrningDialog
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.lblData)
         Me.Panel1.Controls.Add(Me.PictureBox1)
-        Me.Panel1.Location = New System.Drawing.Point(12, 12)
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(333, 123)
         Me.Panel1.TabIndex = 3577
         '
         'PictureBox1
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Warrning
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(131, 1)
+        Me.PictureBox1.Location = New System.Drawing.Point(142, 1)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(48, 48)
         Me.PictureBox1.TabIndex = 3576
@@ -69,9 +69,9 @@ Partial Class FrmWarrningDialog
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(102, 133)
+        Me.Button4.Location = New System.Drawing.Point(114, 129)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(107, 35)
+        Me.Button4.Size = New System.Drawing.Size(105, 40)
         Me.Button4.TabIndex = 3576
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
@@ -80,7 +80,7 @@ Partial Class FrmWarrningDialog
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(334, 171)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Button4)

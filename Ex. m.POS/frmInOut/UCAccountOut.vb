@@ -7,7 +7,9 @@ Public Class UCAccountOut
     Dim UC_CashAccount As UCCashAccount = New UCCashAccount
     Dim UC_CreditDebit As UCDebitCredit = New UCDebitCredit
     Dim UC_CashBook As UCCashBook = New UCCashBook
+    Dim UC_LedgerRecord As UCLedgerRecord = New UCLedgerRecord
     Dim UC_GenrealLedger As UCGenrealLedger = New UCGenrealLedger
+    Dim UC_FixedAssets As UCFixedAssets = New UCFixedAssets
     Private _toolTip As New ToolTip()
     Public Shared Sl_Type As String
     Public Shared Do_Dgv As String
@@ -21,12 +23,16 @@ Public Class UCAccountOut
     End Sub
     Public Sub InClr()
         pnlCashBook.BackColor = Color.White
+        pnlTril.BackColor = Color.White
         pnlLedger.BackColor = Color.White
         pnlCredit.BackColor = Color.White
+        pnlFixed.BackColor = Color.White
 
         lblCashBook.ForeColor = Color.Black
-        lblFix.ForeColor = Color.Black
+        lblTril.ForeColor = Color.Black
+        lblLedger.ForeColor = Color.Black
         lblCredit.ForeColor = Color.Black
+        lblFixed.ForeColor = Color.Black
 
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
@@ -75,7 +81,7 @@ Public Class UCAccountOut
         lblCashBook.ForeColor = Color.White
     End Sub
 
-    Private Sub lblFix_Click(sender As Object, e As EventArgs) Handles lblFix.Click
+    Private Sub lblTril_Click(sender As Object, e As EventArgs) Handles lblTril.Click
         If P_Rpt_Tri = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
@@ -85,8 +91,8 @@ Public Class UCAccountOut
         FrmDeshboard.UCFormPanel(UC_GenrealLedger, FrmDeshboard.Panel_Main)
         UC_GenrealLedger.LoadIni()
 
-        pnlLedger.BackColor = Sl_Clr
-        lblFix.ForeColor = Color.White
+        pnlTril.BackColor = Sl_Clr
+        lblTril.ForeColor = Color.White
     End Sub
 
     Private Sub lblCredit_Click(sender As Object, e As EventArgs) Handles lblCredit.Click
@@ -103,4 +109,26 @@ Public Class UCAccountOut
         lblCredit.ForeColor = Color.White
     End Sub
 
+    Private Sub lblLedger_Click(sender As Object, e As EventArgs) Handles lblLedger.Click
+        'If P_Acc_Credit = 0 Then
+        '    MsgBox("Not Allowed!")
+        '    Exit Sub
+        'End If
+        InClr()
+        FrmDeshboard.UCFormPanel(UC_LedgerRecord, FrmDeshboard.Panel_Main)
+        UC_LedgerRecord.LoadIni()
+        pnlLedger.BackColor = Sl_Clr
+        lblLedger.ForeColor = Color.White
+    End Sub
+    Private Sub lblFixed_Click(sender As Object, e As EventArgs) Handles lblFixed.Click
+        'If P_Acc_Credit = 0 Then
+        '    MsgBox("Not Allowed!")
+        '    Exit Sub
+        'End If
+        InClr()
+        FrmDeshboard.UCFormPanel(UC_FixedAssets, FrmDeshboard.Panel_Main)
+        UC_FixedAssets.LoadIni()
+        pnlFixed.BackColor = Sl_Clr
+        lblFixed.ForeColor = Color.White
+    End Sub
 End Class

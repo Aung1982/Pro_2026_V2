@@ -24,6 +24,7 @@ Public Class FrmSupplierPaidByVr
             MsgBox("ကျန်ငွေထက် ပေးငွေကများနေသည်၊ ငွေပေးချေမရပါ။")
             Exit Sub
         End If
+        '    FrmCashOut._activeCashOutCode = "SOutByVou"
         If txtVr.Text <> "" And caid_ > 0 Then
             Dim VNo As String = txtVr.Text
             Dim jsonObjectnew As New JObject()
@@ -32,7 +33,6 @@ Public Class FrmSupplierPaidByVr
             jsonObjectnew("Amt") = Amt.ToString
             jsonObjectnew("txtCName") = txtCName.Text
             jsonObjectnew("txtRemark") = txtRemark.Text
-            'jsonObjectnew("txtSDt") = txtSDt.Text
             jsonObjectnew("VNo") = VNo
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
@@ -96,7 +96,7 @@ Public Class FrmSupplierPaidByVr
         FrmSelectVrSetup.ShowDialog()
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 End Class

@@ -769,4 +769,18 @@ Module Global_Function
         If obj Is DBNull.Value Then Return 0
         Return CDbl(obj)
     End Function
+    Public Function GetStringValue(ByVal dr As DataRow, ByVal columnName As String) As String
+        If dr Is Nothing OrElse Not dr.Table.Columns.Contains(columnName) OrElse dr.IsNull(columnName) Then
+            Return String.Empty
+        End If
+        Return Convert.ToString(dr(columnName)).Trim()
+    End Function
+    Public Function GetDoubleValue(ByVal dr As DataRow, ByVal columnName As String) As Double
+        If dr Is Nothing OrElse Not dr.Table.Columns.Contains(columnName) OrElse dr.IsNull(columnName) Then
+            Return 0
+        End If
+        Dim result As Double = 0
+        Double.TryParse(Convert.ToString(dr(columnName)), result)
+        Return result
+    End Function
 End Module

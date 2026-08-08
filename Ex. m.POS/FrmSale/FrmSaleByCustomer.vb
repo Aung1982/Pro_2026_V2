@@ -372,7 +372,6 @@ Public Class FrmSaleByCustomer
 
         load_Staff()
         cboSeller.SelectedText = Selected_SalePerson
-
         If Intr_Condi = True Then
             CashLabelStd()
         Else
@@ -406,8 +405,6 @@ Public Class FrmSaleByCustomer
             CashLabelStd()
         End If
     End Sub
-
-
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button4.Click
         If UC_Sale.U.CustID = 0 Then
             MsgBox("Select Customer။")
@@ -474,7 +471,7 @@ Public Class FrmSaleByCustomer
                 '    End With
             End If
         Catch ex As Exception
-
+            UC_Sale.U.CustID = 0
             With FrmNoData
                 .data_ = ex.Message
                 .ShowDialog()
@@ -555,8 +552,6 @@ Public Class FrmSaleByCustomer
             'MsgBox(ex.Message)
         End Try
     End Sub
-
-    '===========
     Private Sub txtDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDiscount.KeyDown
         Select Case e.KeyData
             Case Keys.Enter

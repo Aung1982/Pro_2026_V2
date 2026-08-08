@@ -8,14 +8,6 @@ Public Class UC_PaidtoConsignment
         SAID = 0
         frmSupplierSub.ShowDialog()
         LoadCustCatg()
-        'SAID = 0
-        'FrmSupplierInList.filter = "1"
-        'FrmSupplierInList.ShowDialog()
-        'FrmSupplierInList.filter = ""
-        'txtSCName.Text = CName
-        'If SAID > 0 Then
-        '    cboName_TextChanged()
-        'End If
     End Sub
 
     Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged

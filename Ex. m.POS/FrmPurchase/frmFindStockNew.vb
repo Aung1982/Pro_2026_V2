@@ -243,34 +243,24 @@ Public Class frmFindStockNew
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .BorderStyle = BorderStyle.Fixed3D
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black ' Color.FromArgb(125, 125, 125)
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black
 
-            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(225, 225, 225)
-
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
-
-            .RowHeadersVisible = False
-            .AllowUserToAddRows = False
-            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            .RowTemplate.Height = 68
         End With
     End Sub
-
     Private Sub chkStockQty_CheckedChanged(sender As Object, e As EventArgs) Handles chkStockQty.CheckedChanged
         If chkStockQty.Checked Then
             DGVStock.Columns(4).Visible = True

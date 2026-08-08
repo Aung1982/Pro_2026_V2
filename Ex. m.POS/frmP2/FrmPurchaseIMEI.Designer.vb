@@ -29,11 +29,11 @@ Partial Class FrmPurchaseIMEI
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPurchaseIMEI))
         Me.txtIMEI = New System.Windows.Forms.TextBox()
         Me.SaleDgv = New System.Windows.Forms.DataGridView()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.lblIMEI = New System.Windows.Forms.Label()
         Me.lblQty = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.PnlParentShop = New System.Windows.Forms.Panel()
@@ -101,39 +101,6 @@ Partial Class FrmPurchaseIMEI
         Me.SaleDgv.Size = New System.Drawing.Size(472, 246)
         Me.SaleDgv.TabIndex = 3432
         '
-        'lblIMEI
-        '
-        Me.lblIMEI.AutoSize = True
-        Me.lblIMEI.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblIMEI.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblIMEI.Location = New System.Drawing.Point(10, 326)
-        Me.lblIMEI.Name = "lblIMEI"
-        Me.lblIMEI.Size = New System.Drawing.Size(44, 26)
-        Me.lblIMEI.TabIndex = 3433
-        Me.lblIMEI.Text = "8 pcs"
-        '
-        'lblQty
-        '
-        Me.lblQty.AutoSize = True
-        Me.lblQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblQty.Location = New System.Drawing.Point(105, 326)
-        Me.lblQty.Name = "lblQty"
-        Me.lblQty.Size = New System.Drawing.Size(44, 26)
-        Me.lblQty.TabIndex = 3434
-        Me.lblQty.Text = "8 pcs"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(105, 8)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(39, 26)
-        Me.Label1.TabIndex = 3435
-        Me.Label1.Text = "IMEI"
-        '
         'Column5
         '
         Me.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
@@ -146,6 +113,39 @@ Partial Class FrmPurchaseIMEI
         Me.Column1.HeaderText = "Delete"
         Me.Column1.Name = "Column1"
         Me.Column1.Width = 50
+        '
+        'lblIMEI
+        '
+        Me.lblIMEI.AutoSize = True
+        Me.lblIMEI.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblIMEI.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblIMEI.Location = New System.Drawing.Point(10, 326)
+        Me.lblIMEI.Name = "lblIMEI"
+        Me.lblIMEI.Size = New System.Drawing.Size(50, 30)
+        Me.lblIMEI.TabIndex = 3433
+        Me.lblIMEI.Text = "8 pcs"
+        '
+        'lblQty
+        '
+        Me.lblQty.AutoSize = True
+        Me.lblQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblQty.Location = New System.Drawing.Point(105, 326)
+        Me.lblQty.Name = "lblQty"
+        Me.lblQty.Size = New System.Drawing.Size(50, 30)
+        Me.lblQty.TabIndex = 3434
+        Me.lblQty.Text = "8 pcs"
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(105, 8)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(42, 30)
+        Me.Label1.TabIndex = 3435
+        Me.Label1.Text = "IMEI"
         '
         'Button1
         '
@@ -170,9 +170,9 @@ Partial Class FrmPurchaseIMEI
         Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button2.Location = New System.Drawing.Point(196, 320)
+        Me.Button2.Location = New System.Drawing.Point(196, 316)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(143, 44)
+        Me.Button2.Size = New System.Drawing.Size(143, 50)
         Me.Button2.TabIndex = 3436
         Me.Button2.Text = "Ok"
         Me.Button2.UseVisualStyleBackColor = False

@@ -51,7 +51,7 @@ Partial Class UC_POut2
         '
         Me.DataGridView2.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView2.Location = New System.Drawing.Point(696, 26)
+        Me.DataGridView2.Location = New System.Drawing.Point(696, 40)
         Me.DataGridView2.Name = "DataGridView2"
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.Size = New System.Drawing.Size(10, 24)
@@ -63,11 +63,11 @@ Partial Class UC_POut2
         Me.lblDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblDraft.AutoSize = True
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(18, 6)
+        Me.lblDraft.Location = New System.Drawing.Point(21, 6)
         Me.lblDraft.Name = "lblDraft"
-        Me.lblDraft.Size = New System.Drawing.Size(89, 26)
+        Me.lblDraft.Size = New System.Drawing.Size(112, 33)
         Me.lblDraft.TabIndex = 3260
         Me.lblDraft.Text = "အဝယ်ဆိုင်းငံ့"
         '
@@ -76,11 +76,11 @@ Partial Class UC_POut2
         Me.lblPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPurchase.AutoSize = True
         Me.lblPurchase.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblPurchase.ForeColor = System.Drawing.Color.Black
-        Me.lblPurchase.Location = New System.Drawing.Point(34, 7)
+        Me.lblPurchase.Location = New System.Drawing.Point(48, 7)
         Me.lblPurchase.Name = "lblPurchase"
-        Me.lblPurchase.Size = New System.Drawing.Size(51, 26)
+        Me.lblPurchase.Size = New System.Drawing.Size(65, 33)
         Me.lblPurchase.TabIndex = 3265
         Me.lblPurchase.Text = "အဝယ်"
         '
@@ -89,11 +89,11 @@ Partial Class UC_POut2
         Me.lblVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblVou.AutoSize = True
         Me.lblVou.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblVou.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblVou.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblVou.ForeColor = System.Drawing.Color.Black
-        Me.lblVou.Location = New System.Drawing.Point(7, 6)
+        Me.lblVou.Location = New System.Drawing.Point(9, 6)
         Me.lblVou.Name = "lblVou"
-        Me.lblVou.Size = New System.Drawing.Size(109, 26)
+        Me.lblVou.Size = New System.Drawing.Size(138, 33)
         Me.lblVou.TabIndex = 3323
         Me.lblVou.Text = "အဝယ်ဘောင်ချာ"
         '
@@ -101,27 +101,27 @@ Partial Class UC_POut2
         '
         Me.pnlPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPurchase.Controls.Add(Me.lblPurchase)
-        Me.pnlPurchase.Location = New System.Drawing.Point(894, 14)
+        Me.pnlPurchase.Location = New System.Drawing.Point(797, 25)
         Me.pnlPurchase.Name = "pnlPurchase"
-        Me.pnlPurchase.Size = New System.Drawing.Size(122, 39)
+        Me.pnlPurchase.Size = New System.Drawing.Size(155, 46)
         Me.pnlPurchase.TabIndex = 3433
         '
         'pnlDraft
         '
         Me.pnlDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlDraft.Controls.Add(Me.lblDraft)
-        Me.pnlDraft.Location = New System.Drawing.Point(1021, 14)
+        Me.pnlDraft.Location = New System.Drawing.Point(957, 25)
         Me.pnlDraft.Name = "pnlDraft"
-        Me.pnlDraft.Size = New System.Drawing.Size(122, 39)
+        Me.pnlDraft.Size = New System.Drawing.Size(155, 46)
         Me.pnlDraft.TabIndex = 3434
         '
         'pnlVou
         '
         Me.pnlVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlVou.Controls.Add(Me.lblVou)
-        Me.pnlVou.Location = New System.Drawing.Point(1148, 14)
+        Me.pnlVou.Location = New System.Drawing.Point(1117, 25)
         Me.pnlVou.Name = "pnlVou"
-        Me.pnlVou.Size = New System.Drawing.Size(122, 39)
+        Me.pnlVou.Size = New System.Drawing.Size(155, 46)
         Me.pnlVou.TabIndex = 3434
         '
         'UC_POut2
@@ -136,7 +136,7 @@ Partial Class UC_POut2
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UC_POut2"
-        Me.Size = New System.Drawing.Size(1280, 65)
+        Me.Size = New System.Drawing.Size(1280, 93)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlPurchase.ResumeLayout(False)
         Me.pnlPurchase.PerformLayout()

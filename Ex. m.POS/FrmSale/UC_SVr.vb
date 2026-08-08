@@ -451,8 +451,8 @@ Public Class UC_SVr
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
@@ -465,7 +465,7 @@ Public Class UC_SVr
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 45
+            .RowTemplate.Height = 68
         End With
     End Sub
     Public Function Cal_PurchaseTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double, ByVal s1Q As Double, ByVal s2Q As Double, ByVal s3Q As Double, ByVal s4Q As Double) As Double ', ByVal Su_Qty As Double
@@ -504,11 +504,9 @@ Public Class UC_SVr
         End Select
         Return Rtn
     End Function
-
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
-
     Private Sub CtrlAdd()
         Dgv_Refund = Me.DgvRefund
         Dgv_Vr = Me.DgvVr
@@ -521,7 +519,6 @@ Public Class UC_SVr
         AddHandler Dgv_Vr.CellFormatting, AddressOf DgvVr_CellFormatting
         AddHandler Dgv_Vr.CellClick, AddressOf DgvVr_CellClick
     End Sub
-
     Private Sub DgvVr_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) 'Handles DgvVr.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If Dgv_Vr.Columns(e.ColumnIndex).Name = "Column5" Then
@@ -535,7 +532,6 @@ Public Class UC_SVr
             GetRefund()
         End If
     End Sub
-
     Public Sub FindVrNo(ByVal data_ As String, ByVal store_ As String, ByVal serData As String, ByVal dte1 As String, ByVal dte2 As String)
 
         Dim jsonObject As New JObject()

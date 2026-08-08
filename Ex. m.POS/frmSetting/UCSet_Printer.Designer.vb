@@ -22,6 +22,7 @@ Partial Class UCSet_Printer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(UCSet_Printer))
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.cbocPort = New System.Windows.Forms.ComboBox()
         Me.Label7 = New System.Windows.Forms.Label()
@@ -60,8 +61,7 @@ Partial Class UCSet_Printer
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.btnSave = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -72,7 +72,6 @@ Partial Class UCSet_Printer
         CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'GroupBox1
@@ -443,14 +442,14 @@ Partial Class UCSet_Printer
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label8.Location = New System.Drawing.Point(3, 293)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(257, 26)
+        Me.Label8.Size = New System.Drawing.Size(250, 26)
         Me.Label8.TabIndex = 3492
         Me.Label8.Text = "ဘောင်ချာပိုင်းအချက်အလက်များထည့်ရန်"
         '
         'btnStore
         '
         Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnStore.BackgroundImage = CType(resources.GetObject("btnStore.BackgroundImage"), System.Drawing.Image)
         Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnStore.Location = New System.Drawing.Point(266, 293)
@@ -474,7 +473,7 @@ Partial Class UCSet_Printer
         'PictureBox1
         '
         Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox1.BackgroundImage = CType(resources.GetObject("PictureBox1.BackgroundImage"), System.Drawing.Image)
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.Location = New System.Drawing.Point(266, 331)
@@ -483,37 +482,29 @@ Partial Class UCSet_Printer
         Me.PictureBox1.TabIndex = 3493
         Me.PictureBox1.TabStop = False
         '
-        'Label3
+        'btnSave
         '
-        Me.Label3.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(161, 445)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(97, 26)
-        Me.Label3.TabIndex = 3495
-        Me.Label3.Text = "Print Preview"
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(264, 443)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox2.TabIndex = 3496
-        Me.PictureBox2.TabStop = False
+        Me.btnSave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.btnSave.BackColor = System.Drawing.Color.Transparent
+        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
+        Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.ForeColor = System.Drawing.Color.White
+        Me.btnSave.Location = New System.Drawing.Point(154, 431)
+        Me.btnSave.Name = "btnSave"
+        Me.btnSave.Size = New System.Drawing.Size(131, 40)
+        Me.btnSave.TabIndex = 3589
+        Me.btnSave.Text = "Save"
+        Me.btnSave.UseVisualStyleBackColor = False
         '
         'UCSet_Printer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.PictureBox2)
-        Me.Controls.Add(Me.Label3)
+        Me.Controls.Add(Me.btnSave)
         Me.Controls.Add(Me.Label11)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label8)
@@ -544,7 +535,6 @@ Partial Class UCSet_Printer
         CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -587,6 +577,5 @@ Partial Class UCSet_Printer
     Friend WithEvents LinkLabel1 As LinkLabel
     Friend WithEvents LinkLabel2 As LinkLabel
     Friend WithEvents LinkLabel3 As LinkLabel
-    Friend WithEvents Label3 As Label
-    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents btnSave As Button
 End Class

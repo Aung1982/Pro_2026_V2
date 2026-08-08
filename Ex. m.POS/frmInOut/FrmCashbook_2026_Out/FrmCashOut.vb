@@ -9,7 +9,15 @@
     Private ReadOnly _ucInternalTransferPaid As New UC_InternalTransferPaid
     Private ReadOnly _ucCashDrawing As New UC_CashDrawing
     Private ReadOnly _ucPrepaidExpenses As New UC_PrepaidExpenses
+    Private ReadOnly _ucPaidOtherPayable As New UC_PaidOtherPayable
+    Private ReadOnly _ucPaidAccruedExpenses As New UC_PaidAccruedExpenses
+    Private ReadOnly _ucPayableTax As New UC_PayableTax
+    Private ReadOnly _ucAccruedIncome As New UC_AccruedIncome
+    Private ReadOnly _ucExpenses As New UC_Expenses
+    Private ReadOnly _ucFixedAssets As New UC_FixedAssets
+    Private ReadOnly _ucShippingCost As New UC_ShippingCost
     Public _activeCashOutCode As String = ""
+
     Private Sub ShowCashInControl(key As String, createControl As Func(Of UserControl))
         Dim ctrl As UserControl = Nothing
         If Not _cashOutControls.TryGetValue(key, ctrl) Then
@@ -121,13 +129,68 @@
         _ucPrepaidExpenses.LoadIni()
         SetSelectedMenuPanel(pnlPrepaidExpenses, lblPrepaidExpenses, txtPrepaidExpenses)
     End Sub
+
+    Private Sub pnlPaidOtherPayable_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlPaidOtherPayable.MouseClick, lblPaidOtherPayable.MouseClick, txtPaidOtherPayable.MouseClick
+        ShowCashInControl("Paid_Other_Payable", Function() _ucPaidOtherPayable)
+        _ucPaidOtherPayable.LoadIni()
+        SetSelectedMenuPanel(pnlPaidOtherPayable, lblPaidOtherPayable, txtPaidOtherPayable)
+    End Sub
+
+    Private Sub pnlPaidAccruedExpenses_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlPaidAccruedExpenses.MouseClick, lblPaidAccruedExpenses.MouseClick, txtPaidAccruedExpenses.MouseClick
+        ShowCashInControl("Paid Accrued Expenses", Function() _ucPaidAccruedExpenses)
+        _activeCashOutCode = "OthOutPayYanShiExpense"
+        _ucPaidAccruedExpenses.LoadIni()
+        SetSelectedMenuPanel(pnlPaidAccruedExpenses, lblPaidAccruedExpenses, txtPaidAccruedExpenses)
+    End Sub
+
+    Private Sub pnlPayableTax_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlPayableTax.MouseClick, lblPayableTax.MouseClick, txtPayableTax.MouseClick
+        ShowCashInControl("Payable Tax", Function() _ucPayableTax)
+        _activeCashOutCode = "OthOutPayForTax"
+        _ucPayableTax.LoadIni()
+        SetSelectedMenuPanel(pnlPayableTax, lblPayableTax, txtPayableTax)
+    End Sub
+
+    Private Sub pnlPayYanShiNote_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlPayYanShiNote.MouseClick, lblPayYanShiNote.MouseClick, txtPayYanShiNote.MouseClick
+        ShowCashInControl("PaYanShiExpense", Function() _ucAccruedIncome)
+        _activeCashOutCode = "PaYanShiExpense"
+        _ucAccruedIncome.LoadIni()
+        SetSelectedMenuPanel(pnlPayYanShiNote, lblPayYanShiNote, txtPayYanShiNote)
+    End Sub
+
+    Private Sub pnllExpenses_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlExpenses.MouseClick, lblExpenses.MouseClick, txtExpenses.MouseClick
+        ShowCashInControl("Expenses", Function() _ucExpenses)
+        _activeCashOutCode = "Expenses"
+        _ucExpenses.LoadIni()
+        SetSelectedMenuPanel(pnlExpenses, lblExpenses, txtExpenses)
+    End Sub
+    Private Sub pnllFixedAssets_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlFixedAssets.MouseClick, lblFixedAssets.MouseClick, txtFixedAssets.MouseClick
+        ShowCashInControl("FixedAssets", Function() _ucFixedAssets)
+        '_activeCashOutCode = "Expenses"
+        _ucFixedAssets.LoadIni()
+        SetSelectedMenuPanel(pnlFixedAssets, lblFixedAssets, txtFixedAssets)
+    End Sub
+
+    Private Sub pnlShippingCost_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlShippingCost.MouseClick, lblShippingCost.MouseClick, txtShippingCost.MouseClick
+        ShowCashInControl("ShippingCost_Out", Function() _ucShippingCost)
+        _activeCashOutCode = "ShippingCost_Out"
+        _ucShippingCost.LoadIni()
+        SetSelectedMenuPanel(pnlShippingCost, lblShippingCost, txtShippingCost)
+    End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         If String.IsNullOrWhiteSpace(_activeCashOutCode) Then
             MessageBox.Show("ငွေအဝင်အမျိုးအစား အရင်ရွေးပါ။", "Cash In", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
-
         Select Case _activeCashOutCode
+            Case "COutSitePay"
+                _ucOtherReceivable.DoAction_Customer()
+            Case "SOutSitePay"
+                _ucOtherReceivable.DoAction_Supplier()
+            Case "StfOutSitePay"
+                _ucOtherReceivable.DoAction_Staff()
+            Case "OthOutSitePay"
+                _ucOtherReceivable.DoAction_Other()
+
             Case "COutSaYanBack"
                 _ucRepaidAdvanceReceived.DoAction_Customer()
 
@@ -151,6 +214,36 @@
 
             Case "PrePaidExpense"
                 _ucPrepaidExpenses.DoAction()
+
+            Case "CInYaYanShiNote"
+                _ucPaidOtherPayable.DoAction_Customer()
+
+            Case "SOutPaidOtherPayable"
+                _ucPaidOtherPayable.DoAction_Supplier()
+
+            Case "StfOutPaidOtherPayable"
+                _ucPaidOtherPayable.DoAction_Staff()
+
+            Case "OthOutPaidOtherPayable"
+                _ucPaidOtherPayable.DoAction_Other()
+
+            Case "PaYanShiExpense"
+                _ucAccruedIncome.DoAction()
+
+            Case "Expenses"
+                _ucExpenses.DoAction()
+
+            Case "OutFxAsst"
+                _ucFixedAssets.DoAction_Buy()
+            Case "OutFxAsstConPaid"
+                _ucFixedAssets.DoAction_CongPaid()
+            Case "InFxAsstSale"
+                _ucFixedAssets.DoAction_Sale()
+            Case "InFxAsstStop"
+                _ucFixedAssets.DoAction_Stop()
+            Case "ShippingCost_Out"
+                _ucShippingCost.DoAction()
+                ' Total 15
         End Select
 
     End Sub

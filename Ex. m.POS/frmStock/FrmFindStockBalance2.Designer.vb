@@ -84,11 +84,11 @@ Partial Class FrmFindStockBalance2
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button4.Location = New System.Drawing.Point(170, 21)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(190, 44)
+        Me.Button4.Size = New System.Drawing.Size(190, 50)
         Me.Button4.TabIndex = 3543
         Me.Button4.Text = "Search"
         Me.Button4.UseVisualStyleBackColor = False
@@ -105,11 +105,11 @@ Partial Class FrmFindStockBalance2
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label13.Location = New System.Drawing.Point(33, 45)
+        Me.Label13.Location = New System.Drawing.Point(33, 39)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(44, 26)
+        Me.Label13.Size = New System.Drawing.Size(56, 33)
         Me.Label13.TabIndex = 3589
         Me.Label13.Text = "Shop"
         '
@@ -127,11 +127,11 @@ Partial Class FrmFindStockBalance2
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(33, 142)
+        Me.Label1.Location = New System.Drawing.Point(33, 136)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(42, 26)
+        Me.Label1.Size = New System.Drawing.Size(54, 33)
         Me.Label1.TabIndex = 3590
         Me.Label1.Text = "Type"
         '
@@ -139,6 +139,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnItmCatg.BackColor = System.Drawing.Color.White
         Me.btnItmCatg.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnItmCatg.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnItmCatg.Location = New System.Drawing.Point(368, 8)
         Me.btnItmCatg.Name = "btnItmCatg"
         Me.btnItmCatg.Size = New System.Drawing.Size(110, 44)
@@ -150,6 +151,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnItmName.BackColor = System.Drawing.Color.White
         Me.btnItmName.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnItmName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnItmName.Location = New System.Drawing.Point(254, 8)
         Me.btnItmName.Name = "btnItmName"
         Me.btnItmName.Size = New System.Drawing.Size(110, 44)
@@ -161,6 +163,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnItmBarcode.BackColor = System.Drawing.Color.White
         Me.btnItmBarcode.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnItmBarcode.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnItmBarcode.Location = New System.Drawing.Point(141, 8)
         Me.btnItmBarcode.Name = "btnItmBarcode"
         Me.btnItmBarcode.Size = New System.Drawing.Size(110, 44)
@@ -172,6 +175,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnItmAll.BackColor = System.Drawing.Color.White
         Me.btnItmAll.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnItmAll.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnItmAll.Location = New System.Drawing.Point(27, 8)
         Me.btnItmAll.Name = "btnItmAll"
         Me.btnItmAll.Size = New System.Drawing.Size(110, 44)
@@ -207,6 +211,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnItmSubCatg.BackColor = System.Drawing.Color.White
         Me.btnItmSubCatg.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnItmSubCatg.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnItmSubCatg.Location = New System.Drawing.Point(141, 56)
         Me.btnItmSubCatg.Name = "btnItmSubCatg"
         Me.btnItmSubCatg.Size = New System.Drawing.Size(110, 44)
@@ -218,6 +223,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnItmBrand.BackColor = System.Drawing.Color.White
         Me.btnItmBrand.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnItmBrand.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnItmBrand.Location = New System.Drawing.Point(27, 56)
         Me.btnItmBrand.Name = "btnItmBrand"
         Me.btnItmBrand.Size = New System.Drawing.Size(110, 44)
@@ -228,22 +234,22 @@ Partial Class FrmFindStockBalance2
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(33, 439)
+        Me.Label2.Location = New System.Drawing.Point(33, 433)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(60, 26)
+        Me.Label2.Size = New System.Drawing.Size(76, 33)
         Me.Label2.TabIndex = 3597
         Me.Label2.Text = "Custom"
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(33, 340)
+        Me.Label3.Location = New System.Drawing.Point(33, 334)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(41, 26)
+        Me.Label3.Size = New System.Drawing.Size(52, 33)
         Me.Label3.TabIndex = 3598
         Me.Label3.Text = "Date"
         '
@@ -262,40 +268,40 @@ Partial Class FrmFindStockBalance2
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.Location = New System.Drawing.Point(222, 16)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(28, 26)
+        Me.Label4.Size = New System.Drawing.Size(31, 30)
         Me.Label4.TabIndex = 3545
         Me.Label4.Text = "To"
         '
         'txtEDate
         '
         Me.txtEDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(299, 13)
+        Me.txtEDate.Location = New System.Drawing.Point(297, 11)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(110, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(110, 40)
         Me.txtEDate.TabIndex = 3544
         '
         'txtSDate
         '
         Me.txtSDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(82, 13)
+        Me.txtSDate.Location = New System.Drawing.Point(88, 11)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(110, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(110, 40)
         Me.txtSDate.TabIndex = 3543
         '
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.Location = New System.Drawing.Point(32, 16)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(44, 26)
+        Me.Label6.Size = New System.Drawing.Size(50, 30)
         Me.Label6.TabIndex = 3542
         Me.Label6.Text = "From"
         '
@@ -315,6 +321,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnDtCustom.BackColor = System.Drawing.Color.White
         Me.btnDtCustom.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtCustom.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtCustom.Location = New System.Drawing.Point(368, 8)
         Me.btnDtCustom.Name = "btnDtCustom"
         Me.btnDtCustom.Size = New System.Drawing.Size(110, 44)
@@ -326,6 +333,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnDtMonth.BackColor = System.Drawing.Color.White
         Me.btnDtMonth.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtMonth.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtMonth.Location = New System.Drawing.Point(254, 8)
         Me.btnDtMonth.Name = "btnDtMonth"
         Me.btnDtMonth.Size = New System.Drawing.Size(110, 44)
@@ -337,6 +345,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnDtWeek.BackColor = System.Drawing.Color.White
         Me.btnDtWeek.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtWeek.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtWeek.Location = New System.Drawing.Point(141, 8)
         Me.btnDtWeek.Name = "btnDtWeek"
         Me.btnDtWeek.Size = New System.Drawing.Size(110, 44)
@@ -348,6 +357,7 @@ Partial Class FrmFindStockBalance2
         '
         Me.btnDtToday.BackColor = System.Drawing.Color.White
         Me.btnDtToday.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtToday.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtToday.Location = New System.Drawing.Point(27, 8)
         Me.btnDtToday.Name = "btnDtToday"
         Me.btnDtToday.Size = New System.Drawing.Size(110, 44)

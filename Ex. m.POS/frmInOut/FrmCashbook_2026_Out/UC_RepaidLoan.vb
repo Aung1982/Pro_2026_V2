@@ -106,14 +106,6 @@ Public Class UC_RepaidLoan
     End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-
-        'OName = ""
-        'FrmOtherUserList.type = "Bank"
-        'FrmOtherUserList.ShowDialog()
-        'txtOName.Text = OName
-        'If OAID > 0 Then
-        '    CalculateB()
-        'End If
         OAID = 0
         FrmOtherUserList.type = FrmCashOut._activeCashOutCode
         If Me.txtSCName.Text <> "" Then
@@ -154,6 +146,11 @@ Public Class UC_RepaidLoan
         End If
         Me.txtAmount.Text = Tp(Amt)
     End Sub
-
-
+    Private Sub txtSCName_TextChanged(sender As Object, e As EventArgs) Handles txtSCName.TextChanged
+        If txtSCName.Text <> "" Then
+            OAID = GetString_to_ID_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and Type = '" + FrmCashOut._activeCashOutCode + "'")
+        Else
+            OAID = 0
+        End If
+    End Sub
 End Class

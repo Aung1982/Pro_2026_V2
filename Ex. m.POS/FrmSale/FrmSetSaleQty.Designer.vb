@@ -48,6 +48,7 @@ Partial Class FrmSetSaleQty
         '
         Me.txtU1.BackColor = System.Drawing.Color.White
         Me.txtU1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.txtU1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtU1.Location = New System.Drawing.Point(51, 69)
         Me.txtU1.Name = "txtU1"
         Me.txtU1.Size = New System.Drawing.Size(101, 42)
@@ -59,6 +60,7 @@ Partial Class FrmSetSaleQty
         '
         Me.txtU2.BackColor = System.Drawing.Color.White
         Me.txtU2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.txtU2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtU2.Location = New System.Drawing.Point(158, 69)
         Me.txtU2.Name = "txtU2"
         Me.txtU2.Size = New System.Drawing.Size(101, 42)
@@ -70,6 +72,7 @@ Partial Class FrmSetSaleQty
         '
         Me.txtU3.BackColor = System.Drawing.Color.White
         Me.txtU3.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.txtU3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtU3.Location = New System.Drawing.Point(265, 69)
         Me.txtU3.Name = "txtU3"
         Me.txtU3.Size = New System.Drawing.Size(101, 42)
@@ -225,12 +228,12 @@ Partial Class FrmSetSaleQty
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.Black
         Me.Label5.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label5.Location = New System.Drawing.Point(50, 23)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(95, 27)
+        Me.Label5.Size = New System.Drawing.Size(101, 30)
         Me.Label5.TabIndex = 3573
         Me.Label5.Text = "အရေအတွက်"
         '
@@ -238,12 +241,12 @@ Partial Class FrmSetSaleQty
         '
         Me.lblUnit1.AutoSize = True
         Me.lblUnit1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblUnit1.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblUnit1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblUnit1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.lblUnit1.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lblUnit1.Location = New System.Drawing.Point(270, 23)
         Me.lblUnit1.Name = "lblUnit1"
-        Me.lblUnit1.Size = New System.Drawing.Size(47, 27)
+        Me.lblUnit1.Size = New System.Drawing.Size(50, 30)
         Me.lblUnit1.TabIndex = 3574
         Me.lblUnit1.Text = "Clear"
         '

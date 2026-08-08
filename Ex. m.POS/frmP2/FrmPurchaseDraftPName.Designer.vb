@@ -33,10 +33,10 @@ Partial Class FrmPurchaseDraftPName
         'txtSearch
         '
         Me.txtSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSearch.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSearch.Location = New System.Drawing.Point(69, 63)
+        Me.txtSearch.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSearch.Location = New System.Drawing.Point(80, 63)
         Me.txtSearch.Name = "txtSearch"
-        Me.txtSearch.Size = New System.Drawing.Size(173, 33)
+        Me.txtSearch.Size = New System.Drawing.Size(173, 40)
         Me.txtSearch.TabIndex = 3
         '
         'Button4
@@ -45,11 +45,11 @@ Partial Class FrmPurchaseDraftPName
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(114, 133)
+        Me.Button4.Location = New System.Drawing.Point(113, 127)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(107, 35)
+        Me.Button4.Size = New System.Drawing.Size(105, 40)
         Me.Button4.TabIndex = 3573
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
@@ -59,18 +59,18 @@ Partial Class FrmPurchaseDraftPName
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.lblData)
         Me.Panel1.Controls.Add(Me.txtSearch)
-        Me.Panel1.Location = New System.Drawing.Point(12, 12)
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(333, 123)
         Me.Panel1.TabIndex = 3578
         '
         'lblData
         '
         Me.lblData.AutoSize = True
-        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblData.Location = New System.Drawing.Point(67, 22)
+        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblData.Location = New System.Drawing.Point(65, 22)
         Me.lblData.Name = "lblData"
-        Me.lblData.Size = New System.Drawing.Size(177, 26)
+        Me.lblData.Size = New System.Drawing.Size(203, 30)
         Me.lblData.TabIndex = 3577
         Me.lblData.Text = "ကုန်သွင်းသူအမည် ထည့်မည်"
         Me.lblData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter

@@ -38,7 +38,6 @@ Partial Class FrmFindPVr
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
         Me.pnlDate = New System.Windows.Forms.Panel()
         Me.btnDtCustom = New System.Windows.Forms.Label()
         Me.btnDtMonth = New System.Windows.Forms.Label()
@@ -53,13 +52,13 @@ Partial Class FrmFindPVr
         '
         Me.cboSearchType.BackColor = System.Drawing.Color.White
         Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"Supplier", "Voucher No."})
         Me.cboSearchType.Location = New System.Drawing.Point(22, 69)
         Me.cboSearchType.Name = "cboSearchType"
-        Me.cboSearchType.Size = New System.Drawing.Size(131, 34)
+        Me.cboSearchType.Size = New System.Drawing.Size(131, 38)
         Me.cboSearchType.TabIndex = 3532
         '
         'txtData
@@ -67,31 +66,31 @@ Partial Class FrmFindPVr
         Me.txtData.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.txtData.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.txtData.BackColor = System.Drawing.Color.White
-        Me.txtData.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtData.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtData.ForeColor = System.Drawing.Color.Black
         Me.txtData.FormattingEnabled = True
         Me.txtData.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
         Me.txtData.Location = New System.Drawing.Point(159, 69)
         Me.txtData.Name = "txtData"
-        Me.txtData.Size = New System.Drawing.Size(336, 34)
+        Me.txtData.Size = New System.Drawing.Size(336, 38)
         Me.txtData.TabIndex = 3529
         '
         'txtEDate
         '
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(278, 11)
+        Me.txtEDate.Location = New System.Drawing.Point(222, 11)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(110, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(130, 40)
         Me.txtEDate.TabIndex = 3530
         '
         'txtSDate
         '
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(82, 9)
+        Me.txtSDate.Location = New System.Drawing.Point(26, 11)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(110, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(130, 40)
         Me.txtSDate.TabIndex = 3531
         '
         'Label5
@@ -112,11 +111,11 @@ Partial Class FrmFindPVr
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.White
         Me.Button4.Location = New System.Drawing.Point(159, 20)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(190, 44)
+        Me.Button4.Size = New System.Drawing.Size(190, 50)
         Me.Button4.TabIndex = 3547
         Me.Button4.Text = "Search"
         Me.Button4.UseVisualStyleBackColor = False
@@ -132,13 +131,13 @@ Partial Class FrmFindPVr
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(17, 40)
+        Me.Label6.Location = New System.Drawing.Point(33, 37)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(60, 26)
+        Me.Label6.Size = New System.Drawing.Size(56, 30)
         Me.Label6.TabIndex = 3569
-        Me.Label6.Text = "SELECT"
+        Me.Label6.Text = "Select"
         '
         'pnlShop
         '
@@ -162,33 +161,33 @@ Partial Class FrmFindPVr
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label13.Location = New System.Drawing.Point(33, 115)
+        Me.Label13.Location = New System.Drawing.Point(33, 112)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(44, 26)
+        Me.Label13.Size = New System.Drawing.Size(49, 30)
         Me.Label13.TabIndex = 3571
         Me.Label13.Text = "Shop"
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(33, 311)
+        Me.Label2.Location = New System.Drawing.Point(33, 307)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(60, 26)
+        Me.Label2.Size = New System.Drawing.Size(68, 30)
         Me.Label2.TabIndex = 3572
         Me.Label2.Text = "Custom"
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(33, 212)
+        Me.Label1.Location = New System.Drawing.Point(33, 208)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(41, 26)
+        Me.Label1.Size = New System.Drawing.Size(46, 30)
         Me.Label1.TabIndex = 3573
         Me.Label1.Text = "Date"
         '
@@ -196,7 +195,6 @@ Partial Class FrmFindPVr
         '
         Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Panel2.Controls.Add(Me.Label4)
-        Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.txtSDate)
         Me.Panel2.Controls.Add(Me.txtEDate)
         Me.Panel2.Location = New System.Drawing.Point(0, 340)
@@ -207,22 +205,12 @@ Partial Class FrmFindPVr
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(222, 16)
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Location = New System.Drawing.Point(178, 16)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(28, 26)
+        Me.Label4.Size = New System.Drawing.Size(31, 30)
         Me.Label4.TabIndex = 3545
         Me.Label4.Text = "To"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(32, 16)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(44, 26)
-        Me.Label3.TabIndex = 3542
-        Me.Label3.Text = "From"
         '
         'pnlDate
         '
@@ -240,6 +228,7 @@ Partial Class FrmFindPVr
         '
         Me.btnDtCustom.BackColor = System.Drawing.Color.White
         Me.btnDtCustom.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtCustom.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtCustom.Location = New System.Drawing.Point(368, 8)
         Me.btnDtCustom.Name = "btnDtCustom"
         Me.btnDtCustom.Size = New System.Drawing.Size(110, 44)
@@ -251,6 +240,7 @@ Partial Class FrmFindPVr
         '
         Me.btnDtMonth.BackColor = System.Drawing.Color.White
         Me.btnDtMonth.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtMonth.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtMonth.Location = New System.Drawing.Point(254, 8)
         Me.btnDtMonth.Name = "btnDtMonth"
         Me.btnDtMonth.Size = New System.Drawing.Size(110, 44)
@@ -262,6 +252,7 @@ Partial Class FrmFindPVr
         '
         Me.btnDtWeek.BackColor = System.Drawing.Color.White
         Me.btnDtWeek.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtWeek.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtWeek.Location = New System.Drawing.Point(141, 8)
         Me.btnDtWeek.Name = "btnDtWeek"
         Me.btnDtWeek.Size = New System.Drawing.Size(110, 44)
@@ -273,6 +264,7 @@ Partial Class FrmFindPVr
         '
         Me.btnDtToday.BackColor = System.Drawing.Color.White
         Me.btnDtToday.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDtToday.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDtToday.Location = New System.Drawing.Point(27, 8)
         Me.btnDtToday.Name = "btnDtToday"
         Me.btnDtToday.Size = New System.Drawing.Size(110, 44)
@@ -293,11 +285,11 @@ Partial Class FrmFindPVr
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.pnlDate)
-        Me.Controls.Add(Me.Label6)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.cboSearchType)
         Me.Controls.Add(Me.txtData)
+        Me.Controls.Add(Me.Label6)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
@@ -332,7 +324,6 @@ Partial Class FrmFindPVr
     Friend WithEvents Label1 As Label
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Label4 As Label
-    Friend WithEvents Label3 As Label
     Friend WithEvents pnlDate As Panel
     Friend WithEvents btnDtCustom As Label
     Friend WithEvents btnDtMonth As Label

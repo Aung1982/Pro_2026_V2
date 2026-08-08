@@ -24,10 +24,10 @@ Partial Class FrmPuchaseExpiredDate
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPuchaseExpiredDate))
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.txtExpYear = New System.Windows.Forms.TextBox()
         Me.txtExpDay = New System.Windows.Forms.TextBox()
         Me.txtExpMonth = New System.Windows.Forms.TextBox()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -37,10 +37,49 @@ Partial Class FrmPuchaseExpiredDate
         Me.Panel1.Controls.Add(Me.txtExpYear)
         Me.Panel1.Controls.Add(Me.txtExpDay)
         Me.Panel1.Controls.Add(Me.txtExpMonth)
-        Me.Panel1.Location = New System.Drawing.Point(12, 7)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(310, 117)
+        Me.Panel1.Size = New System.Drawing.Size(336, 123)
         Me.Panel1.TabIndex = 3579
+        '
+        'txtExpYear
+        '
+        Me.txtExpYear.BackColor = System.Drawing.Color.White
+        Me.txtExpYear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtExpYear.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtExpYear.ForeColor = System.Drawing.Color.Silver
+        Me.txtExpYear.Location = New System.Drawing.Point(181, 42)
+        Me.txtExpYear.Name = "txtExpYear"
+        Me.txtExpYear.Size = New System.Drawing.Size(96, 40)
+        Me.txtExpYear.TabIndex = 10
+        Me.txtExpYear.Text = "နှစ်"
+        Me.txtExpYear.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'txtExpDay
+        '
+        Me.txtExpDay.BackColor = System.Drawing.Color.White
+        Me.txtExpDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtExpDay.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtExpDay.ForeColor = System.Drawing.Color.Silver
+        Me.txtExpDay.Location = New System.Drawing.Point(54, 42)
+        Me.txtExpDay.Name = "txtExpDay"
+        Me.txtExpDay.Size = New System.Drawing.Size(60, 40)
+        Me.txtExpDay.TabIndex = 8
+        Me.txtExpDay.Text = "ရက်"
+        Me.txtExpDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'txtExpMonth
+        '
+        Me.txtExpMonth.BackColor = System.Drawing.Color.White
+        Me.txtExpMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtExpMonth.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtExpMonth.ForeColor = System.Drawing.Color.Silver
+        Me.txtExpMonth.Location = New System.Drawing.Point(118, 42)
+        Me.txtExpMonth.Name = "txtExpMonth"
+        Me.txtExpMonth.Size = New System.Drawing.Size(60, 40)
+        Me.txtExpMonth.TabIndex = 9
+        Me.txtExpMonth.Text = "လ"
+        Me.txtExpMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Button4
         '
@@ -50,51 +89,12 @@ Partial Class FrmPuchaseExpiredDate
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(102, 128)
+        Me.Button4.Location = New System.Drawing.Point(108, 128)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(107, 35)
+        Me.Button4.Size = New System.Drawing.Size(105, 40)
         Me.Button4.TabIndex = 3578
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
-        '
-        'txtExpYear
-        '
-        Me.txtExpYear.BackColor = System.Drawing.Color.White
-        Me.txtExpYear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtExpYear.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtExpYear.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpYear.Location = New System.Drawing.Point(162, 42)
-        Me.txtExpYear.Name = "txtExpYear"
-        Me.txtExpYear.Size = New System.Drawing.Size(80, 33)
-        Me.txtExpYear.TabIndex = 10
-        Me.txtExpYear.Text = "နှစ်"
-        Me.txtExpYear.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'txtExpDay
-        '
-        Me.txtExpDay.BackColor = System.Drawing.Color.White
-        Me.txtExpDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtExpDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtExpDay.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpDay.Location = New System.Drawing.Point(68, 42)
-        Me.txtExpDay.Name = "txtExpDay"
-        Me.txtExpDay.Size = New System.Drawing.Size(45, 33)
-        Me.txtExpDay.TabIndex = 8
-        Me.txtExpDay.Text = "ရက်"
-        Me.txtExpDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'txtExpMonth
-        '
-        Me.txtExpMonth.BackColor = System.Drawing.Color.White
-        Me.txtExpMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtExpMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtExpMonth.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpMonth.Location = New System.Drawing.Point(115, 42)
-        Me.txtExpMonth.Name = "txtExpMonth"
-        Me.txtExpMonth.Size = New System.Drawing.Size(45, 33)
-        Me.txtExpMonth.TabIndex = 9
-        Me.txtExpMonth.Text = "လ"
-        Me.txtExpMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'FrmPuchaseExpiredDate
         '

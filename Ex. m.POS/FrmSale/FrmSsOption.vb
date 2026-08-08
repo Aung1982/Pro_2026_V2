@@ -378,7 +378,7 @@ Public Class FrmSsOption
     Private Sub Button2_Click_1(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
         FrmAddServiceItem.DraftNo = ""
-        FrmAddServiceItem.txtCName.Text = ""
+        FrmAddServiceItem.txtSCName.Text = ""
         FrmAddServiceItem.CAID = 0
         FrmAddServiceItem.CPh = ""
         FrmAddServiceItem.CAddress = ""

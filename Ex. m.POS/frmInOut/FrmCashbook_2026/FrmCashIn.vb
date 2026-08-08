@@ -13,6 +13,7 @@ Public Class FrmCashIn
     Private ReadOnly _ucYaShi_PayYanShi_Expense As New UC_YaShi_PayYanShi_Expense
     Private ReadOnly _ucOtherPayable As New UC_OtherPayable
     Private ReadOnly _ucAccruedIncome As New UC_AccruedIncome
+    Private ReadOnly _ucAccountReceivable As New UC_AccountReceivable
 
     Private Sub ShowCashInControl(key As String, createControl As Func(Of UserControl))
         Dim ctrl As UserControl = Nothing
@@ -68,7 +69,8 @@ Public Class FrmCashIn
     End Sub
 
     Private Sub pnlGetCredit_MouseClick(sender As Object, e As MouseEventArgs) Handles pnlGetCredit.MouseClick, lblGetCredit.MouseClick, txtGetCredit.MouseClick
-        ShowCashInControl("ACCOUNT_RECEIVABLE", Function() New UC_AccountReceivable())
+        ShowCashInControl("ACCOUNT_RECEIVABLE", Function() _ucAccountReceivable)
+        _ucAccountReceivable.LoadIni()
         SetSelectedMenuPanel(pnlGetCredit, lblGetCredit, txtGetCredit)
     End Sub
 
@@ -171,7 +173,7 @@ Public Class FrmCashIn
             Case "PrePaidIncome"
                 _ucPre_received_Income.DoAction()
 
-            Case "YaYanShiIncome"
+            Case "OthInYaYanShiIncome"
                 _ucYaShi_PayYanShi_Expense.DoAction()
                 '========
             Case "CInPayYanShiNote"
@@ -193,5 +195,6 @@ Public Class FrmCashIn
                 MessageBox.Show("ဒီငွေအဝင်အမျိုးအစားအတွက် Save Function မသတ်မှတ်ရသေးပါ။", "Cash In", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End Select
     End Sub
+
 
 End Class

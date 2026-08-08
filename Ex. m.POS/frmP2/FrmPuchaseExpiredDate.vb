@@ -47,29 +47,29 @@
     Private Sub txtExpDay_TextChanged(sender As Object, e As EventArgs) Handles txtExpDay.TextChanged
         If (txtExpDay.Text = "ရက်") Then
             txtExpDay.ForeColor = Color.Silver
-            txtExpDay.Font = Ft11I
+            txtExpDay.Font = Ft14I
         Else
             txtExpDay.ForeColor = Color.Black
-            txtExpDay.Font = Ft11b
+            txtExpDay.Font = Ft14b
         End If
     End Sub
     Private Sub txtExpMonth_TextChanged(sender As Object, e As EventArgs) Handles txtExpMonth.TextChanged
         If (txtExpMonth.Text = "လ") Then
             txtExpMonth.ForeColor = Color.Silver
-            txtExpMonth.Font = Ft11I
+            txtExpMonth.Font = Ft14I
         Else
             txtExpMonth.ForeColor = Color.Black
-            txtExpMonth.Font = Ft11b
+            txtExpMonth.Font = Ft14b
         End If
     End Sub
 
     Private Sub txtExpYear_TextChanged(sender As Object, e As EventArgs) Handles txtExpYear.TextChanged
         If (txtExpYear.Text = "နှစ်") Then
             txtExpYear.ForeColor = Color.Silver
-            txtExpYear.Font = Ft11I
+            txtExpYear.Font = Ft14I
         Else
             txtExpYear.ForeColor = Color.Black
-            txtExpYear.Font = Ft11b
+            txtExpYear.Font = Ft14b
         End If
     End Sub
 

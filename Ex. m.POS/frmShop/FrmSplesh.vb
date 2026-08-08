@@ -40,7 +40,7 @@ Public Class FrmSplesh
         BackgroundWorker1.ReportProgress(10)
         If isOfflineUser = False Then
 
-            If IsConnectedToInternet() = False Then
+            If IsConnectedToInternet_Splesh() = False Then
                 Dim result As DialogResult = MessageBox.Show("Internet မရပါ Offline database ဖြင့်အသုံးပြုမည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
                 Select Case result
                     Case DialogResult.Yes

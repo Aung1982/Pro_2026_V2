@@ -120,32 +120,58 @@ Public Class FrmDeshboard
         Try
             If Intr_Condi = True Then
                 If UC_Purchase.dt_Src.Rows.Count > 0 Then
-                    Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
-                    Select Case result
-                        Case DialogResult.Cancel
-                            Return False
-                        Case DialogResult.Yes
-                            Dim CName As String = ""
-                            'If UC_Purchase.lbl_CustomerName.Text = "" Then
-                            Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    With FrmYesNoCancelDiaglog
+                        .lblData.Text = "အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ 
+ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No), 
+ဒီအတိုင်းရှိနေမည် Cancel!"
+                        .ShowDialog()
+                        Dim CName As String = ""
+                        Select Case .isYes
+                            Case 0 ' No
+                                UC_Purchase.dt_Src.Rows.Clear()
+                                UC_Purchase.Dgv.Rows.Clear()
+                                Return True
+                            Case 1 ' Yes
+                                Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                                 If d2 = 6 Then
                                     With FrmPurchaseDraftPName
                                         .ShowDialog()
                                         CName = .txtSearch.Text
                                     End With
                                 End If
-                            'Else
-                            '    CName = UC_P2.lbl_CustomerName.Text
-                            'End If
-                            UC_Purchase.U.SaveDraft(CName)
-                            Return True
-                        Case DialogResult.No
-                            UC_Purchase.dt_Src.Rows.Clear()
-                            UC_Purchase.Dgv.Rows.Clear()
-                            Return True
-                        Case Else
-                            Return True
-                    End Select
+                                UC_Purchase.U.SaveDraft(CName)
+                                Return True
+                            Case 2 'Calcel
+                                Return False
+                        End Select
+                    End With
+
+                    'Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+                    'Select Case result
+                    '    Case DialogResult.Cancel
+                    '        Return False
+                    '    Case DialogResult.Yes
+                    '        Dim CName As String = ""
+                    '        'If UC_Purchase.lbl_CustomerName.Text = "" Then
+                    '        Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    '        If d2 = 6 Then
+                    '            With FrmPurchaseDraftPName
+                    '                .ShowDialog()
+                    '                CName = .txtSearch.Text
+                    '            End With
+                    '        End If
+                    '        'Else
+                    '        '    CName = UC_P2.lbl_CustomerName.Text
+                    '        'End If
+                    '        UC_Purchase.U.SaveDraft(CName)
+                    '        Return True
+                    '    Case DialogResult.No
+                    '        UC_Purchase.dt_Src.Rows.Clear()
+                    '        UC_Purchase.Dgv.Rows.Clear()
+                    '        Return True
+                    '    Case Else
+                    '        Return True
+                    'End Select
                 Else
                     Return True
                 End If
@@ -161,36 +187,59 @@ Public Class FrmDeshboard
     End Function
     Private Function ChkData_Sale() As Boolean
         Try
-
             If Intr_Condi = True Then
-                'For Cutter
-                'Select Case is_ExpiredUsed
-                'Case True
                 If UCSale.dt_Src.Rows.Count > 0 Then
-                    Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
-                    Select Case result
-                        Case DialogResult.Cancel
-                            Return False
-                        Case DialogResult.Yes
-                            Dim CName As String = ""
-                            Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                            If d2 = 6 Then
-                                With FrmSaleSdraftCName
-                                    .ShowDialog()
-                                    CName = .txtSearch.Text
-                                End With
-                            End If
-                            UC_Sale.SaveDraft(CName, 0, ChangeNumber(UC_Sale.CustID))
-                            UCSale.dt_Src.Rows.Clear()
-                            UCSale.SDgv.DataSource = Nothing
-                            Return True
-                        Case DialogResult.No
-                            UCSale.dt_Src.Rows.Clear()
-                            UCSale.SDgv.DataSource = Nothing
-                            Return True
-                        Case Else
-                            Return True
-                    End Select
+                    With FrmYesNoCancelDiaglog
+                        .lblData.Text = "အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ 
+ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No), 
+ဒီအတိုင်းရှိနေမည် Cancel!"
+                        .ShowDialog()
+                        Dim CName As String = ""
+                        Select Case .isYes
+                            Case 0 ' No
+                                UCSale.dt_Src.Rows.Clear()
+                                UCSale.SDgv.DataSource = Nothing
+                                Return True
+                            Case 1 ' Yes
+                                Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                                If d2 = 6 Then
+                                    With FrmPurchaseDraftPName
+                                        .ShowDialog()
+                                        CName = .txtSearch.Text
+                                    End With
+                                End If
+                                UC_Sale.SaveDraft(CName, 0, ChangeNumber(UC_Sale.CustID))
+                                UCSale.dt_Src.Rows.Clear()
+                                UCSale.SDgv.DataSource = Nothing
+                                Return True
+                            Case 2 'Calcel
+                                Return False
+                        End Select
+                    End With
+                    'Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+                    'Select Case result
+                    '    Case DialogResult.Cancel
+                    '        Return False
+                    '    Case DialogResult.Yes
+                    '        Dim CName As String = ""
+                    '        Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    '        If d2 = 6 Then
+                    '            With FrmSaleSdraftCName
+                    '                .ShowDialog()
+                    '                CName = .txtSearch.Text
+                    '            End With
+                    '        End If
+                    '        UC_Sale.SaveDraft(CName, 0, ChangeNumber(UC_Sale.CustID))
+                    '        UCSale.dt_Src.Rows.Clear()
+                    '        UCSale.SDgv.DataSource = Nothing
+                    '        Return True
+                    '    Case DialogResult.No
+                    '        UCSale.dt_Src.Rows.Clear()
+                    '        UCSale.SDgv.DataSource = Nothing
+                    '        Return True
+                    '    Case Else
+                    '        Return True
+                    'End Select
                 Else
                     'UCSale.dt_Src.Rows.Clear()
                     'UCSale.SDgv.DataSource = Nothing
@@ -458,7 +507,6 @@ Public Class FrmDeshboard
         UC_Shop.loadIni()
         UC_ShopOut.Ini()
     End Sub
-
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.des_connected
@@ -470,8 +518,6 @@ Public Class FrmDeshboard
             lblConnectionStd.ForeColor = Color.Red
         End If
     End Sub
-
-
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles btnItemReg.Click, icoItem.Click, lblStock.Click
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -522,34 +568,6 @@ Public Class FrmDeshboard
         End Try
         'Me.Cursor = Cursors.Arrow
     End Sub
-    'Private Sub CkDownToLocal()
-    '    Dim dwn_ As Boolean = True
-    '    Try
-    '        Dim pName As String = "Cloud_Sqlite_DefineStore"
-    '        Dim psList() As Process
-    '        psList = Process.GetProcesses()
-    '        For Each p As Process In psList
-    '            If (pName = p.ProcessName) Then
-    '                'btnDownload.BackgroundImage = My.Resources.download_data
-    '                dwn_ = True
-    '                Exit Sub
-    '            End If
-    '        Next p
-    '        dwn_ = False
-    '        If dwn_DefineStore = 1 Then dwn_DefineStore = 2
-    '    Catch ex As Exception
-    '    End Try
-
-    '    'If dwn_ = False Then
-    '    '    chk_Down = True
-    '    '    'btnDownload.BackgroundImage = My.Resources.down_empty
-    '    '    If dwn_DefineStore = 2 Then
-    '    '        If System.IO.File.Exists(Application.StartupPath & "\DbBackground.exe") Then Process.Start(Application.StartupPath & "\DbBackground.exe", RegAcNo)
-    '    '    End If
-    '    'End If
-    'End Sub
-
-
     Private Sub Timer2_Tick(sender As Object, e As EventArgs) Handles Timer2.Tick
         If Intr_Condi = True Then
             Try
@@ -566,7 +584,6 @@ Public Class FrmDeshboard
             End Try
         End If
     End Sub
-
     Private Sub btnChat_Click(sender As Object, e As EventArgs)
         If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
@@ -639,18 +656,6 @@ Public Class FrmDeshboard
         FrmSetExRate.ShowDialog()
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
-
-
-
-    'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
-    '    Dim d2 As Integer = MessageBox.Show("Software မှ ထွက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '    If d2 = 6 Then
-    '        If ChkData_Purchase() = False Then Exit Sub 'ဒီ အချိန် မှာ SAVE DARFT လုပ်ချင်
-    '        If ChkData_Sale() = False Then Exit Sub
-    '    Else
-    '        Exit Sub
-    '    End If
-    'End Sub
 
 
 End Class

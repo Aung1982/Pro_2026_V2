@@ -372,6 +372,12 @@
     <Compile Include="frmDialogBox\FrmWarrningDialog.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmDialogBox\FrmYesNoCancelDiaglog.Designer.vb">
+      <DependentUpon>FrmYesNoCancelDiaglog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmYesNoCancelDiaglog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmDialogBox\FrmYesNoDiaglo.Designer.vb">
       <DependentUpon>FrmYesNoDiaglo.vb</DependentUpon>
     </Compile>
@@ -384,6 +390,18 @@
     <Compile Include="frmInOut\FrmCashbook_2026\FrmCashIn.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_AccountReceivable_COD.Designer.vb">
+      <DependentUpon>UC_AccountReceivable_COD.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_AccountReceivable_COD.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_AccountReceivable_Customer.Designer.vb">
+      <DependentUpon>UC_AccountReceivable_Customer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_AccountReceivable_Customer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_BankLoneIn.Designer.vb">
       <DependentUpon>UC_BankLoneIn.vb</DependentUpon>
     </Compile>
@@ -394,6 +412,12 @@
       <DependentUpon>UC_CapitalIn.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_CapitalIn.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Buy.Designer.vb">
+      <DependentUpon>UC_FixedAssets_Buy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Buy.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_OtherIn.Designer.vb">
@@ -486,6 +510,24 @@
     <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_CustomerOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_ConsignPaid.Designer.vb">
+      <DependentUpon>UC_FixedAssets_ConsignPaid.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_ConsignPaid.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Sale.Designer.vb">
+      <DependentUpon>UC_FixedAssets_Sale.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Sale.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Stop.Designer.vb">
+      <DependentUpon>UC_FixedAssets_Stop.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Stop.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_OtherOut.Designer.vb">
       <DependentUpon>UC_OtherOut.vb</DependentUpon>
     </Compile>
@@ -516,6 +558,18 @@
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_CashDrawing.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_Expenses.Designer.vb">
+      <DependentUpon>UC_Expenses.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_Expenses.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_FixedAssets.Designer.vb">
+      <DependentUpon>UC_FixedAssets.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_FixedAssets.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_InternalTransferPaid.Designer.vb">
       <DependentUpon>UC_InternalTransferPaid.vb</DependentUpon>
     </Compile>
@@ -526,6 +580,12 @@
       <DependentUpon>UC_OtherReceivable.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_OtherReceivable.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidAccruedExpenses.Designer.vb">
+      <DependentUpon>UC_PaidAccruedExpenses.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidAccruedExpenses.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidOtherPayable.Designer.vb">
@@ -546,6 +606,12 @@
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PaidToSupplier.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PayableTax.Designer.vb">
+      <DependentUpon>UC_PayableTax.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PayableTax.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_PrepaidExpenses.Designer.vb">
       <DependentUpon>UC_PrepaidExpenses.vb</DependentUpon>
     </Compile>
@@ -564,6 +630,12 @@
     <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidLoan.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_ShippingCost.Designer.vb">
+      <DependentUpon>UC_ShippingCost.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmCashbook_2026_Out\UC_ShippingCost.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmDeperationRecord.Designer.vb">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
     </Compile>
@@ -580,6 +652,42 @@
       <DependentUpon>FrmEditPreExpenses.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmEditPreExpenses.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindCashBook.Designer.vb">
+      <DependentUpon>FrmFindCashBook.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindCashBook.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindCredit.Designer.vb">
+      <DependentUpon>FrmFindCredit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindCredit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\frmFindFixedAssets.Designer.vb">
+      <DependentUpon>frmFindFixedAssets.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmFindFixedAssets.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindLedger.Designer.vb">
+      <DependentUpon>FrmFindLedger.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindLedger.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindTrilBalance.Designer.vb">
+      <DependentUpon>FrmFindTrilBalance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindTrilBalance.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindWallet.Designer.vb">
+      <DependentUpon>FrmFindWallet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindWallet.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmSaleDepItem.Designer.vb">
@@ -605,6 +713,30 @@
     </Compile>
     <Compile Include="frmInOut\FrmStopDepItem.vb">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCCashBook_bk.Designer.vb">
+      <DependentUpon>UCCashBook_bk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCCashBook_bk.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCDebitCredit_bk.Designer.vb">
+      <DependentUpon>UCDebitCredit_bk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCDebitCredit_bk.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCFixedAssets.Designer.vb">
+      <DependentUpon>UCFixedAssets.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCFixedAssets.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCLedgerRecord.Designer.vb">
+      <DependentUpon>UCLedgerRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCLedgerRecord.vb">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.Designer.vb">
       <DependentUpon>FrmConsignPaid.vb</DependentUpon>
@@ -654,10 +786,10 @@
     <Compile Include="frmInOut\UsingForm\In\FrmPrePaidIncome.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\UsingForm\NewAdding\FrmPrePaidIncomeOpening.Designer.vb">
+    <Compile Include="frmSetting\frmOpeningForm\FrmPrePaidIncomeOpening.Designer.vb">
       <DependentUpon>FrmPrePaidIncomeOpening.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\UsingForm\NewAdding\FrmPrePaidIncomeOpening.vb">
+    <Compile Include="frmSetting\frmOpeningForm\FrmPrePaidIncomeOpening.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\UsingForm\In\FrmStaffIn.Designer.vb">
@@ -684,10 +816,10 @@
     <Compile Include="frmInOut\FrmOut\frmCreditDebit\FrmOpeningProfile.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmCreditDebit\UCDebitCredit.Designer.vb">
+    <Compile Include="frmInOut\UCDebitCredit.Designer.vb">
       <DependentUpon>UCDebitCredit.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmCreditDebit\UCDebitCredit.vb">
+    <Compile Include="frmInOut\UCDebitCredit.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\UsingForm\frmNewOut\FrmTitleExpense.Designer.vb">
@@ -750,10 +882,10 @@
     <Compile Include="frmInOut\UsingForm\In\frmOtherIn.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\UsingForm\NewAdding\FrmFixedOpening.Designer.vb">
+    <Compile Include="frmSetting\frmOpeningForm\FrmFixedOpening.Designer.vb">
       <DependentUpon>FrmFixedOpening.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\UsingForm\NewAdding\FrmFixedOpening.vb">
+    <Compile Include="frmSetting\frmOpeningForm\FrmFixedOpening.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\UsingForm\ConsignKyan\FrmSupplierOutPaidConsign.Designer.vb">
@@ -918,6 +1050,12 @@
     <Compile Include="FrmSale\FrmSaledRefundDialog.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmSetCustomerNameInOrder.Designer.vb">
+      <DependentUpon>FrmSetCustomerNameInOrder.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSetCustomerNameInOrder.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\FrmSetSaleNumPad.Designer.vb">
       <DependentUpon>FrmSetSaleNumPad.vb</DependentUpon>
     </Compile>
@@ -930,11 +1068,53 @@
     <Compile Include="FrmSale\FrmSetSaleQty.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\UCSale_Bk.Designer.vb">
+      <DependentUpon>UCSale_Bk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\UCSale_Bk.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.Designer.vb">
       <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.vb">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\FrmFindLog.Designer.vb">
+      <DependentUpon>FrmFindLog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\FrmFindLog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\FrmPayYanShiOpening.Designer.vb">
+      <DependentUpon>FrmPayYanShiOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\FrmPayYanShiOpening.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\FrmYaYanShiOpening.Designer.vb">
+      <DependentUpon>FrmYaYanShiOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\FrmYaYanShiOpening.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\UCCustomerOpening.Designer.vb">
+      <DependentUpon>UCCustomerOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\UCCustomerOpening.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\UCOtherOpening.Designer.vb">
+      <DependentUpon>UCOtherOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\UCOtherOpening.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\UCSupplierOpening.Designer.vb">
+      <DependentUpon>UCSupplierOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmOpeningForm\UCSupplierOpening.vb">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\UCCashAccount.Designer.vb">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
@@ -1008,10 +1188,10 @@
     <Compile Include="frmInOut\UsingForm\Out\FrmKyoTinPayPrePaidExpns.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\UsingForm\Out\FrmKyoTinPayPrePaidExpnsOpening.Designer.vb">
+    <Compile Include="frmSetting\frmOpeningForm\FrmKyoTinPayPrePaidExpnsOpening.Designer.vb">
       <DependentUpon>FrmKyoTinPayPrePaidExpnsOpening.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\UsingForm\Out\FrmKyoTinPayPrePaidExpnsOpening.vb">
+    <Compile Include="frmSetting\frmOpeningForm\FrmKyoTinPayPrePaidExpnsOpening.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\UsingForm\Out\FrmOtherOut.Designer.vb">
@@ -1578,10 +1758,28 @@
     <Compile Include="frmSetting\UCBonus.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmSetting\UCMyShop.Designer.vb">
+      <DependentUpon>UCMyShop.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCMyShop.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCOpening.Designer.vb">
+      <DependentUpon>UCOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCOpening.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmSetting\UCPermission.Designer.vb">
       <DependentUpon>UCPermission.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\UCPermission.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCPermission_bk.Designer.vb">
+      <DependentUpon>UCPermission_bk.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCPermission_bk.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\UCSet_Printer.Designer.vb">
@@ -1931,17 +2129,29 @@
     <EmbeddedResource Include="frmDialogBox\FrmWarrningDialog.resx">
       <DependentUpon>FrmWarrningDialog.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmDialogBox\FrmYesNoCancelDiaglog.resx">
+      <DependentUpon>FrmYesNoCancelDiaglog.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmDialogBox\FrmYesNoDiaglo.resx">
       <DependentUpon>FrmYesNoDiaglo.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\FrmCashIn.resx">
       <DependentUpon>FrmCashIn.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_AccountReceivable_COD.resx">
+      <DependentUpon>UC_AccountReceivable_COD.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_AccountReceivable_Customer.resx">
+      <DependentUpon>UC_AccountReceivable_Customer.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_BankLoneIn.resx">
       <DependentUpon>UC_BankLoneIn.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_CapitalIn.resx">
       <DependentUpon>UC_CapitalIn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Buy.resx">
+      <DependentUpon>UC_FixedAssets_Buy.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026\frmSubUc\UC_OtherIn.resx">
       <DependentUpon>UC_OtherIn.vb</DependentUpon>
@@ -1988,6 +2198,15 @@
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_CustomerOut.resx">
       <DependentUpon>UC_CustomerOut.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_ConsignPaid.resx">
+      <DependentUpon>UC_FixedAssets_ConsignPaid.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Sale.resx">
+      <DependentUpon>UC_FixedAssets_Sale.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_FixedAssets_Stop.resx">
+      <DependentUpon>UC_FixedAssets_Stop.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\frmSubUc\UC_OtherOut.resx">
       <DependentUpon>UC_OtherOut.vb</DependentUpon>
     </EmbeddedResource>
@@ -2003,11 +2222,20 @@
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_CashDrawing.resx">
       <DependentUpon>UC_CashDrawing.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_Expenses.resx">
+      <DependentUpon>UC_Expenses.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_FixedAssets.resx">
+      <DependentUpon>UC_FixedAssets.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_InternalTransferPaid.resx">
       <DependentUpon>UC_InternalTransferPaid.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_OtherReceivable.resx">
       <DependentUpon>UC_OtherReceivable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PaidAccruedExpenses.resx">
+      <DependentUpon>UC_PaidAccruedExpenses.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PaidOtherPayable.resx">
       <DependentUpon>UC_PaidOtherPayable.vb</DependentUpon>
@@ -2018,6 +2246,9 @@
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PaidToSupplier.resx">
       <DependentUpon>UC_PaidToSupplier.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PayableTax.resx">
+      <DependentUpon>UC_PayableTax.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_PrepaidExpenses.resx">
       <DependentUpon>UC_PrepaidExpenses.vb</DependentUpon>
     </EmbeddedResource>
@@ -2027,6 +2258,9 @@
     <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_RepaidLoan.resx">
       <DependentUpon>UC_RepaidLoan.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmCashbook_2026_Out\UC_ShippingCost.resx">
+      <DependentUpon>UC_ShippingCost.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmDeperationRecord.resx">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
     </EmbeddedResource>
@@ -2035,6 +2269,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmEditPreExpenses.resx">
       <DependentUpon>FrmEditPreExpenses.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindCashBook.resx">
+      <DependentUpon>FrmFindCashBook.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindCredit.resx">
+      <DependentUpon>FrmFindCredit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmFindFixedAssets.resx">
+      <DependentUpon>frmFindFixedAssets.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindLedger.resx">
+      <DependentUpon>FrmFindLedger.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindTrilBalance.resx">
+      <DependentUpon>FrmFindTrilBalance.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindWallet.resx">
+      <DependentUpon>FrmFindWallet.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmSaleDepItem.resx">
       <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
@@ -2047,6 +2299,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmStopDepItem.resx">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCCashBook_bk.resx">
+      <DependentUpon>UCCashBook_bk.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCDebitCredit_bk.resx">
+      <DependentUpon>UCDebitCredit_bk.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCFixedAssets.resx">
+      <DependentUpon>UCFixedAssets.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCLedgerRecord.resx">
+      <DependentUpon>UCLedgerRecord.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.resx">
       <DependentUpon>FrmConsignPaid.vb</DependentUpon>
@@ -2072,7 +2336,7 @@
     <EmbeddedResource Include="frmInOut\UsingForm\In\FrmPrePaidIncome.resx">
       <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\UsingForm\NewAdding\FrmPrePaidIncomeOpening.resx">
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\FrmPrePaidIncomeOpening.resx">
       <DependentUpon>FrmPrePaidIncomeOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\In\FrmStaffIn.resx">
@@ -2087,7 +2351,7 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmCreditDebit\FrmOpeningProfile.resx">
       <DependentUpon>FrmOpeningProfile.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmCreditDebit\UCDebitCredit.resx">
+    <EmbeddedResource Include="frmInOut\UCDebitCredit.resx">
       <DependentUpon>UCDebitCredit.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\frmNewOut\FrmTitleExpense.resx">
@@ -2120,7 +2384,7 @@
     <EmbeddedResource Include="frmInOut\UsingForm\In\frmOtherIn.resx">
       <DependentUpon>frmOtherIn.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\UsingForm\NewAdding\FrmFixedOpening.resx">
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\FrmFixedOpening.resx">
       <DependentUpon>FrmFixedOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\ConsignKyan\FrmSupplierOutPaidConsign.resx">
@@ -2204,14 +2468,38 @@
     <EmbeddedResource Include="FrmSale\FrmSaledRefundDialog.resx">
       <DependentUpon>FrmSaledRefundDialog.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSetCustomerNameInOrder.resx">
+      <DependentUpon>FrmSetCustomerNameInOrder.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSetSaleNumPad.resx">
       <DependentUpon>FrmSetSaleNumPad.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSetSaleQty.resx">
       <DependentUpon>FrmSetSaleQty.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\UCSale_Bk.resx">
+      <DependentUpon>UCSale_Bk.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.resx">
       <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\FrmFindLog.resx">
+      <DependentUpon>FrmFindLog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\FrmPayYanShiOpening.resx">
+      <DependentUpon>FrmPayYanShiOpening.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\FrmYaYanShiOpening.resx">
+      <DependentUpon>FrmYaYanShiOpening.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\UCCustomerOpening.resx">
+      <DependentUpon>UCCustomerOpening.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\UCOtherOpening.resx">
+      <DependentUpon>UCOtherOpening.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\UCSupplierOpening.resx">
+      <DependentUpon>UCSupplierOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
@@ -2249,7 +2537,7 @@
     <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmKyoTinPayPrePaidExpns.resx">
       <DependentUpon>FrmKyoTinPayPrePaidExpns.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmKyoTinPayPrePaidExpnsOpening.resx">
+    <EmbeddedResource Include="frmSetting\frmOpeningForm\FrmKyoTinPayPrePaidExpnsOpening.resx">
       <DependentUpon>FrmKyoTinPayPrePaidExpnsOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmOtherOut.resx">
@@ -2543,8 +2831,17 @@
     <EmbeddedResource Include="frmSetting\UCBonus.resx">
       <DependentUpon>UCBonus.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCMyShop.resx">
+      <DependentUpon>UCMyShop.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCOpening.resx">
+      <DependentUpon>UCOpening.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCPermission.resx">
       <DependentUpon>UCPermission.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCPermission_bk.resx">
+      <DependentUpon>UCPermission_bk.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
@@ -2862,6 +3159,22 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\No_4_2026.png" />
+    <None Include="Resources\No_3_2026.png" />
+    <None Include="Resources\No_2_2026.png" />
+    <None Include="Resources\No_1_2026_2.png" />
+    <None Include="Resources\No_1_2026.png" />
+    <None Include="Resources\Minus_2026_2.png" />
+    <None Include="Resources\Plus_2026_2.png" />
+    <None Include="Resources\Plus_2026.png" />
+    <None Include="Resources\_nv_cloud.png" />
+    <None Include="Resources\_nv_setting.png" />
+    <None Include="Resources\_nv_report.png" />
+    <None Include="Resources\_nv_cashbook.png" />
+    <None Include="Resources\_nv_stock.png" />
+    <None Include="Resources\_nv_purchase.png" />
+    <None Include="Resources\_nv_sale.png" />
+    <None Include="Resources\_nv_shop.png" />
     <None Include="Resources\imei_in_dgv-7-2026.png" />
     <None Include="Resources\expDate_in_dgv-7-2026.png" />
     <None Include="Resources\delete_in_dgv-7-2026.png" />

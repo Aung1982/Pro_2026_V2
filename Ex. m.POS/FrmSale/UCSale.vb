@@ -56,30 +56,12 @@ Public Class UCSale
         InitializeComponent()
         U = Me
     End Sub
-    Private Sub DgvDesign_Upper(ByVal dgv As DataGridView)
-        With dgv
-            .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
-
-            .DefaultCellStyle.BackColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
-        End With
-    End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
@@ -92,26 +74,26 @@ Public Class UCSale
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 45
+            .RowTemplate.Height = 68
         End With
     End Sub
     Private Sub LoadSP()
-        lblSaleType1.Visible = False
-        lblSaleType2.Visible = False
-        lblSaleType3.Visible = False
+        pnSalePrice_1.Visible = False
+        pnSalePrice_2.Visible = False
+        pnSalePrice_3.Visible = False
 
         Select Case St_NumSalePrice
             Case 1
-                lblSaleType1.Visible = True
+                pnSalePrice_1.Visible = True
             Case 2
-                lblSaleType1.Visible = True
-                lblSaleType2.Visible = True
+                pnSalePrice_1.Visible = True
+                pnSalePrice_2.Visible = True
             Case 3
-                lblSaleType1.Visible = True
-                lblSaleType2.Visible = True
-                lblSaleType3.Visible = True
+                pnSalePrice_1.Visible = True
+                pnSalePrice_2.Visible = True
+                pnSalePrice_3.Visible = True
             Case Else
-                lblSaleType1.Visible = True
+                pnSalePrice_1.Visible = True
         End Select
     End Sub
     Private Sub ToolTpLoad()
@@ -191,6 +173,7 @@ Public Class UCSale
         Else
             SDgv.Columns(5).Visible = False
             cboExpDate.Visible = False
+            lblExpireDate.Visible = cboExpDate.Visible
             NewLocation()
         End If
 
@@ -276,8 +259,9 @@ Public Class UCSale
         SDgv.Rows.Clear()
 
         SetSaleTypeBackColor()
-        lblSaleType1.BackColor = Color.FromArgb(26, 92, 107)
-        lblSaleType1.ForeColor = Color.White
+        pnSalePrice_1.BackColor = Color.FromArgb(255, 102, 0)
+
+
         txtClrs_2()
         CustID = 0
         CustName = ""
@@ -1200,6 +1184,7 @@ Public Class UCSale
     End Sub
     Private Sub OrgLocation()
         cboExpDate.Visible = True
+        lblExpireDate.Visible = cboExpDate.Visible
         'lbl_ExpOrImei.Visible = True
 
         'lblSlaeType.Location = New Point(43, 217)
@@ -1225,7 +1210,7 @@ Public Class UCSale
     Private Sub NewLocation()
         'lbl_ExpOrImei.Visible = False
         cboExpDate.Visible = False
-
+        lblExpireDate.Visible = cboExpDate.Visible
         'lblSlaeType.Location = New Point(43, 164) '  lbl_ExpOrImei.Location
         'cboSlaeType.Location = New Point(149, 161) ' cboExpDate.Location
 
@@ -1438,8 +1423,8 @@ Public Class UCSale
             Case Keys.F4
                 FrmSetServices.DGV_SubSrv.Rows.Clear()
                 FrmSetServices.ShowDialog()
-            Case Keys.F6
 
+            Case Keys.F6
                 If is_Delivery Then
                     If Intr_Condi = True Then
                         DeliSale()
@@ -1465,6 +1450,7 @@ Public Class UCSale
                     Exit Sub
                 End If
                 CustSale()
+
             Case Keys.F8
                 If dt_Src.Rows.Count = 0 Then
                     With FrmNoData
@@ -1496,32 +1482,40 @@ Public Class UCSale
                     End With
                     Exit Sub
                 End If
+
                 If Intr_Condi = True Then
                     Dim CName As String = ""
-                    If CustID <> 0 Then
-                        Dim ds As New DataSet
-                        Dim da As SQLiteDataAdapter
-                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                        da.Fill(ds, "E")
-                        If ds.Tables("E").Rows.Count > 0 Then
-                            CName = ds.Tables("E").Rows(0).Item("CName").ToString
-                        End If
-                    Else
-                        CustID = 0
-                        CustName = ""
-                        FrmCustomerList.isSelect = True
-                        FrmCustomerList.ShowDialog()
-                        If CustID <> 0 Then
-                            CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
-                        Else
-                            With FrmNoData
-                                .data_ = "ဝယ်သူမရွေးချယ်ထားပါ။"
-                                .ShowDialog()
-                            End With
-                            Exit Sub
-                        End If
-                    End If
-                    SaveDraft(CName, 1, ChangeNumber(CustID))
+                    CustID = 0
+                    With FrmSetCustomerNameInOrder
+                        .ShowDialog()
+                        CustID = .C_AID
+                        CName = .txtSCName.Text
+                    End With
+                    SaveDraft(CName, 1, CustID)
+                    'If CustID <> 0 Then
+                    '    Dim ds As New DataSet
+                    '    Dim da As SQLiteDataAdapter
+                    '    da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
+                    '    da.Fill(ds, "E")
+                    '    If ds.Tables("E").Rows.Count > 0 Then
+                    '        CName = ds.Tables("E").Rows(0).Item("CName").ToString
+                    '    End If
+                    'Else
+                    '    CustID = 0
+                    '    CustName = ""
+                    '    FrmCustomerList.isSelect = True
+                    '    FrmCustomerList.ShowDialog()
+                    '    If CustID <> 0 Then
+                    '        CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
+                    '    Else
+                    '        With FrmNoData
+                    '            .data_ = "ဝယ်သူမရွေးချယ်ထားပါ။"
+                    '            .ShowDialog()
+                    '        End With
+                    '        Exit Sub
+                    '    End If
+                    'End If
+
                 Else
                     With FrmNoData
                         .data_ = "Offline အရောင်းတွင် အော်ဒါကောက်မရပါ"
@@ -1724,29 +1718,40 @@ Public Class UCSale
     'End Sub
     Private Function SelectSaleType() As String
         Dim rtn As String = "လက်လီ"
-        Select Case Color.FromArgb(26, 92, 107)'lblSaleType1.BackColor
-            Case lblSaleType2.BackColor
+        Select Case Color.FromArgb(255, 102, 0)'lblSaleType1.BackColor
+            Case pnSalePrice_2.BackColor
                 rtn = "လက်ကား ၁"
-            Case lblSaleType3.BackColor
+            Case pnSalePrice_3.BackColor
                 rtn = "လက်ကား ၂"
         End Select
         Return rtn
     End Function
 
     Private Sub SetSaleTypeBackColor()
-        lblSaleType1.BackColor = Color.White ' Color.FromArgb(26, 92, 107)
-        lblSaleType2.BackColor = Color.White '  Color.FromArgb(26, 92, 107)
-        lblSaleType3.BackColor = Color.White '  Color.FromArgb(26, 92, 107)
+        'lblSaleType1.BackColor = Color.White ' Color.FromArgb(26, 92, 107)
+        'lblSaleType2.BackColor = Color.White '  Color.FromArgb(26, 92, 107)
+        'lblSaleType3.BackColor = Color.White '  Color.FromArgb(26, 92, 107)
 
-        lblSaleType1.ForeColor = Color.Black
-        lblSaleType2.ForeColor = Color.Black
-        lblSaleType3.ForeColor = Color.Black
+        'lblSaleType1.ForeColor = Color.Black
+        'lblSaleType2.ForeColor = Color.Black
+        'lblSaleType3.ForeColor = Color.Black
+
+        pnSalePrice_1.BackColor = Color.FromArgb(215, 215, 215)
+        pnSalePrice_2.BackColor = Color.FromArgb(215, 215, 215)
+        pnSalePrice_3.BackColor = Color.FromArgb(215, 215, 215)
     End Sub
         Private Sub lblSaleType1_Click(sender As Object, e As EventArgs) Handles lblSaleType1.Click,lblSaleType2.Click,lblSaleType3.Click
         SetSaleTypeBackColor()
         Dim lbl As Label = CType(sender, Label)
-        lbl.BackColor =  Color.FromArgb(26, 92, 107)
-        lbl.ForeColor = Color.White
+        'lbl.ForeColor = Color.White
+        Select Case lbl.Name
+            Case "lblSaleType1"
+                pnSalePrice_1.BackColor = Color.FromArgb(255, 102, 0)
+            Case "lblSaleType2"
+                pnSalePrice_2.BackColor = Color.FromArgb(255, 102, 0)
+            Case "lblSaleType3"
+                pnSalePrice_3.BackColor = Color.FromArgb(255, 102, 0)
+        End Select
 
         If chk_SaleFoc.Checked Then
             tx_Price.Text = 0
@@ -2798,6 +2803,11 @@ Public Class UCSale
             txtQty.Enabled = True
             'End Clrs
             txtBarCode.Focus()
+            With FrmComplete
+                .lblData.Text = "Complete!"
+                .ShowDialog()
+            End With
+
         Else
             With FrmNoData
                 .data_ = "Error!"
@@ -2917,7 +2927,6 @@ Public Class UCSale
 
         Dim VNo As String = "Trn." & LoginDate & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo
         Try
-
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("rkey") = RegKey
             jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
@@ -2948,10 +2957,14 @@ Public Class UCSale
                     txtClrs_2()
                     txtBarCode.Focus()
                 End If
-                With FrmNoData
-                    .data_ = responseDictnew("message").ToString
+                With FrmComplete
+                    .lblData.Text = responseDictnew("message").ToString
                     .ShowDialog()
                 End With
+                'With FrmNoData
+                '    .data_ = responseDictnew("message").ToString
+                '    .ShowDialog()
+                'End With
                 'MsgBox(responseDictnew("message").ToString)
             End If
         Catch ex As Exception
@@ -5149,7 +5162,7 @@ AA:         Dim qy As String = " AID > '0'"
     Private Sub ToolStripMenuItem3_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem3.Click
         'Service 
         FrmAddServiceItem.DraftNo = ""
-        FrmAddServiceItem.txtCName.Text = ""
+        FrmAddServiceItem.txtSCName.Text = ""
         FrmAddServiceItem.CAID = 0
         FrmAddServiceItem.CPh = ""
         FrmAddServiceItem.CAddress = ""
@@ -5377,6 +5390,15 @@ AA:         Dim qy As String = " AID > '0'"
             .ShowDialog()
             tx_Price.Text = ChangeNumber(.txtQty.Text)
         End With
+    End Sub
+
+    Private Sub ToolStripMenuItem11_Click_1(sender As Object, e As EventArgs) Handles ToolStripMenuItem11.Click
+        Action_Sale(Keys.F12)
+    End Sub
+
+    Private Sub ToolStripMenuItem12_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem12.Click
+        FrmSetServices.DGV_SubSrv.Rows.Clear()
+        FrmSetServices.ShowDialog()
     End Sub
 
     Private Sub txtItDiscount_MouseClick(sender As Object, e As MouseEventArgs) Handles txtItDiscount.MouseClick

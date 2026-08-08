@@ -41,11 +41,11 @@ Partial Class UCItemOut
         Me.lblHistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblHistory.AutoSize = True
         Me.lblHistory.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblHistory.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblHistory.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblHistory.ForeColor = System.Drawing.Color.Black
-        Me.lblHistory.Location = New System.Drawing.Point(30, 6)
+        Me.lblHistory.Location = New System.Drawing.Point(43, 6)
         Me.lblHistory.Name = "lblHistory"
-        Me.lblHistory.Size = New System.Drawing.Size(57, 26)
+        Me.lblHistory.Size = New System.Drawing.Size(72, 33)
         Me.lblHistory.TabIndex = 3312
         Me.lblHistory.Text = "History"
         '
@@ -54,11 +54,11 @@ Partial Class UCItemOut
         Me.lblStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblStock.AutoSize = True
         Me.lblStock.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblStock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblStock.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblStock.ForeColor = System.Drawing.Color.Black
-        Me.lblStock.Location = New System.Drawing.Point(8, 6)
+        Me.lblStock.Location = New System.Drawing.Point(14, 6)
         Me.lblStock.Name = "lblStock"
-        Me.lblStock.Size = New System.Drawing.Size(98, 26)
+        Me.lblStock.Size = New System.Drawing.Size(125, 33)
         Me.lblStock.TabIndex = 3316
         Me.lblStock.Text = "ကုန်စာရင်းချုပ်"
         '
@@ -67,11 +67,11 @@ Partial Class UCItemOut
         Me.lblPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPrice.AutoSize = True
         Me.lblPrice.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPrice.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblPrice.ForeColor = System.Drawing.Color.Black
-        Me.lblPrice.Location = New System.Drawing.Point(22, 6)
+        Me.lblPrice.Location = New System.Drawing.Point(31, 6)
         Me.lblPrice.Name = "lblPrice"
-        Me.lblPrice.Size = New System.Drawing.Size(74, 26)
+        Me.lblPrice.Size = New System.Drawing.Size(92, 33)
         Me.lblPrice.TabIndex = 3318
         Me.lblPrice.Text = "ရောင်းဈေး"
         '
@@ -79,36 +79,36 @@ Partial Class UCItemOut
         '
         Me.pnlPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPrice.Controls.Add(Me.lblPrice)
-        Me.pnlPrice.Location = New System.Drawing.Point(797, 14)
+        Me.pnlPrice.Location = New System.Drawing.Point(638, 25)
         Me.pnlPrice.Name = "pnlPrice"
-        Me.pnlPrice.Size = New System.Drawing.Size(115, 39)
+        Me.pnlPrice.Size = New System.Drawing.Size(155, 46)
         Me.pnlPrice.TabIndex = 3435
         '
         'pnlStock
         '
         Me.pnlStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlStock.Controls.Add(Me.lblStock)
-        Me.pnlStock.Location = New System.Drawing.Point(916, 14)
+        Me.pnlStock.Location = New System.Drawing.Point(797, 25)
         Me.pnlStock.Name = "pnlStock"
-        Me.pnlStock.Size = New System.Drawing.Size(115, 39)
+        Me.pnlStock.Size = New System.Drawing.Size(155, 46)
         Me.pnlStock.TabIndex = 3436
         '
         'pnlHistory
         '
         Me.pnlHistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlHistory.Controls.Add(Me.lblHistory)
-        Me.pnlHistory.Location = New System.Drawing.Point(1154, 14)
+        Me.pnlHistory.Location = New System.Drawing.Point(1117, 25)
         Me.pnlHistory.Name = "pnlHistory"
-        Me.pnlHistory.Size = New System.Drawing.Size(115, 39)
+        Me.pnlHistory.Size = New System.Drawing.Size(155, 46)
         Me.pnlHistory.TabIndex = 3437
         '
         'pnlPromotion
         '
         Me.pnlPromotion.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPromotion.Controls.Add(Me.lblPromotion)
-        Me.pnlPromotion.Location = New System.Drawing.Point(1035, 14)
+        Me.pnlPromotion.Location = New System.Drawing.Point(957, 25)
         Me.pnlPromotion.Name = "pnlPromotion"
-        Me.pnlPromotion.Size = New System.Drawing.Size(115, 39)
+        Me.pnlPromotion.Size = New System.Drawing.Size(155, 46)
         Me.pnlPromotion.TabIndex = 3438
         '
         'lblPromotion
@@ -116,11 +116,11 @@ Partial Class UCItemOut
         Me.lblPromotion.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPromotion.AutoSize = True
         Me.lblPromotion.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblPromotion.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPromotion.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblPromotion.ForeColor = System.Drawing.Color.Black
-        Me.lblPromotion.Location = New System.Drawing.Point(17, 6)
+        Me.lblPromotion.Location = New System.Drawing.Point(26, 6)
         Me.lblPromotion.Name = "lblPromotion"
-        Me.lblPromotion.Size = New System.Drawing.Size(79, 26)
+        Me.lblPromotion.Size = New System.Drawing.Size(100, 33)
         Me.lblPromotion.TabIndex = 3318
         Me.lblPromotion.Text = "Promotion"
         '
@@ -136,7 +136,7 @@ Partial Class UCItemOut
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCItemOut"
-        Me.Size = New System.Drawing.Size(1280, 65)
+        Me.Size = New System.Drawing.Size(1280, 93)
         Me.pnlPrice.ResumeLayout(False)
         Me.pnlPrice.PerformLayout()
         Me.pnlStock.ResumeLayout(False)

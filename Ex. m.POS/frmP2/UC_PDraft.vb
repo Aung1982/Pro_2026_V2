@@ -106,7 +106,7 @@ Public Class UC_PDraft
         Dgv_Item.Visible = False
 
         btnPreOrder.ForeColor = Color.White
-        btnPreOrder.Font = Ft11b
+        btnPreOrder.Font = Ft14b
         CallDraft()
         Dgv_All.Rows.Clear()
         lblAmount.Text = ""
@@ -403,8 +403,8 @@ Public Class UC_PDraft
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .DefaultCellStyle.Font = Ft14
+            .ColumnHeadersDefaultCellStyle.Font = Ft14
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
@@ -417,7 +417,7 @@ Public Class UC_PDraft
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 45
+            .RowTemplate.Height = 68
         End With
     End Sub
 
@@ -473,8 +473,8 @@ Public Class UC_PDraft
         btnPreOrder.ForeColor = Color.FromArgb(188, 188, 188)
         btnOrder.ForeColor = Color.FromArgb(188, 188, 188)
 
-        btnPreOrder.Font = Ft11
-        btnOrder.Font = Ft11
+        btnPreOrder.Font = Ft14
+        btnOrder.Font = Ft14
     End Sub
 
     'Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
@@ -499,7 +499,7 @@ Public Class UC_PDraft
         InClr()
 
         btnPreOrder.ForeColor = Color.White
-        btnPreOrder.Font = Ft11b
+        btnPreOrder.Font = Ft14b
         Dgv_Draft.Visible = True
         DGV_AllList.Visible = True
         Dgv_Item.Visible = False
@@ -510,7 +510,7 @@ Public Class UC_PDraft
     Private Sub btnOrder_Click(sender As Object, e As EventArgs) Handles btnOrder.Click
         InClr()
         btnOrder.ForeColor = Color.White
-        btnOrder.Font = Ft11b
+        btnOrder.Font = Ft14b
         Dgv_Draft.Visible = False
         DGV_AllList.Visible = False
         Dgv_Item.Visible = True

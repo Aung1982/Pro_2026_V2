@@ -13,22 +13,22 @@ Public Class FrmFindPromotion
 
     End Sub
     Private Sub BtnDtBackColor()
-        btnItmAll.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmAll.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmAll.ForeColor = Color.Black
 
-        btnItmBarcode.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmBarcode.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmBarcode.ForeColor = Color.Black
 
-        btnItmName.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmName.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmName.ForeColor = Color.Black
 
-        btnItmCatg.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmCatg.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmCatg.ForeColor = Color.Black
 
-        btnItmBrand.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmBrand.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmBrand.ForeColor = Color.Black
 
-        btnItmSubCatg.BackColor = Color.FromArgb(230, 230, 230)
+        btnItmSubCatg.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
         btnItmSubCatg.ForeColor = Color.Black
     End Sub
     Private Sub LoadShop(dt As DataTable)
@@ -94,7 +94,7 @@ Public Class FrmFindPromotion
         'အားလုံးကို Normal ပြန်လုပ်
         For Each ctl As Control In pnlShop.Controls
             If TypeOf ctl Is Label Then
-                ctl.BackColor = Color.FromArgb(230, 230, 230)
+                ctl.BackColor = Color.White '  Color.FromArgb(230, 230, 230)
                 ctl.ForeColor = Color.Black
             End If
         Next

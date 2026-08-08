@@ -44,6 +44,7 @@ Partial Class FrmSaledRefundDialog
         Me.txtBarCode = New System.Windows.Forms.TextBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.cboBankName = New System.Windows.Forms.ComboBox()
         Me.txtTotal = New System.Windows.Forms.TextBox()
         Me.RadCredit = New System.Windows.Forms.RadioButton()
         Me.RadBank = New System.Windows.Forms.RadioButton()
@@ -73,7 +74,6 @@ Partial Class FrmSaledRefundDialog
         Me.ChkReprintAndRefund = New System.Windows.Forms.RadioButton()
         Me.RadNotPrint = New System.Windows.Forms.RadioButton()
         Me.Button3 = New System.Windows.Forms.Button()
-        Me.cboBankName = New System.Windows.Forms.ComboBox()
         Me.pnlDate.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -93,9 +93,9 @@ Partial Class FrmSaledRefundDialog
         Me.pnlDate.Controls.Add(Me.Label7)
         Me.pnlDate.Controls.Add(Me.txtBarCode)
         Me.pnlDate.Controls.Add(Me.PictureBox1)
-        Me.pnlDate.Location = New System.Drawing.Point(22, 30)
+        Me.pnlDate.Location = New System.Drawing.Point(2, 0)
         Me.pnlDate.Name = "pnlDate"
-        Me.pnlDate.Size = New System.Drawing.Size(416, 256)
+        Me.pnlDate.Size = New System.Drawing.Size(438, 256)
         Me.pnlDate.TabIndex = 3528
         '
         'Button1
@@ -104,11 +104,11 @@ Partial Class FrmSaledRefundDialog
         Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button1.Location = New System.Drawing.Point(133, 190)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(173, 40)
+        Me.Button1.Size = New System.Drawing.Size(173, 50)
         Me.Button1.TabIndex = 3590
         Me.Button1.Text = "Enter"
         Me.Button1.UseVisualStyleBackColor = False
@@ -118,11 +118,11 @@ Partial Class FrmSaledRefundDialog
         Me.lblUnit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblUnit.AutoSize = True
         Me.lblUnit.BackColor = System.Drawing.Color.White
-        Me.lblUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblUnit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblUnit.Location = New System.Drawing.Point(186, 130)
+        Me.lblUnit.Location = New System.Drawing.Point(206, 130)
         Me.lblUnit.Name = "lblUnit"
-        Me.lblUnit.Size = New System.Drawing.Size(33, 26)
+        Me.lblUnit.Size = New System.Drawing.Size(37, 30)
         Me.lblUnit.TabIndex = 3586
         Me.lblUnit.Text = "pcs"
         '
@@ -130,11 +130,11 @@ Partial Class FrmSaledRefundDialog
         '
         Me.txtQty.BackColor = System.Drawing.Color.White
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
-        Me.txtQty.Location = New System.Drawing.Point(99, 123)
+        Me.txtQty.Location = New System.Drawing.Point(117, 123)
         Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(81, 33)
+        Me.txtQty.Size = New System.Drawing.Size(81, 40)
         Me.txtQty.TabIndex = 2
         '
         'Label1
@@ -142,11 +142,11 @@ Partial Class FrmSaledRefundDialog
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
         Me.Label1.BackColor = System.Drawing.Color.White
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(12, 126)
+        Me.Label1.Location = New System.Drawing.Point(18, 127)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(82, 26)
+        Me.Label1.Size = New System.Drawing.Size(93, 30)
         Me.Label1.TabIndex = 3583
         Me.Label1.Text = "Refund Qty"
         '
@@ -155,11 +155,11 @@ Partial Class FrmSaledRefundDialog
         Me.Label7.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label7.AutoSize = True
         Me.Label7.BackColor = System.Drawing.Color.White
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.Black
-        Me.Label7.Location = New System.Drawing.Point(164, 27)
+        Me.Label7.Location = New System.Drawing.Point(185, 26)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(88, 26)
+        Me.Label7.Size = New System.Drawing.Size(100, 30)
         Me.Label7.TabIndex = 3582
         Me.Label7.Text = "Refund Item"
         '
@@ -167,18 +167,18 @@ Partial Class FrmSaledRefundDialog
         '
         Me.txtBarCode.BackColor = System.Drawing.Color.White
         Me.txtBarCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtBarCode.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtBarCode.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtBarCode.ForeColor = System.Drawing.Color.Black
-        Me.txtBarCode.Location = New System.Drawing.Point(99, 70)
+        Me.txtBarCode.Location = New System.Drawing.Point(117, 70)
         Me.txtBarCode.Name = "txtBarCode"
-        Me.txtBarCode.Size = New System.Drawing.Size(274, 33)
+        Me.txtBarCode.Size = New System.Drawing.Size(274, 40)
         Me.txtBarCode.TabIndex = 1
         '
         'PictureBox1
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Barcode_7_2026
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(70, 74)
+        Me.PictureBox1.Location = New System.Drawing.Point(67, 74)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(24, 24)
         Me.PictureBox1.TabIndex = 3580
@@ -194,10 +194,24 @@ Partial Class FrmSaledRefundDialog
         Me.Panel1.Controls.Add(Me.RadCash)
         Me.Panel1.Controls.Add(Me.Label3)
         Me.Panel1.Controls.Add(Me.Label2)
-        Me.Panel1.Location = New System.Drawing.Point(22, 299)
+        Me.Panel1.Location = New System.Drawing.Point(2, 264)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(416, 136)
+        Me.Panel1.Size = New System.Drawing.Size(438, 175)
         Me.Panel1.TabIndex = 3529
+        '
+        'cboBankName
+        '
+        Me.cboBankName.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboBankName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboBankName.BackColor = System.Drawing.Color.White
+        Me.cboBankName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBankName.ForeColor = System.Drawing.Color.Black
+        Me.cboBankName.FormattingEnabled = True
+        Me.cboBankName.Location = New System.Drawing.Point(142, 118)
+        Me.cboBankName.Name = "cboBankName"
+        Me.cboBankName.Size = New System.Drawing.Size(144, 41)
+        Me.cboBankName.TabIndex = 3591
         '
         'txtTotal
         '
@@ -205,7 +219,7 @@ Partial Class FrmSaledRefundDialog
         Me.txtTotal.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.txtTotal.Location = New System.Drawing.Point(142, 5)
+        Me.txtTotal.Location = New System.Drawing.Point(158, 8)
         Me.txtTotal.Name = "txtTotal"
         Me.txtTotal.ReadOnly = True
         Me.txtTotal.Size = New System.Drawing.Size(193, 50)
@@ -216,9 +230,10 @@ Partial Class FrmSaledRefundDialog
         'RadCredit
         '
         Me.RadCredit.AutoSize = True
-        Me.RadCredit.Location = New System.Drawing.Point(284, 63)
+        Me.RadCredit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadCredit.Location = New System.Drawing.Point(284, 77)
         Me.RadCredit.Name = "RadCredit"
-        Me.RadCredit.Size = New System.Drawing.Size(125, 30)
+        Me.RadCredit.Size = New System.Drawing.Size(138, 34)
         Me.RadCredit.TabIndex = 3588
         Me.RadCredit.Text = "ပေးရန်ရှိအကြွေး"
         Me.RadCredit.UseVisualStyleBackColor = True
@@ -226,9 +241,10 @@ Partial Class FrmSaledRefundDialog
         'RadBank
         '
         Me.RadBank.AutoSize = True
-        Me.RadBank.Location = New System.Drawing.Point(177, 63)
+        Me.RadBank.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadBank.Location = New System.Drawing.Point(177, 77)
         Me.RadBank.Name = "RadBank"
-        Me.RadBank.Size = New System.Drawing.Size(62, 30)
+        Me.RadBank.Size = New System.Drawing.Size(67, 34)
         Me.RadBank.TabIndex = 3587
         Me.RadBank.Text = "Bank"
         Me.RadBank.UseVisualStyleBackColor = True
@@ -237,9 +253,10 @@ Partial Class FrmSaledRefundDialog
         '
         Me.RadCash.AutoSize = True
         Me.RadCash.Checked = True
-        Me.RadCash.Location = New System.Drawing.Point(63, 63)
+        Me.RadCash.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadCash.Location = New System.Drawing.Point(63, 77)
         Me.RadCash.Name = "RadCash"
-        Me.RadCash.Size = New System.Drawing.Size(61, 30)
+        Me.RadCash.Size = New System.Drawing.Size(66, 34)
         Me.RadCash.TabIndex = 3586
         Me.RadCash.TabStop = True
         Me.RadCash.Text = "Cash"
@@ -252,7 +269,7 @@ Partial Class FrmSaledRefundDialog
         Me.Label3.BackColor = System.Drawing.Color.White
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(341, 22)
+        Me.Label3.Location = New System.Drawing.Point(363, 22)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(25, 26)
         Me.Label3.TabIndex = 3584
@@ -263,11 +280,11 @@ Partial Class FrmSaledRefundDialog
         Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.White
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Black
-        Me.Label2.Location = New System.Drawing.Point(40, 22)
+        Me.Label2.Location = New System.Drawing.Point(43, 18)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(96, 26)
+        Me.Label2.Size = New System.Drawing.Size(107, 30)
         Me.Label2.TabIndex = 3583
         Me.Label2.Text = "ပြန်အမ်းရန်ငွေ"
         '
@@ -277,9 +294,9 @@ Partial Class FrmSaledRefundDialog
         Me.Panel2.Controls.Add(Me.DgvRefundedItem)
         Me.Panel2.Controls.Add(Me.Label4)
         Me.Panel2.Controls.Add(Me.chkRefundAllItem)
-        Me.Panel2.Location = New System.Drawing.Point(446, 30)
+        Me.Panel2.Location = New System.Drawing.Point(448, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(416, 405)
+        Me.Panel2.Size = New System.Drawing.Size(438, 439)
         Me.Panel2.TabIndex = 3529
         '
         'DgvRefundedItem
@@ -313,7 +330,7 @@ Partial Class FrmSaledRefundDialog
         Me.DgvRefundedItem.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRefundedItem.EnableHeadersVisualStyles = False
         Me.DgvRefundedItem.GridColor = System.Drawing.Color.White
-        Me.DgvRefundedItem.Location = New System.Drawing.Point(3, 47)
+        Me.DgvRefundedItem.Location = New System.Drawing.Point(25, 81)
         Me.DgvRefundedItem.Name = "DgvRefundedItem"
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -386,11 +403,11 @@ Partial Class FrmSaledRefundDialog
         Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
         Me.Label4.BackColor = System.Drawing.Color.White
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.Black
-        Me.Label4.Location = New System.Drawing.Point(173, 16)
+        Me.Label4.Location = New System.Drawing.Point(195, 16)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(82, 26)
+        Me.Label4.Size = New System.Drawing.Size(93, 30)
         Me.Label4.TabIndex = 3590
         Me.Label4.Text = "Refund List"
         '
@@ -412,9 +429,9 @@ Partial Class FrmSaledRefundDialog
         'Panel3
         '
         Me.Panel3.Controls.Add(Me.DataGridView2)
-        Me.Panel3.Location = New System.Drawing.Point(121, 133)
+        Me.Panel3.Location = New System.Drawing.Point(119, 111)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(274, 225)
+        Me.Panel3.Size = New System.Drawing.Size(276, 312)
         Me.Panel3.TabIndex = 3586
         '
         'DataGridView2
@@ -453,7 +470,7 @@ Partial Class FrmSaledRefundDialog
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(274, 225)
+        Me.DataGridView2.Size = New System.Drawing.Size(276, 312)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn7
@@ -511,9 +528,10 @@ Partial Class FrmSaledRefundDialog
         'chkPrintRefundOnly
         '
         Me.chkPrintRefundOnly.AutoSize = True
+        Me.chkPrintRefundOnly.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrintRefundOnly.Location = New System.Drawing.Point(22, 460)
         Me.chkPrintRefundOnly.Name = "chkPrintRefundOnly"
-        Me.chkPrintRefundOnly.Size = New System.Drawing.Size(168, 30)
+        Me.chkPrintRefundOnly.Size = New System.Drawing.Size(189, 34)
         Me.chkPrintRefundOnly.TabIndex = 3587
         Me.chkPrintRefundOnly.Text = "Print refund item only"
         Me.chkPrintRefundOnly.UseVisualStyleBackColor = True
@@ -521,9 +539,10 @@ Partial Class FrmSaledRefundDialog
         'ChkReprintAndRefund
         '
         Me.ChkReprintAndRefund.AutoSize = True
-        Me.ChkReprintAndRefund.Location = New System.Drawing.Point(553, 460)
+        Me.ChkReprintAndRefund.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkReprintAndRefund.Location = New System.Drawing.Point(539, 460)
         Me.ChkReprintAndRefund.Name = "ChkReprintAndRefund"
-        Me.ChkReprintAndRefund.Size = New System.Drawing.Size(228, 30)
+        Me.ChkReprintAndRefund.Size = New System.Drawing.Size(258, 34)
         Me.ChkReprintAndRefund.TabIndex = 3588
         Me.ChkReprintAndRefund.Text = "Print total sale and refund item"
         Me.ChkReprintAndRefund.UseVisualStyleBackColor = True
@@ -532,9 +551,10 @@ Partial Class FrmSaledRefundDialog
         '
         Me.RadNotPrint.AutoSize = True
         Me.RadNotPrint.Checked = True
-        Me.RadNotPrint.Location = New System.Drawing.Point(787, 460)
+        Me.RadNotPrint.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadNotPrint.Location = New System.Drawing.Point(233, 460)
         Me.RadNotPrint.Name = "RadNotPrint"
-        Me.RadNotPrint.Size = New System.Drawing.Size(88, 30)
+        Me.RadNotPrint.Size = New System.Drawing.Size(97, 34)
         Me.RadNotPrint.TabIndex = 3589
         Me.RadNotPrint.TabStop = True
         Me.RadNotPrint.Text = "Not Print"
@@ -546,28 +566,14 @@ Partial Class FrmSaledRefundDialog
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Button3.Location = New System.Drawing.Point(354, 455)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(173, 40)
+        Me.Button3.Size = New System.Drawing.Size(173, 50)
         Me.Button3.TabIndex = 3573
         Me.Button3.Text = "Save"
         Me.Button3.UseVisualStyleBackColor = False
-        '
-        'cboBankName
-        '
-        Me.cboBankName.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboBankName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboBankName.BackColor = System.Drawing.Color.White
-        Me.cboBankName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboBankName.ForeColor = System.Drawing.Color.Black
-        Me.cboBankName.FormattingEnabled = True
-        Me.cboBankName.Location = New System.Drawing.Point(142, 98)
-        Me.cboBankName.Name = "cboBankName"
-        Me.cboBankName.Size = New System.Drawing.Size(144, 34)
-        Me.cboBankName.TabIndex = 3591
         '
         'FrmSaledRefundDialog
         '

@@ -40,11 +40,11 @@ Partial Class UCSaleOut
         Me.lblDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblDraft.AutoSize = True
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(11, 8)
+        Me.lblDraft.Location = New System.Drawing.Point(12, 7)
         Me.lblDraft.Name = "lblDraft"
-        Me.lblDraft.Size = New System.Drawing.Size(102, 26)
+        Me.lblDraft.Size = New System.Drawing.Size(127, 33)
         Me.lblDraft.TabIndex = 3245
         Me.lblDraft.Text = "အရောင်းဆိုင်းငံ့"
         '
@@ -53,11 +53,11 @@ Partial Class UCSaleOut
         Me.lblSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSale.AutoSize = True
         Me.lblSale.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSale.ForeColor = System.Drawing.Color.Black
-        Me.lblSale.Location = New System.Drawing.Point(29, 8)
+        Me.lblSale.Location = New System.Drawing.Point(38, 7)
         Me.lblSale.Name = "lblSale"
-        Me.lblSale.Size = New System.Drawing.Size(64, 26)
+        Me.lblSale.Size = New System.Drawing.Size(80, 33)
         Me.lblSale.TabIndex = 3248
         Me.lblSale.Text = "အရောင်း"
         '
@@ -66,11 +66,11 @@ Partial Class UCSaleOut
         Me.lblVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblVr.AutoSize = True
         Me.lblVr.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblVr.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblVr.ForeColor = System.Drawing.Color.Black
-        Me.lblVr.Location = New System.Drawing.Point(0, 8)
+        Me.lblVr.Location = New System.Drawing.Point(1, 7)
         Me.lblVr.Name = "lblVr"
-        Me.lblVr.Size = New System.Drawing.Size(122, 26)
+        Me.lblVr.Size = New System.Drawing.Size(153, 33)
         Me.lblVr.TabIndex = 3250
         Me.lblVr.Text = "အရောင်းဘောင်ချာ"
         '
@@ -88,27 +88,27 @@ Partial Class UCSaleOut
         '
         Me.pnlSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlSale.Controls.Add(Me.lblSale)
-        Me.pnlSale.Location = New System.Drawing.Point(892, 14)
+        Me.pnlSale.Location = New System.Drawing.Point(791, 34)
         Me.pnlSale.Name = "pnlSale"
-        Me.pnlSale.Size = New System.Drawing.Size(122, 39)
+        Me.pnlSale.Size = New System.Drawing.Size(155, 46)
         Me.pnlSale.TabIndex = 3431
         '
         'pnlDraft
         '
         Me.pnlDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlDraft.Controls.Add(Me.lblDraft)
-        Me.pnlDraft.Location = New System.Drawing.Point(1018, 14)
+        Me.pnlDraft.Location = New System.Drawing.Point(951, 34)
         Me.pnlDraft.Name = "pnlDraft"
-        Me.pnlDraft.Size = New System.Drawing.Size(122, 39)
+        Me.pnlDraft.Size = New System.Drawing.Size(155, 46)
         Me.pnlDraft.TabIndex = 3432
         '
         'pnlVou
         '
         Me.pnlVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlVou.Controls.Add(Me.lblVr)
-        Me.pnlVou.Location = New System.Drawing.Point(1144, 14)
+        Me.pnlVou.Location = New System.Drawing.Point(1111, 34)
         Me.pnlVou.Name = "pnlVou"
-        Me.pnlVou.Size = New System.Drawing.Size(122, 39)
+        Me.pnlVou.Size = New System.Drawing.Size(155, 46)
         Me.pnlVou.TabIndex = 3433
         '
         'UCSaleOut
@@ -122,7 +122,7 @@ Partial Class UCSaleOut
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Name = "UCSaleOut"
-        Me.Size = New System.Drawing.Size(1280, 65)
+        Me.Size = New System.Drawing.Size(1280, 113)
         Me.pnlSale.ResumeLayout(False)
         Me.pnlSale.PerformLayout()
         Me.pnlDraft.ResumeLayout(False)

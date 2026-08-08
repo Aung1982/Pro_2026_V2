@@ -49,6 +49,10 @@ Module Mdu_Print
 
     Public Ft25 As Font = New Font("Pyidaungsu", 25, FontStyle.Regular)
     Public Ft25b As Font = New Font("Pyidaungsu", 25, FontStyle.Bold)
+
+    Public Ft18 As Font = New Font("Pyidaungsu", 18, FontStyle.Regular)
+    Public Ft18b As Font = New Font("Pyidaungsu", 18, FontStyle.Bold)
+
     Public VouFont As Font = Nothing
 
     Dim P_lbl_1 As String

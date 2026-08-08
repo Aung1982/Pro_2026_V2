@@ -3,6 +3,68 @@ Imports Seagull.BarTender.Print
 
 Public Class FrmFixedConsignItemSelectForSale
     Public isSelectForSale As Integer
+
+    Private _targetSale As UC_FixedAssets_Sale
+    Private _targetStop As UC_FixedAssets_Stop
+
+    Public Sub New()
+        InitializeComponent()
+    End Sub
+
+    'Fixed Asset Sale ကနေ ဖွင့်ရန်
+    Public Sub New(targetUC As UC_FixedAssets_Sale)
+        Me.New()
+        _targetSale = targetUC
+        isSelectForSale = 1
+    End Sub
+
+    'Fixed Asset Stop ကနေ ဖွင့်ရန်
+    Public Sub New(targetUC As UC_FixedAssets_Stop)
+        Me.New()
+        _targetStop = targetUC
+        isSelectForSale = 0
+    End Sub
+
+    Private Sub DataGridView2_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
+        Try
+            If e.RowIndex < 0 Then Exit Sub
+            Dim row As DataGridViewRow = DgvRow.Rows(e.RowIndex)
+            If isSelectForSale = 1 Then
+                If _targetSale Is Nothing Then
+                    MessageBox.Show("Data ပို့မည့် Fixed Asset Sale Control မတွေ့ပါ။", "Fixed Asset", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                With _targetSale
+                    .txtRemark.Text = ""
+                    .txtPrvAmount.Text = ""
+                    .txtCgnItm.Text = Convert.ToString(row.Cells(3).Value)
+                    .txtAmount.Text = Tp(ChangeNumber(Convert.ToString(row.Cells(4).Value)))
+                    .TblBlcAID = ChangeNumber(Convert.ToString(row.Cells(5).Value))
+                    .OthAID = ChangeNumber(Convert.ToString(row.Cells(6).Value))
+                End With
+            Else
+                If _targetStop Is Nothing Then
+                    MessageBox.Show("Data ပို့မည့် Fixed Asset Stop Control မတွေ့ပါ။", "Fixed Asset", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                With _targetStop
+                    .txtRemark.Text = ""
+                    .txtPrvAmount.Text = ""
+                    .txtCgnItm.Text = Convert.ToString(row.Cells(3).Value)
+                    'လိုအပ်လျှင် Amount ထည့်ပါ
+                    '.txtAmount.Text = Tp(ChangeNumber(  Convert.ToString(row.Cells(4).Value)  ))
+                    .TblBlcAID = ChangeNumber(Convert.ToString(row.Cells(5).Value))
+                    .OthAID = ChangeNumber(Convert.ToString(row.Cells(6).Value))
+                End With
+            End If
+            Me.DialogResult = DialogResult.OK
+            Me.Close()
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Fixed Asset", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+
+    End Sub
+
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -21,34 +83,7 @@ Public Class FrmFixedConsignItemSelectForSale
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
-        Try
-            If isSelectForSale = 1 Then
-                With FrmSaleDepItem
-                    'IDate,FixNetAmount,FixAmount,VNo,Abt,OAID,AID
-                    .txtRemark.Text = ""
-                    .txtPrvAmount.Text = ""
-                    .txtCgnItm.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
-                    .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(4).Value.ToString))
-                    .TblBlcAID = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
-                    .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString)
-                    Me.Close()
-                End With
-            Else
-                With FrmStopDepItem
-                    .txtRemark.Text = ""
-                    .txtPrvAmount.Text = ""
-                    .txtCgnItm.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
-                    '.txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(4).Value.ToString))
-                    .TblBlcAID = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
-                    .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString)
-                    Me.Close()
-                End With
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
+
     Private Sub FrmFixedCogsnItemSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
         If x_VrInPoint = True Then
             DgvRow.Columns(4).DefaultCellStyle.Format = "N2"

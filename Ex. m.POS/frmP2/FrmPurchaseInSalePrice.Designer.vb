@@ -24,6 +24,7 @@ Partial Class FrmPurchaseInSalePrice
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPurchaseInSalePrice))
         Me.PnlStockName = New System.Windows.Forms.Panel()
+        Me.txtPPrice = New System.Windows.Forms.TextBox()
         Me.txtCrStd = New System.Windows.Forms.TextBox()
         Me.txtBarcode = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
@@ -31,7 +32,6 @@ Partial Class FrmPurchaseInSalePrice
         Me.txtUnitCost = New System.Windows.Forms.Label()
         Me.Label16 = New System.Windows.Forms.Label()
         Me.Label15 = New System.Windows.Forms.Label()
-        Me.txtPPrice = New System.Windows.Forms.TextBox()
         Me.cboItemName = New System.Windows.Forms.TextBox()
         Me.Label12 = New System.Windows.Forms.Label()
         Me.lblKsSale3_U3 = New System.Windows.Forms.Label()
@@ -79,6 +79,7 @@ Partial Class FrmPurchaseInSalePrice
         'PnlStockName
         '
         Me.PnlStockName.BackColor = System.Drawing.Color.White
+        Me.PnlStockName.Controls.Add(Me.txtPPrice)
         Me.PnlStockName.Controls.Add(Me.txtCrStd)
         Me.PnlStockName.Controls.Add(Me.txtBarcode)
         Me.PnlStockName.Controls.Add(Me.Label2)
@@ -86,13 +87,25 @@ Partial Class FrmPurchaseInSalePrice
         Me.PnlStockName.Controls.Add(Me.txtUnitCost)
         Me.PnlStockName.Controls.Add(Me.Label16)
         Me.PnlStockName.Controls.Add(Me.Label15)
-        Me.PnlStockName.Controls.Add(Me.txtPPrice)
         Me.PnlStockName.Controls.Add(Me.cboItemName)
         Me.PnlStockName.Controls.Add(Me.Label12)
-        Me.PnlStockName.Location = New System.Drawing.Point(15, 25)
+        Me.PnlStockName.Location = New System.Drawing.Point(-1, 0)
         Me.PnlStockName.Name = "PnlStockName"
-        Me.PnlStockName.Size = New System.Drawing.Size(863, 180)
+        Me.PnlStockName.Size = New System.Drawing.Size(823, 205)
         Me.PnlStockName.TabIndex = 3573
+        '
+        'txtPPrice
+        '
+        Me.txtPPrice.BackColor = System.Drawing.Color.White
+        Me.txtPPrice.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtPPrice.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
+        Me.txtPPrice.Location = New System.Drawing.Point(372, 88)
+        Me.txtPPrice.Name = "txtPPrice"
+        Me.txtPPrice.Size = New System.Drawing.Size(155, 33)
+        Me.txtPPrice.TabIndex = 3571
+        Me.txtPPrice.Text = "0"
+        Me.txtPPrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtCrStd
         '
@@ -123,32 +136,32 @@ Partial Class FrmPurchaseInSalePrice
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Black
-        Me.Label2.Location = New System.Drawing.Point(540, 133)
+        Me.Label2.Location = New System.Drawing.Point(554, 143)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(28, 27)
+        Me.Label2.Size = New System.Drawing.Size(30, 30)
         Me.Label2.TabIndex = 3577
         Me.Label2.Text = "Ks"
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(540, 79)
+        Me.Label1.Location = New System.Drawing.Point(554, 89)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(28, 27)
+        Me.Label1.Size = New System.Drawing.Size(30, 30)
         Me.Label1.TabIndex = 3576
         Me.Label1.Text = "Ks"
         '
         'txtUnitCost
         '
-        Me.txtUnitCost.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtUnitCost.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtUnitCost.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.txtUnitCost.Location = New System.Drawing.Point(385, 130)
+        Me.txtUnitCost.Location = New System.Drawing.Point(380, 140)
         Me.txtUnitCost.Name = "txtUnitCost"
-        Me.txtUnitCost.Size = New System.Drawing.Size(134, 33)
+        Me.txtUnitCost.Size = New System.Drawing.Size(155, 33)
         Me.txtUnitCost.TabIndex = 3575
         Me.txtUnitCost.Text = "0"
         Me.txtUnitCost.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -156,69 +169,56 @@ Partial Class FrmPurchaseInSalePrice
         'Label16
         '
         Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label16.ForeColor = System.Drawing.Color.Black
-        Me.Label16.Location = New System.Drawing.Point(217, 133)
+        Me.Label16.Location = New System.Drawing.Point(196, 143)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(149, 27)
+        Me.Label16.Size = New System.Drawing.Size(159, 30)
         Me.Label16.TabIndex = 3574
         Me.Label16.Text = "ဆိုင်ရောက် Unit Cost"
         '
         'Label15
         '
         Me.Label15.AutoSize = True
-        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.Color.Black
-        Me.Label15.Location = New System.Drawing.Point(223, 79)
+        Me.Label15.Location = New System.Drawing.Point(202, 89)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(143, 27)
+        Me.Label15.Size = New System.Drawing.Size(154, 30)
         Me.Label15.TabIndex = 3572
         Me.Label15.Text = "ဝယ်ဈေး Cosst Price"
-        '
-        'txtPPrice
-        '
-        Me.txtPPrice.BackColor = System.Drawing.Color.White
-        Me.txtPPrice.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtPPrice.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.txtPPrice.Location = New System.Drawing.Point(385, 78)
-        Me.txtPPrice.Name = "txtPPrice"
-        Me.txtPPrice.Size = New System.Drawing.Size(134, 28)
-        Me.txtPPrice.TabIndex = 3571
-        Me.txtPPrice.Text = "0"
-        Me.txtPPrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'cboItemName
         '
         Me.cboItemName.BackColor = System.Drawing.Color.White
         Me.cboItemName.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.cboItemName.Enabled = False
-        Me.cboItemName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboItemName.Location = New System.Drawing.Point(385, 18)
+        Me.cboItemName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboItemName.Location = New System.Drawing.Point(385, 28)
         Me.cboItemName.Multiline = True
         Me.cboItemName.Name = "cboItemName"
-        Me.cboItemName.Size = New System.Drawing.Size(475, 51)
+        Me.cboItemName.Size = New System.Drawing.Size(402, 51)
         Me.cboItemName.TabIndex = 3568
         '
         'Label12
         '
         Me.Label12.AutoSize = True
-        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.Color.Black
-        Me.Label12.Location = New System.Drawing.Point(251, 18)
+        Me.Label12.Location = New System.Drawing.Point(223, 28)
         Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(122, 27)
+        Me.Label12.Size = New System.Drawing.Size(128, 30)
         Me.Label12.TabIndex = 3569
         Me.Label12.Text = "ကုန်ပစ္စည်းအမည်"
         '
         'lblKsSale3_U3
         '
         Me.lblKsSale3_U3.AutoSize = True
-        Me.lblKsSale3_U3.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblKsSale3_U3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblKsSale3_U3.ForeColor = System.Drawing.Color.Black
-        Me.lblKsSale3_U3.Location = New System.Drawing.Point(789, 445)
+        Me.lblKsSale3_U3.Location = New System.Drawing.Point(761, 499)
         Me.lblKsSale3_U3.Name = "lblKsSale3_U3"
-        Me.lblKsSale3_U3.Size = New System.Drawing.Size(28, 27)
+        Me.lblKsSale3_U3.Size = New System.Drawing.Size(30, 30)
         Me.lblKsSale3_U3.TabIndex = 3629
         Me.lblKsSale3_U3.Text = "Ks"
         '
@@ -226,11 +226,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice3_U3_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice3_U3_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice3_U3_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice3_U3_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice3_U3_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice3_U3_Amt.Location = New System.Drawing.Point(678, 441)
+        Me.txtSPrice3_U3_Amt.Location = New System.Drawing.Point(650, 495)
         Me.txtSPrice3_U3_Amt.Name = "txtSPrice3_U3_Amt"
-        Me.txtSPrice3_U3_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice3_U3_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice3_U3_Amt.TabIndex = 27
         Me.txtSPrice3_U3_Amt.Text = "0"
         Me.txtSPrice3_U3_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -239,11 +239,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice3_U3_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice3_U3_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice3_U3_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice3_U3_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice3_U3_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice3_U3_Per.Location = New System.Drawing.Point(616, 441)
+        Me.txtSPrice3_U3_Per.Location = New System.Drawing.Point(580, 495)
         Me.txtSPrice3_U3_Per.Name = "txtSPrice3_U3_Per"
-        Me.txtSPrice3_U3_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice3_U3_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice3_U3_Per.TabIndex = 26
         Me.txtSPrice3_U3_Per.Text = "0"
         Me.txtSPrice3_U3_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -251,11 +251,11 @@ Partial Class FrmPurchaseInSalePrice
         'lblKsSale2_U3
         '
         Me.lblKsSale2_U3.AutoSize = True
-        Me.lblKsSale2_U3.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblKsSale2_U3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblKsSale2_U3.ForeColor = System.Drawing.Color.Black
-        Me.lblKsSale2_U3.Location = New System.Drawing.Point(789, 381)
+        Me.lblKsSale2_U3.Location = New System.Drawing.Point(761, 413)
         Me.lblKsSale2_U3.Name = "lblKsSale2_U3"
-        Me.lblKsSale2_U3.Size = New System.Drawing.Size(28, 27)
+        Me.lblKsSale2_U3.Size = New System.Drawing.Size(30, 30)
         Me.lblKsSale2_U3.TabIndex = 3628
         Me.lblKsSale2_U3.Text = "Ks"
         '
@@ -263,11 +263,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice2_U3_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice2_U3_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice2_U3_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice2_U3_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice2_U3_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice2_U3_Amt.Location = New System.Drawing.Point(678, 377)
+        Me.txtSPrice2_U3_Amt.Location = New System.Drawing.Point(650, 409)
         Me.txtSPrice2_U3_Amt.Name = "txtSPrice2_U3_Amt"
-        Me.txtSPrice2_U3_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice2_U3_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice2_U3_Amt.TabIndex = 25
         Me.txtSPrice2_U3_Amt.Text = "0"
         Me.txtSPrice2_U3_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -276,11 +276,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice2_U3_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice2_U3_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice2_U3_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice2_U3_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice2_U3_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice2_U3_Per.Location = New System.Drawing.Point(615, 377)
+        Me.txtSPrice2_U3_Per.Location = New System.Drawing.Point(579, 409)
         Me.txtSPrice2_U3_Per.Name = "txtSPrice2_U3_Per"
-        Me.txtSPrice2_U3_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice2_U3_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice2_U3_Per.TabIndex = 24
         Me.txtSPrice2_U3_Per.Text = "0"
         Me.txtSPrice2_U3_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -288,11 +288,11 @@ Partial Class FrmPurchaseInSalePrice
         'lblKsSale1_U3
         '
         Me.lblKsSale1_U3.AutoSize = True
-        Me.lblKsSale1_U3.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblKsSale1_U3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblKsSale1_U3.ForeColor = System.Drawing.Color.Black
-        Me.lblKsSale1_U3.Location = New System.Drawing.Point(790, 316)
+        Me.lblKsSale1_U3.Location = New System.Drawing.Point(762, 335)
         Me.lblKsSale1_U3.Name = "lblKsSale1_U3"
-        Me.lblKsSale1_U3.Size = New System.Drawing.Size(28, 27)
+        Me.lblKsSale1_U3.Size = New System.Drawing.Size(30, 30)
         Me.lblKsSale1_U3.TabIndex = 3627
         Me.lblKsSale1_U3.Text = "Ks"
         '
@@ -300,11 +300,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice1_U3_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice1_U3_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice1_U3_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice1_U3_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice1_U3_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice1_U3_Amt.Location = New System.Drawing.Point(678, 312)
+        Me.txtSPrice1_U3_Amt.Location = New System.Drawing.Point(650, 331)
         Me.txtSPrice1_U3_Amt.Name = "txtSPrice1_U3_Amt"
-        Me.txtSPrice1_U3_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice1_U3_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice1_U3_Amt.TabIndex = 23
         Me.txtSPrice1_U3_Amt.Text = "0"
         Me.txtSPrice1_U3_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -312,9 +312,9 @@ Partial Class FrmPurchaseInSalePrice
         'lblSaleU3
         '
         Me.lblSaleU3.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
-        Me.lblSaleU3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaleU3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleU3.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleU3.Location = New System.Drawing.Point(613, 230)
+        Me.lblSaleU3.Location = New System.Drawing.Point(592, 249)
         Me.lblSaleU3.Name = "lblSaleU3"
         Me.lblSaleU3.Size = New System.Drawing.Size(168, 40)
         Me.lblSaleU3.TabIndex = 3626
@@ -324,11 +324,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice1_U3_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice1_U3_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice1_U3_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice1_U3_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice1_U3_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice1_U3_Per.Location = New System.Drawing.Point(615, 312)
+        Me.txtSPrice1_U3_Per.Location = New System.Drawing.Point(579, 331)
         Me.txtSPrice1_U3_Per.Name = "txtSPrice1_U3_Per"
-        Me.txtSPrice1_U3_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice1_U3_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice1_U3_Per.TabIndex = 22
         Me.txtSPrice1_U3_Per.Text = "0"
         Me.txtSPrice1_U3_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -337,11 +337,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice3_U2_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice3_U2_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice3_U2_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice3_U2_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice3_U2_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice3_U2_Amt.Location = New System.Drawing.Point(435, 441)
+        Me.txtSPrice3_U2_Amt.Location = New System.Drawing.Point(420, 495)
         Me.txtSPrice3_U2_Amt.Name = "txtSPrice3_U2_Amt"
-        Me.txtSPrice3_U2_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice3_U2_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice3_U2_Amt.TabIndex = 21
         Me.txtSPrice3_U2_Amt.Text = "0"
         Me.txtSPrice3_U2_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -350,11 +350,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice3_U2_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice3_U2_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice3_U2_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice3_U2_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice3_U2_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice3_U2_Per.Location = New System.Drawing.Point(370, 441)
+        Me.txtSPrice3_U2_Per.Location = New System.Drawing.Point(347, 495)
         Me.txtSPrice3_U2_Per.Name = "txtSPrice3_U2_Per"
-        Me.txtSPrice3_U2_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice3_U2_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice3_U2_Per.TabIndex = 20
         Me.txtSPrice3_U2_Per.Text = "0"
         Me.txtSPrice3_U2_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -363,11 +363,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice2_U2_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice2_U2_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice2_U2_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice2_U2_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice2_U2_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice2_U2_Amt.Location = New System.Drawing.Point(435, 377)
+        Me.txtSPrice2_U2_Amt.Location = New System.Drawing.Point(420, 409)
         Me.txtSPrice2_U2_Amt.Name = "txtSPrice2_U2_Amt"
-        Me.txtSPrice2_U2_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice2_U2_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice2_U2_Amt.TabIndex = 19
         Me.txtSPrice2_U2_Amt.Text = "0"
         Me.txtSPrice2_U2_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -376,11 +376,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice2_U2_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice2_U2_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice2_U2_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice2_U2_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice2_U2_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice2_U2_Per.Location = New System.Drawing.Point(369, 377)
+        Me.txtSPrice2_U2_Per.Location = New System.Drawing.Point(346, 409)
         Me.txtSPrice2_U2_Per.Name = "txtSPrice2_U2_Per"
-        Me.txtSPrice2_U2_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice2_U2_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice2_U2_Per.TabIndex = 18
         Me.txtSPrice2_U2_Per.Text = "0"
         Me.txtSPrice2_U2_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -389,11 +389,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice1_U2_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice1_U2_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice1_U2_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice1_U2_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice1_U2_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice1_U2_Amt.Location = New System.Drawing.Point(435, 312)
+        Me.txtSPrice1_U2_Amt.Location = New System.Drawing.Point(420, 331)
         Me.txtSPrice1_U2_Amt.Name = "txtSPrice1_U2_Amt"
-        Me.txtSPrice1_U2_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice1_U2_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice1_U2_Amt.TabIndex = 17
         Me.txtSPrice1_U2_Amt.Text = "0"
         Me.txtSPrice1_U2_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -401,9 +401,9 @@ Partial Class FrmPurchaseInSalePrice
         'lblSaleU2
         '
         Me.lblSaleU2.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
-        Me.lblSaleU2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaleU2.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleU2.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleU2.Location = New System.Drawing.Point(369, 230)
+        Me.lblSaleU2.Location = New System.Drawing.Point(356, 249)
         Me.lblSaleU2.Name = "lblSaleU2"
         Me.lblSaleU2.Size = New System.Drawing.Size(168, 40)
         Me.lblSaleU2.TabIndex = 3610
@@ -413,11 +413,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice1_U2_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice1_U2_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice1_U2_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice1_U2_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice1_U2_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice1_U2_Per.Location = New System.Drawing.Point(369, 312)
+        Me.txtSPrice1_U2_Per.Location = New System.Drawing.Point(346, 331)
         Me.txtSPrice1_U2_Per.Name = "txtSPrice1_U2_Per"
-        Me.txtSPrice1_U2_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice1_U2_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice1_U2_Per.TabIndex = 16
         Me.txtSPrice1_U2_Per.Text = "0"
         Me.txtSPrice1_U2_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -426,11 +426,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice3_U1_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice3_U1_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice3_U1_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice3_U1_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice3_U1_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice3_U1_Amt.Location = New System.Drawing.Point(191, 441)
+        Me.txtSPrice3_U1_Amt.Location = New System.Drawing.Point(203, 495)
         Me.txtSPrice3_U1_Amt.Name = "txtSPrice3_U1_Amt"
-        Me.txtSPrice3_U1_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice3_U1_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice3_U1_Amt.TabIndex = 15
         Me.txtSPrice3_U1_Amt.Text = "0"
         Me.txtSPrice3_U1_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -439,11 +439,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice3_U1_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice3_U1_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice3_U1_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice3_U1_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice3_U1_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice3_U1_Per.Location = New System.Drawing.Point(129, 441)
+        Me.txtSPrice3_U1_Per.Location = New System.Drawing.Point(141, 495)
         Me.txtSPrice3_U1_Per.Name = "txtSPrice3_U1_Per"
-        Me.txtSPrice3_U1_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice3_U1_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice3_U1_Per.TabIndex = 14
         Me.txtSPrice3_U1_Per.Text = "0"
         Me.txtSPrice3_U1_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -452,11 +452,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice2_U1_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice2_U1_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice2_U1_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice2_U1_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice2_U1_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice2_U1_Amt.Location = New System.Drawing.Point(191, 377)
+        Me.txtSPrice2_U1_Amt.Location = New System.Drawing.Point(203, 409)
         Me.txtSPrice2_U1_Amt.Name = "txtSPrice2_U1_Amt"
-        Me.txtSPrice2_U1_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice2_U1_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice2_U1_Amt.TabIndex = 13
         Me.txtSPrice2_U1_Amt.Text = "0"
         Me.txtSPrice2_U1_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -465,11 +465,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice2_U1_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice2_U1_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice2_U1_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice2_U1_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice2_U1_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice2_U1_Per.Location = New System.Drawing.Point(128, 377)
+        Me.txtSPrice2_U1_Per.Location = New System.Drawing.Point(140, 409)
         Me.txtSPrice2_U1_Per.Name = "txtSPrice2_U1_Per"
-        Me.txtSPrice2_U1_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice2_U1_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice2_U1_Per.TabIndex = 12
         Me.txtSPrice2_U1_Per.Text = "0"
         Me.txtSPrice2_U1_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -478,11 +478,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice1_U1_Amt.BackColor = System.Drawing.Color.White
         Me.txtSPrice1_U1_Amt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice1_U1_Amt.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice1_U1_Amt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice1_U1_Amt.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice1_U1_Amt.Location = New System.Drawing.Point(191, 312)
+        Me.txtSPrice1_U1_Amt.Location = New System.Drawing.Point(203, 331)
         Me.txtSPrice1_U1_Amt.Name = "txtSPrice1_U1_Amt"
-        Me.txtSPrice1_U1_Amt.Size = New System.Drawing.Size(100, 35)
+        Me.txtSPrice1_U1_Amt.Size = New System.Drawing.Size(110, 40)
         Me.txtSPrice1_U1_Amt.TabIndex = 11
         Me.txtSPrice1_U1_Amt.Text = "0"
         Me.txtSPrice1_U1_Amt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -490,9 +490,9 @@ Partial Class FrmPurchaseInSalePrice
         'lblSaleU1
         '
         Me.lblSaleU1.BackColor = System.Drawing.Color.FromArgb(CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(216, Byte), Integer))
-        Me.lblSaleU1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaleU1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleU1.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleU1.Location = New System.Drawing.Point(125, 230)
+        Me.lblSaleU1.Location = New System.Drawing.Point(146, 249)
         Me.lblSaleU1.Name = "lblSaleU1"
         Me.lblSaleU1.Size = New System.Drawing.Size(168, 40)
         Me.lblSaleU1.TabIndex = 3581
@@ -502,11 +502,11 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.txtSPrice1_U1_Per.BackColor = System.Drawing.Color.White
         Me.txtSPrice1_U1_Per.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSPrice1_U1_Per.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSPrice1_U1_Per.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSPrice1_U1_Per.ForeColor = System.Drawing.Color.Black
-        Me.txtSPrice1_U1_Per.Location = New System.Drawing.Point(128, 312)
+        Me.txtSPrice1_U1_Per.Location = New System.Drawing.Point(140, 331)
         Me.txtSPrice1_U1_Per.Name = "txtSPrice1_U1_Per"
-        Me.txtSPrice1_U1_Per.Size = New System.Drawing.Size(35, 35)
+        Me.txtSPrice1_U1_Per.Size = New System.Drawing.Size(35, 40)
         Me.txtSPrice1_U1_Per.TabIndex = 10
         Me.txtSPrice1_U1_Per.Text = "0"
         Me.txtSPrice1_U1_Per.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -514,33 +514,33 @@ Partial Class FrmPurchaseInSalePrice
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(24, 316)
+        Me.Label3.Location = New System.Drawing.Point(12, 335)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(60, 26)
+        Me.Label3.Size = New System.Drawing.Size(75, 33)
         Me.Label3.TabIndex = 3630
         Me.Label3.Text = "လက်လီ"
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.Black
-        Me.Label4.Location = New System.Drawing.Point(24, 381)
+        Me.Label4.Location = New System.Drawing.Point(12, 413)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(93, 26)
+        Me.Label4.Size = New System.Drawing.Size(116, 33)
         Me.Label4.TabIndex = 3631
         Me.Label4.Text = "လက်ကား - ၁"
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.Black
-        Me.Label5.Location = New System.Drawing.Point(24, 445)
+        Me.Label5.Location = New System.Drawing.Point(12, 499)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(92, 26)
+        Me.Label5.Size = New System.Drawing.Size(115, 33)
         Me.Label5.TabIndex = 3632
         Me.Label5.Text = "လက်ကား - ၂"
         '
@@ -551,11 +551,11 @@ Partial Class FrmPurchaseInSalePrice
         Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.btnSave.Location = New System.Drawing.Point(357, 509)
+        Me.btnSave.Location = New System.Drawing.Point(319, 558)
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(189, 44)
+        Me.btnSave.Size = New System.Drawing.Size(189, 50)
         Me.btnSave.TabIndex = 3633
         Me.btnSave.Text = "Save"
         Me.btnSave.UseVisualStyleBackColor = False
@@ -563,99 +563,99 @@ Partial Class FrmPurchaseInSalePrice
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.Black
-        Me.Label6.Location = New System.Drawing.Point(166, 316)
+        Me.Label6.Location = New System.Drawing.Point(178, 335)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(25, 27)
+        Me.Label6.Size = New System.Drawing.Size(27, 30)
         Me.Label6.TabIndex = 3634
         Me.Label6.Text = "%"
         '
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.Black
-        Me.Label7.Location = New System.Drawing.Point(165, 381)
+        Me.Label7.Location = New System.Drawing.Point(177, 413)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(25, 27)
+        Me.Label7.Size = New System.Drawing.Size(27, 30)
         Me.Label7.TabIndex = 3635
         Me.Label7.Text = "%"
         '
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.Black
-        Me.Label8.Location = New System.Drawing.Point(165, 445)
+        Me.Label8.Location = New System.Drawing.Point(177, 499)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(25, 27)
+        Me.Label8.Size = New System.Drawing.Size(27, 30)
         Me.Label8.TabIndex = 3636
         Me.Label8.Text = "%"
         '
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(408, 316)
+        Me.Label9.Location = New System.Drawing.Point(385, 335)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(25, 27)
+        Me.Label9.Size = New System.Drawing.Size(27, 30)
         Me.Label9.TabIndex = 3637
         Me.Label9.Text = "%"
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(407, 381)
+        Me.Label10.Location = New System.Drawing.Point(384, 413)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(25, 27)
+        Me.Label10.Size = New System.Drawing.Size(27, 30)
         Me.Label10.TabIndex = 3638
         Me.Label10.Text = "%"
         '
         'Label11
         '
         Me.Label11.AutoSize = True
-        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label11.ForeColor = System.Drawing.Color.Black
-        Me.Label11.Location = New System.Drawing.Point(407, 445)
+        Me.Label11.Location = New System.Drawing.Point(384, 499)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(25, 27)
+        Me.Label11.Size = New System.Drawing.Size(27, 30)
         Me.Label11.TabIndex = 3639
         Me.Label11.Text = "%"
         '
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.Black
-        Me.Label13.Location = New System.Drawing.Point(652, 316)
+        Me.Label13.Location = New System.Drawing.Point(616, 335)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(25, 27)
+        Me.Label13.Size = New System.Drawing.Size(27, 30)
         Me.Label13.TabIndex = 3640
         Me.Label13.Text = "%"
         '
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.Black
-        Me.Label14.Location = New System.Drawing.Point(651, 381)
+        Me.Label14.Location = New System.Drawing.Point(615, 413)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(25, 27)
+        Me.Label14.Size = New System.Drawing.Size(27, 30)
         Me.Label14.TabIndex = 3641
         Me.Label14.Text = "%"
         '
         'Label17
         '
         Me.Label17.AutoSize = True
-        Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.ForeColor = System.Drawing.Color.Black
-        Me.Label17.Location = New System.Drawing.Point(651, 445)
+        Me.Label17.Location = New System.Drawing.Point(615, 499)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(25, 27)
+        Me.Label17.Size = New System.Drawing.Size(27, 30)
         Me.Label17.TabIndex = 3642
         Me.Label17.Text = "%"
         '
@@ -663,7 +663,7 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.lblSaleU2_PPrice.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleU2_PPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.lblSaleU2_PPrice.Location = New System.Drawing.Point(412, 276)
+        Me.lblSaleU2_PPrice.Location = New System.Drawing.Point(397, 295)
         Me.lblSaleU2_PPrice.Name = "lblSaleU2_PPrice"
         Me.lblSaleU2_PPrice.Size = New System.Drawing.Size(122, 33)
         Me.lblSaleU2_PPrice.TabIndex = 3580
@@ -675,7 +675,7 @@ Partial Class FrmPurchaseInSalePrice
         '
         Me.lblSaleU3_PPrice.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleU3_PPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.lblSaleU3_PPrice.Location = New System.Drawing.Point(641, 276)
+        Me.lblSaleU3_PPrice.Location = New System.Drawing.Point(613, 295)
         Me.lblSaleU3_PPrice.Name = "lblSaleU3_PPrice"
         Me.lblSaleU3_PPrice.Size = New System.Drawing.Size(127, 33)
         Me.lblSaleU3_PPrice.TabIndex = 3581
@@ -688,7 +688,7 @@ Partial Class FrmPurchaseInSalePrice
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(887, 571)
+        Me.ClientSize = New System.Drawing.Size(820, 622)
         Me.Controls.Add(Me.lblSaleU3_PPrice)
         Me.Controls.Add(Me.Label9)
         Me.Controls.Add(Me.lblSaleU2_PPrice)

@@ -20,19 +20,6 @@ Public Class FrmDeliSale
         '_toolTip.SetToolTip(txtSCName, "ENTER (Set Customer).")
     End Sub
 
-
-    'Private Sub txtCash_TextChanged(sender As Object, e As EventArgs)
-    '    Calculate()
-    'End Sub
-    'Private Sub txtCash_KeyDown(sender As Object, e As KeyEventArgs)
-    '    Select Case e.KeyData
-    '        Case Keys.F1
-    '            SaveToPurchase(False)', "CASH")
-    '        Case Keys.F2
-    '            SaveToPurchase(True) ', "CASH")
-    '    End Select
-    'End Sub
-
     Private Sub SaveToPurchase(ByVal prt As Boolean) ', ByVal CashTp As String)
         'If UCSale.dt_Src.Rows.Count = 0 Then
         '    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -72,16 +59,6 @@ Public Class FrmDeliSale
         End If
         'End If
         Dim dueDate As String = ""
-        'If CrdSaleStd = 1 And chkDueDate.Checked = True Then
-        '    Try
-        '        Dim gDate As Date = DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
-        '        dueDate = "'" & gDate.ToString & "',"
-        '    Catch ex As Exception
-        '        MsgBox("Wrong Due Date: " & ex.Message)
-        '        Exit Sub
-        '    End Try
-        'End If
-        'Addding New From Cust Sale
 
         If Intr_Condi = True Then
             Dim dt As New DataTable()

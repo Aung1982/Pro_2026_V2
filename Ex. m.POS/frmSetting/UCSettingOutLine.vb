@@ -1,9 +1,9 @@
 ﻿Public Class UCSettingOutLine
     Dim UC_Shop As UCSet_Shop = New UCSet_Shop
     Dim uc_uSRpER As UCPermission = New UCPermission
-    Dim uc_ULog As UCSet_ULog = New UCSet_ULog
+    Dim uc_ULog As UCMyShop = New UCMyShop
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
-    Dim UC_CashAccount As UCCashAccount = New UCCashAccount
+    Dim UC_Opening As UCOpening = New UCOpening
     Public Sub loadIni()
 
         pnlShopDetails.BackColor = Sl_Clr
@@ -104,8 +104,8 @@
         End If
 
         InClr()
-        FrmDeshboard.UCFormPanel(UC_CashAccount, FrmDeshboard.Panel_Main)
-        UC_CashAccount.LoadIni()
+        FrmDeshboard.UCFormPanel(UC_Opening, FrmDeshboard.Panel_Main)
+        UC_Opening.LoadIni()
 
         pnlCashAccount.BackColor = Sl_Clr
         lblCashAccount.ForeColor = Color.White
