@@ -33,10 +33,10 @@ Partial Class frmQtyNotEnoung
         '
         'lblData
         '
-        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblData.Location = New System.Drawing.Point(3, 54)
+        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblData.Location = New System.Drawing.Point(3, 51)
         Me.lblData.Name = "lblData"
-        Me.lblData.Size = New System.Drawing.Size(304, 62)
+        Me.lblData.Size = New System.Drawing.Size(327, 72)
         Me.lblData.TabIndex = 3577
         Me.lblData.Text = "Complete!"
         Me.lblData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -55,7 +55,7 @@ Partial Class frmQtyNotEnoung
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Cross_icon
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(136, 10)
+        Me.PictureBox1.Location = New System.Drawing.Point(146, 10)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(38, 38)
         Me.PictureBox1.TabIndex = 3576

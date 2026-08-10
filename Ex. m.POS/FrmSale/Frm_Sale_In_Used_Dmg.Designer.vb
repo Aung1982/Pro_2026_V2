@@ -35,11 +35,11 @@ Partial Class Frm_Sale_In_Used_Dmg
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
         Me.txtRemark.Location = New System.Drawing.Point(139, 35)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(286, 40)
+        Me.txtRemark.Size = New System.Drawing.Size(286, 37)
         Me.txtRemark.TabIndex = 3564
         '
         'Label5
@@ -84,7 +84,7 @@ Partial Class Frm_Sale_In_Used_Dmg
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button3.Location = New System.Drawing.Point(164, 237)
         Me.Button3.Name = "Button3"

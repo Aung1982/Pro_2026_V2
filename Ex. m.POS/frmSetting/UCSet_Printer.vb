@@ -535,9 +535,7 @@ Public Class UCSet_Printer
         FrmSelectVrSetup.ShowDialog()
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
-        FrmJobAgient.ShowDialog()
-    End Sub
+
 
     Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
         Slipimg_vrStd = False

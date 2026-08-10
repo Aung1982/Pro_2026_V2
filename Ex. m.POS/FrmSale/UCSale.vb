@@ -74,7 +74,7 @@ Public Class UCSale
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 68
+            .RowTemplate.Height = 60
         End With
     End Sub
     Private Sub LoadSP()
@@ -4245,6 +4245,7 @@ AA:         Dim qy As String = " AID > '0'"
                     .Cells(12).Value = dt_Src.Rows(j).Item("Catg")
                     .Cells(13).Value = dt_Src.Rows(j).Item("SrvAID")
                     .Cells(14).Value = dt_Src.Rows(j).Item("SrvisTitle")
+                    .Height = 50
                 End With
             Next
             GetTota()

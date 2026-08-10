@@ -63,13 +63,13 @@ Public Class UCStockBalance
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 68
+            .RowTemplate.Height = 60
         End With
     End Sub
     Private Sub DesignDGV_Bw(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.Fixed3D
+            .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft14
             .ColumnHeadersDefaultCellStyle.Font = Ft14b
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.Black

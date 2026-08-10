@@ -43,7 +43,7 @@ Partial Class FrmPayYanShiOpening
         Me.pnlPeople.Controls.Add(Me.btnCustomer)
         Me.pnlPeople.Location = New System.Drawing.Point(1, 5)
         Me.pnlPeople.Name = "pnlPeople"
-        Me.pnlPeople.Size = New System.Drawing.Size(494, 52)
+        Me.pnlPeople.Size = New System.Drawing.Size(558, 52)
         Me.pnlPeople.TabIndex = 3552
         '
         'btnBank
@@ -52,9 +52,9 @@ Partial Class FrmPayYanShiOpening
         Me.btnBank.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnBank.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnBank.ForeColor = System.Drawing.Color.Black
-        Me.btnBank.Location = New System.Drawing.Point(198, 1)
+        Me.btnBank.Location = New System.Drawing.Point(223, 1)
         Me.btnBank.Name = "btnBank"
-        Me.btnBank.Size = New System.Drawing.Size(97, 50)
+        Me.btnBank.Size = New System.Drawing.Size(108, 50)
         Me.btnBank.TabIndex = 4
         Me.btnBank.Text = "Bank"
         Me.btnBank.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -65,9 +65,9 @@ Partial Class FrmPayYanShiOpening
         Me.btnOther.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOther.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnOther.ForeColor = System.Drawing.Color.Black
-        Me.btnOther.Location = New System.Drawing.Point(395, 1)
+        Me.btnOther.Location = New System.Drawing.Point(445, 1)
         Me.btnOther.Name = "btnOther"
-        Me.btnOther.Size = New System.Drawing.Size(97, 50)
+        Me.btnOther.Size = New System.Drawing.Size(108, 50)
         Me.btnOther.TabIndex = 3
         Me.btnOther.Text = "Other"
         Me.btnOther.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -78,9 +78,9 @@ Partial Class FrmPayYanShiOpening
         Me.btnStaff.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnStaff.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnStaff.ForeColor = System.Drawing.Color.Black
-        Me.btnStaff.Location = New System.Drawing.Point(297, 1)
+        Me.btnStaff.Location = New System.Drawing.Point(334, 1)
         Me.btnStaff.Name = "btnStaff"
-        Me.btnStaff.Size = New System.Drawing.Size(97, 50)
+        Me.btnStaff.Size = New System.Drawing.Size(108, 50)
         Me.btnStaff.TabIndex = 2
         Me.btnStaff.Text = "ဝန်ထမ်း"
         Me.btnStaff.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -91,9 +91,9 @@ Partial Class FrmPayYanShiOpening
         Me.btnSupplier.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSupplier.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSupplier.ForeColor = System.Drawing.Color.Black
-        Me.btnSupplier.Location = New System.Drawing.Point(99, 1)
+        Me.btnSupplier.Location = New System.Drawing.Point(112, 1)
         Me.btnSupplier.Name = "btnSupplier"
-        Me.btnSupplier.Size = New System.Drawing.Size(97, 50)
+        Me.btnSupplier.Size = New System.Drawing.Size(108, 50)
         Me.btnSupplier.TabIndex = 1
         Me.btnSupplier.Text = "Supplier"
         Me.btnSupplier.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -106,7 +106,7 @@ Partial Class FrmPayYanShiOpening
         Me.btnCustomer.ForeColor = System.Drawing.Color.Black
         Me.btnCustomer.Location = New System.Drawing.Point(1, 1)
         Me.btnCustomer.Name = "btnCustomer"
-        Me.btnCustomer.Size = New System.Drawing.Size(97, 50)
+        Me.btnCustomer.Size = New System.Drawing.Size(108, 50)
         Me.btnCustomer.TabIndex = 0
         Me.btnCustomer.Text = "Customer"
         Me.btnCustomer.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -116,14 +116,14 @@ Partial Class FrmPayYanShiOpening
         Me.pnlContent.BackColor = System.Drawing.Color.White
         Me.pnlContent.Location = New System.Drawing.Point(1, 58)
         Me.pnlContent.Name = "pnlContent"
-        Me.pnlContent.Size = New System.Drawing.Size(494, 590)
+        Me.pnlContent.Size = New System.Drawing.Size(558, 557)
         Me.pnlContent.TabIndex = 3553
         '
         'FrmPayYanShiOpening
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(496, 649)
+        Me.ClientSize = New System.Drawing.Size(559, 616)
         Me.Controls.Add(Me.pnlContent)
         Me.Controls.Add(Me.pnlPeople)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

@@ -68,12 +68,12 @@ Partial Class FrmSetServices
         Me.cboService.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboService.BackColor = System.Drawing.Color.White
         Me.cboService.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboService.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboService.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboService.ForeColor = System.Drawing.Color.Black
         Me.cboService.FormattingEnabled = True
         Me.cboService.Location = New System.Drawing.Point(143, 94)
         Me.cboService.Name = "cboService"
-        Me.cboService.Size = New System.Drawing.Size(189, 41)
+        Me.cboService.Size = New System.Drawing.Size(189, 38)
         Me.cboService.TabIndex = 1
         '
         'txtUnit
@@ -105,12 +105,12 @@ Partial Class FrmSetServices
         Me.cboSubServices.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboSubServices.BackColor = System.Drawing.Color.White
         Me.cboSubServices.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSubServices.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSubServices.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSubServices.ForeColor = System.Drawing.Color.Black
         Me.cboSubServices.FormattingEnabled = True
         Me.cboSubServices.Location = New System.Drawing.Point(143, 164)
         Me.cboSubServices.Name = "cboSubServices"
-        Me.cboSubServices.Size = New System.Drawing.Size(189, 41)
+        Me.cboSubServices.Size = New System.Drawing.Size(189, 38)
         Me.cboSubServices.TabIndex = 2
         '
         'Label1
@@ -128,11 +128,11 @@ Partial Class FrmSetServices
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAmount.ForeColor = System.Drawing.Color.Black
         Me.txtAmount.Location = New System.Drawing.Point(143, 295)
         Me.txtAmount.Name = "txtAmount"
-        Me.txtAmount.Size = New System.Drawing.Size(108, 40)
+        Me.txtAmount.Size = New System.Drawing.Size(108, 37)
         Me.txtAmount.TabIndex = 2
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -244,12 +244,12 @@ Partial Class FrmSetServices
         Me.cboStaffName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboStaffName.BackColor = System.Drawing.Color.White
         Me.cboStaffName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStaffName.ForeColor = System.Drawing.Color.Black
         Me.cboStaffName.FormattingEnabled = True
         Me.cboStaffName.Location = New System.Drawing.Point(143, 232)
         Me.cboStaffName.Name = "cboStaffName"
-        Me.cboStaffName.Size = New System.Drawing.Size(189, 41)
+        Me.cboStaffName.Size = New System.Drawing.Size(189, 38)
         Me.cboStaffName.TabIndex = 3
         '
         'Label3
@@ -280,11 +280,11 @@ Partial Class FrmSetServices
         Me.txtQty.BackColor = System.Drawing.Color.White
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtQty.Enabled = False
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
         Me.txtQty.Location = New System.Drawing.Point(304, 295)
         Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(28, 40)
+        Me.txtQty.Size = New System.Drawing.Size(28, 37)
         Me.txtQty.TabIndex = 3
         Me.txtQty.Text = "1"
         '
@@ -329,7 +329,7 @@ Partial Class FrmSetServices
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Button4.Location = New System.Drawing.Point(345, 450)
         Me.Button4.Name = "Button4"
@@ -399,7 +399,7 @@ Partial Class FrmSetServices
         Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Location = New System.Drawing.Point(129, 353)
         Me.Button1.Name = "Button1"

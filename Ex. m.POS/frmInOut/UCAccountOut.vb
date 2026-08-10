@@ -4,7 +4,7 @@ Public Class UCAccountOut
     Public Shared U As UCAccountOut
 
     Dim UC_Sale As UCSale = New UCSale
-    Dim UC_CashAccount As UCCashAccount = New UCCashAccount
+
     Dim UC_CreditDebit As UCDebitCredit = New UCDebitCredit
     Dim UC_CashBook As UCCashBook = New UCCashBook
     Dim UC_LedgerRecord As UCLedgerRecord = New UCLedgerRecord

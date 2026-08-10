@@ -1,4 +1,5 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Security.Cryptography
+Imports Newtonsoft.Json.Linq
 
 Public Class UCOpening
     Public Shared Dgv_Wallet, Dgv_Bank As DataGridView
@@ -19,11 +20,9 @@ Public Class UCOpening
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 68
+            .RowTemplate.Height = 60
         End With
     End Sub
-
-
     Private Sub UCOpening_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvWallet)
         DesignDGV(DgvBank)
@@ -169,7 +168,10 @@ Public Class UCOpening
     Private Sub DgvWallet_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvWallet.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DgvWallet.Columns(e.ColumnIndex).Name = "Column5" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
+            e.FormattingApplied = True
+        ElseIf DgvWallet.Columns(e.ColumnIndex).Name = "Column11" Then
+            e.Value = My.Resources.Resources.delete_7_2026
             e.FormattingApplied = True
         End If
     End Sub
@@ -179,11 +181,47 @@ Public Class UCOpening
             If DgvWallet.Columns(e.ColumnIndex).Name = "Column5" Then
                 EditCashAccount()
                 'GetRefund(Dgv_Vr.CurrentRow.Cells(2).Value.ToString)
+            ElseIf DgvWallet.Columns(e.ColumnIndex).Name = "Column11" Then
+                DeleteCashAccount()
             End If
         Catch ex As Exception
 
         End Try
     End Sub
+    Private Async Sub DeleteCashAccount()
+
+        Try
+            Dim c_ As String = DgvWallet.CurrentRow.Cells(2).Value.ToString ' txtOName.Text
+            If c_ = "Owner Account" Then
+                MsgBox("Owner Account ကို ဖျက်မရပါ။")
+                Exit Sub
+            End If
+            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim AID_ As Integer = ChangeNumber(DgvWallet.CurrentRow.Cells(4).Value.ToString) 'AID.Text)
+                Dim CashAccount As String = DgvWallet.CurrentRow.Cells(2).Value.ToString ' txtOName.Text
+                Dim orderListnew As New List(Of Dictionary(Of String, String))()
+                Dim jsonObjectnew As New JObject()
+
+                jsonObjectnew("AID_") = AID_.ToString
+                jsonObjectnew("CashAccount") = CashAccount
+                jsonObjectnew("RegKey") = RegKey
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CashAccount", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        Await LoadWallet()
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+
     Private Sub EditCashAccount()
         Try
             Dim c_ As String = DgvWallet.CurrentRow.Cells(2).Value.ToString
@@ -212,7 +250,10 @@ Public Class UCOpening
     Private Sub DgvBank_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvBank.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DgvBank.Columns(e.ColumnIndex).Name = "Column8" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
+            e.FormattingApplied = True
+        ElseIf DgvBank.Columns(e.ColumnIndex).Name = "Column12" Then
+            e.Value = My.Resources.Resources.delete_7_2026
             e.FormattingApplied = True
         End If
     End Sub
@@ -222,30 +263,12 @@ Public Class UCOpening
             If DgvBank.Columns(e.ColumnIndex).Name = "Column8" Then
                 EditBankAccount()
                 'GetRefund(Dgv_Vr.CurrentRow.Cells(2).Value.ToString)
+            ElseIf DgvBank.Columns(e.ColumnIndex).Name = "Column12" Then
+                DeleteBankAcc()
             End If
         Catch ex As Exception
 
         End Try
-    End Sub
-
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        With FrmAddAccount
-            .txtBankAccount.Text = ""
-            .txtOName.Text = ""
-            .AID.Text = ""
-            .txtAmount.Text = ""
-            .txtBlc_AID.Text = ""
-            .cboCashAccount.Text = "Owner Account"
-            .ShowDialog()
-        End With
-    End Sub
-
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        FrmPayYanShiOpening.ShowDialog()
-    End Sub
-
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        FrmPayYanShiOpening.ShowDialog()
     End Sub
     Private Sub EditBankAccount()
         Try
@@ -268,6 +291,57 @@ Public Class UCOpening
 
         End Try
     End Sub
+    Private Async Sub DeleteBankAcc()
+        Try
+            Dim aid_ As String = DgvBank.CurrentRow.Cells(3).Value.ToString
+            Dim bacc_ As String = DgvBank.CurrentRow.Cells(1).Value.ToString
+            If aid_ <> "" And bacc_ = "" Then
+                MsgBox("Invalid Account!")
+                Exit Sub
+            End If
+
+            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                'Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
+                'Dim BankName As String = DgvBank.CurrentRow.Cells(1).Value.ToString
+                Dim orderListnew As New List(Of Dictionary(Of String, String))()
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID_") = aid_
+                jsonObjectnew("BankName") = bacc_ 'BankName
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_BankAccount", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        Await LoadBank()
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        With FrmAddAccount
+            .txtBankAccount.Text = ""
+            .txtOName.Text = ""
+            .AID.Text = ""
+            .txtAmount.Text = ""
+            .txtBlc_AID.Text = ""
+            .cboCashAccount.Text = "Owner Account"
+            .ShowDialog()
+        End With
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        FrmPayYanShiOpening.ShowDialog()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        FrmPayYanShiOpening.ShowDialog()
+    End Sub
+
 
     Private Async Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         With FrmFixedOpening

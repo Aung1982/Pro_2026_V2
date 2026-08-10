@@ -25,6 +25,7 @@ Public Class UCShop
     Declare Auto Function ShowWindow Lib "User32.dll" (handle As IntPtr, nCmdShow As Integer) As Boolean
     Declare Auto Function IsIconic Lib "User32.dll" (handle As IntPtr) As Boolean
 
+    Public Event LoginSuccess(storeName As String, cashAccount As String)
     Private Sub StartOrShowProcess(ByVal strProcessName As String)
         Try
             Dim handle As IntPtr
@@ -70,12 +71,12 @@ Public Class UCShop
         lblShopName.Text = x_ShpName
         lblOther.Text = x_Shpinfo
         lblAcNo.Text = RegAcNo
-        lblExpAmt.Text = Tp(LoginBalance)
-        If LoginBalance < 1000 Then
-            lblExpAmt.ForeColor = Color.Red
-        Else
-            lblExpAmt.ForeColor = Color.FromArgb(255, 102, 0)
-        End If
+        'lblExpAmt.Text = Tp(LoginBalance)
+        'If LoginBalance < 1000 Then
+        '    lblExpAmt.ForeColor = Color.Red
+        'Else
+        '    lblExpAmt.ForeColor = Color.FromArgb(255, 102, 0)
+        'End If
 
         If LoginStore = "" Or LoginCashAccount = "" Then
             pnlLogInSuccess.Visible = False
@@ -275,6 +276,7 @@ Public Class UCShop
             SqlCopyRun = True
         End If
         'From Login
+        RaiseEvent LoginSuccess(cboStore.Text, cboCashAccount.Text)
         Button3.Visible = False
         pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
         pnlLogInSuccess.Visible = True
@@ -453,7 +455,7 @@ SELECT * FROM CashBookSummary ORDER BY AID;"
 
     End Sub
 
-    Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles btnChat2.Click
+    Private Sub Button3_Click_1(sender As Object, e As EventArgs)
         If Intr_Condi = False Then
             MsgBox(lan_InvOffUsed)
             Exit Sub

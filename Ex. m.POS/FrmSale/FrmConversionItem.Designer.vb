@@ -219,11 +219,11 @@ Partial Class FrmConversionItem
         '
         Me.txtStName.BackColor = System.Drawing.Color.White
         Me.txtStName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtStName.ForeColor = System.Drawing.Color.Black
         Me.txtStName.Location = New System.Drawing.Point(171, 171)
         Me.txtStName.Name = "txtStName"
-        Me.txtStName.Size = New System.Drawing.Size(169, 40)
+        Me.txtStName.Size = New System.Drawing.Size(169, 37)
         Me.txtStName.TabIndex = 2
         '
         'cboUnit
@@ -232,12 +232,12 @@ Partial Class FrmConversionItem
         Me.cboUnit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboUnit.BackColor = System.Drawing.Color.White
         Me.cboUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboUnit.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboUnit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboUnit.ForeColor = System.Drawing.Color.Black
         Me.cboUnit.FormattingEnabled = True
         Me.cboUnit.Location = New System.Drawing.Point(228, 304)
         Me.cboUnit.Name = "cboUnit"
-        Me.cboUnit.Size = New System.Drawing.Size(112, 41)
+        Me.cboUnit.Size = New System.Drawing.Size(112, 38)
         Me.cboUnit.TabIndex = 5
         '
         'Label3
@@ -283,12 +283,12 @@ Partial Class FrmConversionItem
         Me.cboCatg.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboCatg.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboCatg.BackColor = System.Drawing.Color.White
-        Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCatg.ForeColor = System.Drawing.Color.Black
         Me.cboCatg.FormattingEnabled = True
         Me.cboCatg.Location = New System.Drawing.Point(171, 233)
         Me.cboCatg.Name = "cboCatg"
-        Me.cboCatg.Size = New System.Drawing.Size(169, 41)
+        Me.cboCatg.Size = New System.Drawing.Size(169, 38)
         Me.cboCatg.TabIndex = 3
         '
         'Label9
@@ -308,11 +308,11 @@ Partial Class FrmConversionItem
         '
         Me.cboBarcode.BackColor = System.Drawing.Color.White
         Me.cboBarcode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.cboBarcode.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBarcode.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBarcode.ForeColor = System.Drawing.Color.Black
         Me.cboBarcode.Location = New System.Drawing.Point(171, 100)
         Me.cboBarcode.Name = "cboBarcode"
-        Me.cboBarcode.Size = New System.Drawing.Size(169, 40)
+        Me.cboBarcode.Size = New System.Drawing.Size(169, 37)
         Me.cboBarcode.TabIndex = 1
         '
         'Button4
@@ -321,7 +321,7 @@ Partial Class FrmConversionItem
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button4.Location = New System.Drawing.Point(349, 451)
         Me.Button4.Name = "Button4"
@@ -334,11 +334,11 @@ Partial Class FrmConversionItem
         '
         Me.txtQty.BackColor = System.Drawing.Color.White
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
         Me.txtQty.Location = New System.Drawing.Point(172, 304)
         Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(32, 40)
+        Me.txtQty.Size = New System.Drawing.Size(32, 37)
         Me.txtQty.TabIndex = 4
         '
         'Panel3

@@ -122,10 +122,10 @@
     <value>Pyidaungsu, 14.25pt</value>
   </data>
   <data name="txtUName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>366, 323</value>
+    <value>252, 215</value>
   </data>
   <data name="txtUName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>250, 40</value>
+    <value>292, 33</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="txtUName.TabIndex" type="System.Int32, mscorlib">
@@ -144,7 +144,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txtUName.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>6</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="Button2.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
@@ -157,7 +157,7 @@
     <value>NoControl</value>
   </data>
   <data name="Button2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>98, 194</value>
+    <value>33, 49</value>
   </data>
   <data name="Button2.Size" type="System.Drawing.Size, System.Drawing">
     <value>99, 27</value>
@@ -181,16 +181,16 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Button2.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>8</value>
   </data>
   <data name="txtPwd.Font" type="System.Drawing.Font, System.Drawing">
     <value>Pyidaungsu, 14.25pt</value>
   </data>
   <data name="txtPwd.Location" type="System.Drawing.Point, System.Drawing">
-    <value>366, 377</value>
+    <value>252, 271</value>
   </data>
   <data name="txtPwd.Size" type="System.Drawing.Size, System.Drawing">
-    <value>250, 40</value>
+    <value>257, 33</value>
   </data>
   <data name="txtPwd.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -208,44 +208,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;txtPwd.ZOrder" xml:space="preserve">
-    <value>11</value>
-  </data>
-  <data name="lblRegPhNo.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="lblRegPhNo.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Pyidaungsu, 9.75pt, style=Bold</value>
-  </data>
-  <data name="lblRegPhNo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="lblRegPhNo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>119, 179</value>
-  </data>
-  <data name="lblRegPhNo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>186, 44</value>
-  </data>
-  <data name="lblRegPhNo.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="lblRegPhNo.Text" xml:space="preserve">
-    <value>Please call to register your shop
-091234567 0943244321</value>
-  </data>
-  <data name="lblRegPhNo.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;lblRegPhNo.Name" xml:space="preserve">
-    <value>lblRegPhNo</value>
-  </data>
-  <data name="&gt;&gt;lblRegPhNo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;lblRegPhNo.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;lblRegPhNo.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>7</value>
   </data>
   <data name="lblFocus.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -254,7 +217,7 @@
     <value>NoControl</value>
   </data>
   <data name="lblFocus.Location" type="System.Drawing.Point, System.Drawing">
-    <value>491, 560</value>
+    <value>433, 435</value>
   </data>
   <data name="lblFocus.Size" type="System.Drawing.Size, System.Drawing">
     <value>0, 21</value>
@@ -272,7 +235,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;lblFocus.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>5</value>
   </data>
   <data name="chkPwdSav.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -284,16 +247,16 @@
     <value>NoControl</value>
   </data>
   <data name="chkPwdSav.Location" type="System.Drawing.Point, System.Drawing">
-    <value>426, 431</value>
+    <value>208, 325</value>
   </data>
   <data name="chkPwdSav.Size" type="System.Drawing.Size, System.Drawing">
-    <value>130, 30</value>
+    <value>111, 30</value>
   </data>
   <data name="chkPwdSav.TabIndex" type="System.Int32, mscorlib">
     <value>3238</value>
   </data>
   <data name="chkPwdSav.Text" xml:space="preserve">
-    <value> Save Password</value>
+    <value>                    </value>
   </data>
   <data name="&gt;&gt;chkPwdSav.Name" xml:space="preserve">
     <value>chkPwdSav</value>
@@ -305,7 +268,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;chkPwdSav.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>4</value>
   </data>
   <data name="Label1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -317,16 +280,16 @@
     <value>NoControl</value>
   </data>
   <data name="Label1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>429, 529</value>
+    <value>432, 329</value>
   </data>
   <data name="Label1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>125, 26</value>
+    <value>124, 26</value>
   </data>
   <data name="Label1.TabIndex" type="System.Int32, mscorlib">
     <value>3432</value>
   </data>
   <data name="Label1.Text" xml:space="preserve">
-    <value>Change Password</value>
+    <value>                            </value>
   </data>
   <data name="&gt;&gt;Label1.Name" xml:space="preserve">
     <value>Label1</value>
@@ -338,7 +301,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Label1.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>3</value>
   </data>
   <data name="PictureBox6.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Stretch</value>
@@ -347,7 +310,7 @@
     <value>NoControl</value>
   </data>
   <data name="PictureBox6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>957, 28</value>
+    <value>714, 26</value>
   </data>
   <data name="PictureBox6.Size" type="System.Drawing.Size, System.Drawing">
     <value>15, 15</value>
@@ -365,175 +328,49 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;PictureBox6.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="PictureBox5.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
-  </data>
-  <data name="PictureBox5.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="PictureBox5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>666, 264</value>
-  </data>
-  <data name="PictureBox5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>79, 14</value>
-  </data>
-  <data name="PictureBox5.TabIndex" type="System.Int32, mscorlib">
-    <value>3437</value>
-  </data>
-  <data name="&gt;&gt;PictureBox5.Name" xml:space="preserve">
-    <value>PictureBox5</value>
-  </data>
-  <data name="&gt;&gt;PictureBox5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PictureBox5.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;PictureBox5.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="PictureBox4.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
-  </data>
-  <data name="PictureBox4.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="PictureBox4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>344, 237</value>
-  </data>
-  <data name="PictureBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>306, 42</value>
-  </data>
-  <data name="PictureBox4.TabIndex" type="System.Int32, mscorlib">
-    <value>3436</value>
-  </data>
-  <data name="&gt;&gt;PictureBox4.Name" xml:space="preserve">
-    <value>PictureBox4</value>
-  </data>
-  <data name="&gt;&gt;PictureBox4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PictureBox4.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;PictureBox4.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="PictureBox3.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
+  <data name="lblClickHide.Location" type="System.Drawing.Point, System.Drawing">
+    <value>515, 271</value>
   </data>
-  <data name="PictureBox3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
+  <data name="lblClickHide.Size" type="System.Drawing.Size, System.Drawing">
+    <value>29, 26</value>
   </data>
-  <data name="PictureBox3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>265, 230</value>
+  <data name="lblClickHide.TabIndex" type="System.Int32, mscorlib">
+    <value>3440</value>
   </data>
-  <data name="PictureBox3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>60, 60</value>
+  <data name="&gt;&gt;lblClickHide.Name" xml:space="preserve">
+    <value>lblClickHide</value>
   </data>
-  <data name="PictureBox3.TabIndex" type="System.Int32, mscorlib">
-    <value>3435</value>
+  <data name="&gt;&gt;lblClickHide.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;PictureBox3.Name" xml:space="preserve">
-    <value>PictureBox3</value>
-  </data>
-  <data name="&gt;&gt;PictureBox3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PictureBox3.Parent" xml:space="preserve">
+  <data name="&gt;&gt;lblClickHide.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;PictureBox3.ZOrder" xml:space="preserve">
-    <value>3</value>
+  <data name="&gt;&gt;lblClickHide.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
-  <data name="PictureBox2.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
+  <data name="btnDoLogin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>213, 372</value>
   </data>
-  <data name="PictureBox2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
+  <data name="btnDoLogin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>331, 41</value>
   </data>
-  <data name="PictureBox2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>30, 30</value>
+  <data name="btnDoLogin.TabIndex" type="System.Int32, mscorlib">
+    <value>3441</value>
   </data>
-  <data name="PictureBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 15</value>
+  <data name="&gt;&gt;btnDoLogin.Name" xml:space="preserve">
+    <value>btnDoLogin</value>
   </data>
-  <data name="PictureBox2.TabIndex" type="System.Int32, mscorlib">
-    <value>3434</value>
+  <data name="&gt;&gt;btnDoLogin.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;PictureBox2.Name" xml:space="preserve">
-    <value>PictureBox2</value>
-  </data>
-  <data name="&gt;&gt;PictureBox2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PictureBox2.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btnDoLogin.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;PictureBox2.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="PictureBox1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
-  </data>
-  <data name="PictureBox1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="PictureBox1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>370, 179</value>
-  </data>
-  <data name="PictureBox1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>256, 30</value>
-  </data>
-  <data name="PictureBox1.TabIndex" type="System.Int32, mscorlib">
-    <value>3433</value>
-  </data>
-  <data name="&gt;&gt;PictureBox1.Name" xml:space="preserve">
-    <value>PictureBox1</value>
-  </data>
-  <data name="&gt;&gt;PictureBox1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PictureBox1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;PictureBox1.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="Button1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
-  </data>
-  <data name="Button1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="Button1.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Pyidaungsu, 11.25pt</value>
-  </data>
-  <data name="Button1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Button1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>366, 479</value>
-  </data>
-  <data name="Button1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>250, 40</value>
-  </data>
-  <data name="Button1.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;Button1.Name" xml:space="preserve">
-    <value>Button1</value>
-  </data>
-  <data name="&gt;&gt;Button1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Button1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;Button1.ZOrder" xml:space="preserve">
-    <value>13</value>
+  <data name="&gt;&gt;btnDoLogin.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -545,7 +382,7 @@
     <value>Stretch</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>1000, 600</value>
+    <value>760, 499</value>
   </data>
   <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
     <value>Pyidaungsu, 9pt</value>

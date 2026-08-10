@@ -112,7 +112,7 @@ Partial Class FrmSaleByCustomer
         'lblSubTotal
         '
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.Black
+        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(11, 33)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(141, 30)
@@ -150,7 +150,7 @@ Partial Class FrmSaleByCustomer
         '
         Me.chkPrvAmt.AutoSize = True
         Me.chkPrvAmt.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.chkPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkPrvAmt.Location = New System.Drawing.Point(343, 286)
         Me.chkPrvAmt.Name = "chkPrvAmt"
         Me.chkPrvAmt.Size = New System.Drawing.Size(67, 34)
@@ -161,7 +161,7 @@ Partial Class FrmSaleByCustomer
         'lblCash
         '
         Me.lblCash.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblCash.Location = New System.Drawing.Point(11, 125)
         Me.lblCash.Name = "lblCash"
         Me.lblCash.Size = New System.Drawing.Size(141, 30)
@@ -175,18 +175,18 @@ Partial Class FrmSaleByCustomer
         Me.cboBankAcc.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboBankAcc.BackColor = System.Drawing.Color.White
         Me.cboBankAcc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBankAcc.ForeColor = System.Drawing.Color.Black
         Me.cboBankAcc.FormattingEnabled = True
         Me.cboBankAcc.Location = New System.Drawing.Point(156, 197)
         Me.cboBankAcc.Name = "cboBankAcc"
-        Me.cboBankAcc.Size = New System.Drawing.Size(173, 41)
+        Me.cboBankAcc.Size = New System.Drawing.Size(173, 38)
         Me.cboBankAcc.TabIndex = 3593
         '
         'Label2
         '
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(11, 359)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(141, 30)
@@ -197,7 +197,7 @@ Partial Class FrmSaleByCustomer
         'lblBankAcc
         '
         Me.lblBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBankAcc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblBankAcc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblBankAcc.Location = New System.Drawing.Point(11, 199)
         Me.lblBankAcc.Name = "lblBankAcc"
         Me.lblBankAcc.Size = New System.Drawing.Size(141, 30)
@@ -234,7 +234,7 @@ Partial Class FrmSaleByCustomer
         'lblTotalRemain
         '
         Me.lblTotalRemain.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lblTotalRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblTotalRemain.Location = New System.Drawing.Point(11, 288)
         Me.lblTotalRemain.Name = "lblTotalRemain"
         Me.lblTotalRemain.Size = New System.Drawing.Size(141, 30)
@@ -492,13 +492,13 @@ Partial Class FrmSaleByCustomer
         'cboSeller
         '
         Me.cboSeller.BackColor = System.Drawing.Color.White
-        Me.cboSeller.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSeller.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSeller.ForeColor = System.Drawing.Color.Black
         Me.cboSeller.FormattingEnabled = True
         Me.cboSeller.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
         Me.cboSeller.Location = New System.Drawing.Point(147, 209)
         Me.cboSeller.Name = "cboSeller"
-        Me.cboSeller.Size = New System.Drawing.Size(173, 41)
+        Me.cboSeller.Size = New System.Drawing.Size(173, 38)
         Me.cboSeller.TabIndex = 3528
         '
         'Label7
@@ -516,7 +516,7 @@ Partial Class FrmSaleByCustomer
         '
         Me.lblPoint.AutoSize = True
         Me.lblPoint.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPoint.ForeColor = System.Drawing.Color.Black
+        Me.lblPoint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblPoint.Location = New System.Drawing.Point(323, 150)
         Me.lblPoint.Name = "lblPoint"
         Me.lblPoint.Size = New System.Drawing.Size(57, 30)
@@ -560,13 +560,13 @@ Partial Class FrmSaleByCustomer
         'txtSCName
         '
         Me.txtSCName.BackColor = System.Drawing.Color.White
-        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSCName.ForeColor = System.Drawing.Color.Black
         Me.txtSCName.FormattingEnabled = True
         Me.txtSCName.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
         Me.txtSCName.Location = New System.Drawing.Point(147, 16)
         Me.txtSCName.Name = "txtSCName"
-        Me.txtSCName.Size = New System.Drawing.Size(173, 41)
+        Me.txtSCName.Size = New System.Drawing.Size(173, 38)
         Me.txtSCName.TabIndex = 3522
         '
         'Label3
@@ -597,6 +597,7 @@ Partial Class FrmSaleByCustomer
         '
         Me.ChkDisPercent.AutoSize = True
         Me.ChkDisPercent.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkDisPercent.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.ChkDisPercent.Location = New System.Drawing.Point(322, 80)
         Me.ChkDisPercent.Name = "ChkDisPercent"
         Me.ChkDisPercent.Size = New System.Drawing.Size(46, 34)

@@ -50,7 +50,7 @@ Public Class UCSet_Shop
         is_SaleGp = is_SaleRptInGp
         is_Point = is_PointUsed
         If is_SaleRptInGp Then
-            RadSaleRptGp.BackgroundImage = My.Resources.radio_yes
+            RadSaleRptGp.BackgroundImage = My.Resources.radio_yes_2026
             RadSaleRptGp.Tag = "1"
         Else
             RadSaleRptGp.BackgroundImage = My.Resources.radio_no
@@ -58,7 +58,7 @@ Public Class UCSet_Shop
         End If
 
         If is_Opening Then
-            RadOpening.BackgroundImage = My.Resources.radio_yes
+            RadOpening.BackgroundImage = My.Resources.radio_yes_2026
             RadOpening.Tag = "1"
         Else
             RadOpening.BackgroundImage = My.Resources.radio_no
@@ -66,7 +66,7 @@ Public Class UCSet_Shop
         End If
 
         If is_PointUsed Then
-            RadPoint.BackgroundImage = My.Resources.radio_yes
+            RadPoint.BackgroundImage = My.Resources.radio_yes_2026
             RadPoint.Tag = "1"
         Else
             RadPoint.BackgroundImage = My.Resources.radio_no
@@ -74,7 +74,7 @@ Public Class UCSet_Shop
         End If
 
         If is_ImeiUsed Then
-            RadIMEI.BackgroundImage = My.Resources.radio_yes
+            RadIMEI.BackgroundImage = My.Resources.radio_yes_2026
             RadIMEI.Tag = "1"
         Else
             RadIMEI.BackgroundImage = My.Resources.radio_no
@@ -82,7 +82,7 @@ Public Class UCSet_Shop
         End If
 
         If is_SaleInDis Then
-            RadDis.BackgroundImage = My.Resources.radio_yes
+            RadDis.BackgroundImage = My.Resources.radio_yes_2026
             RadDis.Tag = "1"
         Else
             RadDis.BackgroundImage = My.Resources.radio_no
@@ -90,7 +90,7 @@ Public Class UCSet_Shop
         End If
 
         If is_SalePPrice Then
-            RadSalePPrice.BackgroundImage = My.Resources.radio_yes
+            RadSalePPrice.BackgroundImage = My.Resources.radio_yes_2026
             RadSalePPrice.Tag = "1"
         Else
             RadSalePPrice.BackgroundImage = My.Resources.radio_no
@@ -98,7 +98,7 @@ Public Class UCSet_Shop
         End If
 
         If is_StockQtyNoSale Then
-            RadStockMinus.BackgroundImage = My.Resources.radio_yes
+            RadStockMinus.BackgroundImage = My.Resources.radio_yes_2026
             RadStockMinus.Tag = "1"
         Else
             RadStockMinus.BackgroundImage = My.Resources.radio_no
@@ -106,7 +106,7 @@ Public Class UCSet_Shop
         End If
 
         If is_ExpiredUsed Then
-            RadExpDate.BackgroundImage = My.Resources.radio_yes
+            RadExpDate.BackgroundImage = My.Resources.radio_yes_2026
             RadExpDate.Tag = "1"
         Else
             RadExpDate.BackgroundImage = My.Resources.radio_no
@@ -114,7 +114,7 @@ Public Class UCSet_Shop
         End If
 
         If is_Consigment Then
-            RadConsign.BackgroundImage = My.Resources.radio_yes
+            RadConsign.BackgroundImage = My.Resources.radio_yes_2026
             RadConsign.Tag = "1"
         Else
             RadConsign.BackgroundImage = My.Resources.radio_no
@@ -123,7 +123,7 @@ Public Class UCSet_Shop
 
         BtnDelivery.Enabled = is_Delivery
         If is_Delivery Then
-            RadDelivery.BackgroundImage = My.Resources.radio_yes
+            RadDelivery.BackgroundImage = My.Resources.radio_yes_2026
             RadDelivery.Tag = "1"
         Else
             RadDelivery.BackgroundImage = My.Resources.radio_no
@@ -132,7 +132,7 @@ Public Class UCSet_Shop
 
         txtTaxPer.Enabled = is_TaxInclude
         If is_TaxInclude Then
-            RadTax.BackgroundImage = My.Resources.radio_yes
+            RadTax.BackgroundImage = My.Resources.radio_yes_2026
             RadTax.Tag = "1"
             txtTaxPer.Text = get_TaxPer
         Else
@@ -142,7 +142,7 @@ Public Class UCSet_Shop
         End If
 
         If is_SaleDueDate Then
-            RadDueDate.BackgroundImage = My.Resources.radio_yes
+            RadDueDate.BackgroundImage = My.Resources.radio_yes_2026
             RadDueDate.Tag = "1"
         Else
             RadDueDate.BackgroundImage = My.Resources.radio_no
@@ -150,7 +150,7 @@ Public Class UCSet_Shop
         End If
 
         If is_SaleFocUsed Then
-            RadSaleFOC.BackgroundImage = My.Resources.radio_yes
+            RadSaleFOC.BackgroundImage = My.Resources.radio_yes_2026
             RadSaleFOC.Tag = "1"
         Else
             RadSaleFOC.BackgroundImage = My.Resources.radio_no
@@ -158,7 +158,7 @@ Public Class UCSet_Shop
         End If
 
         If is_PurchaseFocUsed Then
-            RadFOCPurchase.BackgroundImage = My.Resources.radio_yes
+            RadFOCPurchase.BackgroundImage = My.Resources.radio_yes_2026
             RadFOCPurchase.Tag = "1"
         Else
             RadFOCPurchase.BackgroundImage = My.Resources.radio_no
@@ -486,7 +486,7 @@ Public Class UCSet_Shop
         RadIMEI.Focus()
         If RadIMEI.Tag Is Nothing OrElse RadIMEI.Tag.ToString() = "0" Then
             RadIMEI.Tag = "1"
-            RadIMEI.BackgroundImage = My.Resources.radio_yes
+            RadIMEI.BackgroundImage = My.Resources.radio_yes_2026
 
             RadExpDate.Tag = "0"
             RadExpDate.BackgroundImage = My.Resources.radio_no
@@ -499,7 +499,7 @@ Public Class UCSet_Shop
         RadExpDate.Focus()
         If RadExpDate.Tag Is Nothing OrElse RadExpDate.Tag.ToString() = "0" Then
             RadExpDate.Tag = "1"
-            RadExpDate.BackgroundImage = My.Resources.radio_yes
+            RadExpDate.BackgroundImage = My.Resources.radio_yes_2026
 
             RadIMEI.Tag = "0"
             RadIMEI.BackgroundImage = My.Resources.radio_no
@@ -512,7 +512,7 @@ Public Class UCSet_Shop
         RadTax.Focus()
         If RadTax.Tag Is Nothing OrElse RadTax.Tag.ToString() = "0" Then
             RadTax.Tag = "1"
-            RadTax.BackgroundImage = My.Resources.radio_yes
+            RadTax.BackgroundImage = My.Resources.radio_yes_2026
             txtTaxPer.Enabled = True
         Else
             txtTaxPer.Enabled = False
@@ -525,7 +525,7 @@ Public Class UCSet_Shop
         RadDis.Focus()
         If RadDis.Tag Is Nothing OrElse RadDis.Tag.ToString() = "0" Then
             RadDis.Tag = "1"
-            RadDis.BackgroundImage = My.Resources.radio_yes
+            RadDis.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadDis.Tag = "0"
             RadDis.BackgroundImage = My.Resources.radio_no
@@ -535,7 +535,7 @@ Public Class UCSet_Shop
         RadSaleFOC.Focus()
         If RadSaleFOC.Tag Is Nothing OrElse RadSaleFOC.Tag.ToString() = "0" Then
             RadSaleFOC.Tag = "1"
-            RadSaleFOC.BackgroundImage = My.Resources.radio_yes
+            RadSaleFOC.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadSaleFOC.Tag = "0"
             RadSaleFOC.BackgroundImage = My.Resources.radio_no
@@ -545,7 +545,7 @@ Public Class UCSet_Shop
         RadDueDate.Focus()
         If RadDueDate.Tag Is Nothing OrElse RadDueDate.Tag.ToString() = "0" Then
             RadDueDate.Tag = "1"
-            RadDueDate.BackgroundImage = My.Resources.radio_yes
+            RadDueDate.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadDueDate.Tag = "0"
             RadDueDate.BackgroundImage = My.Resources.radio_no
@@ -555,7 +555,7 @@ Public Class UCSet_Shop
         RadFOCPurchase.Focus()
         If RadFOCPurchase.Tag Is Nothing OrElse RadFOCPurchase.Tag.ToString() = "0" Then
             RadFOCPurchase.Tag = "1"
-            RadFOCPurchase.BackgroundImage = My.Resources.radio_yes
+            RadFOCPurchase.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadFOCPurchase.Tag = "0"
             RadFOCPurchase.BackgroundImage = My.Resources.radio_no
@@ -565,7 +565,7 @@ Public Class UCSet_Shop
         RadConsign.Focus()
         If RadConsign.Tag Is Nothing OrElse RadConsign.Tag.ToString() = "0" Then
             RadConsign.Tag = "1"
-            RadConsign.BackgroundImage = My.Resources.radio_yes
+            RadConsign.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadConsign.Tag = "0"
             RadConsign.BackgroundImage = My.Resources.radio_no
@@ -575,7 +575,7 @@ Public Class UCSet_Shop
         RadSalePPrice.Focus()
         If RadSalePPrice.Tag Is Nothing OrElse RadSalePPrice.Tag.ToString() = "0" Then
             RadSalePPrice.Tag = "1"
-            RadSalePPrice.BackgroundImage = My.Resources.radio_yes
+            RadSalePPrice.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadSalePPrice.Tag = "0"
             RadSalePPrice.BackgroundImage = My.Resources.radio_no
@@ -585,7 +585,7 @@ Public Class UCSet_Shop
         RadStockMinus.Focus()
         If RadStockMinus.Tag Is Nothing OrElse RadStockMinus.Tag.ToString() = "0" Then
             RadStockMinus.Tag = "1"
-            RadStockMinus.BackgroundImage = My.Resources.radio_yes
+            RadStockMinus.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadStockMinus.Tag = "0"
             RadStockMinus.BackgroundImage = My.Resources.radio_no
@@ -595,7 +595,7 @@ Public Class UCSet_Shop
         RadOpening.Focus()
         If RadOpening.Tag Is Nothing OrElse RadOpening.Tag.ToString() = "0" Then
             RadOpening.Tag = "1"
-            RadOpening.BackgroundImage = My.Resources.radio_yes
+            RadOpening.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadOpening.Tag = "0"
             RadOpening.BackgroundImage = My.Resources.radio_no
@@ -605,7 +605,7 @@ Public Class UCSet_Shop
         RadPoint.Focus()
         If RadPoint.Tag Is Nothing OrElse RadPoint.Tag.ToString() = "0" Then
             RadPoint.Tag = "1"
-            RadPoint.BackgroundImage = My.Resources.radio_yes
+            RadPoint.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadPoint.Tag = "0"
             RadPoint.BackgroundImage = My.Resources.radio_no
@@ -615,7 +615,7 @@ Public Class UCSet_Shop
         RadSaleRptGp.Focus()
         If RadSaleRptGp.Tag Is Nothing OrElse RadSaleRptGp.Tag.ToString() = "0" Then
             RadSaleRptGp.Tag = "1"
-            RadSaleRptGp.BackgroundImage = My.Resources.radio_yes
+            RadSaleRptGp.BackgroundImage = My.Resources.radio_yes_2026
         Else
             RadSaleRptGp.Tag = "0"
             RadSaleRptGp.BackgroundImage = My.Resources.radio_no
@@ -626,7 +626,7 @@ Public Class UCSet_Shop
         RadDelivery.Focus()
         If RadDelivery.Tag Is Nothing OrElse RadDelivery.Tag.ToString() = "0" Then
             RadDelivery.Tag = "1"
-            RadDelivery.BackgroundImage = My.Resources.radio_yes
+            RadDelivery.BackgroundImage = My.Resources.radio_yes_2026
             BtnDelivery.Enabled = True
         Else
             RadDelivery.Tag = "0"

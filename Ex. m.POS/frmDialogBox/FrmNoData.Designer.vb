@@ -40,10 +40,10 @@ Partial Class FrmNoData
         '
         'lblData
         '
-        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblData.Location = New System.Drawing.Point(2, 3)
         Me.lblData.Name = "lblData"
-        Me.lblData.Size = New System.Drawing.Size(304, 111)
+        Me.lblData.Size = New System.Drawing.Size(331, 120)
         Me.lblData.TabIndex = 3572
         Me.lblData.Text = "စာရင်းသွင်းရန် Data မရှိပါ။"
         Me.lblData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter

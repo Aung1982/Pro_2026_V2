@@ -324,12 +324,6 @@
     <Compile Include="frmAiAssets\FrmAIView.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmAlert.Designer.vb">
-      <DependentUpon>FrmAlert.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmAlert.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmDeshboard.designer.vb">
       <DependentUpon>FrmDeshboard.vb</DependentUpon>
     </Compile>
@@ -346,6 +340,18 @@
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </Compile>
     <Compile Include="frmChat\FrmShopName.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDeskboard_Testing\FOD2026_2.Designer.vb">
+      <DependentUpon>FOD2026_2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDeskboard_Testing\FOD2026_2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDeskboard_Testing\FrmOwnerDashboard2026.Designer.vb">
+      <DependentUpon>FrmOwnerDashboard2026.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDeskboard_Testing\FrmOwnerDashboard2026.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmDialogBox\FrmComplete.Designer.vb">
@@ -786,6 +792,12 @@
     <Compile Include="frmInOut\UsingForm\In\FrmPrePaidIncome.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmSetting\FrmDeliverySetting.Designer.vb">
+      <DependentUpon>FrmDeliverySetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\FrmDeliverySetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\frmOpeningForm\FrmPrePaidIncomeOpening.Designer.vb">
       <DependentUpon>FrmPrePaidIncomeOpening.vb</DependentUpon>
     </Compile>
@@ -1008,12 +1020,6 @@
     <Compile Include="frmReport\UCRptAccount.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="FrmSale\FrmFindSaleInVou.Designer.vb">
-      <DependentUpon>FrmFindSaleInVou.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\FrmFindSaleInVou.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmSale\FrmFindSVr.Designer.vb">
       <DependentUpon>FrmFindSVr.vb</DependentUpon>
     </Compile>
@@ -1068,18 +1074,6 @@
     <Compile Include="FrmSale\FrmSetSaleQty.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmSale\UCSale_Bk.Designer.vb">
-      <DependentUpon>UCSale_Bk.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\UCSale_Bk.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.Designer.vb">
-      <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmSetting\FrmFindLog.Designer.vb">
       <DependentUpon>FrmFindLog.vb</DependentUpon>
     </Compile>
@@ -1116,11 +1110,11 @@
     <Compile Include="frmSetting\frmOpeningForm\UCSupplierOpening.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmSetting\UCCashAccount.Designer.vb">
-      <DependentUpon>UCCashAccount.vb</DependentUpon>
+    <Compile Include="frmSetting\FrmServiceCatg.Designer.vb">
+      <DependentUpon>FrmServiceCatg.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\UCCashAccount.vb">
-      <SubType>UserControl</SubType>
+    <Compile Include="frmSetting\FrmServiceCatg.vb">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\UCGenrealLedger.Designer.vb">
       <DependentUpon>UCGenrealLedger.vb</DependentUpon>
@@ -1336,12 +1330,6 @@
       <DependentUpon>FrmReportExpiredDate.vb</DependentUpon>
     </Compile>
     <Compile Include="frmReport\FrmReportExpiredDate.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmSaleComplete.Designer.vb">
-      <DependentUpon>FrmSaleComplete.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSaleComplete.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmAddServiceItem.Designer.vb">
@@ -1620,12 +1608,6 @@
     <Compile Include="FrmSendNoti.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\FrmAccSetStore.Designer.vb">
-      <DependentUpon>FrmAccSetStore.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\FrmAccSetStore.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmSetting\frmCashAccount\FrmAddAccount.Designer.vb">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
     </Compile>
@@ -1638,46 +1620,16 @@
     <Compile Include="frmSetting\frmCashAccount\FrmCashAccountName.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\FrmChangeAccountPwd.Designer.vb">
-      <DependentUpon>FrmChangeAccountPwd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\FrmChangeAccountPwd.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmSetting\FrmCustomFontSelect.Designer.vb">
       <DependentUpon>FrmCustomFontSelect.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\FrmCustomFontSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmDeli\FrmAddDeli.Designer.vb">
-      <DependentUpon>FrmAddDeli.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmDeli\FrmAddDeli.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmDeli\FrmAddDeliMen.Designer.vb">
-      <DependentUpon>FrmAddDeliMen.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmDeli\FrmAddDeliMen.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmDeli\FrmDeli.Designer.vb">
+    <Compile Include="frmSetting\FrmDeli.Designer.vb">
       <DependentUpon>FrmDeli.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmDeli\FrmDeli.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\FrmJobAgient.Designer.vb">
-      <DependentUpon>FrmJobAgient.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\FrmJobAgient.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmSalePerson\FrmAddSalePerson.Designer.vb">
-      <DependentUpon>FrmAddSalePerson.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmSalePerson\FrmAddSalePerson.vb">
+    <Compile Include="frmSetting\FrmDeli.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\frmSalePerson\FrmSalePerson.Designer.vb">
@@ -1686,52 +1638,10 @@
     <Compile Include="frmSetting\frmSalePerson\FrmSalePerson.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmAddSubUnit.Designer.vb">
-      <DependentUpon>FrmAddSubUnit.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmAddSubUnit.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmEditSaleUnitName.Designer.vb">
-      <DependentUpon>FrmEditSaleUnitName.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmEditSaleUnitName.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormula.Designer.vb">
-      <DependentUpon>FrmSaleUnitFormula.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormula.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormulaADD.Designer.vb">
-      <DependentUpon>FrmSaleUnitFormulaADD.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormulaADD.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesNewAdd.Designer.vb">
-      <DependentUpon>FrmServicesNewAdd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesNewAdd.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesSetting.Designer.vb">
+    <Compile Include="frmSetting\FrmServicesSetting.Designer.vb">
       <DependentUpon>FrmServicesSetting.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesSetting.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmServicesWithSub\FrmSubServicesAdd.Designer.vb">
-      <DependentUpon>FrmSubServicesAdd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmServicesWithSub\FrmSubServicesAdd.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\frmServices.Designer.vb">
-      <DependentUpon>frmServices.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\frmServices.vb">
+    <Compile Include="frmSetting\FrmServicesSetting.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\FrmSetShopData.Designer.vb">
@@ -1740,16 +1650,10 @@
     <Compile Include="frmSetting\FrmSetShopData.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmStore\FrmAddStore.Designer.vb">
-      <DependentUpon>FrmAddStore.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmStore\FrmAddStore.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmStore\FrmStore.Designer.vb">
+    <Compile Include="frmSetting\FrmStore.Designer.vb">
       <DependentUpon>FrmStore.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmStore\FrmStore.vb">
+    <Compile Include="frmSetting\FrmStore.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\UCBonus.Designer.vb">
@@ -1774,12 +1678,6 @@
       <DependentUpon>UCPermission.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\UCPermission.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmSetting\UCPermission_bk.Designer.vb">
-      <DependentUpon>UCPermission_bk.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\UCPermission_bk.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\UCSet_Printer.Designer.vb">
@@ -1885,12 +1783,6 @@
     <Compile Include="FrmSale\UCSaleOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmServices\FrmServicesAdd.Designer.vb">
-      <DependentUpon>FrmServicesAdd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\FrmServicesAdd.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmSetting\UCSettingOutLine.designer.vb">
       <DependentUpon>UCSettingOutLine.vb</DependentUpon>
     </Compile>
@@ -1901,12 +1793,6 @@
       <DependentUpon>UCSet_Shop.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\UCSet_Shop.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_ULog.Designer.vb">
-      <DependentUpon>UCSet_ULog.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_ULog.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmShop\FrmNewUsing.Designer.vb">
@@ -1951,6 +1837,12 @@
     <Compile Include="frmShop\FrmSyncDatabase.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmShop\UCDeskboard_Owner.Designer.vb">
+      <DependentUpon>UCDeskboard_Owner.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\UCDeskboard_Owner.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmShop\UCShop.Designer.vb">
       <DependentUpon>UCShop.vb</DependentUpon>
     </Compile>
@@ -1961,6 +1853,12 @@
       <DependentUpon>UCShopOut.vb</DependentUpon>
     </Compile>
     <Compile Include="frmShop\UCShopOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmShop\UCShop_Bak.Designer.vb">
+      <DependentUpon>UCShop_Bak.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\UCShop_Bak.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmStock\FindHistory_2.Designer.vb">
@@ -2059,6 +1957,9 @@
     <Compile Include="Modules\Cls_Global.vb" />
     <Compile Include="Modules\ComPort.vb" />
     <Compile Include="Modules\ConnModules.vb" />
+    <Compile Include="Modules\CustomProgressBar.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Modules\DataGridPrinter .vb" />
     <Compile Include="Modules\Encryption.vb" />
     <Compile Include="Modules\FrmVoucherPrint.Designer.vb">
@@ -2104,9 +2005,6 @@
     <EmbeddedResource Include="frmAiAssets\FrmAIView.resx">
       <DependentUpon>FrmAIView.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmAlert.resx">
-      <DependentUpon>FrmAlert.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmDeshboard.resx">
       <DependentUpon>FrmDeshboard.vb</DependentUpon>
       <SubType>Designer</SubType>
@@ -2116,6 +2014,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDeskboard_Testing\FOD2026_2.resx">
+      <DependentUpon>FOD2026_2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDeskboard_Testing\FrmOwnerDashboard2026.resx">
+      <DependentUpon>FrmOwnerDashboard2026.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmDialogBox\FrmComplete.resx">
       <DependentUpon>FrmComplete.vb</DependentUpon>
@@ -2336,6 +2240,9 @@
     <EmbeddedResource Include="frmInOut\UsingForm\In\FrmPrePaidIncome.resx">
       <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\FrmDeliverySetting.resx">
+      <DependentUpon>FrmDeliverySetting.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmOpeningForm\FrmPrePaidIncomeOpening.resx">
       <DependentUpon>FrmPrePaidIncomeOpening.vb</DependentUpon>
     </EmbeddedResource>
@@ -2447,9 +2354,6 @@
     <EmbeddedResource Include="frmReport\UCRptAccount.resx">
       <DependentUpon>UCRptAccount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\FrmFindSaleInVou.resx">
-      <DependentUpon>FrmFindSaleInVou.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmFindSVr.resx">
       <DependentUpon>FrmFindSVr.vb</DependentUpon>
     </EmbeddedResource>
@@ -2477,12 +2381,6 @@
     <EmbeddedResource Include="FrmSale\FrmSetSaleQty.resx">
       <DependentUpon>FrmSetSaleQty.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\UCSale_Bk.resx">
-      <DependentUpon>UCSale_Bk.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.resx">
-      <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmFindLog.resx">
       <DependentUpon>FrmFindLog.vb</DependentUpon>
     </EmbeddedResource>
@@ -2501,8 +2399,8 @@
     <EmbeddedResource Include="frmSetting\frmOpeningForm\UCSupplierOpening.resx">
       <DependentUpon>UCSupplierOpening.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\UCCashAccount.resx">
-      <DependentUpon>UCCashAccount.vb</DependentUpon>
+    <EmbeddedResource Include="frmSetting\FrmServiceCatg.resx">
+      <DependentUpon>FrmServiceCatg.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCGenrealLedger.resx">
       <DependentUpon>UCGenrealLedger.vb</DependentUpon>
@@ -2611,9 +2509,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmReportExpiredDate.resx">
       <DependentUpon>FrmReportExpiredDate.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmSaleComplete.resx">
-      <DependentUpon>FrmSaleComplete.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmAddServiceItem.resx">
       <DependentUpon>FrmAddServiceItem.vb</DependentUpon>
@@ -2762,70 +2657,28 @@
     <EmbeddedResource Include="FrmSendNoti.resx">
       <DependentUpon>FrmSendNoti.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\FrmAccSetStore.resx">
-      <DependentUpon>FrmAccSetStore.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddAccount.resx">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCashAccountName.resx">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\FrmChangeAccountPwd.resx">
-      <DependentUpon>FrmChangeAccountPwd.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmCustomFontSelect.resx">
       <DependentUpon>FrmCustomFontSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmDeli\FrmAddDeli.resx">
-      <DependentUpon>FrmAddDeli.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmDeli\FrmAddDeliMen.resx">
-      <DependentUpon>FrmAddDeliMen.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmDeli\FrmDeli.resx">
+    <EmbeddedResource Include="frmSetting\FrmDeli.resx">
       <DependentUpon>FrmDeli.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\FrmJobAgient.resx">
-      <DependentUpon>FrmJobAgient.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmSalePerson\FrmAddSalePerson.resx">
-      <DependentUpon>FrmAddSalePerson.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmSalePerson\FrmSalePerson.resx">
       <DependentUpon>FrmSalePerson.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmSaleUnitFormula\FrmAddSubUnit.resx">
-      <DependentUpon>FrmAddSubUnit.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmSaleUnitFormula\FrmEditSaleUnitName.resx">
-      <DependentUpon>FrmEditSaleUnitName.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormula.resx">
-      <DependentUpon>FrmSaleUnitFormula.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormulaADD.resx">
-      <DependentUpon>FrmSaleUnitFormulaADD.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServicesWithSub\FrmServicesNewAdd.resx">
-      <DependentUpon>FrmServicesNewAdd.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServicesWithSub\FrmServicesSetting.resx">
+    <EmbeddedResource Include="frmSetting\FrmServicesSetting.resx">
       <DependentUpon>FrmServicesSetting.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServicesWithSub\FrmSubServicesAdd.resx">
-      <DependentUpon>FrmSubServicesAdd.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServices\frmServices.resx">
-      <DependentUpon>frmServices.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmSetShopData.resx">
       <DependentUpon>FrmSetShopData.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmStore\FrmAddStore.resx">
-      <DependentUpon>FrmAddStore.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmStore\FrmStore.resx">
+    <EmbeddedResource Include="frmSetting\FrmStore.resx">
       <DependentUpon>FrmStore.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCBonus.resx">
@@ -2839,9 +2692,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCPermission.resx">
       <DependentUpon>UCPermission.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\UCPermission_bk.resx">
-      <DependentUpon>UCPermission_bk.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
@@ -2897,17 +2747,11 @@
     <EmbeddedResource Include="FrmSale\UCSaleOut.resx">
       <DependentUpon>UCSaleOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServices\FrmServicesAdd.resx">
-      <DependentUpon>FrmServicesAdd.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSettingOutLine.resx">
       <DependentUpon>UCSettingOutLine.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Shop.resx">
       <DependentUpon>UCSet_Shop.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\UCSet_ULog.resx">
-      <DependentUpon>UCSet_ULog.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmNewUsing.resx">
       <DependentUpon>FrmNewUsing.vb</DependentUpon>
@@ -2930,11 +2774,17 @@
     <EmbeddedResource Include="frmShop\FrmSyncDatabase.resx">
       <DependentUpon>FrmSyncDatabase.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\UCDeskboard_Owner.resx">
+      <DependentUpon>UCDeskboard_Owner.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmShop\UCShop.resx">
       <DependentUpon>UCShop.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\UCShopOut.resx">
       <DependentUpon>UCShopOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\UCShop_Bak.resx">
+      <DependentUpon>UCShop_Bak.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmStock\FindHistory_2.resx">
       <DependentUpon>FindHistory_2.vb</DependentUpon>
@@ -3159,6 +3009,14 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\1_NoDeleteSendOtp1.png" />
+    <None Include="Resources\1_NoDeleteSendOtp.png" />
+    <None Include="Resources\1_NoDeleteOtp.png" />
+    <None Include="Resources\1_NoDeleteLogin.png" />
+    <None Include="Resources\3_No Delete.png" />
+    <None Include="Resources\2_delete.png" />
+    <None Include="Resources\1_Delete.png" />
+    <None Include="Resources\radio_yes_2026.png" />
     <None Include="Resources\No_4_2026.png" />
     <None Include="Resources\No_3_2026.png" />
     <None Include="Resources\No_2_2026.png" />

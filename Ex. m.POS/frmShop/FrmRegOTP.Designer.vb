@@ -23,125 +23,88 @@ Partial Class FrmRegOTP
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmRegOTP))
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.btnOtpSend = New System.Windows.Forms.Button()
         Me.txtRegPhNo = New System.Windows.Forms.TextBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.RadioButton2 = New System.Windows.Forms.RadioButton()
         Me.chkMail = New System.Windows.Forms.RadioButton()
         Me.txtEmail = New System.Windows.Forms.TextBox()
-        Me.GroupBox1.SuspendLayout()
+        Me.btnSend = New System.Windows.Forms.Label()
         Me.SuspendLayout()
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.Blue
-        Me.Label4.Location = New System.Drawing.Point(258, 52)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(76, 22)
-        Me.Label4.TabIndex = 3215
-        Me.Label4.Text = "09961238123"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 8.25!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(166, 54)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(86, 19)
-        Me.Label1.TabIndex = 3214
-        Me.Label1.Text = "Example Ph. No:"
-        '
-        'btnOtpSend
-        '
-        Me.btnOtpSend.BackColor = System.Drawing.Color.White
-        Me.btnOtpSend.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.btnOtpSend.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOtpSend.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnOtpSend.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnOtpSend.ForeColor = System.Drawing.Color.White
-        Me.btnOtpSend.Location = New System.Drawing.Point(367, 140)
-        Me.btnOtpSend.Name = "btnOtpSend"
-        Me.btnOtpSend.Size = New System.Drawing.Size(120, 41)
-        Me.btnOtpSend.TabIndex = 3217
-        Me.btnOtpSend.Text = "Send OTP"
-        Me.btnOtpSend.UseVisualStyleBackColor = False
         '
         'txtRegPhNo
         '
         Me.txtRegPhNo.BackColor = System.Drawing.Color.White
-        Me.txtRegPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRegPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtRegPhNo.Location = New System.Drawing.Point(170, 18)
+        Me.txtRegPhNo.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtRegPhNo.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRegPhNo.Location = New System.Drawing.Point(179, 226)
         Me.txtRegPhNo.Name = "txtRegPhNo"
-        Me.txtRegPhNo.Size = New System.Drawing.Size(298, 33)
+        Me.txtRegPhNo.Size = New System.Drawing.Size(437, 33)
         Me.txtRegPhNo.TabIndex = 3208
-        '
-        'GroupBox1
-        '
-        Me.GroupBox1.Controls.Add(Me.RadioButton2)
-        Me.GroupBox1.Controls.Add(Me.chkMail)
-        Me.GroupBox1.Controls.Add(Me.txtEmail)
-        Me.GroupBox1.Controls.Add(Me.Label4)
-        Me.GroupBox1.Controls.Add(Me.txtRegPhNo)
-        Me.GroupBox1.Controls.Add(Me.Label1)
-        Me.GroupBox1.Location = New System.Drawing.Point(12, 12)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(474, 122)
-        Me.GroupBox1.TabIndex = 3218
-        Me.GroupBox1.TabStop = False
         '
         'RadioButton2
         '
         Me.RadioButton2.AutoSize = True
+        Me.RadioButton2.BackColor = System.Drawing.Color.Transparent
         Me.RadioButton2.Checked = True
         Me.RadioButton2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.RadioButton2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.RadioButton2.Location = New System.Drawing.Point(3, 21)
+        Me.RadioButton2.Location = New System.Drawing.Point(128, 177)
         Me.RadioButton2.Name = "RadioButton2"
-        Me.RadioButton2.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.RadioButton2.Size = New System.Drawing.Size(154, 30)
+        Me.RadioButton2.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.RadioButton2.Size = New System.Drawing.Size(174, 30)
         Me.RadioButton2.TabIndex = 3220
         Me.RadioButton2.TabStop = True
-        Me.RadioButton2.Text = "Registration Ph No."
-        Me.RadioButton2.UseVisualStyleBackColor = True
+        Me.RadioButton2.Text = "                                    "
+        Me.RadioButton2.UseVisualStyleBackColor = False
         '
         'chkMail
         '
         Me.chkMail.AutoSize = True
+        Me.chkMail.BackColor = System.Drawing.Color.Transparent
         Me.chkMail.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkMail.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkMail.Location = New System.Drawing.Point(37, 80)
+        Me.chkMail.Location = New System.Drawing.Point(128, 330)
         Me.chkMail.Name = "chkMail"
-        Me.chkMail.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.chkMail.Size = New System.Drawing.Size(120, 30)
+        Me.chkMail.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Me.chkMail.Size = New System.Drawing.Size(194, 30)
         Me.chkMail.TabIndex = 3219
-        Me.chkMail.Text = "eMail Address "
-        Me.chkMail.UseVisualStyleBackColor = True
+        Me.chkMail.Text = "                                         "
+        Me.chkMail.UseVisualStyleBackColor = False
         '
         'txtEmail
         '
         Me.txtEmail.BackColor = System.Drawing.Color.White
-        Me.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtEmail.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtEmail.Location = New System.Drawing.Point(170, 79)
+        Me.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtEmail.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEmail.Location = New System.Drawing.Point(179, 381)
         Me.txtEmail.Name = "txtEmail"
-        Me.txtEmail.Size = New System.Drawing.Size(298, 33)
+        Me.txtEmail.Size = New System.Drawing.Size(437, 33)
         Me.txtEmail.TabIndex = 3216
+        '
+        'btnSend
+        '
+        Me.btnSend.BackColor = System.Drawing.Color.Transparent
+        Me.btnSend.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSend.Location = New System.Drawing.Point(248, 499)
+        Me.btnSend.Name = "btnSend"
+        Me.btnSend.Size = New System.Drawing.Size(263, 53)
+        Me.btnSend.TabIndex = 3221
         '
         'FrmRegOTP
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 19.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.SystemColors.Control
-        Me.ClientSize = New System.Drawing.Size(495, 186)
-        Me.Controls.Add(Me.btnOtpSend)
-        Me.Controls.Add(Me.GroupBox1)
+        Me.BackColor = System.Drawing.Color.White
+        Me.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources._1_NoDeleteSendOtp1
+        Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.ClientSize = New System.Drawing.Size(760, 604)
+        Me.Controls.Add(Me.btnSend)
+        Me.Controls.Add(Me.txtEmail)
+        Me.Controls.Add(Me.chkMail)
+        Me.Controls.Add(Me.RadioButton2)
+        Me.Controls.Add(Me.txtRegPhNo)
+        Me.DoubleBuffered = True
         Me.Font = New System.Drawing.Font("Pyidaungsu", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ForeColor = System.Drawing.Color.White
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
@@ -151,18 +114,13 @@ Partial Class FrmRegOTP
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "PHONE NO."
-        Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Label1 As Label
-    Friend WithEvents btnOtpSend As Button
     Friend WithEvents txtRegPhNo As TextBox
-    Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents RadioButton2 As RadioButton
     Friend WithEvents chkMail As RadioButton
     Friend WithEvents txtEmail As TextBox
+    Friend WithEvents btnSend As Label
 End Class

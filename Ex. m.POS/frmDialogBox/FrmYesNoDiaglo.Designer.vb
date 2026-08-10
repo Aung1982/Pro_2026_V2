@@ -34,10 +34,10 @@ Partial Class FrmYesNoDiaglo
         '
         'lblStatus
         '
-        Me.lblStatus.Font = New System.Drawing.Font("Pyidaungsu", 15.75!)
-        Me.lblStatus.Location = New System.Drawing.Point(3, 54)
+        Me.lblStatus.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblStatus.Location = New System.Drawing.Point(3, 53)
         Me.lblStatus.Name = "lblStatus"
-        Me.lblStatus.Size = New System.Drawing.Size(304, 61)
+        Me.lblStatus.Size = New System.Drawing.Size(330, 69)
         Me.lblStatus.TabIndex = 3577
         Me.lblStatus.Text = "Complete!"
         Me.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter

@@ -1,9 +1,13 @@
-﻿Imports System.IO
+﻿Imports System.Data.SQLite
+Imports System.Drawing.Drawing2D
+Imports System.IO
 Imports System.Net
 Imports System.Net.NetworkInformation
+Imports System.Text
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmSplesh
+    Private WithEvents MyProgressBar As New CustomProgressBar()
     Dim RegStd As Boolean
     Dim Adapters As NetworkInterface() = NetworkInterface.GetAllNetworkInterfaces()
     Dim NetworkBW As New NetworkBandwidth
@@ -38,8 +42,8 @@ Public Class FrmSplesh
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         LoadNetConn()
         BackgroundWorker1.ReportProgress(10)
-        If isOfflineUser = False Then
 
+        If isOfflineUser = False Then
             If IsConnectedToInternet_Splesh() = False Then
                 Dim result As DialogResult = MessageBox.Show("Internet မရပါ Offline database ဖြင့်အသုံးပြုမည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
                 Select Case result
@@ -58,7 +62,7 @@ Public Class FrmSplesh
         FrmDeshboard.isConnected = False
         Intr_Condi = True
 
-        BackgroundWorker1.ReportProgress(35)
+        BackgroundWorker1.ReportProgress(20)
         If isOfflineUser = False Then
             If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Or RegPhNo2 = "" Then 'Or SrvPassword = "" 
                 Dim r_ph As String = ""
@@ -83,10 +87,12 @@ Public Class FrmSplesh
                     End
                 End With
             Else
-                BackgroundWorker1.ReportProgress(45)
+                ' lblStatus.Text = "connecting to the host..."
+                BackgroundWorker1.ReportProgress(30)
                 Upd_PhNoGet(RegKey)
                 If sf_version <> sf_versionNew Then
                     Upd_BCode_Format()
+                    'lblStatus.Text = "getting data from the host..."
                     Dim result As DialogResult = MessageBox.Show("Excellent mPOS version. " & sf_versionNew & " Update လုပ်မည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
                     Select Case result
                         Case DialogResult.OK
@@ -127,11 +133,11 @@ Public Class FrmSplesh
                 End If
                 'ApiUrl = SrvAddress.Trim & ":7070"
             End If
-                Else
+        Else
             ApiUrl = GetID_to_String_off("Select  Valx From TblConfig Where Title = 'ApiLink' LIMIT 1")
         End If
         RegStd = True
-        BackgroundWorker1.ReportProgress(50)
+        BackgroundWorker1.ReportProgress(40)
         Dload_Sqlite()
 
         BackgroundWorker1.ReportProgress(100)
@@ -202,28 +208,141 @@ Public Class FrmSplesh
         End Try
     End Sub
 
+
+    Private Sub SqliteToMainInsert()
+        Try
+            Dim dt_s As DataTable
+            dt_s = Api_DtTable_no_Anyc(HttpPrefix & "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
+            Dim totalRows As Integer = dt_s.Rows.Count
+            If totalRows = 0 Then Exit Sub
+            Dim dl As String = "Delete From   TblAccount;" +
+                "Delete From   TblStore;" +
+              "Delete From     TblAppSett;" +
+               "Delete From    TblServices;" +
+               "Delete From    TblServicesNew;" +
+               "Delete From    TblServicesSub;" +
+                 "Delete From  TblDMenProfile;" +
+                "Delete From   TblDProfile;" +
+                "Delete From   TblSaleUnit;" +
+                 "Delete From  TblCA_Account;" +
+              "Delete From     TblCashAccount;" +
+              "Delete From     TblStaff;" +
+              "Delete From     TblCatg;" +
+                "Delete From   TblBrdnName;" +
+              "Delete From     TblUnit;" +
+              "Delete From     TblCProfile;" +
+              "Delete From     TblSProfile;" +
+              "Delete From     TblTitle;" +
+               "Delete From    TblOProfile;" +
+               "Delete From    TblCfTitle;" +
+                "Delete From   TblStockIMEI;" +
+                 "Delete From   TblExpTitle;" +
+                  "Delete From   TblExpSubTitle;" +
+                    "Delete From   TblCashBookTitle;" +
+               "Delete From    TblPurchasePrice;" +
+                "Delete From    TblCashBookSubTitle;" +
+                  "Delete From    TblPromotion;"
+            If CreateTBL_Off(dl) = False Then Exit Sub
+            Dim sb As New StringBuilder()
+            Dim batchSize As Integer = 1000
+            Dim lastProgress As Integer = 5
+            BackgroundWorker1.ReportProgress(51)
+            Using cn As New SQLiteConnection(con_off)
+                cn.Open()
+                Using tran As SQLiteTransaction = cn.BeginTransaction()
+                    Using cmd As SQLiteCommand = cn.CreateCommand()
+                        cmd.Transaction = tran
+                        For j As Integer = 0 To totalRows - 1
+                            Dim row As DataRow = dt_s.Rows(j)
+                            If row("sData").ToString() <> "" AndAlso
+                                   row("sColumns").ToString() <> "" Then
+                                Dim cl As String = row("sColumns").ToString()
+                                Dim dat As String = row("sData").ToString().Replace("¢", "'")
+                                sb.Append(cl)
+                                sb.Append(dat)
+                                sb.AppendLine(";")
+                            End If
+                            ' Execute every 1000 rows
+                            If (j + 1) Mod batchSize = 0 Then
+                                If sb.Length > 0 Then
+                                    cmd.CommandText = sb.ToString()
+                                    cmd.ExecuteNonQuery()
+                                    sb.Clear()
+                                End If
+                            End If
+                            ' Real progress 55 -> 95
+                            Dim progress As Integer = 51 + CInt(Math.Floor(((j + 1) / CDbl(totalRows)) * 15))
+                            If progress > 75 Then
+                                progress = 75
+                            End If
+                            If progress > lastProgress Then
+                                lastProgress = progress
+                                BackgroundWorker1.ReportProgress(progress)
+                            End If
+                            'Dim progress As Integer = 60 + CInt(Math.Floor(((j + 1) / CDbl(totalRows)) * 40))
+                            'If progress > lastProgress Then
+                            '    lastProgress = progress
+                            '    BackgroundWorker1.ReportProgress(progress)
+                            'End If
+                        Next
+                        ' Execute remaining rows
+                        If sb.Length > 0 Then
+                            cmd.CommandText = sb.ToString()
+                            cmd.ExecuteNonQuery()
+                            sb.Clear()
+                        End If
+                    End Using
+                    '30,000 rows completed
+                    tran.Commit()
+                End Using
+            End Using
+            'End If
+            If lastProgress < 75 Then
+                BackgroundWorker1.ReportProgress(75)
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
-        ProgressBar1.Value = e.ProgressPercentage
+        CustomProgressBar1.Value = e.ProgressPercentage
+        lblLoading.Text = "loading " & e.ProgressPercentage & " %"
         Select Case e.ProgressPercentage
+            Case > 0 < 10
+                lblStatus.Text = "Initializing.........."
             Case 10
                 lblStatus.Text = "Checking internet access....."
+            Case 40
+                lblStatus.Text = "Connection to the api..."
             Case 45
-                lblStatus.Text = "Getting database connection...."
-            Case > 55
-                lblStatus.Text = "Data transferring cloud to local pc (" & e.ProgressPercentage & " %)"
+                lblStatus.Text = "API connection established..."
+            Case 50
+                lblStatus.Text = "Downloading application data..."
+            Case > 50 < 70
+                lblStatus.Text = "Local database updated..."
+            Case 75
+                lblStatus.Text = "Loading system information..."
+            Case > 55 < 85
+                lblStatus.Text = "Preparing location data..."
+            Case 85
+                lblStatus.Text = "Loading business settings..."
+            Case 90
+                lblStatus.Text = "Preparing expense categories..."
+
+            Case 95
+                lblStatus.Text = "Preparing cash flow categories..."
+            Case > 955 < 100
+                lblStatus.Text = "Finalizing application setup..."
+            Case 100
+                lblStatus.Text = "Ready"
         End Select
     End Sub
-    'Private Sub GetHppOrHttps()
-    '    '"www.excellentsoftmmpos.com:8030"
-    '    '"/api/ControlRpt/getLoginCtrlData_Pro2026/mPosReg7766"
-    '    'dt_s = Api_DtTable_no_Anyc(HttpPrefix &  "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
-    '    InitApiBaseUrlClient(ApiUrl, "/api/SpleshData/TestApi/" & DbName)
-    'End Sub
+
     Public Sub Dload_Sqlite()
-        BackgroundWorker1.ReportProgress(55)
+        BackgroundWorker1.ReportProgress(45)
         InitApiBaseUrlClient(ApiUrl, "/api/Splesh/TestApi/" & DbName)
-        BackgroundWorker1.ReportProgress(60)
-        Get_SpleshData()
+        BackgroundWorker1.ReportProgress(50)
+        SqliteToMainInsert()
         BackgroundWorker1.ReportProgress(75)
         GetInfoBanner()
         BackgroundWorker1.ReportProgress(78)
@@ -235,10 +354,12 @@ Public Class FrmSplesh
         Get_Township() ' Register စလုပ်တဲ့ တစ်ကြိမ်သာလုပ်ရန် Pc ပြင်ထားပြီး
         BackgroundWorker1.ReportProgress(90)
         Set_ExpenseTitle()
+        BackgroundWorker1.ReportProgress(92)
         Set_CashFlowTitle()
         BackgroundWorker1.ReportProgress(95)
 
         If DbName = "ExcellentOfflinePOS_PRO" Then ' and  Today.Day = 1
+            'lblStatus.Text = "Checking offline account data..."
             'http://localhost:5244/
             '"http://localhost:5244/api/OffReg/MonthlyJob"
             Dim offClose As String = GetDataFromApi(HttpPrefix & "/api/OffReg/MonthlyJob")
@@ -324,6 +445,7 @@ Public Class FrmSplesh
 
 
     Private Sub FrmSplesh_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        MeLoad()
         'Dim g As Double = SaleQtyToPurchaseQty("card¢lone¢¢", "12¢8¢0¢0", 2, "lone")
         '0.0208333333333334
         Try
@@ -331,6 +453,7 @@ Public Class FrmSplesh
             System.Threading.Thread.CurrentThread.CurrentCulture = New System.Globalization.CultureInfo("")
             System.Threading.Thread.CurrentThread.CurrentUICulture = New System.Globalization.CultureInfo("")
             lblStatus.Text = "initializing....."
+            lblLoading.Text = "loading 0%"
             Dim r As String = RegKey
             create_sqlite_database()
             Chk_SqliteDb()
@@ -526,4 +649,46 @@ Public Class FrmSplesh
             BandwidthPerSec(CurrentNetworkInterface.GetIPv4Statistics)
         End If
     End Sub
+    '========================== New Ui
+
+    Private Sub MeLoad()
+        Me.FormBorderStyle = FormBorderStyle.None
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.BackColor = Color.FromArgb(28, 98, 114)   'teal blue
+        Me.DoubleBuffered = True
+
+        ApplyRoundedCorners(28)
+
+        'example
+        CustomProgressBar1.Maximum = 100
+        CustomProgressBar1.Value = 0
+
+        lblLoading.Text = "loading 0%"
+        lblStatus.Text = "Initializing database modules..."
+    End Sub
+
+    Private Sub FrmSplash_Resize(sender As Object, e As EventArgs) Handles Me.Resize
+        ApplyRoundedCorners(28)
+    End Sub
+
+    Private Sub ApplyRoundedCorners(radius As Integer)
+        Dim path As GraphicsPath = GetRoundedPath(New Rectangle(0, 0, Me.Width, Me.Height), radius)
+        Me.Region = New Region(path)
+    End Sub
+
+    Private Function GetRoundedPath(rect As Rectangle, radius As Integer) As GraphicsPath
+        Dim path As New GraphicsPath()
+        Dim d As Integer = radius * 2
+
+        path.StartFigure()
+        path.AddArc(rect.X, rect.Y, d, d, 180, 90)
+        path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90)
+        path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90)
+        path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90)
+        path.CloseFigure()
+
+        Return path
+    End Function
+
+
 End Class

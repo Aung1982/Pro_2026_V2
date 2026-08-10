@@ -49,7 +49,7 @@ Partial Class FrmEmptyVoucherPrint
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Button3.Location = New System.Drawing.Point(348, 450)
         Me.Button3.Name = "Button3"
@@ -123,13 +123,13 @@ Partial Class FrmEmptyVoucherPrint
         '
         Me.cboType.BackColor = System.Drawing.Color.White
         Me.cboType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboType.ForeColor = System.Drawing.Color.Black
         Me.cboType.FormattingEnabled = True
         Me.cboType.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other", "ဝန်ထမ်း"})
         Me.cboType.Location = New System.Drawing.Point(129, 44)
         Me.cboType.Name = "cboType"
-        Me.cboType.Size = New System.Drawing.Size(206, 41)
+        Me.cboType.Size = New System.Drawing.Size(206, 38)
         Me.cboType.TabIndex = 3575
         '
         'Label10
@@ -146,13 +146,13 @@ Partial Class FrmEmptyVoucherPrint
         'cboName
         '
         Me.cboName.BackColor = System.Drawing.Color.White
-        Me.cboName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboName.ForeColor = System.Drawing.Color.Black
         Me.cboName.FormattingEnabled = True
         Me.cboName.Items.AddRange(New Object() {"All", "အမည်", "Due Date"})
         Me.cboName.Location = New System.Drawing.Point(129, 110)
         Me.cboName.Name = "cboName"
-        Me.cboName.Size = New System.Drawing.Size(206, 41)
+        Me.cboName.Size = New System.Drawing.Size(206, 38)
         Me.cboName.TabIndex = 3577
         '
         'Label1
@@ -181,7 +181,7 @@ Partial Class FrmEmptyVoucherPrint
         '
         Me.txtItem.BackColor = System.Drawing.Color.White
         Me.txtItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtItem.ForeColor = System.Drawing.Color.Black
         Me.txtItem.Location = New System.Drawing.Point(129, 173)
         Me.txtItem.Multiline = True

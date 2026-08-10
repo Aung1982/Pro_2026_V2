@@ -79,7 +79,7 @@ Partial Class UCItemOut
         '
         Me.pnlPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPrice.Controls.Add(Me.lblPrice)
-        Me.pnlPrice.Location = New System.Drawing.Point(638, 25)
+        Me.pnlPrice.Location = New System.Drawing.Point(631, 34)
         Me.pnlPrice.Name = "pnlPrice"
         Me.pnlPrice.Size = New System.Drawing.Size(155, 46)
         Me.pnlPrice.TabIndex = 3435
@@ -88,7 +88,7 @@ Partial Class UCItemOut
         '
         Me.pnlStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlStock.Controls.Add(Me.lblStock)
-        Me.pnlStock.Location = New System.Drawing.Point(797, 25)
+        Me.pnlStock.Location = New System.Drawing.Point(791, 34)
         Me.pnlStock.Name = "pnlStock"
         Me.pnlStock.Size = New System.Drawing.Size(155, 46)
         Me.pnlStock.TabIndex = 3436
@@ -97,7 +97,7 @@ Partial Class UCItemOut
         '
         Me.pnlHistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlHistory.Controls.Add(Me.lblHistory)
-        Me.pnlHistory.Location = New System.Drawing.Point(1117, 25)
+        Me.pnlHistory.Location = New System.Drawing.Point(1111, 34)
         Me.pnlHistory.Name = "pnlHistory"
         Me.pnlHistory.Size = New System.Drawing.Size(155, 46)
         Me.pnlHistory.TabIndex = 3437
@@ -106,7 +106,7 @@ Partial Class UCItemOut
         '
         Me.pnlPromotion.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPromotion.Controls.Add(Me.lblPromotion)
-        Me.pnlPromotion.Location = New System.Drawing.Point(957, 25)
+        Me.pnlPromotion.Location = New System.Drawing.Point(951, 34)
         Me.pnlPromotion.Name = "pnlPromotion"
         Me.pnlPromotion.Size = New System.Drawing.Size(155, 46)
         Me.pnlPromotion.TabIndex = 3438
@@ -128,7 +128,7 @@ Partial Class UCItemOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.White
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Controls.Add(Me.pnlPromotion)
         Me.Controls.Add(Me.pnlHistory)
         Me.Controls.Add(Me.pnlStock)
@@ -136,7 +136,7 @@ Partial Class UCItemOut
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCItemOut"
-        Me.Size = New System.Drawing.Size(1280, 93)
+        Me.Size = New System.Drawing.Size(1280, 113)
         Me.pnlPrice.ResumeLayout(False)
         Me.pnlPrice.PerformLayout()
         Me.pnlStock.ResumeLayout(False)

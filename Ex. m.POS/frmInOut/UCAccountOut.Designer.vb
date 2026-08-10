@@ -97,7 +97,7 @@ Partial Class UCAccountOut
         '
         Me.pnlCashBook.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlCashBook.Controls.Add(Me.lblCashBook)
-        Me.pnlCashBook.Location = New System.Drawing.Point(477, 25)
+        Me.pnlCashBook.Location = New System.Drawing.Point(471, 34)
         Me.pnlCashBook.Name = "pnlCashBook"
         Me.pnlCashBook.Size = New System.Drawing.Size(155, 46)
         Me.pnlCashBook.TabIndex = 3432
@@ -106,7 +106,7 @@ Partial Class UCAccountOut
         '
         Me.pnlTril.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlTril.Controls.Add(Me.lblTril)
-        Me.pnlTril.Location = New System.Drawing.Point(797, 25)
+        Me.pnlTril.Location = New System.Drawing.Point(791, 34)
         Me.pnlTril.Name = "pnlTril"
         Me.pnlTril.Size = New System.Drawing.Size(155, 46)
         Me.pnlTril.TabIndex = 3433
@@ -115,7 +115,7 @@ Partial Class UCAccountOut
         '
         Me.pnlLedger.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlLedger.Controls.Add(Me.lblLedger)
-        Me.pnlLedger.Location = New System.Drawing.Point(637, 25)
+        Me.pnlLedger.Location = New System.Drawing.Point(631, 34)
         Me.pnlLedger.Name = "pnlLedger"
         Me.pnlLedger.Size = New System.Drawing.Size(155, 46)
         Me.pnlLedger.TabIndex = 3434
@@ -124,7 +124,7 @@ Partial Class UCAccountOut
         '
         Me.pnlCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlCredit.Controls.Add(Me.lblCredit)
-        Me.pnlCredit.Location = New System.Drawing.Point(957, 25)
+        Me.pnlCredit.Location = New System.Drawing.Point(951, 34)
         Me.pnlCredit.Name = "pnlCredit"
         Me.pnlCredit.Size = New System.Drawing.Size(155, 46)
         Me.pnlCredit.TabIndex = 3434
@@ -147,7 +147,7 @@ Partial Class UCAccountOut
         '
         Me.pnlFixed.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlFixed.Controls.Add(Me.lblFixed)
-        Me.pnlFixed.Location = New System.Drawing.Point(1117, 25)
+        Me.pnlFixed.Location = New System.Drawing.Point(1111, 34)
         Me.pnlFixed.Name = "pnlFixed"
         Me.pnlFixed.Size = New System.Drawing.Size(155, 46)
         Me.pnlFixed.TabIndex = 3435
@@ -180,7 +180,7 @@ Partial Class UCAccountOut
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.Name = "UCAccountOut"
-        Me.Size = New System.Drawing.Size(1280, 93)
+        Me.Size = New System.Drawing.Size(1280, 113)
         Me.pnlCashBook.ResumeLayout(False)
         Me.pnlCashBook.PerformLayout()
         Me.pnlTril.ResumeLayout(False)

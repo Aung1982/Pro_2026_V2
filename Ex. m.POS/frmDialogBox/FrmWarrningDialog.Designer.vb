@@ -33,10 +33,10 @@ Partial Class FrmWarrningDialog
         '
         'lblData
         '
-        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblData.Location = New System.Drawing.Point(14, 53)
+        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblData.Location = New System.Drawing.Point(3, 52)
         Me.lblData.Name = "lblData"
-        Me.lblData.Size = New System.Drawing.Size(304, 62)
+        Me.lblData.Size = New System.Drawing.Size(330, 71)
         Me.lblData.TabIndex = 3577
         Me.lblData.Text = "Complete!"
         Me.lblData.TextAlign = System.Drawing.ContentAlignment.MiddleCenter

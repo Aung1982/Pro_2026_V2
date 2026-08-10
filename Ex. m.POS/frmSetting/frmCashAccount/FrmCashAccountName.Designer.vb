@@ -42,8 +42,8 @@ Partial Class FrmCashAccountName
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(147, 81)
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(116, 56)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(85, 30)
         Me.Label1.TabIndex = 3340
@@ -58,7 +58,7 @@ Partial Class FrmCashAccountName
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(238, 76)
+        Me.cboStore.Location = New System.Drawing.Point(207, 51)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(128, 38)
         Me.cboStore.TabIndex = 1
@@ -69,14 +69,14 @@ Partial Class FrmCashAccountName
         Me.txtCashAcName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCashAcName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCashAcName.ForeColor = System.Drawing.Color.Black
-        Me.txtCashAcName.Location = New System.Drawing.Point(238, 131)
+        Me.txtCashAcName.Location = New System.Drawing.Point(207, 106)
         Me.txtCashAcName.Name = "txtCashAcName"
         Me.txtCashAcName.Size = New System.Drawing.Size(128, 37)
         Me.txtCashAcName.TabIndex = 2
         '
         'txtOName
         '
-        Me.txtOName.Location = New System.Drawing.Point(258, 234)
+        Me.txtOName.Location = New System.Drawing.Point(218, -3)
         Me.txtOName.Name = "txtOName"
         Me.txtOName.Size = New System.Drawing.Size(30, 28)
         Me.txtOName.TabIndex = 3335
@@ -84,7 +84,7 @@ Partial Class FrmCashAccountName
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(222, 234)
+        Me.AID.Location = New System.Drawing.Point(182, -3)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(30, 28)
         Me.AID.TabIndex = 3334
@@ -92,11 +92,11 @@ Partial Class FrmCashAccountName
         '
         'Panel2
         '
-        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Panel2.Controls.Add(Me.Button4)
-        Me.Panel2.Location = New System.Drawing.Point(-1, 268)
+        Me.Panel2.Location = New System.Drawing.Point(-1, 230)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(562, 72)
+        Me.Panel2.Size = New System.Drawing.Size(505, 72)
         Me.Panel2.TabIndex = 3566
         '
         'Button4
@@ -107,7 +107,7 @@ Partial Class FrmCashAccountName
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(208, 11)
+        Me.Button4.Location = New System.Drawing.Point(168, 10)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(189, 50)
         Me.Button4.TabIndex = 4
@@ -124,18 +124,19 @@ Partial Class FrmCashAccountName
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(372, 131)
+        Me.Button3.Location = New System.Drawing.Point(473, -3)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(31, 31)
         Me.Button3.TabIndex = 5
         Me.Button3.UseVisualStyleBackColor = False
+        Me.Button3.Visible = False
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(175, 132)
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(144, 107)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(57, 30)
         Me.Label2.TabIndex = 3567
@@ -145,8 +146,8 @@ Partial Class FrmCashAccountName
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(136, 180)
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Label3.Location = New System.Drawing.Point(105, 155)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(96, 30)
         Me.Label3.TabIndex = 3569
@@ -158,7 +159,7 @@ Partial Class FrmCashAccountName
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAmount.ForeColor = System.Drawing.Color.Black
-        Me.txtAmount.Location = New System.Drawing.Point(238, 179)
+        Me.txtAmount.Location = New System.Drawing.Point(207, 154)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(128, 37)
         Me.txtAmount.TabIndex = 3
@@ -166,7 +167,7 @@ Partial Class FrmCashAccountName
         '
         'txtBlc_AID
         '
-        Me.txtBlc_AID.Location = New System.Drawing.Point(345, 234)
+        Me.txtBlc_AID.Location = New System.Drawing.Point(305, -3)
         Me.txtBlc_AID.Name = "txtBlc_AID"
         Me.txtBlc_AID.Size = New System.Drawing.Size(30, 28)
         Me.txtBlc_AID.TabIndex = 3570
@@ -177,7 +178,7 @@ Partial Class FrmCashAccountName
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(559, 340)
+        Me.ClientSize = New System.Drawing.Size(503, 301)
         Me.Controls.Add(Me.txtBlc_AID)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.txtAmount)

@@ -1,4 +1,6 @@
-﻿Imports System.Data.SQLite
+﻿Imports System.ComponentModel
+Imports System.Data.SQLite
+Imports System.Text
 Imports Newtonsoft.Json.Linq
 
 Module SqLite_Function
@@ -367,24 +369,7 @@ Module SqLite_Function
 
         End Try
     End Sub
-    'Public Sub Get_StaffBalance()
-    '    Try
-    '        Dim dt_s As DataTable
-    '        dt_s = Api_DtTable(HttpPrefix &  "/api/Splesh/Get_StaffBalance/" & DbName & "/" & RegKey)
-    '        FillCopy_SqLite_Dt("Delete From TblStfProfile", "TblStfProfile", dt_s)
-    '    Catch ex As Exception
 
-    '    End Try
-    'End Sub
-    'Public Sub Get_BankBalance()
-    '    Try
-    '        Dim dt_s As DataTable
-    '        dt_s = Api_DtTable(HttpPrefix &  "/api/Splesh/Get_BankBalance/" & DbName & "/" & RegKey)
-    '        FillCopy_SqLite_Dt("Delete From TblBnkProfile", "TblBnkProfile", dt_s)
-    '    Catch ex As Exception
-
-    '    End Try
-    'End Sub
     Public Sub Get_Township()
         Try
             Dim aid_ As Integer = GetString_to_ID_off("Select AID From tbltownship LIMIT 1")
@@ -436,34 +421,6 @@ Module SqLite_Function
         End Try
         'FillCopy_SqLite_Dt("Delete From TbFixedAccess", "TbFixedAccess", dt)
     End Sub
-
-    'Public Sub Get_ExpenseTitle()
-    '    Try
-    '        'Dim qry As String = "Select DISTINCT Abt,Type From TblBalance Where  rKey = '" + RegKey + "'" ' "' and " & ftr
-    '        Dim dt As DataTable
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(qry, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-    '        dt = Api_DtTable(HttpPrefix &  "/api/Splesh/Get_ExpenseTitle/" & DbName & "/" & RegKey)
-    '        If dt.Rows.Count = 0 Then
-    '            Dim dt_temp As DataTable = New DataTable()
-    '            dt_temp.Columns.AddRange(New DataColumn() {
-    '              New DataColumn("Abt", GetType(String)),
-    '              New DataColumn("Type", GetType(String))
-    '               })
-    '            dt = dt_temp
-    '        End If
-    '        Dim R As DataRow = dt.NewRow
-    '        R("Abt") = ""
-    '        dt.Rows.InsertAt(R, 0)
-    '        ExpenseTitle_Table = dt
-    '        FillCopy_SqLite_Dt("Delete From TblTitle", "TblTitle", dt)
-    '    Catch ex As Exception
-
-    '    End Try
-    'End Sub
     Public Sub Set_ExpenseTitle()
         Try
             Dim qry As String = "Select Abt,Type From TblTitle Order By AID" ' "' and " & ftr
@@ -492,39 +449,6 @@ Module SqLite_Function
 
         End Try
     End Sub
-
-    'Public Sub Get_CashFlowTitle()
-    '    Try
-    '        'Dim qry As String = "Select DISTINCT Description,Type From TblCashBookSummary Where  rKey = '" + RegKey + "' and (Type = 'Inflow' Or Type = 'Outflow') and (CF_InAmt > 0 or CF_OutAmt >0)"
-    '        Dim dt As DataTable
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(qry, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-
-    '        dt = Api_DtTable(HttpPrefix &  "/api/Splesh/Get_CashFlowTitle/" & DbName & "/" & RegKey)
-    '        If dt.Rows.Count = 0 Then
-    '            Dim dt_temp As DataTable = New DataTable()
-    '            dt_temp.Columns.AddRange(New DataColumn() {
-    '              New DataColumn("Description", GetType(String)),
-    '              New DataColumn("Type", GetType(String))
-    '               })
-    '            dt = dt_temp
-    '        End If
-    '        Dim R As DataRow = dt.NewRow
-    '        R("Description") = ""
-    '        dt.Rows.InsertAt(R, 0)
-    '        CashFlowTitle_Table = dt
-    '        FillCopy_SqLite_Dt("Delete From TblCfTitle", "TblCfTitle", dt)
-    '    Catch Ex As Exception
-
-    '    End Try
-    'End Sub
-    'Public Sub ReLoad_SaleUnit()
-
-    '    FillCopy_SqLite_JsonAsp("TblSaleUnit", Qry_SUnit)
-    'End Sub
     Public Sub FillCopy_SqLite_Dt(ByVal sLiteQry As String, ByVal tname As String, ByVal dt As DataTable)
         If CreateTBL_Off(sLiteQry) = True Then
             Try
@@ -574,7 +498,6 @@ Module SqLite_Function
 
         End Try
     End Sub
-
     Public Async Sub Get_CA_Account()
         Dim dt As DataTable
         dt = Await Api_DtTable(HttpPrefix & "/api/Splesh/Get_CA_Account/" & DbName & "/" & RegKey)
@@ -634,7 +557,6 @@ Module SqLite_Function
             Return Nothing
         End Try
     End Function
-
     Public Function Get_CashAccountDataTable(ByVal Store As String) As DataTable
         Try
             Dim dt As DataTable

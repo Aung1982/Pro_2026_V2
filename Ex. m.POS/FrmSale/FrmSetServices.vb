@@ -7,8 +7,8 @@ Public Class FrmSetServices
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft14
-            .ColumnHeadersDefaultCellStyle.Font = Ft14
+            .DefaultCellStyle.Font = Ft13
+            .ColumnHeadersDefaultCellStyle.Font = Ft13
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(216, 216, 216) '238, 238, 238)
@@ -21,7 +21,7 @@ Public Class FrmSetServices
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 68
+            .RowTemplate.Height = 60
         End With
     End Sub
     Private Sub cboService_DropDownClosed(sender As Object, e As EventArgs) Handles cboService.DropDownClosed

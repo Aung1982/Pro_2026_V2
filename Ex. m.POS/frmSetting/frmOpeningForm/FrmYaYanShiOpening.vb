@@ -1,6 +1,5 @@
 ﻿
 Imports System.IO
-
 Public Class FrmYaYanShiOpening
     Public ReadOnly _Controls As New Dictionary(Of String, UserControl)
     Private ReadOnly _ucCustomerOpening As New UCCustomerOpening

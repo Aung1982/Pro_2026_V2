@@ -28,10 +28,6 @@ Partial Class FrmAddServiceItem
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmAddServiceItem))
         Me.SaleDgv = New System.Windows.Forms.DataGridView()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtItem = New System.Windows.Forms.TextBox()
         Me.txtQty = New System.Windows.Forms.TextBox()
         Me.chkPrint = New System.Windows.Forms.CheckBox()
@@ -46,8 +42,12 @@ Partial Class FrmAddServiceItem
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.txtSCName = New System.Windows.Forms.ComboBox()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -102,50 +102,26 @@ Partial Class FrmAddServiceItem
         Me.SaleDgv.Size = New System.Drawing.Size(440, 440)
         Me.SaleDgv.TabIndex = 3434
         '
-        'Column1
-        '
-        Me.Column1.HeaderText = "စဉ်"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Width = 40
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "အမည်"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 180
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "Qty"
-        Me.Column2.Name = "Column2"
-        '
-        'Column3
-        '
-        Me.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.Column3.HeaderText = "မှတ်ချက်"
-        Me.Column3.Name = "Column3"
-        '
         'txtItem
         '
         Me.txtItem.BackColor = System.Drawing.Color.White
         Me.txtItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtItem.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtItem.ForeColor = System.Drawing.Color.Black
         Me.txtItem.Location = New System.Drawing.Point(156, 165)
         Me.txtItem.Name = "txtItem"
-        Me.txtItem.Size = New System.Drawing.Size(179, 40)
+        Me.txtItem.Size = New System.Drawing.Size(179, 37)
         Me.txtItem.TabIndex = 0
         '
         'txtQty
         '
         Me.txtQty.BackColor = System.Drawing.Color.White
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
         Me.txtQty.Location = New System.Drawing.Point(156, 229)
         Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(52, 40)
+        Me.txtQty.Size = New System.Drawing.Size(52, 37)
         Me.txtQty.TabIndex = 1
         '
         'chkPrint
@@ -171,6 +147,7 @@ Partial Class FrmAddServiceItem
         Me.btnServices.Size = New System.Drawing.Size(25, 25)
         Me.btnServices.TabIndex = 3548
         Me.btnServices.TabStop = False
+        Me.btnServices.Visible = False
         '
         'cboStaffName
         '
@@ -178,12 +155,12 @@ Partial Class FrmAddServiceItem
         Me.cboStaffName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboStaffName.BackColor = System.Drawing.Color.White
         Me.cboStaffName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboStaffName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStaffName.ForeColor = System.Drawing.Color.Black
         Me.cboStaffName.FormattingEnabled = True
         Me.cboStaffName.Location = New System.Drawing.Point(156, 105)
         Me.cboStaffName.Name = "cboStaffName"
-        Me.cboStaffName.Size = New System.Drawing.Size(179, 41)
+        Me.cboStaffName.Size = New System.Drawing.Size(179, 38)
         Me.cboStaffName.TabIndex = 4
         '
         'Label3
@@ -234,11 +211,11 @@ Partial Class FrmAddServiceItem
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
         Me.txtRemark.Location = New System.Drawing.Point(156, 293)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(179, 40)
+        Me.txtRemark.Size = New System.Drawing.Size(179, 37)
         Me.txtRemark.TabIndex = 2
         '
         'Label5
@@ -269,7 +246,7 @@ Partial Class FrmAddServiceItem
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button4.Location = New System.Drawing.Point(351, 456)
         Me.Button4.Name = "Button4"
@@ -299,12 +276,25 @@ Partial Class FrmAddServiceItem
         Me.Panel3.Size = New System.Drawing.Size(443, 440)
         Me.Panel3.TabIndex = 3591
         '
+        'txtSCName
+        '
+        Me.txtSCName.BackColor = System.Drawing.Color.White
+        Me.txtSCName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSCName.ForeColor = System.Drawing.Color.Black
+        Me.txtSCName.FormattingEnabled = True
+        Me.txtSCName.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
+        Me.txtSCName.Location = New System.Drawing.Point(156, 38)
+        Me.txtSCName.Name = "txtSCName"
+        Me.txtSCName.Size = New System.Drawing.Size(179, 38)
+        Me.txtSCName.TabIndex = 3555
+        '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Location = New System.Drawing.Point(156, 348)
         Me.Button1.Name = "Button1"
@@ -313,18 +303,29 @@ Partial Class FrmAddServiceItem
         Me.Button1.Text = "Add"
         Me.Button1.UseVisualStyleBackColor = False
         '
-        'txtSCName
+        'Column1
         '
-        Me.txtSCName.BackColor = System.Drawing.Color.White
-        Me.txtSCName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSCName.ForeColor = System.Drawing.Color.Black
-        Me.txtSCName.FormattingEnabled = True
-        Me.txtSCName.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
-        Me.txtSCName.Location = New System.Drawing.Point(156, 38)
-        Me.txtSCName.Name = "txtSCName"
-        Me.txtSCName.Size = New System.Drawing.Size(179, 41)
-        Me.txtSCName.TabIndex = 3555
+        Me.Column1.HeaderText = "စဉ်"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Width = 60
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "အမည်"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        Me.Column5.Width = 160
+        '
+        'Column2
+        '
+        Me.Column2.HeaderText = "Qty"
+        Me.Column2.Name = "Column2"
+        '
+        'Column3
+        '
+        Me.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.Column3.HeaderText = "မှတ်ချက်"
+        Me.Column3.Name = "Column3"
         '
         'FrmAddServiceItem
         '
@@ -361,10 +362,6 @@ Partial Class FrmAddServiceItem
     Friend WithEvents txtItem As TextBox
     Friend WithEvents txtQty As TextBox
     Friend WithEvents chkPrint As CheckBox
-    Friend WithEvents Column1 As DataGridViewTextBoxColumn
-    Friend WithEvents Column5 As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents btnServices As PictureBox
     Friend WithEvents cboStaffName As ComboBox
     Friend WithEvents Label3 As Label
@@ -378,4 +375,8 @@ Partial Class FrmAddServiceItem
     Friend WithEvents Panel3 As Panel
     Friend WithEvents Button1 As Button
     Friend WithEvents txtSCName As ComboBox
+    Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
 End Class

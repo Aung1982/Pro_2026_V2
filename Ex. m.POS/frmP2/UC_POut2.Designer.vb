@@ -51,7 +51,7 @@ Partial Class UC_POut2
         '
         Me.DataGridView2.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView2.Location = New System.Drawing.Point(696, 40)
+        Me.DataGridView2.Location = New System.Drawing.Point(696, 50)
         Me.DataGridView2.Name = "DataGridView2"
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.Size = New System.Drawing.Size(10, 24)
@@ -101,7 +101,7 @@ Partial Class UC_POut2
         '
         Me.pnlPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPurchase.Controls.Add(Me.lblPurchase)
-        Me.pnlPurchase.Location = New System.Drawing.Point(797, 25)
+        Me.pnlPurchase.Location = New System.Drawing.Point(791, 34)
         Me.pnlPurchase.Name = "pnlPurchase"
         Me.pnlPurchase.Size = New System.Drawing.Size(155, 46)
         Me.pnlPurchase.TabIndex = 3433
@@ -110,7 +110,7 @@ Partial Class UC_POut2
         '
         Me.pnlDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlDraft.Controls.Add(Me.lblDraft)
-        Me.pnlDraft.Location = New System.Drawing.Point(957, 25)
+        Me.pnlDraft.Location = New System.Drawing.Point(951, 34)
         Me.pnlDraft.Name = "pnlDraft"
         Me.pnlDraft.Size = New System.Drawing.Size(155, 46)
         Me.pnlDraft.TabIndex = 3434
@@ -119,7 +119,7 @@ Partial Class UC_POut2
         '
         Me.pnlVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlVou.Controls.Add(Me.lblVou)
-        Me.pnlVou.Location = New System.Drawing.Point(1117, 25)
+        Me.pnlVou.Location = New System.Drawing.Point(1111, 34)
         Me.pnlVou.Name = "pnlVou"
         Me.pnlVou.Size = New System.Drawing.Size(155, 46)
         Me.pnlVou.TabIndex = 3434
@@ -128,7 +128,7 @@ Partial Class UC_POut2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Controls.Add(Me.pnlVou)
         Me.Controls.Add(Me.pnlDraft)
         Me.Controls.Add(Me.pnlPurchase)
@@ -136,7 +136,7 @@ Partial Class UC_POut2
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UC_POut2"
-        Me.Size = New System.Drawing.Size(1280, 93)
+        Me.Size = New System.Drawing.Size(1280, 113)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlPurchase.ResumeLayout(False)
         Me.pnlPurchase.PerformLayout()

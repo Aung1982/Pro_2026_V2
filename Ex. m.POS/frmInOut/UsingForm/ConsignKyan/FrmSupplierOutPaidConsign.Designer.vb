@@ -379,7 +379,7 @@ Partial Class FrmSupplierOutPaidConsign
         '
         'btnStore
         '
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_2026_2
         Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnStore.Location = New System.Drawing.Point(368, 21)

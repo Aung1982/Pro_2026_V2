@@ -298,12 +298,5 @@ Module Mod_Noti
             FrmDeshboard.lblStatus.ForeColor = color
         End If
     End Sub
-    Public Sub Show_Alert(ByVal title As String, ByVal message As String)
-        Try
-            Dim alert As New FrmAlert(title, message)
-            alert.Show()
-        Catch ex As Exception
-            MsgBox("Alert error: " & ex.Message)
-        End Try
-    End Sub
+
 End Module

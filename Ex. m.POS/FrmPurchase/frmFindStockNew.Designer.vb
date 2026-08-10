@@ -63,9 +63,15 @@ Partial Class frmFindStockNew
         Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label2 = New System.Windows.Forms.Label()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.GroupBox1.SuspendLayout()
+        Me.GroupBox2.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
         Me.SuspendLayout()
         '
         'Panel3
@@ -73,7 +79,7 @@ Partial Class frmFindStockNew
         Me.Panel3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel3.Controls.Add(Me.DataGridView2)
-        Me.Panel3.Location = New System.Drawing.Point(130, 44)
+        Me.Panel3.Location = New System.Drawing.Point(129, 65)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(324, 225)
         Me.Panel3.TabIndex = 3573
@@ -144,10 +150,10 @@ Partial Class frmFindStockNew
         'chkStockQty
         '
         Me.chkStockQty.AutoSize = True
-        Me.chkStockQty.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.chkStockQty.BackColor = System.Drawing.Color.White
         Me.chkStockQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkStockQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkStockQty.Location = New System.Drawing.Point(778, 12)
+        Me.chkStockQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.chkStockQty.Location = New System.Drawing.Point(4, 15)
         Me.chkStockQty.Name = "chkStockQty"
         Me.chkStockQty.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkStockQty.Size = New System.Drawing.Size(99, 34)
@@ -158,10 +164,10 @@ Partial Class frmFindStockNew
         'chkPPrice
         '
         Me.chkPPrice.AutoSize = True
-        Me.chkPPrice.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.chkPPrice.BackColor = System.Drawing.Color.White
         Me.chkPPrice.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPPrice.Location = New System.Drawing.Point(618, 12)
+        Me.chkPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.chkPPrice.Location = New System.Drawing.Point(6, 16)
         Me.chkPPrice.Name = "chkPPrice"
         Me.chkPPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkPPrice.Size = New System.Drawing.Size(88, 34)
@@ -172,10 +178,10 @@ Partial Class frmFindStockNew
         'chkPrice2
         '
         Me.chkPrice2.AutoSize = True
-        Me.chkPrice2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.chkPrice2.BackColor = System.Drawing.Color.White
         Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrice2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice2.Location = New System.Drawing.Point(495, 12)
+        Me.chkPrice2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.chkPrice2.Location = New System.Drawing.Point(65, 16)
         Me.chkPrice2.Name = "chkPrice2"
         Me.chkPrice2.Size = New System.Drawing.Size(63, 34)
         Me.chkPrice2.TabIndex = 3576
@@ -185,10 +191,10 @@ Partial Class frmFindStockNew
         'chkPrice1
         '
         Me.chkPrice1.AutoSize = True
-        Me.chkPrice1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.chkPrice1.BackColor = System.Drawing.Color.White
         Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrice1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice1.Location = New System.Drawing.Point(444, 12)
+        Me.chkPrice1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.chkPrice1.Location = New System.Drawing.Point(6, 16)
         Me.chkPrice1.Name = "chkPrice1"
         Me.chkPrice1.Size = New System.Drawing.Size(50, 34)
         Me.chkPrice1.TabIndex = 3575
@@ -203,7 +209,7 @@ Partial Class frmFindStockNew
         Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"အမည်", "Barcode", "အမျိုးအစား", "အတိုကောက်"})
-        Me.cboSearchType.Location = New System.Drawing.Point(12, 10)
+        Me.cboSearchType.Location = New System.Drawing.Point(12, 27)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(112, 38)
         Me.cboSearchType.TabIndex = 3574
@@ -211,10 +217,10 @@ Partial Class frmFindStockNew
         'TxtName
         '
         Me.TxtName.AcceptsTab = True
-        Me.TxtName.BackColor = System.Drawing.Color.WhiteSmoke
+        Me.TxtName.BackColor = System.Drawing.Color.White
         Me.TxtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TxtName.Location = New System.Drawing.Point(130, 11)
+        Me.TxtName.Location = New System.Drawing.Point(130, 28)
         Me.TxtName.Name = "TxtName"
         Me.TxtName.Size = New System.Drawing.Size(194, 37)
         Me.TxtName.TabIndex = 3571
@@ -305,7 +311,7 @@ Partial Class frmFindStockNew
         Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(0, 51)
+        Me.DGVStock.Location = New System.Drawing.Point(2, 72)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -318,7 +324,7 @@ Partial Class frmFindStockNew
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(885, 460)
+        Me.DGVStock.Size = New System.Drawing.Size(882, 435)
         Me.DGVStock.TabIndex = 3570
         '
         'DataGridViewTextBoxColumn17
@@ -397,13 +403,41 @@ Partial Class frmFindStockNew
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(350, 13)
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(350, 31)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(84, 30)
         Me.Label2.TabIndex = 3579
         Me.Label2.Text = "ရောင်းဈေး"
         Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.chkPrice1)
+        Me.GroupBox1.Controls.Add(Me.chkPrice2)
+        Me.GroupBox1.Location = New System.Drawing.Point(440, 13)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Size = New System.Drawing.Size(142, 55)
+        Me.GroupBox1.TabIndex = 3580
+        Me.GroupBox1.TabStop = False
+        '
+        'GroupBox2
+        '
+        Me.GroupBox2.Controls.Add(Me.chkPPrice)
+        Me.GroupBox2.Location = New System.Drawing.Point(600, 13)
+        Me.GroupBox2.Name = "GroupBox2"
+        Me.GroupBox2.Size = New System.Drawing.Size(109, 55)
+        Me.GroupBox2.TabIndex = 3581
+        Me.GroupBox2.TabStop = False
+        '
+        'GroupBox3
+        '
+        Me.GroupBox3.Controls.Add(Me.chkStockQty)
+        Me.GroupBox3.Location = New System.Drawing.Point(726, 13)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Size = New System.Drawing.Size(109, 55)
+        Me.GroupBox3.TabIndex = 3582
+        Me.GroupBox3.TabStop = False
         '
         'frmFindStockNew
         '
@@ -411,11 +445,10 @@ Partial Class frmFindStockNew
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(887, 511)
-        Me.Controls.Add(Me.chkPrice1)
-        Me.Controls.Add(Me.chkPrice2)
+        Me.Controls.Add(Me.GroupBox3)
+        Me.Controls.Add(Me.GroupBox2)
+        Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.chkStockQty)
-        Me.Controls.Add(Me.chkPPrice)
         Me.Controls.Add(Me.cboSearchType)
         Me.Controls.Add(Me.TxtName)
         Me.Controls.Add(Me.DGVStock)
@@ -434,6 +467,12 @@ Partial Class frmFindStockNew
         Me.Panel3.ResumeLayout(False)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox1.PerformLayout()
+        Me.GroupBox2.ResumeLayout(False)
+        Me.GroupBox2.PerformLayout()
+        Me.GroupBox3.ResumeLayout(False)
+        Me.GroupBox3.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -467,4 +506,7 @@ Partial Class frmFindStockNew
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
+    Friend WithEvents GroupBox1 As GroupBox
+    Friend WithEvents GroupBox2 As GroupBox
+    Friend WithEvents GroupBox3 As GroupBox
 End Class

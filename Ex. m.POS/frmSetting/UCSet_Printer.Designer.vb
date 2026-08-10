@@ -484,7 +484,7 @@ Partial Class UCSet_Printer
         '
         'btnSave
         '
-        Me.btnSave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.btnSave.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btnSave.BackColor = System.Drawing.Color.Transparent
         Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch

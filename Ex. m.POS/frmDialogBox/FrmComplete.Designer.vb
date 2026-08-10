@@ -43,7 +43,7 @@ Partial Class FrmComplete
         '
         'lblData
         '
-        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblData.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblData.Location = New System.Drawing.Point(3, 50)
         Me.lblData.Name = "lblData"
         Me.lblData.Size = New System.Drawing.Size(327, 72)

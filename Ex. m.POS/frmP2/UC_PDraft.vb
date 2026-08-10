@@ -41,7 +41,7 @@ Public Class UC_PDraft
                 Dgv_Draft.Rows.Clear()
                 For j = 0 To dt.Rows.Count - 1
                     Dgv_Draft.Rows.Add()
-                    Dgv_Draft.Rows(j).DefaultCellStyle.Font = Ft11
+                    'Dgv_Draft.Rows(j).DefaultCellStyle.Font = Ft11
                     Dgv_Draft.Rows(j).Cells(0).Value = dt.Rows(j).Item("Row").ToString
                     Dgv_Draft.Rows(j).Cells(1).Value = dt.Rows(j).Item("VrNo").ToString
                     Dgv_Draft.Rows(j).Cells(2).Value = dt.Rows(j).Item("Dt").ToString
@@ -99,6 +99,7 @@ Public Class UC_PDraft
     End Sub
     Public Sub LoadIni()
         d_vrNo = ""
+        InClr()
         CtrlAdd()
         DgvMoneyColumn()
         Dgv_Draft.Visible = True
@@ -417,7 +418,7 @@ Public Class UC_PDraft
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 250, 250)  'Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 68
+            .RowTemplate.Height = 60
         End With
     End Sub
 

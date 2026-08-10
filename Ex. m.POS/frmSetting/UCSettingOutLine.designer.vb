@@ -44,11 +44,11 @@ Partial Class UCSettingOutLine
         Me.lblShopDetails.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblShopDetails.AutoSize = True
         Me.lblShopDetails.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblShopDetails.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblShopDetails.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblShopDetails.ForeColor = System.Drawing.Color.Black
-        Me.lblShopDetails.Location = New System.Drawing.Point(8, 6)
+        Me.lblShopDetails.Location = New System.Drawing.Point(22, 6)
         Me.lblShopDetails.Name = "lblShopDetails"
-        Me.lblShopDetails.Size = New System.Drawing.Size(84, 26)
+        Me.lblShopDetails.Size = New System.Drawing.Size(107, 33)
         Me.lblShopDetails.TabIndex = 3221
         Me.lblShopDetails.Text = "Shop Setup"
         '
@@ -57,11 +57,11 @@ Partial Class UCSettingOutLine
         Me.lblPermission.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPermission.AutoSize = True
         Me.lblPermission.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblPermission.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPermission.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblPermission.ForeColor = System.Drawing.Color.Black
-        Me.lblPermission.Location = New System.Drawing.Point(15, 6)
+        Me.lblPermission.Location = New System.Drawing.Point(28, 6)
         Me.lblPermission.Name = "lblPermission"
-        Me.lblPermission.Size = New System.Drawing.Size(73, 26)
+        Me.lblPermission.Size = New System.Drawing.Size(92, 33)
         Me.lblPermission.TabIndex = 3241
         Me.lblPermission.Text = "လုပ်ပိုင်ခွင့်"
         '
@@ -70,11 +70,11 @@ Partial Class UCSettingOutLine
         Me.lblLog.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblLog.AutoSize = True
         Me.lblLog.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblLog.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblLog.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblLog.ForeColor = System.Drawing.Color.Black
-        Me.lblLog.Location = New System.Drawing.Point(20, 6)
+        Me.lblLog.Location = New System.Drawing.Point(36, 6)
         Me.lblLog.Name = "lblLog"
-        Me.lblLog.Size = New System.Drawing.Size(62, 26)
+        Me.lblLog.Size = New System.Drawing.Size(79, 33)
         Me.lblLog.TabIndex = 3243
         Me.lblLog.Text = "MyShop"
         '
@@ -83,11 +83,11 @@ Partial Class UCSettingOutLine
         Me.lblPrtVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPrtVr.AutoSize = True
         Me.lblPrtVr.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblPrtVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPrtVr.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblPrtVr.ForeColor = System.Drawing.Color.Black
-        Me.lblPrtVr.Location = New System.Drawing.Point(24, 6)
+        Me.lblPrtVr.Location = New System.Drawing.Point(42, 6)
         Me.lblPrtVr.Name = "lblPrtVr"
-        Me.lblPrtVr.Size = New System.Drawing.Size(55, 26)
+        Me.lblPrtVr.Size = New System.Drawing.Size(70, 33)
         Me.lblPrtVr.TabIndex = 3247
         Me.lblPrtVr.Text = "Printer"
         '
@@ -95,45 +95,45 @@ Partial Class UCSettingOutLine
         '
         Me.pnlShopDetails.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlShopDetails.Controls.Add(Me.lblShopDetails)
-        Me.pnlShopDetails.Location = New System.Drawing.Point(735, 14)
+        Me.pnlShopDetails.Location = New System.Drawing.Point(471, 34)
         Me.pnlShopDetails.Name = "pnlShopDetails"
-        Me.pnlShopDetails.Size = New System.Drawing.Size(104, 39)
+        Me.pnlShopDetails.Size = New System.Drawing.Size(155, 46)
         Me.pnlShopDetails.TabIndex = 3433
         '
         'pnlPermission
         '
         Me.pnlPermission.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPermission.Controls.Add(Me.lblPermission)
-        Me.pnlPermission.Location = New System.Drawing.Point(843, 14)
+        Me.pnlPermission.Location = New System.Drawing.Point(631, 34)
         Me.pnlPermission.Name = "pnlPermission"
-        Me.pnlPermission.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPermission.Size = New System.Drawing.Size(155, 46)
         Me.pnlPermission.TabIndex = 3434
         '
         'pnlLog
         '
         Me.pnlLog.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlLog.Controls.Add(Me.lblLog)
-        Me.pnlLog.Location = New System.Drawing.Point(1165, 13)
+        Me.pnlLog.Location = New System.Drawing.Point(1111, 34)
         Me.pnlLog.Name = "pnlLog"
-        Me.pnlLog.Size = New System.Drawing.Size(104, 39)
+        Me.pnlLog.Size = New System.Drawing.Size(155, 46)
         Me.pnlLog.TabIndex = 3435
         '
         'pnlPrtVr
         '
         Me.pnlPrtVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPrtVr.Controls.Add(Me.lblPrtVr)
-        Me.pnlPrtVr.Location = New System.Drawing.Point(1058, 14)
+        Me.pnlPrtVr.Location = New System.Drawing.Point(951, 34)
         Me.pnlPrtVr.Name = "pnlPrtVr"
-        Me.pnlPrtVr.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPrtVr.Size = New System.Drawing.Size(155, 46)
         Me.pnlPrtVr.TabIndex = 3435
         '
         'pnlCashAccount
         '
         Me.pnlCashAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlCashAccount.Controls.Add(Me.lblCashAccount)
-        Me.pnlCashAccount.Location = New System.Drawing.Point(950, 14)
+        Me.pnlCashAccount.Location = New System.Drawing.Point(791, 34)
         Me.pnlCashAccount.Name = "pnlCashAccount"
-        Me.pnlCashAccount.Size = New System.Drawing.Size(104, 39)
+        Me.pnlCashAccount.Size = New System.Drawing.Size(155, 46)
         Me.pnlCashAccount.TabIndex = 3434
         '
         'lblCashAccount
@@ -141,11 +141,11 @@ Partial Class UCSettingOutLine
         Me.lblCashAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblCashAccount.AutoSize = True
         Me.lblCashAccount.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblCashAccount.ForeColor = System.Drawing.Color.Black
-        Me.lblCashAccount.Location = New System.Drawing.Point(17, 6)
+        Me.lblCashAccount.Location = New System.Drawing.Point(32, 6)
         Me.lblCashAccount.Name = "lblCashAccount"
-        Me.lblCashAccount.Size = New System.Drawing.Size(68, 26)
+        Me.lblCashAccount.Size = New System.Drawing.Size(86, 33)
         Me.lblCashAccount.TabIndex = 3221
         Me.lblCashAccount.Text = "စာရင်းဖွင့်"
         '
@@ -162,7 +162,7 @@ Partial Class UCSettingOutLine
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSettingOutLine"
-        Me.Size = New System.Drawing.Size(1280, 65)
+        Me.Size = New System.Drawing.Size(1280, 113)
         Me.pnlShopDetails.ResumeLayout(False)
         Me.pnlShopDetails.PerformLayout()
         Me.pnlPermission.ResumeLayout(False)

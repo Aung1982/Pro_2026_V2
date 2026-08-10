@@ -87,7 +87,7 @@ Public Class FrmPickDeli
         'End If
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnOk.Click
         If chkRemoveDeli.Checked Then
             RemoveDeli()
         Else

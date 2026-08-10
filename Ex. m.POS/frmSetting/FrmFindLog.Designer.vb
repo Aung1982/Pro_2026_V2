@@ -52,9 +52,9 @@ Partial Class FrmFindLog
         Me.Panel1.AutoScroll = True
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.Button4)
-        Me.Panel1.Location = New System.Drawing.Point(0, 399)
+        Me.Panel1.Location = New System.Drawing.Point(0, 387)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(504, 84)
+        Me.Panel1.Size = New System.Drawing.Size(480, 72)
         Me.Panel1.TabIndex = 3601
         '
         'Button4
@@ -64,7 +64,7 @@ Partial Class FrmFindLog
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
         Me.Button4.Location = New System.Drawing.Point(170, 19)
         Me.Button4.Name = "Button4"
@@ -79,16 +79,16 @@ Partial Class FrmFindLog
         Me.Panel2.Controls.Add(Me.Label4)
         Me.Panel2.Controls.Add(Me.txtEDate)
         Me.Panel2.Controls.Add(Me.txtSDate)
-        Me.Panel2.Location = New System.Drawing.Point(0, 340)
+        Me.Panel2.Location = New System.Drawing.Point(0, 335)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(504, 59)
+        Me.Panel2.Size = New System.Drawing.Size(480, 55)
         Me.Panel2.TabIndex = 3598
         '
         'Label4
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(176, 16)
+        Me.Label4.Location = New System.Drawing.Point(160, 8)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(31, 30)
         Me.Label4.TabIndex = 3545
@@ -97,21 +97,21 @@ Partial Class FrmFindLog
         'txtEDate
         '
         Me.txtEDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(238, 11)
+        Me.txtEDate.Location = New System.Drawing.Point(222, 5)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(130, 40)
+        Me.txtEDate.Size = New System.Drawing.Size(130, 37)
         Me.txtEDate.TabIndex = 3544
         '
         'txtSDate
         '
         Me.txtSDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(27, 11)
+        Me.txtSDate.Location = New System.Drawing.Point(18, 5)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(130, 40)
+        Me.txtSDate.Size = New System.Drawing.Size(130, 37)
         Me.txtSDate.TabIndex = 3543
         '
         'Panel3
@@ -119,7 +119,7 @@ Partial Class FrmFindLog
         Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
         Me.Panel3.Location = New System.Drawing.Point(0, 33)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(504, 2)
+        Me.Panel3.Size = New System.Drawing.Size(485, 2)
         Me.Panel3.TabIndex = 3603
         '
         'Label6
@@ -127,7 +127,7 @@ Partial Class FrmFindLog
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(30, 130)
+        Me.Label6.Location = New System.Drawing.Point(18, 130)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(111, 30)
         Me.Label6.TabIndex = 3599
@@ -142,9 +142,9 @@ Partial Class FrmFindLog
         Me.txtData.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtData.ForeColor = System.Drawing.Color.Black
         Me.txtData.FormattingEnabled = True
-        Me.txtData.Location = New System.Drawing.Point(27, 163)
+        Me.txtData.Location = New System.Drawing.Point(18, 163)
         Me.txtData.Name = "txtData"
-        Me.txtData.Size = New System.Drawing.Size(451, 41)
+        Me.txtData.Size = New System.Drawing.Size(448, 41)
         Me.txtData.TabIndex = 3602
         '
         'pnlShop
@@ -153,7 +153,7 @@ Partial Class FrmFindLog
         Me.pnlShop.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.pnlShop.Location = New System.Drawing.Point(0, 67)
         Me.pnlShop.Name = "pnlShop"
-        Me.pnlShop.Size = New System.Drawing.Size(504, 60)
+        Me.pnlShop.Size = New System.Drawing.Size(480, 60)
         Me.pnlShop.TabIndex = 3597
         '
         'Label13
@@ -161,7 +161,7 @@ Partial Class FrmFindLog
         Me.Label13.AutoSize = True
         Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label13.Location = New System.Drawing.Point(33, 38)
+        Me.Label13.Location = New System.Drawing.Point(18, 38)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(49, 30)
         Me.Label13.TabIndex = 3594
@@ -172,7 +172,7 @@ Partial Class FrmFindLog
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(33, 305)
+        Me.Label2.Location = New System.Drawing.Point(18, 299)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(68, 30)
         Me.Label2.TabIndex = 3595
@@ -183,7 +183,7 @@ Partial Class FrmFindLog
         Me.Label5.AutoSize = True
         Me.Label5.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(440, 4)
+        Me.Label5.Location = New System.Drawing.Point(416, 4)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(65, 26)
         Me.Label5.TabIndex = 3600
@@ -194,7 +194,7 @@ Partial Class FrmFindLog
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(33, 207)
+        Me.Label1.Location = New System.Drawing.Point(18, 207)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(46, 30)
         Me.Label1.TabIndex = 3596
@@ -209,7 +209,7 @@ Partial Class FrmFindLog
         Me.pnlDate.Controls.Add(Me.btnDtToday)
         Me.pnlDate.Location = New System.Drawing.Point(0, 241)
         Me.pnlDate.Name = "pnlDate"
-        Me.pnlDate.Size = New System.Drawing.Size(504, 60)
+        Me.pnlDate.Size = New System.Drawing.Size(480, 55)
         Me.pnlDate.TabIndex = 3593
         '
         'btnDtCustom
@@ -217,7 +217,7 @@ Partial Class FrmFindLog
         Me.btnDtCustom.BackColor = System.Drawing.Color.White
         Me.btnDtCustom.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDtCustom.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDtCustom.Location = New System.Drawing.Point(368, 8)
+        Me.btnDtCustom.Location = New System.Drawing.Point(356, 8)
         Me.btnDtCustom.Name = "btnDtCustom"
         Me.btnDtCustom.Size = New System.Drawing.Size(110, 44)
         Me.btnDtCustom.TabIndex = 3550
@@ -229,7 +229,7 @@ Partial Class FrmFindLog
         Me.btnDtMonth.BackColor = System.Drawing.Color.White
         Me.btnDtMonth.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDtMonth.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDtMonth.Location = New System.Drawing.Point(254, 8)
+        Me.btnDtMonth.Location = New System.Drawing.Point(242, 8)
         Me.btnDtMonth.Name = "btnDtMonth"
         Me.btnDtMonth.Size = New System.Drawing.Size(110, 44)
         Me.btnDtMonth.TabIndex = 3549
@@ -241,7 +241,7 @@ Partial Class FrmFindLog
         Me.btnDtWeek.BackColor = System.Drawing.Color.White
         Me.btnDtWeek.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDtWeek.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDtWeek.Location = New System.Drawing.Point(141, 8)
+        Me.btnDtWeek.Location = New System.Drawing.Point(129, 8)
         Me.btnDtWeek.Name = "btnDtWeek"
         Me.btnDtWeek.Size = New System.Drawing.Size(110, 44)
         Me.btnDtWeek.TabIndex = 3548
@@ -253,7 +253,7 @@ Partial Class FrmFindLog
         Me.btnDtToday.BackColor = System.Drawing.Color.White
         Me.btnDtToday.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDtToday.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDtToday.Location = New System.Drawing.Point(27, 8)
+        Me.btnDtToday.Location = New System.Drawing.Point(15, 8)
         Me.btnDtToday.Name = "btnDtToday"
         Me.btnDtToday.Size = New System.Drawing.Size(110, 44)
         Me.btnDtToday.TabIndex = 3547
@@ -265,7 +265,7 @@ Partial Class FrmFindLog
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(504, 483)
+        Me.ClientSize = New System.Drawing.Size(483, 459)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel3)

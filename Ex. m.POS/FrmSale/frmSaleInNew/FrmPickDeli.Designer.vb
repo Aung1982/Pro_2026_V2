@@ -53,10 +53,10 @@ Partial Class FrmPickDeli
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.pnlDate = New System.Windows.Forms.Panel()
+        Me.btnOk = New System.Windows.Forms.Button()
         Me.chkRemoveDeli = New System.Windows.Forms.CheckBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.Button3 = New System.Windows.Forms.Button()
         CType(Me.DGVDeliPick, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlDate.SuspendLayout()
         Me.SuspendLayout()
@@ -80,12 +80,12 @@ Partial Class FrmPickDeli
         Me.cboDeliMen.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboDeliMen.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.cboDeliMen.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboDeliMen.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboDeliMen.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDeliMen.ForeColor = System.Drawing.Color.Black
         Me.cboDeliMen.FormattingEnabled = True
-        Me.cboDeliMen.Location = New System.Drawing.Point(136, 135)
+        Me.cboDeliMen.Location = New System.Drawing.Point(137, 136)
         Me.cboDeliMen.Name = "cboDeliMen"
-        Me.cboDeliMen.Size = New System.Drawing.Size(185, 34)
+        Me.cboDeliMen.Size = New System.Drawing.Size(185, 38)
         Me.cboDeliMen.TabIndex = 2
         '
         'cboDeli
@@ -94,12 +94,12 @@ Partial Class FrmPickDeli
         Me.cboDeli.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboDeli.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.cboDeli.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboDeli.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDeli.ForeColor = System.Drawing.Color.Black
         Me.cboDeli.FormattingEnabled = True
-        Me.cboDeli.Location = New System.Drawing.Point(136, 79)
+        Me.cboDeli.Location = New System.Drawing.Point(137, 63)
         Me.cboDeli.Name = "cboDeli"
-        Me.cboDeli.Size = New System.Drawing.Size(185, 34)
+        Me.cboDeli.Size = New System.Drawing.Size(185, 38)
         Me.cboDeli.TabIndex = 1
         '
         'DGVDeliPick
@@ -301,25 +301,36 @@ Partial Class FrmPickDeli
         '
         'pnlDate
         '
-        Me.pnlDate.BackColor = System.Drawing.Color.White
-        Me.pnlDate.Controls.Add(Me.chkRemoveDeli)
-        Me.pnlDate.Controls.Add(Me.Label1)
-        Me.pnlDate.Controls.Add(Me.Label2)
-        Me.pnlDate.Controls.Add(Me.cboDeli)
-        Me.pnlDate.Controls.Add(Me.cboDeliMen)
-        Me.pnlDate.Location = New System.Drawing.Point(12, 32)
+        Me.pnlDate.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.pnlDate.Controls.Add(Me.btnOk)
+        Me.pnlDate.Location = New System.Drawing.Point(-1, 230)
         Me.pnlDate.Name = "pnlDate"
-        Me.pnlDate.Size = New System.Drawing.Size(542, 240)
+        Me.pnlDate.Size = New System.Drawing.Size(506, 72)
         Me.pnlDate.TabIndex = 3546
+        '
+        'btnOk
+        '
+        Me.btnOk.BackColor = System.Drawing.Color.Transparent
+        Me.btnOk.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
+        Me.btnOk.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOk.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnOk.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnOk.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.btnOk.Location = New System.Drawing.Point(162, 9)
+        Me.btnOk.Name = "btnOk"
+        Me.btnOk.Size = New System.Drawing.Size(190, 50)
+        Me.btnOk.TabIndex = 8
+        Me.btnOk.Text = "Ok"
+        Me.btnOk.UseVisualStyleBackColor = False
         '
         'chkRemoveDeli
         '
         Me.chkRemoveDeli.AutoSize = True
-        Me.chkRemoveDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkRemoveDeli.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkRemoveDeli.ForeColor = System.Drawing.Color.Red
-        Me.chkRemoveDeli.Location = New System.Drawing.Point(340, 81)
+        Me.chkRemoveDeli.Location = New System.Drawing.Point(328, 65)
         Me.chkRemoveDeli.Name = "chkRemoveDeli"
-        Me.chkRemoveDeli.Size = New System.Drawing.Size(135, 30)
+        Me.chkRemoveDeli.Size = New System.Drawing.Size(150, 34)
         Me.chkRemoveDeli.TabIndex = 3471
         Me.chkRemoveDeli.Text = "Remove Delivery"
         Me.chkRemoveDeli.UseVisualStyleBackColor = True
@@ -327,49 +338,39 @@ Partial Class FrmPickDeli
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(85, 147)
+        Me.Label1.Location = New System.Drawing.Point(84, 140)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(45, 26)
+        Me.Label1.Size = New System.Drawing.Size(50, 30)
         Me.Label1.TabIndex = 3470
         Me.Label1.Text = "Rider"
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(68, 81)
+        Me.Label2.Location = New System.Drawing.Point(67, 65)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(62, 26)
+        Me.Label2.Size = New System.Drawing.Size(69, 30)
         Me.Label2.TabIndex = 3469
         Me.Label2.Text = "Delivery"
-        '
-        'Button3
-        '
-        Me.Button3.BackColor = System.Drawing.Color.FromArgb(CType(CType(13, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(66, Byte), Integer))
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button3.Location = New System.Drawing.Point(190, 296)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(189, 40)
-        Me.Button3.TabIndex = 3575
-        Me.Button3.Text = "Ok"
-        Me.Button3.UseVisualStyleBackColor = False
         '
         'FrmPickDeli
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(566, 352)
-        Me.Controls.Add(Me.Button3)
+        Me.BackColor = System.Drawing.Color.White
+        Me.ClientSize = New System.Drawing.Size(503, 301)
+        Me.Controls.Add(Me.chkRemoveDeli)
+        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.pnlDate)
+        Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.lblTotal)
+        Me.Controls.Add(Me.cboDeli)
         Me.Controls.Add(Me.Label3)
+        Me.Controls.Add(Me.cboDeliMen)
         Me.Controls.Add(Me.lblCustomer)
         Me.Controls.Add(Me.DGVDeliPick)
         Me.Controls.Add(Me.txtDeliRemark)
@@ -384,10 +385,9 @@ Partial Class FrmPickDeli
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Delivery and Rider"
+        Me.Text = "Delivery & Rider"
         CType(Me.DGVDeliPick, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlDate.ResumeLayout(False)
-        Me.pnlDate.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -420,5 +420,5 @@ Partial Class FrmPickDeli
     Friend WithEvents chkRemoveDeli As CheckBox
     Friend WithEvents Label1 As Label
     Friend WithEvents Label2 As Label
-    Friend WithEvents Button3 As Button
+    Friend WithEvents btnOk As Button
 End Class

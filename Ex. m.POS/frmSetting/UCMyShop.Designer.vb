@@ -35,6 +35,7 @@ Partial Class UCMyShop
         Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.picFind = New System.Windows.Forms.PictureBox()
         Me.lblServerFee = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.lblLog = New System.Windows.Forms.Label()
@@ -57,6 +58,7 @@ Partial Class UCMyShop
         Me.DataGridViewTextBoxColumn22 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.pnlTopUp = New System.Windows.Forms.Panel()
+        Me.pnlCredit = New System.Windows.Forms.Panel()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.lblRemark = New System.Windows.Forms.Label()
@@ -69,16 +71,16 @@ Partial Class UCMyShop
         Me.txtTotal = New System.Windows.Forms.Label()
         Me.lblKs = New System.Windows.Forms.Label()
         Me.pnlTotal = New System.Windows.Forms.Panel()
-        Me.picFind = New System.Windows.Forms.PictureBox()
         Me.Panel1.SuspendLayout()
+        CType(Me.picFind, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlLog.SuspendLayout()
         CType(Me.DgvLog, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvTopup, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTopUp.SuspendLayout()
+        Me.pnlCredit.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.pnlTotal.SuspendLayout()
-        CType(Me.picFind, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -88,10 +90,21 @@ Partial Class UCMyShop
         Me.Panel1.Controls.Add(Me.lblServerFee)
         Me.Panel1.Controls.Add(Me.Label2)
         Me.Panel1.Controls.Add(Me.lblLog)
-        Me.Panel1.Location = New System.Drawing.Point(14, 54)
+        Me.Panel1.Location = New System.Drawing.Point(14, 32)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(438, 74)
         Me.Panel1.TabIndex = 3611
+        '
+        'picFind
+        '
+        Me.picFind.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.picFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.picFind.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.picFind.Location = New System.Drawing.Point(160, 13)
+        Me.picFind.Name = "picFind"
+        Me.picFind.Size = New System.Drawing.Size(48, 48)
+        Me.picFind.TabIndex = 3612
+        Me.picFind.TabStop = False
         '
         'lblServerFee
         '
@@ -132,9 +145,9 @@ Partial Class UCMyShop
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlLog.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
         Me.pnlLog.Controls.Add(Me.DgvLog)
-        Me.pnlLog.Location = New System.Drawing.Point(14, 130)
+        Me.pnlLog.Location = New System.Drawing.Point(14, 110)
         Me.pnlLog.Name = "pnlLog"
-        Me.pnlLog.Size = New System.Drawing.Size(1773, 767)
+        Me.pnlLog.Size = New System.Drawing.Size(1773, 790)
         Me.pnlLog.TabIndex = 3609
         '
         'DgvLog
@@ -146,7 +159,7 @@ Partial Class UCMyShop
         Me.DgvLog.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.DgvLog.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.DgvLog.BackgroundColor = System.Drawing.Color.White
         Me.DgvLog.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvLog.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
         DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
@@ -157,7 +170,7 @@ Partial Class UCMyShop
         DataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvLog.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle14
-        Me.DgvLog.ColumnHeadersHeight = 67
+        Me.DgvLog.ColumnHeadersHeight = 60
         Me.DgvLog.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvLog.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ID, Me.EmployeeID, Me.EmployeeName, Me.Position, Me.Dept, Me.Column4})
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -184,7 +197,7 @@ Partial Class UCMyShop
         Me.DgvLog.RowHeadersVisible = False
         Me.DgvLog.RowHeadersWidth = 51
         Me.DgvLog.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvLog.Size = New System.Drawing.Size(1771, 765)
+        Me.DgvLog.Size = New System.Drawing.Size(1771, 788)
         Me.DgvLog.TabIndex = 3404
         '
         'ID
@@ -251,7 +264,7 @@ Partial Class UCMyShop
         DataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvTopup.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle19
-        Me.DgvTopup.ColumnHeadersHeight = 67
+        Me.DgvTopup.ColumnHeadersHeight = 60
         Me.DgvTopup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvTopup.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn15, Me.DataGridViewTextBoxColumn16, Me.dUseAmt, Me.DataGridViewTextBoxColumn17, Me.DataGridViewTextBoxColumn18, Me.Column1, Me.DataGridViewTextBoxColumn21, Me.DataGridViewTextBoxColumn22, Me.Column2})
         DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -278,7 +291,7 @@ Partial Class UCMyShop
         Me.DgvTopup.RowHeadersVisible = False
         Me.DgvTopup.RowHeadersWidth = 51
         Me.DgvTopup.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvTopup.Size = New System.Drawing.Size(1172, 765)
+        Me.DgvTopup.Size = New System.Drawing.Size(1170, 786)
         Me.DgvTopup.TabIndex = 3405
         '
         'DataGridViewTextBoxColumn15
@@ -325,7 +338,7 @@ Partial Class UCMyShop
         '
         Me.Column1.HeaderText = "အကြောင်းအရာ"
         Me.Column1.Name = "Column1"
-        Me.Column1.Width = 616
+        Me.Column1.Width = 614
         '
         'DataGridViewTextBoxColumn21
         '
@@ -353,15 +366,28 @@ Partial Class UCMyShop
         '
         'pnlTopUp
         '
-        Me.pnlTopUp.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+        Me.pnlTopUp.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlTopUp.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.pnlTopUp.BackColor = System.Drawing.Color.White
+        Me.pnlTopUp.Controls.Add(Me.pnlCredit)
         Me.pnlTopUp.Controls.Add(Me.Panel3)
-        Me.pnlTopUp.Controls.Add(Me.DgvTopup)
-        Me.pnlTopUp.Location = New System.Drawing.Point(14, 130)
+        Me.pnlTopUp.Location = New System.Drawing.Point(14, 110)
         Me.pnlTopUp.Name = "pnlTopUp"
-        Me.pnlTopUp.Size = New System.Drawing.Size(1773, 767)
+        Me.pnlTopUp.Size = New System.Drawing.Size(1773, 790)
         Me.pnlTopUp.TabIndex = 3610
+        '
+        'pnlCredit
+        '
+        Me.pnlCredit.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlCredit.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
+        Me.pnlCredit.Controls.Add(Me.DgvTopup)
+        Me.pnlCredit.Location = New System.Drawing.Point(1, 1)
+        Me.pnlCredit.Name = "pnlCredit"
+        Me.pnlCredit.Size = New System.Drawing.Size(1172, 788)
+        Me.pnlCredit.TabIndex = 3614
         '
         'Panel3
         '
@@ -369,9 +395,9 @@ Partial Class UCMyShop
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
         Me.Panel3.Controls.Add(Me.Panel2)
-        Me.Panel3.Location = New System.Drawing.Point(1186, 0)
+        Me.Panel3.Location = New System.Drawing.Point(1187, 1)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(586, 767)
+        Me.Panel3.Size = New System.Drawing.Size(586, 788)
         Me.Panel3.TabIndex = 3560
         '
         'Panel2
@@ -387,15 +413,15 @@ Partial Class UCMyShop
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Location = New System.Drawing.Point(1, 1)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(584, 765)
+        Me.Panel2.Size = New System.Drawing.Size(584, 786)
         Me.Panel2.TabIndex = 3557
         '
         'lblRemark
         '
         Me.lblRemark.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblRemark.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRemark.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblRemark.ForeColor = System.Drawing.Color.Black
-        Me.lblRemark.Location = New System.Drawing.Point(148, 225)
+        Me.lblRemark.Location = New System.Drawing.Point(148, 227)
         Me.lblRemark.Name = "lblRemark"
         Me.lblRemark.Size = New System.Drawing.Size(234, 188)
         Me.lblRemark.TabIndex = 3561
@@ -405,20 +431,20 @@ Partial Class UCMyShop
         '
         Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.Black
         Me.Label4.Location = New System.Drawing.Point(148, 168)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(51, 30)
+        Me.Label4.Size = New System.Drawing.Size(58, 33)
         Me.Label4.TabIndex = 3559
         Me.Label4.Text = "ရက်စွဲ"
         '
         'lblDate
         '
         Me.lblDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDate.ForeColor = System.Drawing.Color.Black
-        Me.lblDate.Location = New System.Drawing.Point(224, 168)
+        Me.lblDate.Location = New System.Drawing.Point(224, 170)
         Me.lblDate.Name = "lblDate"
         Me.lblDate.Size = New System.Drawing.Size(135, 30)
         Me.lblDate.TabIndex = 3560
@@ -429,20 +455,20 @@ Partial Class UCMyShop
         '
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
         Me.Label1.Location = New System.Drawing.Point(148, 118)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(65, 30)
+        Me.Label1.Size = New System.Drawing.Size(72, 33)
         Me.Label1.TabIndex = 3557
         Me.Label1.Text = "သွင်းငွေ"
         '
         'lblTopupAmt
         '
         Me.lblTopupAmt.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblTopupAmt.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTopupAmt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTopupAmt.ForeColor = System.Drawing.Color.Black
-        Me.lblTopupAmt.Location = New System.Drawing.Point(224, 118)
+        Me.lblTopupAmt.Location = New System.Drawing.Point(224, 120)
         Me.lblTopupAmt.Name = "lblTopupAmt"
         Me.lblTopupAmt.Size = New System.Drawing.Size(135, 30)
         Me.lblTopupAmt.TabIndex = 3558
@@ -453,11 +479,11 @@ Partial Class UCMyShop
         '
         Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
         Me.Label3.Location = New System.Drawing.Point(148, 57)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(154, 30)
+        Me.Label3.Size = New System.Drawing.Size(172, 33)
         Me.Label3.TabIndex = 3555
         Me.Label3.Text = "Topup ဖြည့်သွင်းခြင်း"
         '
@@ -465,22 +491,22 @@ Partial Class UCMyShop
         '
         Me.lblTitle.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblTitle.AutoSize = True
-        Me.lblTitle.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitle.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTitle.ForeColor = System.Drawing.Color.Black
-        Me.lblTitle.Location = New System.Drawing.Point(22, 14)
+        Me.lblTitle.Location = New System.Drawing.Point(15, 13)
         Me.lblTitle.Name = "lblTitle"
-        Me.lblTitle.Size = New System.Drawing.Size(150, 30)
+        Me.lblTitle.Size = New System.Drawing.Size(169, 33)
         Me.lblTitle.TabIndex = 3554
         Me.lblTitle.Text = "Topup လက်ကျန်ငွေ"
         '
         'txtTotal
         '
         Me.txtTotal.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.txtTotal.Location = New System.Drawing.Point(178, 14)
+        Me.txtTotal.Location = New System.Drawing.Point(190, 14)
         Me.txtTotal.Name = "txtTotal"
-        Me.txtTotal.Size = New System.Drawing.Size(128, 30)
+        Me.txtTotal.Size = New System.Drawing.Size(154, 30)
         Me.txtTotal.TabIndex = 3556
         Me.txtTotal.Text = "0"
         Me.txtTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -489,11 +515,11 @@ Partial Class UCMyShop
         '
         Me.lblKs.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblKs.AutoSize = True
-        Me.lblKs.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblKs.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblKs.ForeColor = System.Drawing.Color.Black
-        Me.lblKs.Location = New System.Drawing.Point(312, 14)
+        Me.lblKs.Location = New System.Drawing.Point(350, 13)
         Me.lblKs.Name = "lblKs"
-        Me.lblKs.Size = New System.Drawing.Size(28, 30)
+        Me.lblKs.Size = New System.Drawing.Size(32, 33)
         Me.lblKs.TabIndex = 3612
         Me.lblKs.Text = "ks"
         '
@@ -502,21 +528,10 @@ Partial Class UCMyShop
         Me.pnlTotal.Controls.Add(Me.lblTitle)
         Me.pnlTotal.Controls.Add(Me.lblKs)
         Me.pnlTotal.Controls.Add(Me.txtTotal)
-        Me.pnlTotal.Location = New System.Drawing.Point(506, 68)
+        Me.pnlTotal.Location = New System.Drawing.Point(462, 49)
         Me.pnlTotal.Name = "pnlTotal"
-        Me.pnlTotal.Size = New System.Drawing.Size(357, 57)
+        Me.pnlTotal.Size = New System.Drawing.Size(404, 57)
         Me.pnlTotal.TabIndex = 3613
-        '
-        'picFind
-        '
-        Me.picFind.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.picFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.picFind.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.picFind.Location = New System.Drawing.Point(160, 13)
-        Me.picFind.Name = "picFind"
-        Me.picFind.Size = New System.Drawing.Size(48, 48)
-        Me.picFind.TabIndex = 3612
-        Me.picFind.TabStop = False
         '
         'UCMyShop
         '
@@ -533,16 +548,17 @@ Partial Class UCMyShop
         Me.Size = New System.Drawing.Size(1800, 900)
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        CType(Me.picFind, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlLog.ResumeLayout(False)
         CType(Me.DgvLog, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvTopup, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlTopUp.ResumeLayout(False)
+        Me.pnlCredit.ResumeLayout(False)
         Me.Panel3.ResumeLayout(False)
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
         Me.pnlTotal.ResumeLayout(False)
         Me.pnlTotal.PerformLayout()
-        CType(Me.picFind, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -568,6 +584,13 @@ Partial Class UCMyShop
     Friend WithEvents Label4 As Label
     Friend WithEvents lblDate As Label
     Friend WithEvents lblRemark As Label
+    Friend WithEvents ID As DataGridViewTextBoxColumn
+    Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
+    Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
+    Friend WithEvents Position As DataGridViewTextBoxColumn
+    Friend WithEvents Dept As DataGridViewTextBoxColumn
+    Friend WithEvents Column4 As DataGridViewTextBoxColumn
+    Friend WithEvents pnlCredit As Panel
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn16 As DataGridViewTextBoxColumn
     Friend WithEvents dUseAmt As DataGridViewTextBoxColumn
@@ -577,10 +600,4 @@ Partial Class UCMyShop
     Friend WithEvents DataGridViewTextBoxColumn21 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn22 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewImageColumn
-    Friend WithEvents ID As DataGridViewTextBoxColumn
-    Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
-    Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
-    Friend WithEvents Position As DataGridViewTextBoxColumn
-    Friend WithEvents Dept As DataGridViewTextBoxColumn
-    Friend WithEvents Column4 As DataGridViewTextBoxColumn
 End Class

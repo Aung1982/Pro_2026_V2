@@ -14,6 +14,7 @@ Public Class FrmDeshboard
     Dim UC_ReportAccount As UCReportAccount = New UCReportAccount
     Dim UC_AccountingOut As UCAccountOut = New UCAccountOut
     Dim UC_Shop As UCShop = New UCShop
+    Dim UC_Deskboard_Owner As UCDeskboard_Owner = New UCDeskboard_Owner
     Dim UC_ShopOut As UCShopOut = New UCShopOut
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     'Dim UCP2 As UC_P2 = New UC_P2
@@ -313,7 +314,7 @@ Public Class FrmDeshboard
 
         'UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         'UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
-        UCFormPanel(UC_Shop, Panel_Main)
+        UCFormPanel(UC_Deskboard_Owner, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
         UC_Shop.loadIni()
         UC_ShopOut.Ini()
@@ -502,9 +503,9 @@ Public Class FrmDeshboard
         btnOption.Visible = False
         SetClr()
         btnHome.BackColor = Sl_MainLeft
-        UCFormPanel(UC_Shop, Panel_Main)
+        UCFormPanel(UC_Deskboard_Owner, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
-        UC_Shop.loadIni()
+        'UC_Shop.loadIni()
         UC_ShopOut.Ini()
     End Sub
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick

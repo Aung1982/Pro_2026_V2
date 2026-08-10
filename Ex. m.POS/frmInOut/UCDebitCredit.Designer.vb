@@ -107,10 +107,6 @@ Partial Class UCDebitCredit
         Me.pnlCredit = New System.Windows.Forms.Panel()
         Me.btnSearch = New System.Windows.Forms.PictureBox()
         Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
         Me.pnlVouVr = New System.Windows.Forms.Panel()
         Me.pnlAll = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -153,7 +149,7 @@ Partial Class UCDebitCredit
         DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DGVAllProfile.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
-        Me.DGVAllProfile.ColumnHeadersHeight = 67
+        Me.DGVAllProfile.ColumnHeadersHeight = 60
         Me.DGVAllProfile.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DGVAllProfile.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ColNo, Me.ColName, Me.ColPhNo, Me.ColAddress, Me.ColDivi, Me.ColLimit, Me.ColYaAmt, Me.ColPayAmt, Me.ColAID, Me.ColPoint, Me.ColRemark, Me.ColType, Me.ColOpening, Me.ColProfile})
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -180,7 +176,7 @@ Partial Class UCDebitCredit
         Me.DGVAllProfile.RowHeadersVisible = False
         Me.DGVAllProfile.RowTemplate.Height = 28
         Me.DGVAllProfile.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGVAllProfile.Size = New System.Drawing.Size(1172, 765)
+        Me.DGVAllProfile.Size = New System.Drawing.Size(1172, 788)
         Me.DGVAllProfile.TabIndex = 3548
         '
         'ColNo
@@ -291,7 +287,7 @@ Partial Class UCDebitCredit
         DataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvDetails.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle8
-        Me.DgvDetails.ColumnHeadersHeight = 50
+        Me.DgvDetails.ColumnHeadersHeight = 60
         Me.DgvDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvDetails.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column6, Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn9, Me.Column7})
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -305,7 +301,7 @@ Partial Class UCDebitCredit
         Me.DgvDetails.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDetails.EnableHeadersVisualStyles = False
         Me.DgvDetails.GridColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.DgvDetails.Location = New System.Drawing.Point(1, 137)
+        Me.DgvDetails.Location = New System.Drawing.Point(1, 131)
         Me.DgvDetails.Name = "DgvDetails"
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -318,7 +314,7 @@ Partial Class UCDebitCredit
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(584, 628)
+        Me.DgvDetails.Size = New System.Drawing.Size(584, 658)
         Me.DgvDetails.TabIndex = 3549
         '
         'Column6
@@ -360,11 +356,11 @@ Partial Class UCDebitCredit
         '
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(3, 22)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(108, 30)
+        Me.Label1.Size = New System.Drawing.Size(120, 33)
         Me.Label1.TabIndex = 3552
         Me.Label1.Text = "ဘောင်ချာ No."
         '
@@ -372,11 +368,11 @@ Partial Class UCDebitCredit
         '
         Me.lblVrNo.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblVrNo.AutoSize = True
-        Me.lblVrNo.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblVrNo.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblVrNo.ForeColor = System.Drawing.Color.Black
         Me.lblVrNo.Location = New System.Drawing.Point(308, 22)
         Me.lblVrNo.Name = "lblVrNo"
-        Me.lblVrNo.Size = New System.Drawing.Size(106, 30)
+        Me.lblVrNo.Size = New System.Drawing.Size(120, 33)
         Me.lblVrNo.TabIndex = 3553
         Me.lblVrNo.Text = "2026-15k1000"
         '
@@ -398,7 +394,7 @@ Partial Class UCDebitCredit
         DataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DGVDueDate.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle13
-        Me.DGVDueDate.ColumnHeadersHeight = 67
+        Me.DGVDueDate.ColumnHeadersHeight = 60
         Me.DGVDueDate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DGVDueDate.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn69, Me.DataGridViewTextBoxColumn70, Me.DataGridViewTextBoxColumn71, Me.Column25, Me.DataGridViewTextBoxColumn81, Me.Column2, Me.DataGridViewTextBoxColumn79, Me.DataGridViewTextBoxColumn83, Me.Column37})
         DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -425,7 +421,7 @@ Partial Class UCDebitCredit
         Me.DGVDueDate.RowHeadersVisible = False
         Me.DGVDueDate.RowHeadersWidth = 62
         Me.DGVDueDate.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVDueDate.Size = New System.Drawing.Size(1172, 765)
+        Me.DGVDueDate.Size = New System.Drawing.Size(1172, 788)
         Me.DGVDueDate.TabIndex = 3562
         '
         'DataGridViewTextBoxColumn69
@@ -512,7 +508,7 @@ Partial Class UCDebitCredit
         DataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DGVPoint.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle19
-        Me.DGVPoint.ColumnHeadersHeight = 67
+        Me.DGVPoint.ColumnHeadersHeight = 60
         Me.DGVPoint.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DGVPoint.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn44, Me.DataGridViewTextBoxColumn45, Me.DataGridViewTextBoxColumn46, Me.DataGridViewTextBoxColumn50, Me.DataGridViewTextBoxColumn51})
         DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -538,7 +534,7 @@ Partial Class UCDebitCredit
         Me.DGVPoint.RowHeadersDefaultCellStyle = DataGridViewCellStyle23
         Me.DGVPoint.RowHeadersVisible = False
         Me.DGVPoint.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGVPoint.Size = New System.Drawing.Size(1172, 765)
+        Me.DGVPoint.Size = New System.Drawing.Size(1172, 788)
         Me.DGVPoint.TabIndex = 3563
         '
         'DataGridViewTextBoxColumn44
@@ -593,7 +589,7 @@ Partial Class UCDebitCredit
         DataGridViewCellStyle24.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvByOne.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle24
-        Me.DgvByOne.ColumnHeadersHeight = 67
+        Me.DgvByOne.ColumnHeadersHeight = 60
         Me.DgvByOne.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvByOne.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ID, Me.EmployeeID, Me.Column11, Me.DataGridViewTextBoxColumn12, Me.EmployeeName, Me.Position, Me.Column9, Me.Column10})
         DataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -619,7 +615,7 @@ Partial Class UCDebitCredit
         Me.DgvByOne.RowHeadersDefaultCellStyle = DataGridViewCellStyle28
         Me.DgvByOne.RowHeadersVisible = False
         Me.DgvByOne.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvByOne.Size = New System.Drawing.Size(1172, 765)
+        Me.DgvByOne.Size = New System.Drawing.Size(1172, 788)
         Me.DgvByOne.TabIndex = 3565
         '
         'ID
@@ -683,7 +679,7 @@ Partial Class UCDebitCredit
         Me.pnlVr.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlVr.Location = New System.Drawing.Point(0, 0)
         Me.pnlVr.Name = "pnlVr"
-        Me.pnlVr.Size = New System.Drawing.Size(586, 767)
+        Me.pnlVr.Size = New System.Drawing.Size(586, 790)
         Me.pnlVr.TabIndex = 3566
         '
         'Panel1
@@ -691,7 +687,7 @@ Partial Class UCDebitCredit
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.lblVrNo)
         Me.Panel1.Controls.Add(Me.Label1)
-        Me.Panel1.Location = New System.Drawing.Point(1, 69)
+        Me.Panel1.Location = New System.Drawing.Point(1, 63)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(584, 67)
         Me.Panel1.TabIndex = 3589
@@ -700,11 +696,11 @@ Partial Class UCDebitCredit
         '
         Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Black
         Me.Label2.Location = New System.Drawing.Point(1, 1)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(584, 67)
+        Me.Label2.Size = New System.Drawing.Size(584, 60)
         Me.Label2.TabIndex = 3588
         Me.Label2.Text = "Details"
         Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -713,11 +709,11 @@ Partial Class UCDebitCredit
         '
         Me.lblCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblCrdLoss.AutoSize = True
-        Me.lblCrdLoss.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCrdLoss.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCrdLoss.ForeColor = System.Drawing.Color.Red
-        Me.lblCrdLoss.Location = New System.Drawing.Point(1393, 86)
+        Me.lblCrdLoss.Location = New System.Drawing.Point(1393, 67)
         Me.lblCrdLoss.Name = "lblCrdLoss"
-        Me.lblCrdLoss.Size = New System.Drawing.Size(191, 30)
+        Me.lblCrdLoss.Size = New System.Drawing.Size(213, 33)
         Me.lblCrdLoss.TabIndex = 3554
         Me.lblCrdLoss.Text = "အကြွေးဆုံးစာရင်းသွင်းမည်"
         '
@@ -725,11 +721,11 @@ Partial Class UCDebitCredit
         '
         Me.lblAmountTitle.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblAmountTitle.AutoSize = True
-        Me.lblAmountTitle.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAmountTitle.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblAmountTitle.ForeColor = System.Drawing.Color.Black
-        Me.lblAmountTitle.Location = New System.Drawing.Point(135, 10)
+        Me.lblAmountTitle.Location = New System.Drawing.Point(154, 10)
         Me.lblAmountTitle.Name = "lblAmountTitle"
-        Me.lblAmountTitle.Size = New System.Drawing.Size(152, 30)
+        Me.lblAmountTitle.Size = New System.Drawing.Size(172, 33)
         Me.lblAmountTitle.TabIndex = 3590
         Me.lblAmountTitle.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
         '
@@ -737,9 +733,9 @@ Partial Class UCDebitCredit
         '
         Me.lblAmount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblAmount.AutoSize = True
-        Me.lblAmount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAmount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblAmount.ForeColor = System.Drawing.Color.Black
-        Me.lblAmount.Location = New System.Drawing.Point(293, 8)
+        Me.lblAmount.Location = New System.Drawing.Point(328, 10)
         Me.lblAmount.Name = "lblAmount"
         Me.lblAmount.Size = New System.Drawing.Size(24, 33)
         Me.lblAmount.TabIndex = 3591
@@ -755,9 +751,9 @@ Partial Class UCDebitCredit
         Me.pnlCredit.Controls.Add(Me.DGVDueDate)
         Me.pnlCredit.Controls.Add(Me.DgvByOne)
         Me.pnlCredit.Controls.Add(Me.DGVPoint)
-        Me.pnlCredit.Location = New System.Drawing.Point(14, 130)
+        Me.pnlCredit.Location = New System.Drawing.Point(14, 110)
         Me.pnlCredit.Name = "pnlCredit"
-        Me.pnlCredit.Size = New System.Drawing.Size(1174, 767)
+        Me.pnlCredit.Size = New System.Drawing.Size(1174, 790)
         Me.pnlCredit.TabIndex = 3599
         '
         'btnSearch
@@ -766,7 +762,7 @@ Partial Class UCDebitCredit
         Me.btnSearch.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Serarch_7_2026
         Me.btnSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnSearch.Location = New System.Drawing.Point(14, 54)
+        Me.btnSearch.Location = New System.Drawing.Point(14, 32)
         Me.btnSearch.Name = "btnSearch"
         Me.btnSearch.Size = New System.Drawing.Size(209, 74)
         Me.btnSearch.TabIndex = 3597
@@ -778,71 +774,11 @@ Partial Class UCDebitCredit
         Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
         Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnCrdLoss.Location = New System.Drawing.Point(1602, 84)
+        Me.btnCrdLoss.Location = New System.Drawing.Point(1613, 70)
         Me.btnCrdLoss.Name = "btnCrdLoss"
         Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
         Me.btnCrdLoss.TabIndex = 3587
         Me.btnCrdLoss.TabStop = False
-        '
-        'Button6
-        '
-        Me.Button6.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
-        Me.Button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button6.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button6.ForeColor = System.Drawing.Color.White
-        Me.Button6.Location = New System.Drawing.Point(1256, 3)
-        Me.Button6.Name = "Button6"
-        Me.Button6.Size = New System.Drawing.Size(192, 34)
-        Me.Button6.TabIndex = 3596
-        Me.Button6.Text = "CASH / BANK Amount"
-        Me.Button6.UseVisualStyleBackColor = True
-        '
-        'Button5
-        '
-        Me.Button5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
-        Me.Button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button5.ForeColor = System.Drawing.Color.White
-        Me.Button5.Location = New System.Drawing.Point(584, 3)
-        Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(192, 34)
-        Me.Button5.TabIndex = 3595
-        Me.Button5.Text = "ငွေစာရင်း"
-        Me.Button5.UseVisualStyleBackColor = True
-        '
-        'Button4
-        '
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(782, 3)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(271, 34)
-        Me.Button4.TabIndex = 3594
-        Me.Button4.Text = "Cash Account ငွေးသွင်း/ငွေထုတ်မှတ်တမ်း"
-        Me.Button4.UseVisualStyleBackColor = True
-        '
-        'Button3
-        '
-        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(1058, 3)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(192, 34)
-        Me.Button3.TabIndex = 3593
-        Me.Button3.Text = "လစဉ်တန်ဘိုးလျှော့မှတ်တမ်း"
-        Me.Button3.UseVisualStyleBackColor = True
         '
         'pnlVouVr
         '
@@ -850,9 +786,9 @@ Partial Class UCDebitCredit
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlVouVr.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
         Me.pnlVouVr.Controls.Add(Me.pnlVr)
-        Me.pnlVouVr.Location = New System.Drawing.Point(1201, 130)
+        Me.pnlVouVr.Location = New System.Drawing.Point(1201, 110)
         Me.pnlVouVr.Name = "pnlVouVr"
-        Me.pnlVouVr.Size = New System.Drawing.Size(586, 767)
+        Me.pnlVouVr.Size = New System.Drawing.Size(586, 790)
         Me.pnlVouVr.TabIndex = 3600
         '
         'pnlAll
@@ -861,9 +797,9 @@ Partial Class UCDebitCredit
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlAll.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
         Me.pnlAll.Controls.Add(Me.Panel2)
-        Me.pnlAll.Location = New System.Drawing.Point(1201, 130)
+        Me.pnlAll.Location = New System.Drawing.Point(1201, 110)
         Me.pnlAll.Name = "pnlAll"
-        Me.pnlAll.Size = New System.Drawing.Size(586, 767)
+        Me.pnlAll.Size = New System.Drawing.Size(586, 790)
         Me.pnlAll.TabIndex = 3601
         '
         'Panel2
@@ -876,7 +812,7 @@ Partial Class UCDebitCredit
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Location = New System.Drawing.Point(1, 1)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(584, 765)
+        Me.Panel2.Size = New System.Drawing.Size(584, 788)
         Me.Panel2.TabIndex = 3557
         '
         'lblAllTitle
@@ -920,7 +856,7 @@ Partial Class UCDebitCredit
         Me.pnlUpperLabel.Controls.Add(Me.lblSearchName)
         Me.pnlUpperLabel.Controls.Add(Me.lblAmountTitle)
         Me.pnlUpperLabel.Controls.Add(Me.lblAmount)
-        Me.pnlUpperLabel.Location = New System.Drawing.Point(230, 76)
+        Me.pnlUpperLabel.Location = New System.Drawing.Point(230, 56)
         Me.pnlUpperLabel.Name = "pnlUpperLabel"
         Me.pnlUpperLabel.Size = New System.Drawing.Size(578, 50)
         Me.pnlUpperLabel.TabIndex = 3602
@@ -929,11 +865,11 @@ Partial Class UCDebitCredit
         '
         Me.lblSearchName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSearchName.AutoSize = True
-        Me.lblSearchName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSearchName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSearchName.ForeColor = System.Drawing.Color.Black
         Me.lblSearchName.Location = New System.Drawing.Point(3, 10)
         Me.lblSearchName.Name = "lblSearchName"
-        Me.lblSearchName.Size = New System.Drawing.Size(17, 30)
+        Me.lblSearchName.Size = New System.Drawing.Size(20, 33)
         Me.lblSearchName.TabIndex = 3592
         Me.lblSearchName.Text = "."
         '
@@ -947,10 +883,6 @@ Partial Class UCDebitCredit
         Me.Controls.Add(Me.btnSearch)
         Me.Controls.Add(Me.btnCrdLoss)
         Me.Controls.Add(Me.lblCrdLoss)
-        Me.Controls.Add(Me.Button6)
-        Me.Controls.Add(Me.Button5)
-        Me.Controls.Add(Me.Button4)
-        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.pnlVouVr)
         Me.Controls.Add(Me.pnlAll)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -990,10 +922,6 @@ Partial Class UCDebitCredit
     Friend WithEvents btnCrdLoss As PictureBox
     Friend WithEvents lblAmountTitle As Label
     Friend WithEvents lblAmount As Label
-    Friend WithEvents Button3 As Button
-    Friend WithEvents Button4 As Button
-    Friend WithEvents Button5 As Button
-    Friend WithEvents Button6 As Button
     Friend WithEvents btnSearch As PictureBox
     Friend WithEvents ColNo As DataGridViewTextBoxColumn
     Friend WithEvents ColName As DataGridViewTextBoxColumn

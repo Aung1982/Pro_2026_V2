@@ -1,6 +1,8 @@
 ﻿
 Imports System.Data.SQLite
+Imports System.Drawing.Drawing2D
 Imports Newtonsoft.Json.Linq
+Imports Seagull.BarTender.Print.LabelFormat
 Public Class FrmLogin
     Private myProcess As Process
 
@@ -35,15 +37,15 @@ Public Class FrmLogin
             txtUName.Text = ""
         End If
     End Sub
-    Private Sub txtPwd_TextChanged(sender As Object, e As EventArgs) Handles txtPwd.TextChanged
-        If (txtPwd.Text = "Password") Then
-            txtPwd.ForeColor = Color.Silver
-            txtPwd.Font = Ft11
-        Else
-            txtPwd.ForeColor = Color.Black
-            txtPwd.Font = Ft11b
-        End If
-    End Sub
+    'Private Sub txtPwd_TextChanged(sender As Object, e As EventArgs) Handles txtPwd.TextChanged
+    '    If (txtPwd.Text = "Password") Then
+    '        txtPwd.ForeColor = Color.Silver
+    '        txtPwd.Font = Ft11
+    '    Else
+    '        txtPwd.ForeColor = Color.Black
+    '        txtPwd.Font = Ft11b
+    '    End If
+    'End Sub
 
     Private Sub txtPwd_MouseDown(sender As Object, e As MouseEventArgs) Handles txtPwd.MouseDown
         If txtPwd.Text = "Password" Then
@@ -340,7 +342,7 @@ Public Class FrmLogin
             Return 0
         End Try
     End Function
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnDoLogin.Click
         LoginDo()
     End Sub
     Private Sub FrmLogin_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
@@ -359,9 +361,21 @@ Public Class FrmLogin
         End Select
     End Sub
     Private Sub FrmLogin_Load(sender As Object, e As EventArgs) Handles Me.Load
+        MeLoad()
         LoadUserNameAndpwd()
-        lblRegPhNo.Text = "Please call to register your shop
- " & Ln_PhNo
+        '       lblRegPhNo.Text = "Please call to register your shop
+        '" & Ln_PhNo
+
+        If (txtPwd.Text = "Password") Then
+            txtPwd.PasswordChar = ""
+        Else
+            txtPwd.PasswordChar = "*"
+        End If
+        'txtUName.Focus()
+        'txtUName.SelectionStart = txtUName.TextLength
+        'txtUName.SelectionLength = 0
+        txtUName.Focus()
+        txtUName.Select(txtUName.TextLength, 0)
     End Sub
 
     Private Sub SaveUserNameAndpwd()
@@ -401,5 +415,57 @@ Public Class FrmLogin
 
     Private Sub PictureBox6_Click(sender As Object, e As EventArgs) Handles PictureBox6.Click
         Me.Close()
+    End Sub
+
+    '========================== New Ui
+
+    Private Sub MeLoad()
+        Me.FormBorderStyle = FormBorderStyle.None
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.BackColor = Color.FromArgb(28, 98, 114)   'teal blue
+        Me.DoubleBuffered = True
+        ApplyRoundedCorners(28)
+    End Sub
+
+    Private Sub FrmSplash_Resize(sender As Object, e As EventArgs) Handles Me.Resize
+        ApplyRoundedCorners(28)
+    End Sub
+
+    Private Sub ApplyRoundedCorners(radius As Integer)
+        Dim path As GraphicsPath = GetRoundedPath(New Rectangle(0, 0, Me.Width, Me.Height), radius)
+        Me.Region = New Region(path)
+    End Sub
+    Private Function GetRoundedPath(rect As Rectangle, radius As Integer) As GraphicsPath
+        Dim path As New GraphicsPath()
+        Dim d As Integer = radius * 2
+        path.StartFigure()
+        path.AddArc(rect.X, rect.Y, d, d, 180, 90)
+        path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90)
+        path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90)
+        path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90)
+        path.CloseFigure()
+        Return path
+    End Function
+
+    Private Sub btnHide_Click(sender As Object, e As EventArgs) Handles lblClickHide.Click
+        If txtPwd.Text <> "Password" Then
+            If txtPwd.PasswordChar = "*" Then
+                txtPwd.PasswordChar = ""
+            Else
+                txtPwd.PasswordChar = "*"
+            End If
+        End If
+    End Sub
+
+    Private Sub txtPwd_TextChanged(sender As Object, e As EventArgs) Handles txtPwd.TextChanged
+        If (txtPwd.Text = "Password") Then
+            txtPwd.PasswordChar = ""
+            txtPwd.ForeColor = Color.Silver
+            txtPwd.Font = Ft11
+        Else
+            txtPwd.PasswordChar = "*"
+            txtPwd.ForeColor = Color.Black
+            txtPwd.Font = Ft11b
+        End If
     End Sub
 End Class

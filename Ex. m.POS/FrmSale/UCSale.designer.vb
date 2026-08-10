@@ -23,17 +23,18 @@ Partial Class UCSale
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.txtPrice = New System.Windows.Forms.TextBox()
         Me.txtBarCode = New System.Windows.Forms.TextBox()
         Me.txtTotal = New System.Windows.Forms.Label()
@@ -190,29 +191,29 @@ Partial Class UCSale
         DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
-        Me.SaleDgv.ColumnHeadersHeight = 67
+        Me.SaleDgv.ColumnHeadersHeight = 60
         Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ID, Me.Column5, Me.EmployeeID, Me.Column11, Me.DgvQty, Me.Column10, Me.Column6, Me.Column2, Me.Column4, Me.Column1, Me.Column3, Me.Column8, Me.Column12, Me.Column13, Me.Column14, Me.ClmEdit, Me.ClmDelete})
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle7.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle7.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
-        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.SaleDgv.DefaultCellStyle = DataGridViewCellStyle7
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle8.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle8.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.SaleDgv.DefaultCellStyle = DataGridViewCellStyle8
         Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.SaleDgv.EnableHeadersVisualStyles = False
         Me.SaleDgv.GridColor = System.Drawing.Color.White
         Me.SaleDgv.Location = New System.Drawing.Point(1, 1)
         Me.SaleDgv.Name = "SaleDgv"
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.SaleDgv.RowHeadersDefaultCellStyle = DataGridViewCellStyle8
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle9.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.SaleDgv.RowHeadersDefaultCellStyle = DataGridViewCellStyle9
         Me.SaleDgv.RowHeadersVisible = False
         Me.SaleDgv.RowHeadersWidth = 51
         Me.SaleDgv.RowTemplate.Height = 28
@@ -253,6 +254,8 @@ Partial Class UCSale
         '
         'DgvQty
         '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DgvQty.DefaultCellStyle = DataGridViewCellStyle4
         Me.DgvQty.HeaderText = "Qty"
         Me.DgvQty.MinimumWidth = 6
         Me.DgvQty.Name = "DgvQty"
@@ -272,8 +275,8 @@ Partial Class UCSale
         '
         'Column2
         '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle4
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column2.HeaderText = "ဈေးနှုန်း"
         Me.Column2.MinimumWidth = 6
         Me.Column2.Name = "Column2"
@@ -281,8 +284,8 @@ Partial Class UCSale
         '
         'Column4
         '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle5
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle6
         Me.Column4.HeaderText = "Discount"
         Me.Column4.MinimumWidth = 6
         Me.Column4.Name = "Column4"
@@ -291,8 +294,8 @@ Partial Class UCSale
         '
         'Column1
         '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column1.DefaultCellStyle = DataGridViewCellStyle6
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column1.DefaultCellStyle = DataGridViewCellStyle7
         Me.Column1.HeaderText = "ကျသင့်ငွေ"
         Me.Column1.MinimumWidth = 6
         Me.Column1.Name = "Column1"
@@ -359,26 +362,26 @@ Partial Class UCSale
         Me.DataGridView2.BackgroundColor = System.Drawing.Color.White
         Me.DataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.DataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle9.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle9.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle9.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.White
-        DataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView2.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle9
+        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle10.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle10.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle10.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView2.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle10
         Me.DataGridView2.ColumnHeadersHeight = 45
         Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DataGridView2.ColumnHeadersVisible = False
         Me.DataGridView2.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.DataGridViewTextBoxColumn9, Me.Column7, Me.Column9, Me.DataGridViewTextBoxColumn10})
-        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle12.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle12.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        DataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.White
-        DataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.DataGridView2.DefaultCellStyle = DataGridViewCellStyle12
+        DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle13.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle13.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle13.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        DataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DataGridView2.DefaultCellStyle = DataGridViewCellStyle13
         Me.DataGridView2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.DataGridView2.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DataGridView2.EnableHeadersVisualStyles = False
@@ -417,8 +420,8 @@ Partial Class UCSale
         '
         'Column7
         '
-        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column7.DefaultCellStyle = DataGridViewCellStyle10
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column7.DefaultCellStyle = DataGridViewCellStyle11
         Me.Column7.HeaderText = "Qty"
         Me.Column7.MinimumWidth = 6
         Me.Column7.Name = "Column7"
@@ -427,8 +430,8 @@ Partial Class UCSale
         '
         'Column9
         '
-        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        Me.Column9.DefaultCellStyle = DataGridViewCellStyle11
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        Me.Column9.DefaultCellStyle = DataGridViewCellStyle12
         Me.Column9.HeaderText = "Unit"
         Me.Column9.MinimumWidth = 6
         Me.Column9.Name = "Column9"
@@ -557,7 +560,7 @@ Partial Class UCSale
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 14.0!)
         Me.Label1.ForeColor = System.Drawing.Color.Black
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label1.Location = New System.Drawing.Point(1626, 50)
+        Me.Label1.Location = New System.Drawing.Point(1625, 50)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(97, 33)
         Me.Label1.TabIndex = 3434
@@ -569,9 +572,9 @@ Partial Class UCSale
         Me.lblTotalQty.Font = New System.Drawing.Font("Pyidaungsu", 14.0!, System.Drawing.FontStyle.Bold)
         Me.lblTotalQty.ForeColor = System.Drawing.Color.Black
         Me.lblTotalQty.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lblTotalQty.Location = New System.Drawing.Point(1724, 50)
+        Me.lblTotalQty.Location = New System.Drawing.Point(1721, 50)
         Me.lblTotalQty.Name = "lblTotalQty"
-        Me.lblTotalQty.Size = New System.Drawing.Size(38, 33)
+        Me.lblTotalQty.Size = New System.Drawing.Size(61, 33)
         Me.lblTotalQty.TabIndex = 3433
         Me.lblTotalQty.Text = "0"
         Me.lblTotalQty.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -690,111 +693,124 @@ Partial Class UCSale
         Me.MstSaleOption.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Flow
         Me.MstSaleOption.Location = New System.Drawing.Point(791, 104)
         Me.MstSaleOption.Name = "MstSaleOption"
-        Me.MstSaleOption.Size = New System.Drawing.Size(325, 752)
+        Me.MstSaleOption.Size = New System.Drawing.Size(280, 584)
         Me.MstSaleOption.TabIndex = 3545
         '
         'ToolStripMenuItem11
         '
+        Me.ToolStripMenuItem11.AutoSize = False
         Me.ToolStripMenuItem11.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem11.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem11.Name = "ToolStripMenuItem11"
-        Me.ToolStripMenuItem11.Size = New System.Drawing.Size(188, 37)
-        Me.ToolStripMenuItem11.Text = "ကုန်ပစ္စည်းစာရင်း F12"
+        Me.ToolStripMenuItem11.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem11.Text = "ကုန်ပစ္စည်းစာရင်း                   F12"
         '
         'ToolStripMenuItem31
         '
+        Me.ToolStripMenuItem31.AutoSize = False
         Me.ToolStripMenuItem31.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem31.Name = "ToolStripMenuItem31"
-        Me.ToolStripMenuItem31.Size = New System.Drawing.Size(270, 70)
-        Me.ToolStripMenuItem31.Text = "အရောင်းဆိုင်းငံ့ / Preorder     F8" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem31.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem31.Text = "အရောင်းဆိုင်းငံ့ / Preorder      F8" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem1
         '
+        Me.ToolStripMenuItem1.AutoSize = False
         Me.ToolStripMenuItem1.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem1.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
-        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(260, 70)
-        Me.ToolStripMenuItem1.Text = "Order ကောက်ရန်                F9" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem1.Text = "Order ကောက်ရန်                   F9" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem2
         '
+        Me.ToolStripMenuItem2.AutoSize = False
         Me.ToolStripMenuItem2.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem2.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem2.Name = "ToolStripMenuItem2"
-        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(249, 70)
-        Me.ToolStripMenuItem2.Text = "COD အပ်ရန်                      F6" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem2.Text = "COD အပ်ရန်                           F6" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem12
         '
+        Me.ToolStripMenuItem12.AutoSize = False
         Me.ToolStripMenuItem12.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem12.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem12.Name = "ToolStripMenuItem12"
-        Me.ToolStripMenuItem12.Size = New System.Drawing.Size(150, 37)
-        Me.ToolStripMenuItem12.Text = "ဝန်ဆောင်ခ (F4)"
+        Me.ToolStripMenuItem12.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem12.Text = "ဝန်ဆောင်ခ                         (F4)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem3
         '
+        Me.ToolStripMenuItem3.AutoSize = False
         Me.ToolStripMenuItem3.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem3.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem3.Name = "ToolStripMenuItem3"
-        Me.ToolStripMenuItem3.Size = New System.Drawing.Size(248, 70)
-        Me.ToolStripMenuItem3.Text = "Service ပစ္စည်းလက်ခံရန်       " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem3.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem3.Text = "Service ပစ္စည်းလက်ခံရန်           " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem4
         '
+        Me.ToolStripMenuItem4.AutoSize = False
         Me.ToolStripMenuItem4.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem4.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem4.Name = "ToolStripMenuItem4"
-        Me.ToolStripMenuItem4.Size = New System.Drawing.Size(241, 70)
-        Me.ToolStripMenuItem4.Text = "ပြောင်းရွှေ့ရန်                       " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem4.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem4.Text = "ပြောင်းရွှေ့ရန်                           " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem5
         '
+        Me.ToolStripMenuItem5.AutoSize = False
         Me.ToolStripMenuItem5.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem5.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem5.Name = "ToolStripMenuItem5"
-        Me.ToolStripMenuItem5.Size = New System.Drawing.Size(243, 70)
-        Me.ToolStripMenuItem5.Text = "ဆိုင်သုံးစာရင်းသွင်းရန်           " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem5.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem5.Text = "ဆိုင်သုံးစာရင်းသွင်းရန်               " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem6
         '
+        Me.ToolStripMenuItem6.AutoSize = False
         Me.ToolStripMenuItem6.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem6.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem6.Name = "ToolStripMenuItem6"
-        Me.ToolStripMenuItem6.Size = New System.Drawing.Size(246, 70)
-        Me.ToolStripMenuItem6.Text = "အပျက်အစီးစာရင်းသွင်းရန်     " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem6.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem6.Text = "အပျက်အစီးစာရင်းသွင်းရန်         " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem7
         '
+        Me.ToolStripMenuItem7.AutoSize = False
         Me.ToolStripMenuItem7.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem7.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem7.Name = "ToolStripMenuItem7"
-        Me.ToolStripMenuItem7.Size = New System.Drawing.Size(245, 70)
-        Me.ToolStripMenuItem7.Text = "Gift Set ပြုလုပ်ရန်                " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.ToolStripMenuItem7.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem7.Text = "Gift Set ပြုလုပ်ရန်                    " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem8
         '
+        Me.ToolStripMenuItem8.AutoSize = False
         Me.ToolStripMenuItem8.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem8.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem8.Name = "ToolStripMenuItem8"
-        Me.ToolStripMenuItem8.Size = New System.Drawing.Size(247, 37)
-        Me.ToolStripMenuItem8.Text = "Customer List                      "
+        Me.ToolStripMenuItem8.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem8.Text = "Customer List                          " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'ToolStripMenuItem9
         '
+        Me.ToolStripMenuItem9.AutoSize = False
         Me.ToolStripMenuItem9.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem9.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem9.Name = "ToolStripMenuItem9"
-        Me.ToolStripMenuItem9.Size = New System.Drawing.Size(242, 37)
-        Me.ToolStripMenuItem9.Text = "Free ဘောင်ချာထုတ်ရန်        "
+        Me.ToolStripMenuItem9.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem9.Text = "Free ဘောင်ချာထုတ်ရန်            "
         '
         'ToolStripMenuItem10
         '
+        Me.ToolStripMenuItem10.AutoSize = False
         Me.ToolStripMenuItem10.BackColor = System.Drawing.Color.Transparent
         Me.ToolStripMenuItem10.ForeColor = System.Drawing.Color.White
         Me.ToolStripMenuItem10.Name = "ToolStripMenuItem10"
-        Me.ToolStripMenuItem10.Size = New System.Drawing.Size(248, 37)
-        Me.ToolStripMenuItem10.Text = "Printer Setting                     "
+        Me.ToolStripMenuItem10.Size = New System.Drawing.Size(270, 45)
+        Me.ToolStripMenuItem10.Text = "Printer Setting                          "
         '
         'ChkDisPercent
         '
@@ -891,11 +907,11 @@ Partial Class UCSale
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.Black
         Me.Label9.Location = New System.Drawing.Point(484, 63)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(65, 30)
+        Me.Label9.Size = New System.Drawing.Size(74, 33)
         Me.Label9.TabIndex = 3439
         Me.Label9.Text = "Manual"
         '
@@ -1231,6 +1247,16 @@ Partial Class UCSale
     Friend WithEvents Button1 As Button
     Friend WithEvents pnSalePrice_1 As Panel
     Friend WithEvents lblAdd As Label
+    Friend WithEvents Label6 As Label
+    Friend WithEvents lblExpireDate As Label
+    Friend WithEvents Label4 As Label
+    Friend WithEvents pnlUnderRight As Panel
+    Friend WithEvents txtExpQty As TextBox
+    Friend WithEvents pnSalePrice_3 As Panel
+    Friend WithEvents pnSalePrice_2 As Panel
+    Friend WithEvents ToolStripMenuItem11 As ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem12 As ToolStripMenuItem
+    Friend WithEvents TextBox1 As TextBox
     Friend WithEvents ID As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
@@ -1248,14 +1274,4 @@ Partial Class UCSale
     Friend WithEvents Column14 As DataGridViewTextBoxColumn
     Friend WithEvents ClmEdit As DataGridViewImageColumn
     Friend WithEvents ClmDelete As DataGridViewImageColumn
-    Friend WithEvents Label6 As Label
-    Friend WithEvents lblExpireDate As Label
-    Friend WithEvents Label4 As Label
-    Friend WithEvents pnlUnderRight As Panel
-    Friend WithEvents txtExpQty As TextBox
-    Friend WithEvents pnSalePrice_3 As Panel
-    Friend WithEvents pnSalePrice_2 As Panel
-    Friend WithEvents ToolStripMenuItem11 As ToolStripMenuItem
-    Friend WithEvents ToolStripMenuItem12 As ToolStripMenuItem
-    Friend WithEvents TextBox1 As TextBox
 End Class

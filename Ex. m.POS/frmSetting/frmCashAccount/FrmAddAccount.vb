@@ -124,49 +124,46 @@ Public Class FrmAddAccount
         End Select
     End Sub
     Private Sub FrmAddAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
-        UCCashAccount.isProcessed = True
+        'UCCashAccount.isProcessed = True
         'Me.ControlBox = False
     End Sub
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs)
-        Me.Close()
-    End Sub
 
-    Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
-        Dele_Acc()
-    End Sub
-    Private Sub Dele_Acc()
-        Try
-            If AID.Text <> "" And OldAccount = "" Then
-                MsgBox("Invalid Account!")
-                Exit Sub
-            End If
+    'Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
+    '    Dele_Acc()
+    'End Sub
+    'Private Sub Dele_Acc()
+    '    Try
+    '        If AID.Text <> "" And OldAccount = "" Then
+    '            MsgBox("Invalid Account!")
+    '            Exit Sub
+    '        End If
 
-            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                'Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
-                Dim BankName As String = OldAccount ' DGV_CBName.CurrentRow.Cells(2).Value.ToString
-                Dim orderListnew As New List(Of Dictionary(Of String, String))()
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("AID_") = AID.Text
-                jsonObjectnew("BankName") = BankName
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_BankAccount", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        txtBankAccount.Text = ""
-                        txtOName.Text = ""
-                        AID.Text = ""
-                        OldAccount = ""
-                        UCCashAccount.U.LoadCashBank("Owner Account")
-                        Me.Close()
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
+    '        Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            'Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
+    '            Dim BankName As String = OldAccount ' DGV_CBName.CurrentRow.Cells(2).Value.ToString
+    '            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+    '            Dim jsonObjectnew As New JObject()
+    '            jsonObjectnew("AID_") = AID.Text
+    '            jsonObjectnew("BankName") = BankName
+    '            jsonObjectnew("RegKey") = RegKey
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_BankAccount", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    txtBankAccount.Text = ""
+    '                    txtOName.Text = ""
+    '                    AID.Text = ""
+    '                    OldAccount = ""
+    '                    'UCCashAccount.U.LoadCashBank("Owner Account")
+    '                    Me.Close()
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
 End Class
