@@ -67,7 +67,7 @@ Partial Class FrmFindWallet
         Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
-        Me.cboCashBank.Location = New System.Drawing.Point(20, 168)
+        Me.cboCashBank.Location = New System.Drawing.Point(18, 168)
         Me.cboCashBank.Name = "cboCashBank"
         Me.cboCashBank.Size = New System.Drawing.Size(450, 38)
         Me.cboCashBank.TabIndex = 3596
@@ -96,7 +96,7 @@ Partial Class FrmFindWallet
         Me.Panel1.AutoScroll = True
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.Button4)
-        Me.Panel1.Location = New System.Drawing.Point(0, 442)
+        Me.Panel1.Location = New System.Drawing.Point(0, 443)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(488, 84)
         Me.Panel1.TabIndex = 3593
@@ -108,7 +108,7 @@ Partial Class FrmFindWallet
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
         Me.Button4.Location = New System.Drawing.Point(159, 20)
         Me.Button4.Name = "Button4"
@@ -276,7 +276,7 @@ Partial Class FrmFindWallet
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(488, 526)
+        Me.ClientSize = New System.Drawing.Size(486, 526)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.cboCashBank)
         Me.Controls.Add(Me.Panel3)

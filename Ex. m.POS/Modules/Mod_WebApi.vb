@@ -208,7 +208,7 @@ Module Mod_WebApi
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 ' ⏱ Timeout (IMPORTANT)
-                client.Timeout = TimeSpan.FromSeconds(30)
+                client.Timeout = TimeSpan.FromSeconds(60)
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
                 ' ✅ Await instead of .Result
                 Dim response As HttpResponseMessage = Await client.PostAsync(subUrl & "/" & DbName, content)

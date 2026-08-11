@@ -72,22 +72,21 @@ Public Class UCPosRpt
         End With
     End Sub
     Private Sub UIColor()
-        btnSale.ForeColor = Color.FromArgb(125, 125, 125)
-        btnPurchase.ForeColor = Color.FromArgb(125, 125, 125)
-        btnStock.ForeColor = Color.FromArgb(125, 125, 125)
+        lblSale.ForeColor = Color.FromArgb(125, 125, 125)
+        lblPurchase.ForeColor = Color.FromArgb(125, 125, 125)
+        lblStock.ForeColor = Color.FromArgb(125, 125, 125)
 
-        btnSale.BackColor = Color.White
-        btnPurchase.BackColor = Color.White
-        btnStock.BackColor = Color.White
+        lblSale.BackColor = Color.White
+        lblPurchase.BackColor = Color.White
+        lblStock.BackColor = Color.White
     End Sub
     Public Sub LoadIni()
         UIColor()
         pnlSaleDgv.Visible = True
         Dgv_Stock.Visible = False
-        btnSale.BackColor = Color.FromArgb(125, 125, 125)
-        btnSale.ForeColor = Color.White
+        lblSale.BackColor = Color.FromArgb(125, 125, 125)
+        lblSale.ForeColor = Color.White
 
-        'AddComboStock()
         AddComboSale()
         cboSaleStore.DataSource = Store_Table_with_All
         cboSaleStore.DisplayMember = "Store"
@@ -108,7 +107,7 @@ Public Class UCPosRpt
         'End If
     End Sub
 
-    Private Sub btnSale_Click(sender As Object, e As EventArgs) Handles btnSale.Click
+    Private Sub btnSale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         RadByTotal.Visible = True
         RadByItem.Visible = True
         Label4.Visible = True
@@ -119,8 +118,8 @@ Public Class UCPosRpt
         Dgv_Stock.Visible = False
 
         Dgv_Sale.DataSource = Nothing
-        btnSale.BackColor = Color.FromArgb(125, 125, 125)
-        btnSale.ForeColor = Color.White
+        lblSale.BackColor = Color.FromArgb(125, 125, 125)
+        lblSale.ForeColor = Color.White
 
         AddComboSale()
         cboSaleType.SelectedIndex = 0
@@ -867,19 +866,19 @@ Public Class UCPosRpt
     End Sub
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         Select Case Color.FromArgb(125, 125, 125)
-            Case btnSale.BackColor
+            Case lblSale.BackColor
                 If P_Rpt_Sale = 0 Then
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
                 SaleRpt()
-            Case btnPurchase.BackColor
+            Case lblPurchase.BackColor
                 If P_Rpt_Purchase = 0 Then
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
                 PurchaseRpt()
-            Case btnStock.BackColor
+            Case lblStock.BackColor
                 If P_Rpt_Remain = 0 Then
                     MsgBox("Not Allowed!")
                     Exit Sub
@@ -1820,7 +1819,7 @@ Public Class UCPosRpt
     End Sub
 
     Private Sub cboSaleType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSaleType.DropDownClosed
-        If btnStock.BackColor = Color.FromArgb(125, 125, 125) Then
+        If lblStock.BackColor = Color.FromArgb(125, 125, 125) Then
             cboSaleDate.SelectedIndex = 0
             cboSaleDate.Enabled = False
         End If
@@ -2484,7 +2483,7 @@ Public Class UCPosRpt
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles btnPurchase.Click
+    Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles lblPurchase.Click
         RadByTotal.Visible = True
         RadByItem.Visible = True
         Label4.Visible = True
@@ -2495,8 +2494,8 @@ Public Class UCPosRpt
         Dgv_Stock.Visible = False
         Dgv_Sale.DataSource = Nothing
 
-        btnPurchase.BackColor = Color.FromArgb(125, 125, 125)
-        btnPurchase.ForeColor = Color.White
+        lblPurchase.BackColor = Color.FromArgb(125, 125, 125)
+        lblPurchase.ForeColor = Color.White
 
         AddComboPurchase()
         cboSaleType.SelectedIndex = 0
@@ -2509,7 +2508,7 @@ Public Class UCPosRpt
         lblSaleRfKs.Visible = False
         lblSaleRfName.Visible = False
     End Sub
-    Private Sub btnStock_Click(sender As Object, e As EventArgs) Handles btnStock.Click
+    Private Sub btnStock_Click(sender As Object, e As EventArgs) Handles lblStock.Click
         RadByTotal.Visible = False
         RadByItem.Visible = False
         Label4.Visible = False
@@ -2519,8 +2518,8 @@ Public Class UCPosRpt
         pnlSaleDgv.Visible = False
         Dgv_Stock.Visible = True
 
-        btnStock.BackColor = Color.FromArgb(125, 125, 125)
-        btnStock.ForeColor = Color.White
+        lblStock.BackColor = Color.FromArgb(125, 125, 125)
+        lblStock.ForeColor = Color.White
 
         AddComboStock()
         cboSaleType.SelectedIndex = 0

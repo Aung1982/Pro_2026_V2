@@ -62,7 +62,7 @@ Partial Class UCShopOut
         Me.lblInfo.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.lblInfo.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblInfo.ForeColor = System.Drawing.Color.Yellow
-        Me.lblInfo.Location = New System.Drawing.Point(354, 59)
+        Me.lblInfo.Location = New System.Drawing.Point(354, 83)
         Me.lblInfo.Name = "lblInfo"
         Me.lblInfo.Size = New System.Drawing.Size(10, 22)
         Me.lblInfo.TabIndex = 3371
@@ -74,9 +74,9 @@ Partial Class UCShopOut
         Me.picInfo.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.picInfo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.picInfo.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.picInfo.Location = New System.Drawing.Point(10, 4)
+        Me.picInfo.Location = New System.Drawing.Point(8, 5)
         Me.picInfo.Name = "picInfo"
-        Me.picInfo.Size = New System.Drawing.Size(1267, 58)
+        Me.picInfo.Size = New System.Drawing.Size(1267, 102)
         Me.picInfo.TabIndex = 3373
         Me.picInfo.TabStop = False
         '
@@ -84,7 +84,7 @@ Partial Class UCShopOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.White
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Controls.Add(Me.picInfo)
         Me.Controls.Add(Me.lblChatExc)
         Me.Controls.Add(Me.lblChatweb)
@@ -92,7 +92,7 @@ Partial Class UCShopOut
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCShopOut"
-        Me.Size = New System.Drawing.Size(1280, 65)
+        Me.Size = New System.Drawing.Size(1280, 113)
         CType(Me.picInfo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

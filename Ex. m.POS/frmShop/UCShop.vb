@@ -7,7 +7,7 @@ Imports Newtonsoft.Json.Linq
 Public Class UCShop
     Public Shared U As UCShop
     Dim UC_ShopOut As UCShopOut = New UCShopOut
-    Public Shared cbo_CashAc As ComboBox
+    Public Shared cbo_CashAc, cbo_Store As ComboBox
     Public Shared Ctr_Closing As DataTable = New DataTable()
     Public Shared pnlLogInSuccess As Panel
 
@@ -26,6 +26,8 @@ Public Class UCShop
     Declare Auto Function IsIconic Lib "User32.dll" (handle As IntPtr) As Boolean
 
     Public Event LoginSuccess(storeName As String, cashAccount As String)
+
+
     Private Sub StartOrShowProcess(ByVal strProcessName As String)
         Try
             Dim handle As IntPtr
@@ -49,8 +51,7 @@ Public Class UCShop
         End Try
     End Sub
     Public Sub loadIni()
-        'LoadLanEng()
-        'LoadLanMM()
+
         btnStarting.Visible = False
         lblShopDate.Text = RegisterShopName
         LnUShop_Std_off = "အသုံးပြုသူ ဝင်ရောက်ထားခြင်းမရှိပါ"
@@ -62,15 +63,27 @@ Public Class UCShop
         lan_PressLogin = "အချက်များဖြည့်ပြီး Login ကိုနိပ်ပါ"
         lan_CloudToLocal = "Cloud database မှ data များကို local database သို့ ထည့်မည်(synchronizing)"
         lan_OfftoCloud = "Excellent Multi POS (offline) data များကို mPOS cloud database သို့ ပြောင်းမည်။"
-        cboStore.DataSource = Store_Table
-        cboStore.DisplayMember = "Store"
+
         cbo_CashAc = Me.cboCashAccount
+        cbo_Store = Me.cboStore
         pnlLogInSuccess = Me.Panel2
+
+        RemoveHandler cbo_CashAc.TextChanged, AddressOf cboCounter_TextChanged
+        RemoveHandler cbo_Store.TextChanged, AddressOf cboStore_DropDownClosed
         AddHandler cbo_CashAc.TextChanged, AddressOf cboCounter_TextChanged
+        AddHandler cbo_Store.TextChanged, AddressOf cboStore_DropDownClosed
 
         lblShopName.Text = x_ShpName
         lblOther.Text = x_Shpinfo
         lblAcNo.Text = RegAcNo
+
+        With cbo_Store
+            .DataSource = Nothing
+            .DisplayMember = "Store"
+            .ValueMember = "Store"
+            .DataSource = Store_Table
+        End With
+
         'lblExpAmt.Text = Tp(LoginBalance)
         'If LoginBalance < 1000 Then
         '    lblExpAmt.ForeColor = Color.Red
@@ -478,9 +491,9 @@ SELECT * FROM CashBookSummary ORDER BY AID;"
         End If
         'StartOrShowProcess("Live Chat - Client")
     End Sub
-    Private Sub cboStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboStore.DropDownClosed
-        If cboStore.Text <> "" Then
-            cbo_CashAc.DataSource = Get_CashAccountDataTable_Filter(cboStore.Text, lblAcNo.Text)
+    Private Sub cboStore_DropDownClosed(sender As Object, e As EventArgs) 'Handles cboStore.DropDownClosed
+        If cbo_Store.Text <> "" Then
+            cbo_CashAc.DataSource = Get_CashAccountDataTable_Filter(cbo_Store.Text, lblAcNo.Text)
             cbo_CashAc.DisplayMember = "CashAccount"
         Else
             cbo_CashAc.DataSource = Nothing

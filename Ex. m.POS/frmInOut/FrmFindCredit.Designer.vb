@@ -27,6 +27,8 @@ Partial Class FrmFindCredit
         Me.cboSearch = New System.Windows.Forms.ComboBox()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.pnlSelect = New System.Windows.Forms.Panel()
+        Me.btnSelectLevel = New System.Windows.Forms.Label()
+        Me.btnSelectInCredit = New System.Windows.Forms.Label()
         Me.btnSelectDueDate = New System.Windows.Forms.Label()
         Me.btnSelectAll = New System.Windows.Forms.Label()
         Me.btnSelectName = New System.Windows.Forms.Label()
@@ -53,8 +55,6 @@ Partial Class FrmFindCredit
         Me.btnDtMonth = New System.Windows.Forms.Label()
         Me.btnDtWeek = New System.Windows.Forms.Label()
         Me.btnDtToday = New System.Windows.Forms.Label()
-        Me.btnSelectInCredit = New System.Windows.Forms.Label()
-        Me.btnSelectLevel = New System.Windows.Forms.Label()
         Me.pnlSelect.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlType.SuspendLayout()
@@ -90,9 +90,9 @@ Partial Class FrmFindCredit
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(170, 21)
+        Me.Button4.Location = New System.Drawing.Point(153, 21)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(190, 50)
         Me.Button4.TabIndex = 3543
@@ -112,6 +112,30 @@ Partial Class FrmFindCredit
         Me.pnlSelect.Name = "pnlSelect"
         Me.pnlSelect.Size = New System.Drawing.Size(488, 106)
         Me.pnlSelect.TabIndex = 3591
+        '
+        'btnSelectLevel
+        '
+        Me.btnSelectLevel.BackColor = System.Drawing.Color.White
+        Me.btnSelectLevel.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSelectLevel.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSelectLevel.Location = New System.Drawing.Point(18, 56)
+        Me.btnSelectLevel.Name = "btnSelectLevel"
+        Me.btnSelectLevel.Size = New System.Drawing.Size(110, 44)
+        Me.btnSelectLevel.TabIndex = 3558
+        Me.btnSelectLevel.Text = "Level"
+        Me.btnSelectLevel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'btnSelectInCredit
+        '
+        Me.btnSelectInCredit.BackColor = System.Drawing.Color.White
+        Me.btnSelectInCredit.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSelectInCredit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSelectInCredit.Location = New System.Drawing.Point(359, 7)
+        Me.btnSelectInCredit.Name = "btnSelectInCredit"
+        Me.btnSelectInCredit.Size = New System.Drawing.Size(110, 44)
+        Me.btnSelectInCredit.TabIndex = 3557
+        Me.btnSelectInCredit.Text = "အကြွေးကျန်"
+        Me.btnSelectInCredit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'btnSelectDueDate
         '
@@ -413,30 +437,6 @@ Partial Class FrmFindCredit
         Me.btnDtToday.TabIndex = 3547
         Me.btnDtToday.Text = "Today"
         Me.btnDtToday.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'btnSelectInCredit
-        '
-        Me.btnSelectInCredit.BackColor = System.Drawing.Color.White
-        Me.btnSelectInCredit.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnSelectInCredit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSelectInCredit.Location = New System.Drawing.Point(359, 7)
-        Me.btnSelectInCredit.Name = "btnSelectInCredit"
-        Me.btnSelectInCredit.Size = New System.Drawing.Size(110, 44)
-        Me.btnSelectInCredit.TabIndex = 3557
-        Me.btnSelectInCredit.Text = "အကြွေးကျန်"
-        Me.btnSelectInCredit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'btnSelectLevel
-        '
-        Me.btnSelectLevel.BackColor = System.Drawing.Color.White
-        Me.btnSelectLevel.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnSelectLevel.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSelectLevel.Location = New System.Drawing.Point(18, 56)
-        Me.btnSelectLevel.Name = "btnSelectLevel"
-        Me.btnSelectLevel.Size = New System.Drawing.Size(110, 44)
-        Me.btnSelectLevel.TabIndex = 3558
-        Me.btnSelectLevel.Text = "Level"
-        Me.btnSelectLevel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'FrmFindCredit
         '

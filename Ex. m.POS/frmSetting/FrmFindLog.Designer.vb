@@ -88,7 +88,7 @@ Partial Class FrmFindLog
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(160, 8)
+        Me.Label4.Location = New System.Drawing.Point(160, 12)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(31, 30)
         Me.Label4.TabIndex = 3545
@@ -99,7 +99,7 @@ Partial Class FrmFindLog
         Me.txtEDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(222, 5)
+        Me.txtEDate.Location = New System.Drawing.Point(222, 9)
         Me.txtEDate.Name = "txtEDate"
         Me.txtEDate.Size = New System.Drawing.Size(130, 37)
         Me.txtEDate.TabIndex = 3544
@@ -109,7 +109,7 @@ Partial Class FrmFindLog
         Me.txtSDate.CalendarMonthBackground = System.Drawing.Color.FromArgb(CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(230, Byte), Integer))
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(18, 5)
+        Me.txtSDate.Location = New System.Drawing.Point(18, 9)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(130, 37)
         Me.txtSDate.TabIndex = 3543

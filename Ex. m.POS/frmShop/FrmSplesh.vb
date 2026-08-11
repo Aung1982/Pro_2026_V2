@@ -308,10 +308,14 @@ Public Class FrmSplesh
         CustomProgressBar1.Value = e.ProgressPercentage
         lblLoading.Text = "loading " & e.ProgressPercentage & " %"
         Select Case e.ProgressPercentage
-            Case > 0 < 10
+            Case 0
                 lblStatus.Text = "Initializing.........."
             Case 10
                 lblStatus.Text = "Checking internet access....."
+            Case 20
+                lblStatus.Text = "internet connection is good....."
+            Case 30
+                lblStatus.Text = "Getting cloud data....."
             Case 40
                 lblStatus.Text = "Connection to the api..."
             Case 45

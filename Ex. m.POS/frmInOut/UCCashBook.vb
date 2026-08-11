@@ -185,22 +185,7 @@ Public Class UCCashBook
         Dim opening As AmountInfo = GetRowAmounts(openingRow)
         'Total Cash In
         Dim totalInRow As DataRow = FindSourceRow(dt, "NoCalculate", 0)
-        'Dim totalIn As New AmountInfo()
-        'If totalInRow IsNot Nothing Then
-        '    totalIn = GetRowAmounts(totalInRow)
-        'Else
-        '    totalIn = SumNormalRows(dt, 0)
-        'End If
-        'Total Cash Out
         Dim totalOutRow As DataRow = FindSourceRow(dt, "NoCalculate", 1)
-
-        'Dim totalOut As New AmountInfo()
-        'If totalOutRow IsNot Nothing Then
-        '    totalOut = GetRowAmounts(totalOutRow)
-        'Else
-        '    totalOut = SumNormalRows(dt, 1)
-        'End If
-
         Dim totalIn As AmountInfo = SumNormalRows(dt, 0)
         Dim totalOut As AmountInfo = SumNormalRows(dt, 1)
 
@@ -511,10 +496,7 @@ Public Class UCCashBook
             btnIn.Enabled = True
             btnOut.Enabled = True
         End If
-
-
         DataSetFrom_(LoginStore)
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount

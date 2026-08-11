@@ -43,7 +43,7 @@ Public Class FrmFindPVr
         Const ItemHeight As Integer = 44
         Const MarginX As Integer = 8
         Const MarginY As Integer = 8
-        Const StartLeft As Integer = 27
+        Const StartLeft As Integer = 19
         Const StartTop As Integer = 8
         Dim Col As Integer = 0
         Dim Row As Integer = 0

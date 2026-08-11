@@ -28,6 +28,8 @@ Partial Class FrmItemSetup
         Me.Panel5 = New System.Windows.Forms.Panel()
         Me.pnlStockHints = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn17 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.txtBarcode = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -68,8 +70,6 @@ Partial Class FrmItemSetup
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.btnSave = New System.Windows.Forms.Button()
-        Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn17 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel5.SuspendLayout()
         Me.pnlStockHints.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -104,7 +104,7 @@ Partial Class FrmItemSetup
         'pnlStockHints
         '
         Me.pnlStockHints.Controls.Add(Me.DataGridView1)
-        Me.pnlStockHints.Location = New System.Drawing.Point(158, 99)
+        Me.pnlStockHints.Location = New System.Drawing.Point(159, 96)
         Me.pnlStockHints.Name = "pnlStockHints"
         Me.pnlStockHints.Size = New System.Drawing.Size(266, 306)
         Me.pnlStockHints.TabIndex = 3596
@@ -150,6 +150,22 @@ Partial Class FrmItemSetup
         Me.DataGridView1.Size = New System.Drawing.Size(266, 306)
         Me.DataGridView1.TabIndex = 4
         '
+        'DataGridViewTextBoxColumn13
+        '
+        Me.DataGridViewTextBoxColumn13.HeaderText = "BCode"
+        Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
+        Me.DataGridViewTextBoxColumn13.ReadOnly = True
+        Me.DataGridViewTextBoxColumn13.Width = 130
+        '
+        'DataGridViewTextBoxColumn17
+        '
+        Me.DataGridViewTextBoxColumn17.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn17.HeaderText = "Name"
+        Me.DataGridViewTextBoxColumn17.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn17.Name = "DataGridViewTextBoxColumn17"
+        Me.DataGridViewTextBoxColumn17.ReadOnly = True
+        '
         'Label10
         '
         Me.Label10.AutoSize = True
@@ -166,11 +182,11 @@ Partial Class FrmItemSetup
         Me.txtBarcode.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtBarcode.BackColor = System.Drawing.Color.White
         Me.txtBarcode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtBarcode.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtBarcode.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtBarcode.Location = New System.Drawing.Point(159, 59)
         Me.txtBarcode.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtBarcode.Name = "txtBarcode"
-        Me.txtBarcode.Size = New System.Drawing.Size(180, 40)
+        Me.txtBarcode.Size = New System.Drawing.Size(180, 37)
         Me.txtBarcode.TabIndex = 1
         Me.txtBarcode.Text = " "
         '
@@ -179,7 +195,7 @@ Partial Class FrmItemSetup
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(81, 62)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(72, 30)
@@ -191,11 +207,11 @@ Partial Class FrmItemSetup
         Me.txtStName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtStName.BackColor = System.Drawing.Color.White
         Me.txtStName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtStName.Location = New System.Drawing.Point(159, 119)
         Me.txtStName.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtStName.Name = "txtStName"
-        Me.txtStName.Size = New System.Drawing.Size(180, 40)
+        Me.txtStName.Size = New System.Drawing.Size(180, 37)
         Me.txtStName.TabIndex = 2
         '
         'Label2
@@ -203,7 +219,7 @@ Partial Class FrmItemSetup
         Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(95, 122)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(57, 30)
@@ -216,10 +232,10 @@ Partial Class FrmItemSetup
         Me.cboCatg.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboCatg.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboCatg.BackColor = System.Drawing.Color.White
-        Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCatg.Location = New System.Drawing.Point(159, 177)
         Me.cboCatg.Name = "cboCatg"
-        Me.cboCatg.Size = New System.Drawing.Size(180, 41)
+        Me.cboCatg.Size = New System.Drawing.Size(180, 38)
         Me.cboCatg.TabIndex = 3
         '
         'Label3
@@ -227,7 +243,7 @@ Partial Class FrmItemSetup
         Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label3.Location = New System.Drawing.Point(67, 180)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(89, 30)
@@ -239,11 +255,11 @@ Partial Class FrmItemSetup
         Me.txtReorder.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtReorder.BackColor = System.Drawing.Color.White
         Me.txtReorder.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtReorder.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtReorder.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtReorder.Location = New System.Drawing.Point(159, 356)
         Me.txtReorder.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtReorder.Name = "txtReorder"
-        Me.txtReorder.Size = New System.Drawing.Size(180, 40)
+        Me.txtReorder.Size = New System.Drawing.Size(180, 37)
         Me.txtReorder.TabIndex = 6
         Me.txtReorder.Text = "0"
         Me.txtReorder.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -254,10 +270,10 @@ Partial Class FrmItemSetup
         Me.cboSubCatg.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboSubCatg.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboSubCatg.BackColor = System.Drawing.Color.White
-        Me.cboSubCatg.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSubCatg.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSubCatg.Location = New System.Drawing.Point(159, 236)
         Me.cboSubCatg.Name = "cboSubCatg"
-        Me.cboSubCatg.Size = New System.Drawing.Size(180, 41)
+        Me.cboSubCatg.Size = New System.Drawing.Size(180, 38)
         Me.cboSubCatg.TabIndex = 4
         '
         'cboBrdName
@@ -266,10 +282,10 @@ Partial Class FrmItemSetup
         Me.cboBrdName.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboBrdName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboBrdName.BackColor = System.Drawing.Color.White
-        Me.cboBrdName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBrdName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBrdName.Location = New System.Drawing.Point(159, 297)
         Me.cboBrdName.Name = "cboBrdName"
-        Me.cboBrdName.Size = New System.Drawing.Size(180, 41)
+        Me.cboBrdName.Size = New System.Drawing.Size(180, 38)
         Me.cboBrdName.TabIndex = 5
         '
         'Label4
@@ -277,7 +293,7 @@ Partial Class FrmItemSetup
         Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(58, 239)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(99, 30)
@@ -289,7 +305,7 @@ Partial Class FrmItemSetup
         Me.Label5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label5.Location = New System.Drawing.Point(95, 300)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(56, 30)
@@ -301,7 +317,7 @@ Partial Class FrmItemSetup
         Me.Label6.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label6.Location = New System.Drawing.Point(84, 358)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(69, 30)
@@ -313,7 +329,7 @@ Partial Class FrmItemSetup
         Me.chkSaleCury.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.chkSaleCury.AutoSize = True
         Me.chkSaleCury.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkSaleCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkSaleCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkSaleCury.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.chkSaleCury.Location = New System.Drawing.Point(231, 80)
         Me.chkSaleCury.Name = "chkSaleCury"
@@ -327,7 +343,7 @@ Partial Class FrmItemSetup
         Me.chkNoTax.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.chkNoTax.AutoSize = True
         Me.chkNoTax.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkNoTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkNoTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkNoTax.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.chkNoTax.Location = New System.Drawing.Point(229, 30)
         Me.chkNoTax.Name = "chkNoTax"
@@ -341,7 +357,7 @@ Partial Class FrmItemSetup
         Me.chkNoQty.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.chkNoQty.AutoSize = True
         Me.chkNoQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkNoQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkNoQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkNoQty.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.chkNoQty.Location = New System.Drawing.Point(60, 27)
         Me.chkNoQty.Name = "chkNoQty"
@@ -355,7 +371,7 @@ Partial Class FrmItemSetup
         Me.chkConsig.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.chkConsig.AutoSize = True
         Me.chkConsig.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkConsig.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.chkConsig.Location = New System.Drawing.Point(60, 80)
         Me.chkConsig.Name = "chkConsig"
@@ -497,22 +513,23 @@ Partial Class FrmItemSetup
         '
         Me.cbo3Unit.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cbo3Unit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cbo3Unit.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbo3Unit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbo3Unit.ForeColor = System.Drawing.Color.Black
         Me.cbo3Unit.FormattingEnabled = True
         Me.cbo3Unit.Location = New System.Drawing.Point(228, 224)
         Me.cbo3Unit.Name = "cbo3Unit"
-        Me.cbo3Unit.Size = New System.Drawing.Size(120, 41)
+        Me.cbo3Unit.Size = New System.Drawing.Size(120, 38)
         Me.cbo3Unit.TabIndex = 12
         '
         'txt3Unit
         '
         Me.txt3Unit.BackColor = System.Drawing.Color.White
         Me.txt3Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txt3Unit.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txt3Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.txt3Unit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txt3Unit.ForeColor = System.Drawing.Color.Black
         Me.txt3Unit.Location = New System.Drawing.Point(170, 224)
         Me.txt3Unit.Name = "txt3Unit"
-        Me.txt3Unit.Size = New System.Drawing.Size(54, 40)
+        Me.txt3Unit.Size = New System.Drawing.Size(54, 37)
         Me.txt3Unit.TabIndex = 11
         Me.txt3Unit.Text = "0"
         Me.txt3Unit.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -532,22 +549,23 @@ Partial Class FrmItemSetup
         '
         Me.cbo2Unit.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cbo2Unit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cbo2Unit.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbo2Unit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbo2Unit.ForeColor = System.Drawing.Color.Black
         Me.cbo2Unit.FormattingEnabled = True
         Me.cbo2Unit.Location = New System.Drawing.Point(228, 161)
         Me.cbo2Unit.Name = "cbo2Unit"
-        Me.cbo2Unit.Size = New System.Drawing.Size(120, 41)
+        Me.cbo2Unit.Size = New System.Drawing.Size(120, 38)
         Me.cbo2Unit.TabIndex = 10
         '
         'txt2Unit
         '
         Me.txt2Unit.BackColor = System.Drawing.Color.White
         Me.txt2Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txt2Unit.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txt2Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.txt2Unit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txt2Unit.ForeColor = System.Drawing.Color.Black
         Me.txt2Unit.Location = New System.Drawing.Point(170, 161)
         Me.txt2Unit.Name = "txt2Unit"
-        Me.txt2Unit.Size = New System.Drawing.Size(54, 40)
+        Me.txt2Unit.Size = New System.Drawing.Size(54, 37)
         Me.txt2Unit.TabIndex = 9
         Me.txt2Unit.Text = "0"
         Me.txt2Unit.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -568,11 +586,12 @@ Partial Class FrmItemSetup
         Me.cboPUnit.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboPUnit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboPUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboPUnit.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPUnit.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPUnit.ForeColor = System.Drawing.Color.Black
         Me.cboPUnit.FormattingEnabled = True
         Me.cboPUnit.Location = New System.Drawing.Point(170, 59)
         Me.cboPUnit.Name = "cboPUnit"
-        Me.cboPUnit.Size = New System.Drawing.Size(175, 41)
+        Me.cboPUnit.Size = New System.Drawing.Size(175, 38)
         Me.cboPUnit.TabIndex = 8
         '
         'Label8
@@ -646,7 +665,7 @@ Partial Class FrmItemSetup
         Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.btnSave.Location = New System.Drawing.Point(348, 452)
         Me.btnSave.Name = "btnSave"
@@ -654,22 +673,6 @@ Partial Class FrmItemSetup
         Me.btnSave.TabIndex = 3600
         Me.btnSave.Text = "Save"
         Me.btnSave.UseVisualStyleBackColor = False
-        '
-        'DataGridViewTextBoxColumn13
-        '
-        Me.DataGridViewTextBoxColumn13.HeaderText = "BCode"
-        Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
-        Me.DataGridViewTextBoxColumn13.ReadOnly = True
-        Me.DataGridViewTextBoxColumn13.Width = 130
-        '
-        'DataGridViewTextBoxColumn17
-        '
-        Me.DataGridViewTextBoxColumn17.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn17.HeaderText = "Name"
-        Me.DataGridViewTextBoxColumn17.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn17.Name = "DataGridViewTextBoxColumn17"
-        Me.DataGridViewTextBoxColumn17.ReadOnly = True
         '
         'FrmItemSetup
         '

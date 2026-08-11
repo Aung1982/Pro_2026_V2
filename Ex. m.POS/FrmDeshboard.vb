@@ -26,6 +26,7 @@ Public Class FrmDeshboard
     Dim chk_Down As Boolean
     Public Shared isConnected As Boolean
     Public Option_Select As String
+    Private _ownerDashboard As UCDeskboard_Owner
 
     Private previewPfc As PrivateFontCollection = Nothing
     Public Sub UCFormPanel(ByVal v1 As Object, ByVal pnl As Panel)
@@ -314,9 +315,14 @@ Public Class FrmDeshboard
 
         'UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         'UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
-        UCFormPanel(UC_Deskboard_Owner, Panel_Main)
+        _ownerDashboard = New UCDeskboard_Owner()
+        UCFormPanel(_ownerDashboard, Panel_Main)
+        Await _ownerDashboard.LoadIniAsync()
+
+        'UCFormPanel(UC_Deskboard_Owner, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
-        UC_Shop.loadIni()
+        'UC_Deskboard_Owner.LoadIni()
+        'UC_Shop.loadIni()
         UC_ShopOut.Ini()
         btnHome.BackColor = Sl_MainLeft
 
@@ -495,7 +501,7 @@ Public Class FrmDeshboard
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub
-    Private Sub Button14_Click(sender As Object, e As EventArgs) Handles btnHome.Click, icoShop.Click, lblShop.Click
+    Private Async Sub Button14_Click(sender As Object, e As EventArgs) Handles btnHome.Click, icoShop.Click, lblShop.Click
         If LoginStore <> "" Then
             If ChkData_Purchase() = False Then Exit Sub
             If ChkData_Sale() = False Then Exit Sub
@@ -503,8 +509,13 @@ Public Class FrmDeshboard
         btnOption.Visible = False
         SetClr()
         btnHome.BackColor = Sl_MainLeft
-        UCFormPanel(UC_Deskboard_Owner, Panel_Main)
+
+        _ownerDashboard = New UCDeskboard_Owner()
+        UCFormPanel(_ownerDashboard, Panel_Main)
+        Await _ownerDashboard.LoadIniAsync()
+        'UCFormPanel(UC_Deskboard_Owner, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
+        'UC_Deskboard_Owner.LoadIni()
         'UC_Shop.loadIni()
         UC_ShopOut.Ini()
     End Sub

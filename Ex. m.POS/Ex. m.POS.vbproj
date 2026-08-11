@@ -702,18 +702,6 @@
     <Compile Include="frmInOut\FrmSaleDepItem.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmSampleDesign.Designer.vb">
-      <DependentUpon>FrmSampleDesign.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmSampleDesign.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmSampleDesign2.Designer.vb">
-      <DependentUpon>FrmSampleDesign2.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmSampleDesign2.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmStopDepItem.Designer.vb">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>
     </Compile>
@@ -791,6 +779,18 @@
     </Compile>
     <Compile Include="frmInOut\UsingForm\In\FrmPrePaidIncome.vb">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmFindPos.Designer.vb">
+      <DependentUpon>FrmFindPos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmFindPos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\UCPosRpt_bak.Designer.vb">
+      <DependentUpon>UCPosRpt_bak.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCPosRpt_bak.vb">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\FrmDeliverySetting.Designer.vb">
       <DependentUpon>FrmDeliverySetting.vb</DependentUpon>
@@ -1228,12 +1228,6 @@
       <DependentUpon>frmFindStockNew.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmPurchase\frmFindStockNew.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmPurchase\FrmSerchStockItem.Designer.vb">
-      <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmPurchase\FrmSerchStockItem.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmReport\FrmBS_Cash_Bank_Details.Designer.vb">
@@ -2195,12 +2189,6 @@
     <EmbeddedResource Include="frmInOut\FrmSaleDepItem.resx">
       <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmSampleDesign.resx">
-      <DependentUpon>FrmSampleDesign.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmSampleDesign2.resx">
-      <DependentUpon>FrmSampleDesign2.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmStopDepItem.resx">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>
     </EmbeddedResource>
@@ -2239,6 +2227,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\In\FrmPrePaidIncome.resx">
       <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmFindPos.resx">
+      <DependentUpon>FrmFindPos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCPosRpt_bak.resx">
+      <DependentUpon>UCPosRpt_bak.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmDeliverySetting.resx">
       <DependentUpon>FrmDeliverySetting.vb</DependentUpon>
@@ -2458,9 +2452,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\frmFindStockNew.resx">
       <DependentUpon>frmFindStockNew.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmPurchase\FrmSerchStockItem.resx">
-      <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmBS_Cash_Bank_Details.resx">
       <DependentUpon>FrmBS_Cash_Bank_Details.vb</DependentUpon>

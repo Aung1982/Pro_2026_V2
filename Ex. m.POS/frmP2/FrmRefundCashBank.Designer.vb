@@ -35,12 +35,12 @@ Partial Class FrmRefundCashBank
         Me.cboBankName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboBankName.BackColor = System.Drawing.Color.White
         Me.cboBankName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBankName.ForeColor = System.Drawing.Color.Black
         Me.cboBankName.FormattingEnabled = True
         Me.cboBankName.Location = New System.Drawing.Point(80, 45)
         Me.cboBankName.Name = "cboBankName"
-        Me.cboBankName.Size = New System.Drawing.Size(173, 41)
+        Me.cboBankName.Size = New System.Drawing.Size(173, 38)
         Me.cboBankName.TabIndex = 9
         '
         'Panel1

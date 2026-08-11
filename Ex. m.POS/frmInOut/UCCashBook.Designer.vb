@@ -22,12 +22,12 @@ Partial Class UCCashBook
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.dgvCashIn = New System.Windows.Forms.DataGridView()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -36,6 +36,12 @@ Partial Class UCCashBook
         Me.lblStore = New System.Windows.Forms.Label()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
+        Me.pnlRightUnder = New System.Windows.Forms.Panel()
+        Me.dgvCashOut = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewImageColumn1 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.lblTotalOutTotal = New System.Windows.Forms.Label()
@@ -49,7 +55,7 @@ Partial Class UCCashBook
         Me.lblTotalOutBank = New System.Windows.Forms.Label()
         Me.lblTotalOutCash = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
-        Me.dgvCashOut = New System.Windows.Forms.DataGridView()
+        Me.pnlLaftIUnder = New System.Windows.Forms.Panel()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.lblTotalInTotal = New System.Windows.Forms.Label()
         Me.lblOpeningTotal = New System.Windows.Forms.Label()
@@ -69,25 +75,19 @@ Partial Class UCCashBook
         Me.picOut = New System.Windows.Forms.PictureBox()
         Me.lblOut = New System.Windows.Forms.Label()
         Me.btnSearch = New System.Windows.Forms.PictureBox()
-        Me.pnlLaftIUnder = New System.Windows.Forms.Panel()
-        Me.pnlRightUnder = New System.Windows.Forms.Panel()
-        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewImageColumn1 = New System.Windows.Forms.DataGridViewImageColumn()
         CType(Me.dgvCashIn, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.TableLayoutPanel1.SuspendLayout()
+        Me.pnlRightUnder.SuspendLayout()
+        CType(Me.dgvCashOut, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.dgvCashOut, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlLaftIUnder.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.btnIn.SuspendLayout()
         CType(Me.picIn, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.btnOut.SuspendLayout()
         CType(Me.picOut, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnSearch, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlLaftIUnder.SuspendLayout()
-        Me.pnlRightUnder.SuspendLayout()
         Me.SuspendLayout()
         '
         'dgvCashIn
@@ -100,38 +100,38 @@ Partial Class UCCashBook
         Me.dgvCashIn.BackgroundColor = System.Drawing.Color.White
         Me.dgvCashIn.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.dgvCashIn.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        DataGridViewCellStyle1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvCashIn.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
+        DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle13.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle13.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvCashIn.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle13
         Me.dgvCashIn.ColumnHeadersHeight = 60
         Me.dgvCashIn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.dgvCashIn.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4})
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
-        DataGridViewCellStyle2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.Blue
-        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvCashIn.DefaultCellStyle = DataGridViewCellStyle2
+        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
+        DataGridViewCellStyle14.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle14.ForeColor = System.Drawing.Color.Blue
+        DataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
+        DataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvCashIn.DefaultCellStyle = DataGridViewCellStyle14
         Me.dgvCashIn.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.dgvCashIn.EnableHeadersVisualStyles = False
         Me.dgvCashIn.GridColor = System.Drawing.Color.White
         Me.dgvCashIn.Location = New System.Drawing.Point(1, 1)
         Me.dgvCashIn.Name = "dgvCashIn"
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvCashIn.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
+        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle15.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvCashIn.RowHeadersDefaultCellStyle = DataGridViewCellStyle15
         Me.dgvCashIn.RowHeadersVisible = False
         Me.dgvCashIn.RowHeadersWidth = 51
         Me.dgvCashIn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
@@ -164,7 +164,7 @@ Partial Class UCCashBook
         '
         'lblStore
         '
-        Me.lblStore.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.lblStore.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblStore.AutoSize = True
         Me.lblStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblStore.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
@@ -198,6 +198,90 @@ Partial Class UCCashBook
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 151.0!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(1774, 790)
         Me.TableLayoutPanel1.TabIndex = 3563
+        '
+        'pnlRightUnder
+        '
+        Me.pnlRightUnder.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlRightUnder.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
+        Me.pnlRightUnder.Controls.Add(Me.dgvCashOut)
+        Me.pnlRightUnder.Location = New System.Drawing.Point(895, 3)
+        Me.pnlRightUnder.Name = "pnlRightUnder"
+        Me.pnlRightUnder.Size = New System.Drawing.Size(876, 633)
+        Me.pnlRightUnder.TabIndex = 3568
+        '
+        'dgvCashOut
+        '
+        Me.dgvCashOut.AllowUserToAddRows = False
+        Me.dgvCashOut.AllowUserToDeleteRows = False
+        Me.dgvCashOut.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.dgvCashOut.BackgroundColor = System.Drawing.Color.White
+        Me.dgvCashOut.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.dgvCashOut.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle16.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle16.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle16.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvCashOut.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle16
+        Me.dgvCashOut.ColumnHeadersHeight = 60
+        Me.dgvCashOut.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.dgvCashOut.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewImageColumn1})
+        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
+        DataGridViewCellStyle17.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle17.ForeColor = System.Drawing.Color.Blue
+        DataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
+        DataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvCashOut.DefaultCellStyle = DataGridViewCellStyle17
+        Me.dgvCashOut.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
+        Me.dgvCashOut.EnableHeadersVisualStyles = False
+        Me.dgvCashOut.GridColor = System.Drawing.Color.White
+        Me.dgvCashOut.Location = New System.Drawing.Point(1, 1)
+        Me.dgvCashOut.Name = "dgvCashOut"
+        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle18.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvCashOut.RowHeadersDefaultCellStyle = DataGridViewCellStyle18
+        Me.dgvCashOut.RowHeadersVisible = False
+        Me.dgvCashOut.RowHeadersWidth = 51
+        Me.dgvCashOut.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
+        Me.dgvCashOut.Size = New System.Drawing.Size(874, 631)
+        Me.dgvCashOut.TabIndex = 3532
+        '
+        'DataGridViewTextBoxColumn1
+        '
+        Me.DataGridViewTextBoxColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn1.HeaderText = "Description"
+        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
+        '
+        'DataGridViewTextBoxColumn2
+        '
+        Me.DataGridViewTextBoxColumn2.HeaderText = "Cash"
+        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
+        Me.DataGridViewTextBoxColumn2.Width = 180
+        '
+        'DataGridViewTextBoxColumn3
+        '
+        Me.DataGridViewTextBoxColumn3.HeaderText = "Bank"
+        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
+        Me.DataGridViewTextBoxColumn3.Width = 180
+        '
+        'DataGridViewImageColumn1
+        '
+        Me.DataGridViewImageColumn1.HeaderText = "Details"
+        Me.DataGridViewImageColumn1.Name = "DataGridViewImageColumn1"
+        Me.DataGridViewImageColumn1.Width = 60
         '
         'Panel3
         '
@@ -354,53 +438,17 @@ Partial Class UCCashBook
         Me.Label6.TabIndex = 3581
         Me.Label6.Text = "ထွက်ငွေစုစုပေါင်း"
         '
-        'dgvCashOut
+        'pnlLaftIUnder
         '
-        Me.dgvCashOut.AllowUserToAddRows = False
-        Me.dgvCashOut.AllowUserToDeleteRows = False
-        Me.dgvCashOut.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+        Me.pnlLaftIUnder.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.dgvCashOut.BackgroundColor = System.Drawing.Color.White
-        Me.dgvCashOut.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.dgvCashOut.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        DataGridViewCellStyle4.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle4.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvCashOut.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle4
-        Me.dgvCashOut.ColumnHeadersHeight = 60
-        Me.dgvCashOut.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.dgvCashOut.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewImageColumn1})
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
-        DataGridViewCellStyle5.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle5.ForeColor = System.Drawing.Color.Blue
-        DataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
-        DataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvCashOut.DefaultCellStyle = DataGridViewCellStyle5
-        Me.dgvCashOut.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
-        Me.dgvCashOut.EnableHeadersVisualStyles = False
-        Me.dgvCashOut.GridColor = System.Drawing.Color.White
-        Me.dgvCashOut.Location = New System.Drawing.Point(1, 1)
-        Me.dgvCashOut.Name = "dgvCashOut"
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle6.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvCashOut.RowHeadersDefaultCellStyle = DataGridViewCellStyle6
-        Me.dgvCashOut.RowHeadersVisible = False
-        Me.dgvCashOut.RowHeadersWidth = 51
-        Me.dgvCashOut.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.dgvCashOut.Size = New System.Drawing.Size(874, 631)
-        Me.dgvCashOut.TabIndex = 3532
+        Me.pnlLaftIUnder.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
+        Me.pnlLaftIUnder.Controls.Add(Me.dgvCashIn)
+        Me.pnlLaftIUnder.Location = New System.Drawing.Point(3, 3)
+        Me.pnlLaftIUnder.Name = "pnlLaftIUnder"
+        Me.pnlLaftIUnder.Size = New System.Drawing.Size(876, 633)
+        Me.pnlLaftIUnder.TabIndex = 3567
         '
         'Panel1
         '
@@ -426,7 +474,7 @@ Partial Class UCCashBook
         Me.lblTotalInTotal.AutoSize = True
         Me.lblTotalInTotal.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalInTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalInTotal.Location = New System.Drawing.Point(217, 15)
+        Me.lblTotalInTotal.Location = New System.Drawing.Point(217, 14)
         Me.lblTotalInTotal.Name = "lblTotalInTotal"
         Me.lblTotalInTotal.Size = New System.Drawing.Size(24, 33)
         Me.lblTotalInTotal.TabIndex = 3591
@@ -482,7 +530,7 @@ Partial Class UCCashBook
         '
         Me.lblTotalInBank.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalInBank.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalInBank.Location = New System.Drawing.Point(552, 57)
+        Me.lblTotalInBank.Location = New System.Drawing.Point(552, 14)
         Me.lblTotalInBank.Name = "lblTotalInBank"
         Me.lblTotalInBank.Size = New System.Drawing.Size(143, 33)
         Me.lblTotalInBank.TabIndex = 3586
@@ -493,7 +541,7 @@ Partial Class UCCashBook
         '
         Me.lblTotalInCash.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalInCash.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalInCash.Location = New System.Drawing.Point(392, 57)
+        Me.lblTotalInCash.Location = New System.Drawing.Point(392, 14)
         Me.lblTotalInCash.Name = "lblTotalInCash"
         Me.lblTotalInCash.Size = New System.Drawing.Size(143, 33)
         Me.lblTotalInCash.TabIndex = 3585
@@ -505,7 +553,7 @@ Partial Class UCCashBook
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(14, 57)
+        Me.Label9.Location = New System.Drawing.Point(14, 58)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(96, 30)
         Me.Label9.TabIndex = 3584
@@ -515,7 +563,7 @@ Partial Class UCCashBook
         '
         Me.lblOpeningBank.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblOpeningBank.ForeColor = System.Drawing.Color.Black
-        Me.lblOpeningBank.Location = New System.Drawing.Point(552, 12)
+        Me.lblOpeningBank.Location = New System.Drawing.Point(552, 57)
         Me.lblOpeningBank.Name = "lblOpeningBank"
         Me.lblOpeningBank.Size = New System.Drawing.Size(143, 33)
         Me.lblOpeningBank.TabIndex = 3583
@@ -526,7 +574,7 @@ Partial Class UCCashBook
         '
         Me.lblOpeningCash.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblOpeningCash.ForeColor = System.Drawing.Color.Black
-        Me.lblOpeningCash.Location = New System.Drawing.Point(392, 12)
+        Me.lblOpeningCash.Location = New System.Drawing.Point(392, 57)
         Me.lblOpeningCash.Name = "lblOpeningCash"
         Me.lblOpeningCash.Size = New System.Drawing.Size(143, 33)
         Me.lblOpeningCash.TabIndex = 3582
@@ -538,7 +586,7 @@ Partial Class UCCashBook
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(14, 12)
+        Me.Label3.Location = New System.Drawing.Point(14, 15)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(111, 30)
         Me.Label3.TabIndex = 3581
@@ -546,6 +594,7 @@ Partial Class UCCashBook
         '
         'btnIn
         '
+        Me.btnIn.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnIn.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.btnIn.Controls.Add(Me.picIn)
         Me.btnIn.Controls.Add(Me.lblIn)
@@ -583,6 +632,7 @@ Partial Class UCCashBook
         '
         'btnOut
         '
+        Me.btnOut.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnOut.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
         Me.btnOut.Controls.Add(Me.picOut)
         Me.btnOut.Controls.Add(Me.lblOut)
@@ -630,54 +680,6 @@ Partial Class UCCashBook
         Me.btnSearch.TabIndex = 3564
         Me.btnSearch.TabStop = False
         '
-        'pnlLaftIUnder
-        '
-        Me.pnlLaftIUnder.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlLaftIUnder.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
-        Me.pnlLaftIUnder.Controls.Add(Me.dgvCashIn)
-        Me.pnlLaftIUnder.Location = New System.Drawing.Point(3, 3)
-        Me.pnlLaftIUnder.Name = "pnlLaftIUnder"
-        Me.pnlLaftIUnder.Size = New System.Drawing.Size(876, 633)
-        Me.pnlLaftIUnder.TabIndex = 3567
-        '
-        'pnlRightUnder
-        '
-        Me.pnlRightUnder.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlRightUnder.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer), CType(CType(215, Byte), Integer))
-        Me.pnlRightUnder.Controls.Add(Me.dgvCashOut)
-        Me.pnlRightUnder.Location = New System.Drawing.Point(895, 3)
-        Me.pnlRightUnder.Name = "pnlRightUnder"
-        Me.pnlRightUnder.Size = New System.Drawing.Size(876, 633)
-        Me.pnlRightUnder.TabIndex = 3568
-        '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn1.HeaderText = "Description"
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        Me.DataGridViewTextBoxColumn2.HeaderText = "Cash"
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        Me.DataGridViewTextBoxColumn2.Width = 180
-        '
-        'DataGridViewTextBoxColumn3
-        '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "Bank"
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 180
-        '
-        'DataGridViewImageColumn1
-        '
-        Me.DataGridViewImageColumn1.HeaderText = "Details"
-        Me.DataGridViewImageColumn1.Name = "DataGridViewImageColumn1"
-        Me.DataGridViewImageColumn1.Width = 60
-        '
         'UCCashBook
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -694,10 +696,12 @@ Partial Class UCCashBook
         Me.Size = New System.Drawing.Size(1800, 900)
         CType(Me.dgvCashIn, System.ComponentModel.ISupportInitialize).EndInit()
         Me.TableLayoutPanel1.ResumeLayout(False)
+        Me.pnlRightUnder.ResumeLayout(False)
+        CType(Me.dgvCashOut, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.dgvCashOut, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlLaftIUnder.ResumeLayout(False)
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
         Me.btnIn.ResumeLayout(False)
@@ -707,8 +711,6 @@ Partial Class UCCashBook
         Me.btnOut.PerformLayout()
         CType(Me.picOut, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnSearch, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlLaftIUnder.ResumeLayout(False)
-        Me.pnlRightUnder.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

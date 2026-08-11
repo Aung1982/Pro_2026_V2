@@ -442,7 +442,7 @@ Partial Class FrmCashOut
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(317, 601)
+        Me.Button4.Location = New System.Drawing.Point(317, 613)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(190, 50)
         Me.Button4.TabIndex = 3547
@@ -769,7 +769,7 @@ Partial Class FrmCashOut
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(820, 655)
+        Me.ClientSize = New System.Drawing.Size(820, 686)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.pnlLeftMenu)
         Me.Controls.Add(Me.pnlRightContent)

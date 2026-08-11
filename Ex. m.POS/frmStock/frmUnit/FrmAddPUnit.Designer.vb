@@ -104,7 +104,7 @@ Partial Class FrmAddPUnit
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button1.Location = New System.Drawing.Point(117, 131)
+        Me.Button1.Location = New System.Drawing.Point(117, 126)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(105, 40)
         Me.Button1.TabIndex = 7

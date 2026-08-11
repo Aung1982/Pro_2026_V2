@@ -80,13 +80,13 @@ Partial Class FrmPurchaseBySuppliervb
         'cboSeller
         '
         Me.cboSeller.BackColor = System.Drawing.Color.White
-        Me.cboSeller.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSeller.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.cboSeller.ForeColor = System.Drawing.Color.Black
         Me.cboSeller.FormattingEnabled = True
         Me.cboSeller.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
         Me.cboSeller.Location = New System.Drawing.Point(160, 185)
         Me.cboSeller.Name = "cboSeller"
-        Me.cboSeller.Size = New System.Drawing.Size(173, 41)
+        Me.cboSeller.Size = New System.Drawing.Size(173, 38)
         Me.cboSeller.TabIndex = 3649
         '
         'Label1
@@ -116,18 +116,18 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.txtSCName.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.txtSCName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.txtSCName.ForeColor = System.Drawing.Color.Black
         Me.txtSCName.FormattingEnabled = True
         Me.txtSCName.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
         Me.txtSCName.Location = New System.Drawing.Point(160, 33)
         Me.txtSCName.Name = "txtSCName"
-        Me.txtSCName.Size = New System.Drawing.Size(173, 41)
+        Me.txtSCName.Size = New System.Drawing.Size(173, 38)
         Me.txtSCName.TabIndex = 3646
         '
         'lblCDetails
         '
-        Me.lblCDetails.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCDetails.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.lblCDetails.ForeColor = System.Drawing.Color.Black
         Me.lblCDetails.Location = New System.Drawing.Point(30, 95)
         Me.lblCDetails.Name = "lblCDetails"
@@ -139,7 +139,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(63, 38)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(90, 30)
@@ -174,7 +174,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.lblSubTotal.AutoSize = True
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(72, 24)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(81, 30)
@@ -196,7 +196,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.lblDisc.AutoSize = True
         Me.lblDisc.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblDisc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblDisc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lblDisc.Location = New System.Drawing.Point(78, 81)
         Me.lblDisc.Name = "lblDisc"
         Me.lblDisc.Size = New System.Drawing.Size(75, 30)
@@ -237,7 +237,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.Color.Black
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label6.Location = New System.Drawing.Point(94, 52)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(81, 30)
@@ -260,7 +260,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.lbl_Cash.AutoSize = True
         Me.lbl_Cash.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl_Cash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lbl_Cash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lbl_Cash.Location = New System.Drawing.Point(97, 147)
         Me.lbl_Cash.Name = "lbl_Cash"
         Me.lbl_Cash.Size = New System.Drawing.Size(78, 30)
@@ -272,19 +272,19 @@ Partial Class FrmPurchaseBySuppliervb
         Me.cboBankAcc.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboBankAcc.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboBankAcc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.cboBankAcc.ForeColor = System.Drawing.Color.Black
         Me.cboBankAcc.FormattingEnabled = True
         Me.cboBankAcc.Location = New System.Drawing.Point(182, 233)
         Me.cboBankAcc.Name = "cboBankAcc"
-        Me.cboBankAcc.Size = New System.Drawing.Size(165, 41)
+        Me.cboBankAcc.Size = New System.Drawing.Size(165, 38)
         Me.cboBankAcc.TabIndex = 3617
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label7.Location = New System.Drawing.Point(85, 237)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(90, 30)
@@ -309,7 +309,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.lbl_TotalRem.AutoSize = True
         Me.lbl_TotalRem.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl_TotalRem.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.lbl_TotalRem.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.lbl_TotalRem.Location = New System.Drawing.Point(28, 317)
         Me.lbl_TotalRem.Name = "lbl_TotalRem"
         Me.lbl_TotalRem.Size = New System.Drawing.Size(147, 30)
@@ -380,7 +380,7 @@ Partial Class FrmPurchaseBySuppliervb
         '
         Me.chkPrint.AutoSize = True
         Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkPrint.Location = New System.Drawing.Point(23, 450)
         Me.chkPrint.Name = "chkPrint"
         Me.chkPrint.Size = New System.Drawing.Size(67, 34)
@@ -466,7 +466,7 @@ Partial Class FrmPurchaseBySuppliervb
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Button4.Location = New System.Drawing.Point(351, 451)
         Me.Button4.Name = "Button4"

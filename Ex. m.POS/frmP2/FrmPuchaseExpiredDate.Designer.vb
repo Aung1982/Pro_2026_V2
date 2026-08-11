@@ -89,7 +89,7 @@ Partial Class FrmPuchaseExpiredDate
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Button4.Location = New System.Drawing.Point(108, 128)
+        Me.Button4.Location = New System.Drawing.Point(119, 128)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(105, 40)
         Me.Button4.TabIndex = 3578

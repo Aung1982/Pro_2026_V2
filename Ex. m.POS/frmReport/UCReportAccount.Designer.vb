@@ -1455,7 +1455,7 @@ Partial Class UCReportAccount
         Me.PnlBS.Controls.Add(Me.PictureBox1)
         Me.PnlBS.Controls.Add(Me.cboBSMonth)
         Me.PnlBS.Controls.Add(Me.cboBSYear)
-        Me.PnlBS.Location = New System.Drawing.Point(916, 59)
+        Me.PnlBS.Location = New System.Drawing.Point(916, 33)
         Me.PnlBS.Name = "PnlBS"
         Me.PnlBS.Size = New System.Drawing.Size(170, 40)
         Me.PnlBS.TabIndex = 3552

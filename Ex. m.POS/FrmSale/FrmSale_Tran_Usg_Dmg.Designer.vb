@@ -75,18 +75,18 @@ Partial Class FrmSale_Tran_Usg_Dmg
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
         Me.txtRemark.Location = New System.Drawing.Point(130, 184)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(360, 40)
+        Me.txtRemark.Size = New System.Drawing.Size(360, 37)
         Me.txtRemark.TabIndex = 3241
         '
         'Label5
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.Label5.Location = New System.Drawing.Point(55, 189)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(72, 30)
@@ -98,7 +98,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         '
         Me.ChkTrnPrice.AutoSize = True
         Me.ChkTrnPrice.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkTrnPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.ChkTrnPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.ChkTrnPrice.Location = New System.Drawing.Point(136, 233)
         Me.ChkTrnPrice.Name = "ChkTrnPrice"
         Me.ChkTrnPrice.Size = New System.Drawing.Size(367, 34)
@@ -112,7 +112,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.btn_7_2026
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
         Me.Button4.Location = New System.Drawing.Point(197, 453)
         Me.Button4.Name = "Button4"
@@ -154,11 +154,11 @@ Partial Class FrmSale_Tran_Usg_Dmg
         'txtQty
         '
         Me.txtQty.AutoSize = True
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtQty.ForeColor = System.Drawing.Color.Black
         Me.txtQty.Location = New System.Drawing.Point(419, 129)
         Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(66, 33)
+        Me.txtQty.Size = New System.Drawing.Size(58, 30)
         Me.txtQty.TabIndex = 3534
         Me.txtQty.Text = "12 pcs"
         '
@@ -177,12 +177,12 @@ Partial Class FrmSale_Tran_Usg_Dmg
         '
         Me.txtDate.BackColor = System.Drawing.Color.White
         Me.txtDate.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtDate.ForeColor = System.Drawing.Color.Black
         Me.txtDate.Location = New System.Drawing.Point(356, 79)
         Me.txtDate.Name = "txtDate"
         Me.txtDate.ReadOnly = True
-        Me.txtDate.Size = New System.Drawing.Size(129, 33)
+        Me.txtDate.Size = New System.Drawing.Size(129, 30)
         Me.txtDate.TabIndex = 3532
         Me.txtDate.Text = "2026-08-01"
         Me.txtDate.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -201,13 +201,13 @@ Partial Class FrmSale_Tran_Usg_Dmg
         'cboSeller
         '
         Me.cboSeller.BackColor = System.Drawing.Color.White
-        Me.cboSeller.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSeller.Font = New System.Drawing.Font("Pyidaungsu", 12.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSeller.ForeColor = System.Drawing.Color.Black
         Me.cboSeller.FormattingEnabled = True
         Me.cboSeller.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
         Me.cboSeller.Location = New System.Drawing.Point(320, 19)
         Me.cboSeller.Name = "cboSeller"
-        Me.cboSeller.Size = New System.Drawing.Size(162, 41)
+        Me.cboSeller.Size = New System.Drawing.Size(162, 38)
         Me.cboSeller.TabIndex = 3530
         '
         'Label7
