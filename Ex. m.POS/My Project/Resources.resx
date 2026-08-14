@@ -160,8 +160,8 @@
   <data name="add_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\bin\Debug\xData\xAppImg\add_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="sale_add_data_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_add_data_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="1_NoDeleteSendOtp1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1_NoDeleteSendOtp1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="expDate_in_dgv-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\expDate_in_dgv-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -217,6 +217,9 @@
   <data name="des_enter" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\des_enter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="purchase_down" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\purchase_down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="barcode_last" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\barcode_last.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -232,8 +235,14 @@
   <data name="3_No Delete" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\3_No Delete.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="PL-Up-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\PL-Up-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="sale_printer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sale_printer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="staff2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\staff2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -247,14 +256,14 @@
   <data name="b_view_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\b_view_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="nav-Report" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nav-Report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Edit_Dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Edit_Dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="printsetting" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\printsetting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="sale_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sale_customer1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Barcode" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Barcode.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -400,9 +409,6 @@
   <data name="_nv_purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\_nv_purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="nav-Report" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\nav-Report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="close_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\close_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -426,6 +432,9 @@
   </data>
   <data name="m_enter" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\m_enter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="des_sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Baht" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Baht.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -451,17 +460,14 @@
   <data name="No_1_2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\No_1_2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="staff" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\staff.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="sale_add_data_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_add_data_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ok" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ok.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="_nv_report" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\_nv_report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Edit_last_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Edit_last_small.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="nav-Setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\nav-Setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -478,8 +484,8 @@
   <data name="des_is_connected" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\des_is_connected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="des_sale" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_sale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Edit_last_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Edit_last_small.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Banner-Dsb-7-2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Banner-Dsb-7-2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -490,8 +496,8 @@
   <data name="Plus_2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Plus_2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="purchase_down" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\purchase_down.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="sale_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sale_customer1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="No_3_2026" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\No_3_2026.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -558,8 +564,5 @@
   </data>
   <data name="added_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\bin\Debug\xData\xAppImg\added_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="1_NoDeleteSendOtp1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1_NoDeleteSendOtp1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

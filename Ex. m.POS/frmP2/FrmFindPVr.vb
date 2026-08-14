@@ -93,7 +93,6 @@ Public Class FrmFindPVr
         Next
 
     End Sub
-
     Private Sub Shop_Click(sender As Object, e As EventArgs)
         'အားလုံးကို Normal ပြန်လုပ်
         For Each ctl As Control In pnlShop.Controls

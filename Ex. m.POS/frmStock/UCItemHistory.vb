@@ -117,7 +117,7 @@ Public Class UCItemHistory
     Private Sub Dgv_His2_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) 'Handles DgvVr.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If Dgv_His2.Columns(e.ColumnIndex).Name = "Column5" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub

@@ -242,7 +242,7 @@ Public Class UC_PDraft
     Private Sub DgvVr_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) 'Handles DgvVr.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If Dgv_Draft.Columns(e.ColumnIndex).Name = "Column9" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub

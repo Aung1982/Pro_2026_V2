@@ -518,7 +518,7 @@ Public Class UCItemSetPrice
     Private Sub Dgv_His2_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) 'Handles DgvVr.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If Dgv_Row.Columns(e.ColumnIndex).Name = "Column2" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub

@@ -135,6 +135,9 @@
   <metadata name="DataGridViewTextBoxColumn10.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="Column1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="DataGridViewTextBoxColumn9.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -153,16 +156,32 @@
   <metadata name="Column5.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="DataGridViewTextBoxColumn3.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <data name="Label65.Text" xml:space="preserve">
+    <value>❶ ၂ ထက်ကျော်နေလျှင် (အလွန်စိတ်ချရသော အခြေအနေ)
+သုံးသပ်ချက်: 
+ရေတိုကြွေးမြီဆပ်ရန် စိတ်ချရသော အခြေအနေဖြစ်သည်။ သို့သော် ဆိုင်တွင် လူမကြိုက်သော ကုန်ပစ္စည်းအဟောင်းများ (Dead Stock) ပုံနေခြင်းကြောင့် Inventory ကုန်လက်ကျန်တန်ဖိုးတက်နေခြင်း ရှိ၊ မရှိ ပြန်လည်စစ်ဆေးသင့်သည်။
+
+❷ ၁.၂ မှ ၁.၉ ကြား (မျှတ ကျန်းမာသော အခြေအနေ)
+သုံးသပ်ချက်: 
+လက်လီလက်ကားလုပ်ငန်းအတွက် အကောင်းဆုံးအခြေအနေဖြစ်သည်။ ဝယ်ကုန်/ရောင်းကုန် သိုလှောင်မှု မျှတပြီး၊ လက်ထဲတွင် ငွေသားလည်ပတ်မှုနှင့် Supplier များကို အကြွေး ပြန်ဆပ်နိုင်စွမ်း အလွန်ကောင်းမွန်နေသည်။
+
+❸ ၁.၂ အောက်နည်းနေလျှင် (အန္တရာယ်ရှိသော အခြေအနေ)
+သုံးသပ်ချက်: 
+သတိပြုရန်။ ဆိုင်တွင် ငွေသားပြတ်လပ်မှု ကြုံတွေ့ရနိုင်သည်။ အကြွေးဝယ်ယူထားသော ကုန်ဖိုး (Wholesale Payables) များ ပေးချေနိုင်ရန်အတွက် အကြွေးကျန်များကို မြန်မြန်ကောက်ခံခြင်းနှင့် ကုန်ပစ္စည်းများကို ငွေသားဖြင့် အမြန်ဆုံးထုတ်ရောင်းခြင်းများ ဆောင်ရွက်ရမည်။</value>
+  </data>
+  <metadata name="DataGridViewTextBoxColumn13.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="DataGridViewTextBoxColumn4.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="DataGridViewTextBoxColumn14.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="DataGridViewTextBoxColumn5.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="DataGridViewTextBoxColumn15.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="DataGridViewTextBoxColumn6.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="DataGridViewTextBoxColumn16.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Column2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

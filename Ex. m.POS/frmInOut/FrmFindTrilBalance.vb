@@ -170,4 +170,9 @@
         Me.Close()
     End Sub
 
+    Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
+        reSetMClr()
+        LoadShop()
+        setThisMonthClr()
+    End Sub
 End Class

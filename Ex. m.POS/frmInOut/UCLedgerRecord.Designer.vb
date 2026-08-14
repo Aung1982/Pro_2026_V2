@@ -61,7 +61,6 @@ Partial Class UCLedgerRecord
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.btnSearch = New System.Windows.Forms.PictureBox()
         Me.pnlAll = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -74,13 +73,17 @@ Partial Class UCLedgerRecord
         Me.lblInOutRcd = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.lblLedger = New System.Windows.Forms.Label()
+        Me.pnlShipCost = New System.Windows.Forms.Panel()
+        Me.picShipCost = New System.Windows.Forms.PictureBox()
+        Me.lblShipCost = New System.Windows.Forms.Label()
         Me.pnlCredit.SuspendLayout()
         CType(Me.DGVLedger, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvInOut, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnSearch, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlAll.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.Panel1.SuspendLayout()
+        Me.pnlShipCost.SuspendLayout()
+        CType(Me.picShipCost, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'pnlCredit
@@ -336,18 +339,6 @@ Partial Class UCLedgerRecord
         Me.DataGridViewTextBoxColumn10.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
         '
-        'btnSearch
-        '
-        Me.btnSearch.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
-        Me.btnSearch.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Serarch_7_2026
-        Me.btnSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnSearch.Location = New System.Drawing.Point(14, 45)
-        Me.btnSearch.Name = "btnSearch"
-        Me.btnSearch.Size = New System.Drawing.Size(209, 60)
-        Me.btnSearch.TabIndex = 3602
-        Me.btnSearch.TabStop = False
-        '
         'pnlAll
         '
         Me.pnlAll.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
@@ -490,14 +481,52 @@ Partial Class UCLedgerRecord
         Me.lblLedger.TabIndex = 3598
         Me.lblLedger.Text = "Ledger"
         '
+        'pnlShipCost
+        '
+        Me.pnlShipCost.BackColor = System.Drawing.Color.FromArgb(CType(CType(26, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(107, Byte), Integer))
+        Me.pnlShipCost.Controls.Add(Me.picShipCost)
+        Me.pnlShipCost.Controls.Add(Me.lblShipCost)
+        Me.pnlShipCost.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.pnlShipCost.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.pnlShipCost.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.pnlShipCost.Location = New System.Drawing.Point(14, 45)
+        Me.pnlShipCost.Name = "pnlShipCost"
+        Me.pnlShipCost.Size = New System.Drawing.Size(209, 60)
+        Me.pnlShipCost.TabIndex = 3639
+        '
+        'picShipCost
+        '
+        Me.picShipCost.BackColor = System.Drawing.Color.Transparent
+        Me.picShipCost.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.picShipCost.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.picShipCost.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.picShipCost.Location = New System.Drawing.Point(139, 6)
+        Me.picShipCost.Margin = New System.Windows.Forms.Padding(0)
+        Me.picShipCost.Name = "picShipCost"
+        Me.picShipCost.Padding = New System.Windows.Forms.Padding(5)
+        Me.picShipCost.Size = New System.Drawing.Size(48, 48)
+        Me.picShipCost.TabIndex = 3556
+        Me.picShipCost.TabStop = False
+        '
+        'lblShipCost
+        '
+        Me.lblShipCost.AutoSize = True
+        Me.lblShipCost.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblShipCost.ForeColor = System.Drawing.Color.White
+        Me.lblShipCost.Location = New System.Drawing.Point(29, 12)
+        Me.lblShipCost.Name = "lblShipCost"
+        Me.lblShipCost.Size = New System.Drawing.Size(70, 33)
+        Me.lblShipCost.TabIndex = 0
+        Me.lblShipCost.Text = "Search"
+        '
         'UCLedgerRecord
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer), CType(CType(246, Byte), Integer))
+        Me.Controls.Add(Me.pnlShipCost)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.pnlCredit)
-        Me.Controls.Add(Me.btnSearch)
         Me.Controls.Add(Me.pnlAll)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
@@ -506,18 +535,19 @@ Partial Class UCLedgerRecord
         Me.pnlCredit.ResumeLayout(False)
         CType(Me.DGVLedger, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvInOut, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnSearch, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlAll.ResumeLayout(False)
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        Me.pnlShipCost.ResumeLayout(False)
+        Me.pnlShipCost.PerformLayout()
+        CType(Me.picShipCost, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
 
     Friend WithEvents pnlCredit As Panel
-    Friend WithEvents btnSearch As PictureBox
     Friend WithEvents pnlAll As Panel
     Friend WithEvents Panel2 As Panel
     Friend WithEvents lblAllTitle As Label
@@ -552,4 +582,7 @@ Partial Class UCLedgerRecord
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
+    Friend WithEvents pnlShipCost As Panel
+    Friend WithEvents picShipCost As PictureBox
+    Friend WithEvents lblShipCost As Label
 End Class

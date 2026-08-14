@@ -7,51 +7,50 @@ Imports Newtonsoft.Json.Linq
 
 Module Mod_Noti
     Public connNoti As HubConnection
-    'Await InitSignalR()  
-    'Public Async Function InitSignalR() As Task
-    '    connNoti = New HubConnectionBuilder().
-    '        WithUrl(HttpPrefix & "/chatHub?token=" & RegKey).
-    '        WithAutomaticReconnect(New TimeSpan() {
-    '            TimeSpan.FromSeconds(5),
-    '            TimeSpan.FromSeconds(10),
-    '            TimeSpan.FromSeconds(30),
-    '            TimeSpan.FromSeconds(60)
-    '        }).
-    '        Build()
+    Private _frmDashboard As FrmDeshboard = Nothing
 
-    '    connNoti.ServerTimeout = TimeSpan.FromSeconds(30)
-    '    connNoti.KeepAliveInterval = TimeSpan.FromSeconds(15)
-    '    ' 💡 Connection events
-    '    AddHandler connNoti.Closed, AddressOf OnConnClosed
-    '    AddHandler connNoti.Reconnecting, AddressOf OnReconnecting
-    '    AddHandler connNoti.Reconnected, AddressOf OnReconnected
+    Public Sub RegisterDashboard(frm As FrmDeshboard)
+        _frmDashboard = frm
+    End Sub
 
-    '    connNoti.On(Of String, String, String, String)("ReceiveMessage",
-    'Sub(RegKey_, LoginAc, message, title)
+    Public Sub UnregisterDashboard(frm As FrmDeshboard)
+        If Object.ReferenceEquals(_frmDashboard, frm) Then
+            _frmDashboard = Nothing
+        End If
+    End Sub
 
-    '    If RegKey <> RegKey_ Then Return
-    '    If title <> "UserLogin" AndAlso LoginAc = RegAcNo Then Return
-    '    Task.Run(Async Function()
-    '                 Try
-    '                     Await RcvMsgAction(title, message)
-    '                 Catch ex As Exception
-    '                     LogError("ReceiveMessage", ex)
-    '                 End Try
-    '             End Function)
+    Public Sub SetStatus(text As String, color As Color)
+        Dim frm As FrmDeshboard = _frmDashboard
 
-    'End Sub)
-
-    '    ' 💡 Receive messages from server
-    '    'connNoti.On(Of String, String, String, String)("ReceiveMessage",
-    '    '    Sub(RegKey_, LoginAc, message, title)
-    '    '        If title = "UserLogin" And RegKey = RegKey_ Then
-    '    '            RcvMsgAction(title, message)
-    '    '        ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
-    '    '            RcvMsgAction(title, message)
-    '    '        End If
-    '    '    End Sub)
-    '    'Await StartConn()
-    'End Function
+        If frm Is Nothing Then Exit Sub
+        If frm.IsDisposed Then Exit Sub
+        If Not frm.IsHandleCreated Then Exit Sub
+        If frm.InvokeRequired Then
+            frm.BeginInvoke(
+                New Action(
+                    Sub()
+                        If frm.IsDisposed Then Exit Sub
+                        frm.lblStatus.Text = text
+                        frm.lblStatus.ForeColor = color
+                    End Sub
+                )
+            )
+            Exit Sub
+        End If
+        frm.lblStatus.Text = text
+        frm.lblStatus.ForeColor = color
+    End Sub
+    'Private Sub SetStatus(text As String, color As Color) ' Old Data
+    '    If FrmDeshboard.lblStatus.InvokeRequired Then
+    '        FrmDeshboard.lblStatus.Invoke(Sub()
+    '                                          FrmDeshboard.lblStatus.Text = text
+    '                                          FrmDeshboard.lblStatus.ForeColor = color
+    '                                      End Sub)
+    '    Else
+    '        FrmDeshboard.lblStatus.Text = text
+    '        FrmDeshboard.lblStatus.ForeColor = color
+    '    End If
+    'End Sub
 
     Public Async Function InitSignalR() As Task
         connNoti = New HubConnectionBuilder().
@@ -87,17 +86,6 @@ Module Mod_Noti
                                                                          End Sub)
         Await StartConn()
     End Function
-    ' 💡 Receive messages from server
-    'connNoti.On(Of String, String, String, String)("ReceiveMessage",
-    '    Sub(RegKey_, LoginAc, message, title)
-    '        If title = "UserLogin" And RegKey = RegKey_ Then
-    '            RcvMsgAction(title, message)
-    '        ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
-    '            RcvMsgAction(title, message)
-    '        End If
-    '    End Sub)
-
-
     Private ReadOnly _notiLock As New SemaphoreSlim(1, 1)
     Public Async Function RcvMsgAction(ByVal Title As String, ByVal msg As String) As Task
         Await _notiLock.WaitAsync()
@@ -206,9 +194,6 @@ Module Mod_Noti
             _notiLock.Release()
         End Try
     End Function
-
-
-
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)
         Try
             If connNoti.State = HubConnectionState.Connected Then
@@ -221,7 +206,6 @@ Module Mod_Noti
         End Try
 
     End Sub
-
     Public Function CreateTBL_OffNonRtn(ByVal v1 As String) As Boolean
         Dim cmd As SQLiteCommand
         Try
@@ -236,7 +220,6 @@ Module Mod_Noti
             Return False
         End Try
     End Function
-
     Private Async Function StartConn() As Task
         Try
             Await connNoti.StartAsync()
@@ -246,7 +229,6 @@ Module Mod_Noti
             SetStatus("Disconnected ❌ " & ex.Message, Color.Red)
         End Try
     End Function
-
     Private Async Function JoinChat() As Task
         Try
             Dim userConnection As New UserConnection() With {.ConnectionID = connNoti.ConnectionId, .UserName = RegKey, .ShopName = RegAcNo}
@@ -287,16 +269,6 @@ Module Mod_Noti
         Catch
         End Try
     End Sub
-    Private Sub SetStatus(text As String, color As Color)
-        If FrmDeshboard.lblStatus.InvokeRequired Then
-            FrmDeshboard.lblStatus.Invoke(Sub()
-                                              FrmDeshboard.lblStatus.Text = text
-                                              FrmDeshboard.lblStatus.ForeColor = color
-                                          End Sub)
-        Else
-            FrmDeshboard.lblStatus.Text = text
-            FrmDeshboard.lblStatus.ForeColor = color
-        End If
-    End Sub
+
 
 End Module

@@ -77,20 +77,20 @@ Partial Class FrmFindPVr
         '
         'txtEDate
         '
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
         Me.txtEDate.Location = New System.Drawing.Point(222, 11)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(130, 40)
+        Me.txtEDate.Size = New System.Drawing.Size(130, 37)
         Me.txtEDate.TabIndex = 3530
         '
         'txtSDate
         '
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 12.75!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
         Me.txtSDate.Location = New System.Drawing.Point(22, 11)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(130, 40)
+        Me.txtSDate.Size = New System.Drawing.Size(130, 37)
         Me.txtSDate.TabIndex = 3531
         '
         'Label5

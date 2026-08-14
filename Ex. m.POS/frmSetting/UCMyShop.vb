@@ -293,7 +293,7 @@ Public Class UCMyShop
     Private Sub DgvTopup_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvTopup.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DgvTopup.Columns(e.ColumnIndex).Name = "Column2" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub

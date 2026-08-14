@@ -134,7 +134,7 @@ Partial Class UCDraft
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 14.0!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(177, 70)
+        Me.Label2.Location = New System.Drawing.Point(9, 75)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(65, 33)
         Me.Label2.TabIndex = 3409
@@ -145,11 +145,11 @@ Partial Class UCDraft
         Me.lblName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblName.AutoSize = True
         Me.lblName.Font = New System.Drawing.Font("Pyidaungsu", 14.0!)
-        Me.lblName.Location = New System.Drawing.Point(263, 70)
+        Me.lblName.Location = New System.Drawing.Point(84, 75)
         Me.lblName.Name = "lblName"
-        Me.lblName.Size = New System.Drawing.Size(101, 33)
+        Me.lblName.Size = New System.Drawing.Size(21, 33)
         Me.lblName.TabIndex = 3410
-        Me.lblName.Text = "မောင်မောင်"
+        Me.lblName.Text = "-"
         '
         'cboSearchType
         '
@@ -170,7 +170,7 @@ Partial Class UCDraft
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 14.0!)
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(556, 70)
+        Me.Label3.Location = New System.Drawing.Point(556, 75)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(90, 33)
         Me.Label3.TabIndex = 3472
@@ -729,11 +729,11 @@ Partial Class UCDraft
         Me.lblAmount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblAmount.AutoSize = True
         Me.lblAmount.Font = New System.Drawing.Font("Pyidaungsu", 14.0!)
-        Me.lblAmount.Location = New System.Drawing.Point(652, 70)
+        Me.lblAmount.Location = New System.Drawing.Point(652, 75)
         Me.lblAmount.Name = "lblAmount"
-        Me.lblAmount.Size = New System.Drawing.Size(60, 33)
+        Me.lblAmount.Size = New System.Drawing.Size(21, 33)
         Me.lblAmount.TabIndex = 3407
-        Me.lblAmount.Text = "70000"
+        Me.lblAmount.Text = "-"
         Me.lblAmount.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Panel5

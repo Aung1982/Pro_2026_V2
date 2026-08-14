@@ -780,16 +780,52 @@
     <Compile Include="frmInOut\UsingForm\In\FrmPrePaidIncome.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\frmCalculatePLAndBS.Designer.vb">
+      <DependentUpon>frmCalculatePLAndBS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\frmCalculatePLAndBS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmFindBS.Designer.vb">
+      <DependentUpon>FrmFindBS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmFindBS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\frmFindCF.Designer.vb">
+      <DependentUpon>frmFindCF.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\frmFindCF.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\frmFindPL.Designer.vb">
+      <DependentUpon>frmFindPL.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\frmFindPL.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\FrmFindPos.Designer.vb">
       <DependentUpon>FrmFindPos.vb</DependentUpon>
     </Compile>
     <Compile Include="frmReport\FrmFindPos.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\FrmFindRatio.Designer.vb">
+      <DependentUpon>FrmFindRatio.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmFindRatio.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\UCPosRpt_bak.Designer.vb">
       <DependentUpon>UCPosRpt_bak.vb</DependentUpon>
     </Compile>
     <Compile Include="frmReport\UCPosRpt_bak.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmReport\UCReportAccount_Bak.Designer.vb">
+      <DependentUpon>UCReportAccount_Bak.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCReportAccount_Bak.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\FrmDeliverySetting.Designer.vb">
@@ -2228,11 +2264,29 @@
     <EmbeddedResource Include="frmInOut\UsingForm\In\FrmPrePaidIncome.resx">
       <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\frmCalculatePLAndBS.resx">
+      <DependentUpon>frmCalculatePLAndBS.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmFindBS.resx">
+      <DependentUpon>FrmFindBS.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\frmFindCF.resx">
+      <DependentUpon>frmFindCF.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\frmFindPL.resx">
+      <DependentUpon>frmFindPL.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmFindPos.resx">
       <DependentUpon>FrmFindPos.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmFindRatio.resx">
+      <DependentUpon>FrmFindRatio.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCPosRpt_bak.resx">
       <DependentUpon>UCPosRpt_bak.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCReportAccount_Bak.resx">
+      <DependentUpon>UCReportAccount_Bak.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmDeliverySetting.resx">
       <DependentUpon>FrmDeliverySetting.vb</DependentUpon>
@@ -3000,6 +3054,8 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\PL-Up-7-20261.png" />
+    <None Include="Resources\PL-Up-7-2026.png" />
     <None Include="Resources\1_NoDeleteSendOtp1.png" />
     <None Include="Resources\1_NoDeleteSendOtp.png" />
     <None Include="Resources\1_NoDeleteOtp.png" />

@@ -187,7 +187,7 @@ Public Class UCLedgerRecord
     End Sub
 
 
-    Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
+    Private Sub lblShipCost_Click(sender As Object, e As EventArgs) Handles lblShipCost.Click, picShipCost.Click, pnlShipCost.Click
         If lblInOutRcd.ForeColor = Color.White Then
             FrmFindWallet.ShowDialog()
         Else

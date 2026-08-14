@@ -600,7 +600,7 @@ Public Class UCCashBook
     Private Sub dgvCashIn_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvCashIn.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If dgvCashIn.Columns(e.ColumnIndex).Name = "colDetails" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub
@@ -615,7 +615,7 @@ Public Class UCCashBook
     Private Sub dgvCashOut_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvCashOut.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If dgvCashOut.Columns(e.ColumnIndex).Name = "colDetails" Then
-            e.Value = My.Resources.Resources.details_in_dgv
+            e.Value = My.Resources.Resources.Edit_last_edit
             e.FormattingApplied = True
         End If
     End Sub

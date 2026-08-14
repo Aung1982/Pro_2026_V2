@@ -1402,7 +1402,7 @@ Public Class UCDebitCredit
         If DgvByOne.Columns(e.ColumnIndex).Name = "ColDetails" Then
             Dim titleValue As String = Convert.ToString(DgvByOne.Rows(e.RowIndex).Cells("ColTitle").Value).Trim()
             If titleValue = "အကြွေးဝယ်" Then
-                e.Value = My.Resources.Resources.details_in_dgv
+                e.Value = My.Resources.Resources.Edit_last_edit
             Else
                 e.Value = My.Resources.Resources.empty_in_dgv
             End If
@@ -1424,11 +1424,11 @@ Public Class UCDebitCredit
         If DGVDueDate.Columns(e.ColumnIndex).Name = "ColDetails" Then
             'Dim titleValue As String = Convert.ToString(DGVDueDate.Rows(e.RowIndex).Cells("ColTitle").Value).Trim()
             'If titleValue = "အကြွေးဝယ်" Then
-            e.Value = My.Resources.Resources.details_in_dgv
-                'Else
-                '    e.Value = My.Resources.Resources.empty_in_dgv
-                'End If
-                e.FormattingApplied = True
+            e.Value = My.Resources.Resources.Edit_last_edit
+            'Else
+            '    e.Value = My.Resources.Resources.empty_in_dgv
+            'End If
+            e.FormattingApplied = True
         End If
     End Sub
 
