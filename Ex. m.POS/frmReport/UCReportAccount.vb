@@ -77,8 +77,8 @@ Public Class UCReportAccount
         lblPLNetProfit.Text = "0"
         grpVisivle()
         pnlPL.Visible = True
-
         BtnRadtBackColor()
+        DgvBS_Adj()
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -148,7 +148,6 @@ Public Class UCReportAccount
             Dgv_Tri.Columns(2).DefaultCellStyle.Format = "N0"
         End If
     End Sub
-
 
     Public Sub AssignToRow(ByVal no As String, ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
         Dgv_Tri.Rows.Add()
@@ -450,56 +449,6 @@ Public Class UCReportAccount
         FrmRptForCheckGP.ShowDialog()
     End Sub
 
-    Public Sub AssignToBS(ByVal t1 As String, ByVal amt1 As String, ByVal t2 As String, ByVal amt2 As String,
-                           ByVal k1 As String, ByVal k2 As String, ByVal f1 As String, ByVal f2 As String)
-        Dgv_BS.Rows.Add()
-        Dim rw As Integer = Dgv_BS.Rows.Count - 1
-        Dgv_BS.Rows(rw).Cells(0).Value = t1
-        Dgv_BS.Rows(rw).Cells(1).Value = amt1
-        Dgv_BS.Rows(rw).Cells(2).Value = t2
-        Dgv_BS.Rows(rw).Cells(3).Value = amt2
-        Dgv_BS.Rows(rw).Cells(4).Value = k1
-        Dgv_BS.Rows(rw).Cells(5).Value = k2
-
-        Select Case f1
-            Case "1"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11
-                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.FromArgb(125, 125, 125)
-            Case "2"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11
-                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Black
-
-                Dgv_BS.Rows(rw).Cells(1).Value = ""
-            Case "3"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11b
-                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Black
-                Dgv_BS.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238)
-            Case "4"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11b
-                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Black
-                Dgv_BS.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-        End Select
-
-        Select Case f2
-            Case "1"
-                Dgv_BS.Rows(rw).Cells(3).Style.Font = Ft11
-                Dgv_BS.Rows(rw).Cells(3).Style.ForeColor = Color.FromArgb(125, 125, 125)
-            Case "2"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11
-                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Black
-
-                Dgv_BS.Rows(rw).Cells(3).Value = ""
-            Case "3"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11b
-                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Black
-
-            Case "4"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11b
-                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Black
-                'Dgv_BS.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238)
-        End Select
-    End Sub
-
     Private Class BSRow
         Public Desc As String
         Public Amt As String
@@ -642,7 +591,6 @@ Public Class UCReportAccount
             row.DefaultCellStyle.BackColor = Color.FromArgb(250, 250, 250)
         End If
     End Sub
-
     Private Sub StyleSide(rowIndex As Integer, isLeft As Boolean, ft As Integer)
         Dim cDesc As Integer = If(isLeft, 0, 2)
         Dim cAmt As Integer = If(isLeft, 1, 3)
@@ -670,7 +618,6 @@ Public Class UCReportAccount
         End Select
 
     End Sub
-
     Private Sub DgvBS_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
         Try
             'Dim n_ As String = DgvBS.CurrentRow.Cells(2).Value.ToString
@@ -732,8 +679,6 @@ Public Class UCReportAccount
 
         End Try
     End Sub
-
-
     Private Sub BtnRadtBackColor()
         btnFifo.BackColor = Color.White
         btnFifo.ForeColor = Color.Black
@@ -784,7 +729,7 @@ Public Class UCReportAccount
 
         Button5.Visible = True
         grpVisivle()
-        pnlPL.Visible = True
+        pnlBalanceSheet.Visible = True
         Using frm As New FrmFindBS(Me)
             frm.ShowDialog()
         End Using
@@ -821,7 +766,93 @@ Public Class UCReportAccount
             frm.ShowDialog()
         End Using
     End Sub
+    Private Sub DgvBS_Adj()
+        Dgv_BS.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        With Dgv_BS.Columns
+            .Item("clm1").FillWeight = 35
+            .Item("clm2").FillWeight = 15
+            .Item("clm3").FillWeight = 15
+            .Item("clm4").FillWeight = 35
+        End With
+        'Dgv_BS.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        'Dgv_BS.Columns("colNo").Width = 40
 
+        Dgv_BS.Columns("clm2").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        Dgv_BS.Columns("clm2").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+        Dgv_BS.Columns("clm4").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        Dgv_BS.Columns("clm4").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+    End Sub
+    'Private Async Sub BalanceSheet()
+
+    '    'If cboBSMonth.SelectedIndex < 0 Then
+    '    '    MsgBox("Select Month!")
+    '    '    Exit Sub
+    '    'End If
+
+    '    If cboBSYear.Text = "" Then
+    '        MsgBox("Select Year!")
+    '        Exit Sub
+    '    End If
+
+    '    Dgv_Ratio.Rows.Clear()
+    '    dt_right.Rows.Clear()
+    '    dt_left.Rows.Clear()
+    '    Dgv_BS.Rows.Clear()
+    '    'New Here
+    '    lblBS_Cash.Text = "0"
+    '    lblBS_Item.Text = "0"
+    '    lblBS_YaYanShi.Text = "0"
+    '    lblBS_PaYanShi.Text = "0"
+    '    lblBS_Fix.Text = "0"
+    '    lblBS_PrvProfit.Text = "0"
+    '    Dim jsonObject As New JObject()
+    '    jsonObject("RegKey") = RegKey
+    '    jsonObject("BsYear") = CInt(ChangeNumber(cboBSYear.Text))
+    '    jsonObject("BsMonth") = cboBSMonth.SelectedIndex ' CStr(cboBSMonth.SelectedIndex) 'CStr(cboBSMonth.SelectedIndex + 1)
+    '    Dim jsonToSend As String = jsonObject.ToString()
+    '    Dim dt As DataTable
+    '    Me.Cursor = Cursors.WaitCursor
+    '    Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/BalanceSheetGet_dt_3", jsonToSend)
+    '    Me.Cursor = Cursors.Arrow
+    '    If api.Success Then
+    '        dt = api.Table
+    '    Else
+    '        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+    '        Exit Sub
+    '    End If
+    '    'End New
+    '    Dim CashBank As Double = 0
+    '    Dim StkValue As Double = 0
+    '    Dim YaYanShi As Double = 0
+    '    Dim PayYanShi As Double = 0
+    '    Dim FixAmt As Double = 0
+    '    Dim thisYrProfit As Double = 0
+    '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '        BuildBS_Aligned(dt)
+    '        For i As Integer = 0 To dt.Rows().Count - 1
+    '            With dt.Rows(i)
+    '                If .Item("Type") = "CAClosingCash" Then CashBank += .Item("Amt_m")
+    '                If .Item("Type") = "CAClosingBank" Then CashBank += .Item("Amt_m")
+    '                If .Item("Type") = "StkInvAmt" Then StkValue += .Item("Amt_m")
+    '                If .Item("Type") = "AccReceive" Then YaYanShi += .Item("Amt_m")
+    '                If .Item("Type") = "AccountsPayable" Then PayYanShi += .Item("Amt_p")
+    '                If .Item("Type") = "TotalFixed" Then FixAmt += .Item("Amt_m")
+    '                If .Item("Type") = "AllProfitYearly" Then thisYrProfit += .Item("Amt_p")
+    '            End With
+    '        Next
+    '        lblBS_Cash.Text = Tp(CashBank)
+    '        lblBS_Item.Text = Tp(StkValue)
+    '        lblBS_YaYanShi.Text = Tp(YaYanShi)
+    '        lblBS_PaYanShi.Text = Tp(PayYanShi)
+    '        lblBS_Fix.Text = Tp(FixAmt)
+    '        lblBS_PrvProfit.Text = Tp(thisYrProfit)
+    '        'LoadAll_BS()
+    '        Rpt_Print_Label = "Balance Sheet"
+    '        Rpt_Print_Dgv = Dgv_BS
+    '    End If
+    'End Sub
     Public Async Sub FindBalanceSheet(ByVal yr_ As Integer, ByVal mth_ As Integer, ByVal getInfo As String)
         'If cboBSYear.Text = "" Then
         '    MsgBox("Select Year!")
@@ -932,10 +963,6 @@ Public Class UCReportAccount
             Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-    End Sub
-
-    Private Sub Label65_Click(sender As Object, e As EventArgs) Handles Label65.Click
-
     End Sub
 
     Public Async Sub Ratio(ByVal yr_ As Integer, ByVal mth_ As Integer, ByVal info_ As String)

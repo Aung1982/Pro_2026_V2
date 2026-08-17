@@ -379,6 +379,7 @@ Partial Class FrmFindBS
         Me.Name = "FrmFindBS"
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Filter"
         Me.Panel1.ResumeLayout(False)
         Me.pnlMonth.ResumeLayout(False)
