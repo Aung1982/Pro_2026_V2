@@ -237,7 +237,7 @@ Public Class UCSale
                                             ByVal isCreditSale As Integer) As Boolean
         If Not RegKey.Equals("mPosReg7766", StringComparison.OrdinalIgnoreCase) Then Return False
         'If bankAmount <> 0 OrElse creditAmount <> 0 OrElse isCreditSale <> 0 Then Return False
-        If creditAmount <> 0 OrElse isCreditSale <> 0 Then Return False
+        'If creditAmount <> 0 OrElse isCreditSale <> 0 Then Return False
         If dliAid <> 0 OrElse deliveryManAid <> 0 Then Return False
 
         For Each row As DataRow In dt_Src.Rows
@@ -1928,6 +1928,7 @@ New DataColumn("V2PriceRate", GetType(Double))
                 End If
 
             Case Keys.F7
+            Case Keys.F7
                 If dt_Src.Rows.Count = 0 Then
                     With FrmNoData
                         .data_ = "စာရင်းသွင်းရန် Data မရှိပါ"
@@ -1935,7 +1936,74 @@ New DataColumn("V2PriceRate", GetType(Double))
                     End With
                     Exit Sub
                 End If
-                CustSale()
+
+                If RegKey.Equals("mPosReg7766", StringComparison.OrdinalIgnoreCase) Then
+
+                    Dim grandTotal As Decimal =
+                        Convert.ToDecimal(Sale_NetTotal_)
+
+                    Using paymentForm As New FrmSalePaymentSplit(
+                        grandTotal,
+                        True)
+
+                        If paymentForm.ShowDialog(Me.FindForm()) <>
+                           DialogResult.OK Then
+                            Exit Sub
+                        End If
+
+                        CustID = paymentForm.CustomerId
+                        CustName = paymentForm.CustomerName
+
+                        _saleV2Payments =
+                            New List(Of SaleV2PaymentData)(
+                                paymentForm.Payments)
+
+                        Dim cashTotal As Decimal =
+                            _saleV2Payments.
+                                Where(Function(x) String.Equals(
+                                    x.PaymentType,
+                                    "CASH",
+                                    StringComparison.OrdinalIgnoreCase)).
+                                Sum(Function(x) x.Amount)
+
+                        Dim bankTotal As Decimal = _saleV2Payments.Where(Function(x) String.Equals(x.PaymentType, "BANK",
+                                    StringComparison.OrdinalIgnoreCase)).
+                                Sum(Function(x) x.Amount)
+
+                        Dim creditTotal As Decimal = Math.Round(grandTotal - cashTotal - bankTotal, 4)
+
+                        Dim legacyBankName As String = "CASH"
+
+                        Dim firstBank As SaleV2PaymentData =
+                            _saleV2Payments.
+                                FirstOrDefault(Function(x) String.Equals(x.PaymentType, "BANK", StringComparison.OrdinalIgnoreCase))
+
+                        If firstBank IsNot Nothing Then
+                            legacyBankName = firstBank.PaymentAccountName
+                        End If
+                        Dim vCash As String = Tpc(Convert.ToDouble(cashTotal + bankTotal))
+                        Dim vChange As String = Tpc(0)
+                        SaveToPurchase(
+                            paymentForm.PrintVoucher,
+                            legacyBankName,
+                            vChange,
+                            vCash,
+                            Convert.ToDouble(cashTotal),
+                            Convert.ToDouble(bankTotal),
+                            Convert.ToDouble(creditTotal))
+                    End Using
+
+                Else
+                    CustSale()
+                End If
+                'If dt_Src.Rows.Count = 0 Then
+                '    With FrmNoData
+                '        .data_ = "စာရင်းသွင်းရန် Data မရှိပါ"
+                '        .ShowDialog()
+                '    End With
+                '    Exit Sub
+                'End If
+                'CustSale()
 
             Case Keys.F8
                 If dt_Src.Rows.Count = 0 Then
