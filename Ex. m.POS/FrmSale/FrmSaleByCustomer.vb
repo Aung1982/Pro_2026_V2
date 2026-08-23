@@ -311,6 +311,7 @@ Public Class FrmSaleByCustomer
         End If
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         Dim NetCrdSaleAmt As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)
+
         UCSale.U.SaveSale(Lbl_P, Lbl_Dta, V_lbl, chkPrint.Checked, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 1, dueDate, NetCrdSaleAmt)
         Me.Close()
     End Sub

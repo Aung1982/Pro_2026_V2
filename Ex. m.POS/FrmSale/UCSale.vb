@@ -3060,6 +3060,18 @@ New DataColumn("V2PriceRate", GetType(Double))
         V_lbl(9) = CTown
         V_lbl(10) = CDivision
         SaveSale(Lbl_P, Lbl_Dta, V_lbl, Prt, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 0, "", 0)
+        'Dim isCreditSale As Integer = 0
+        'Dim netCreditSaleAmount As Double = 0
+
+        'If Crd_Amt > 0 Then
+        '    isCreditSale = 1
+        '    'IMPORTANT:
+        '    'Legacy sp_SaveSale_FULL_3 က
+        '    '@NCrdSaleAmt = @NetCrdSaleAmt - (@CashAmt + @BnkAmt)
+        '    'လို့တွက်တာမို့ GrandTotal ကိုပို့ရမယ်။
+        '    netCreditSaleAmount = Sale_NetTotal_
+        'End If
+        'SaveSale(Lbl_P, Lbl_Dta, V_lbl, Prt, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, isCreditSale, "", netCreditSaleAmount)
     End Sub
     Public Sub SaveDraft(ByVal CName As String, ByVal Odr As Integer, ByVal CID_ As Integer)
         'Check Stk
