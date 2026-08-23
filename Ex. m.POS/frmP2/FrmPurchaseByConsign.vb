@@ -24,7 +24,7 @@ Public Class FrmPurchaseByConsign
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select SName From TblSProfile Where isConsign =0", con_off)
+        da = New SQLiteDataAdapter("Select SName From TblSProfile Where isConsign =1", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SName") = ""
@@ -258,6 +258,7 @@ Public Class FrmPurchaseByConsign
             dt = ds.Tables("A")
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 UC_Purchase.U.ConsigID = dt.Rows(0).Item("AID")
+                UC_Purchase.U.CustName = dt.Rows(0).Item("SName").ToString
                 lblCDetails.Text = dt.Rows(0).Item("Category").ToString & " " & dt.Rows(0).Item("PhNo").ToString & " " & dt.Rows(0).Item("Town").ToString
                 txtAddress.Text = dt.Rows(0).Item("Address").ToString
                 txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -274,6 +275,8 @@ Public Class FrmPurchaseByConsign
         End Try
     End Sub
     Private Sub txtCutClrs()
+        UC_Purchase.U.ConsigID = 0
+        UC_Purchase.U.CustName = ""
         town_ = ""
         dividion_ = ""
         txtAddress.Text = ""
@@ -301,6 +304,7 @@ Public Class FrmPurchaseByConsign
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 UC_Purchase.U.ConsigID = dt.Rows(0).Item("AID")
+                UC_Purchase.U.CustName = dt.Rows(0).Item("SName").ToString
                 lblCDetails.Text = dt.Rows(0).Item("Category").ToString & " " & dt.Rows(0).Item("PhNo").ToString & " " & dt.Rows(0).Item("Town").ToString
                 txtAddress.Text = dt.Rows(0).Item("Address").ToString
                 txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -318,6 +322,4 @@ Public Class FrmPurchaseByConsign
         End Try
     End Sub
 End Class
-
-
 

@@ -106,7 +106,7 @@ Public Class UC_Expenses
         End Select
     End Sub
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-        FrmTitleExpense.ShowDialog()
+        'FrmTitleExpense.ShowDialog()
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click

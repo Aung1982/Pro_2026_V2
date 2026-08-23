@@ -21,7 +21,7 @@ Public Class FrmPurchaseInSalePrice
         _unitCostPercent = priceInfo.UnitCostPercent
     End Sub
 
-    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+    Private Async Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
         Try
             If _targetPurchase Is Nothing Then
                 MessageBox.Show("Purchase UserControl မတွေ့ပါ။")
@@ -37,10 +37,19 @@ Public Class FrmPurchaseInSalePrice
             Dim u3s2 As Double = ChangeNumber(txtSPrice2_U3_Amt.Text)
             Dim u3s3 As Double = ChangeNumber(txtSPrice3_U3_Amt.Text)
 
+            If Not _targetPurchase.ValidatePurchaseLineForSalePrice(_saleQty) Then Exit Sub
+
             btnSave.Enabled = False
+            Me.Cursor = Cursors.WaitCursor
+            If Not UpdatePrice() Then Exit Sub
+
             Dim saved As Boolean = _targetPurchase.SaveToDtAsync(_saleQty, u1s1, u1s2, u1s3, u2s1, u2s2, u2s3, u3s1, u3s2, u3s3)
 
             If saved Then
+                'The server TblStock price update is mirrored into ItemUnitPriceV2 by SQL 018.
+                'Refresh this POS cache incrementally and tell other connected POS clients.
+                Await Get_CloudUnitConversionV2()
+                SendNoti("UnitV2", "")
                 Me.DialogResult = DialogResult.OK
                 Me.Close()
             End If
@@ -50,6 +59,7 @@ Public Class FrmPurchaseInSalePrice
 
         Finally
             btnSave.Enabled = True
+            Me.Cursor = Cursors.Default
         End Try
     End Sub
     'Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
@@ -83,10 +93,10 @@ Public Class FrmPurchaseInSalePrice
     '        Me.Cursor = Cursors.Default
     '    End Try
     'End Sub
-    Private Sub UpdatePrice()
+    Private Function UpdatePrice() As Boolean
         If txtBarcode.Text = "" Then
-            MsgBox("Empty data!")
-            Me.Close()
+            MessageBox.Show("Barcode မရှိပါ။")
+            Return False
         End If
         Dim cStd As Integer = ChangeNumber(txtCrStd.Text)
         Dim jsonObject As New JObject()
@@ -176,22 +186,19 @@ Public Class FrmPurchaseInSalePrice
         End If
 
         Try
-            Dim orderList As New List(Of Dictionary(Of String, String))()
             Dim jsonToSend As String = jsonObject.ToString()
-            Me.Cursor = Cursors.WaitCursor
             Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdateSalePriceInPurchase", jsonToSend)
-            Me.Cursor = Cursors.Arrow
             If responseDict.ContainsKey("message") Then
-                'If responseDict("std") = 0 Then
-                'End If
-                'AddingtoPList()
-                MsgBox(responseDict("message").ToString)
-                Me.Close()
+                If responseDict.ContainsKey("std") AndAlso ChangeNumber(responseDict("std").ToString()) = 0 Then Return True
+                MessageBox.Show(responseDict("message").ToString())
+            Else
+                MessageBox.Show("Sale Price API response မပြည့်စုံပါ။")
             End If
         Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
+            MessageBox.Show(ex.Message)
         End Try
-    End Sub
+        Return False
+    End Function
 
     'Private Sub FrmPurchaseInSalePrice_Load(sender As Object, e As EventArgs) Handles Me.Load
 
@@ -221,7 +228,10 @@ Public Class FrmPurchaseInSalePrice
 
         'အရင်ဆုံး Form Controls ထဲ Data တင်ပါ
         LoadPriceInformation()
-        Dim unitCost As Double = ChangeNumber(txtUnitCost.Text)
+        Dim unitCost As Double = _pPrice
+        If _unitCostPercent <> 0 Then unitCost = _pPrice + (_pPrice * _unitCostPercent / 100)
+        txtUnitCost.Text = Tp(unitCost)
+
         Dim u1Qty As Double = SafeQty(_priceInfo.U1Qty)
         Dim u2Qty As Double = SafeQty(_priceInfo.U2Qty)
         Dim u3Qty As Double = SafeQty(_priceInfo.U3Qty)
@@ -246,10 +256,6 @@ Public Class FrmPurchaseInSalePrice
             AddPriceHandler(txtSPrice3_U3_Per, txtSPrice3_U3_Amt, lblSaleU3_PPrice)
         End If
 
-        txtUnitCost.Text = Tp(_pPrice)
-        If _unitCostPercent <> 0 Then
-            txtUnitCost.Text = Tp(_pPrice + (_pPrice * _unitCostPercent / 100))
-        End If
     End Sub
 
     Private Function SafeQty(value As Double) As Double

@@ -4,6 +4,7 @@ Imports System.Text
 Imports Newtonsoft.Json.Linq
 
 Module SqLite_Function
+    Private ReadOnly _unitConversionV2SyncLock As New Threading.SemaphoreSlim(1, 1)
     Public SqLiteconnString As String = "Data Source={0};Version=3;"
     Public con_off As New SQLiteConnection(SqLiteconnString)
     Dim UC_Shop As UCShop = New UCShop
@@ -36,7 +37,7 @@ Module SqLite_Function
             Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
+            da.Fill(ds, "E")
             dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
@@ -50,7 +51,7 @@ Module SqLite_Function
             Dim qry As String = "SELECT MName From TblDMenProfile"
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
+            da.Fill(ds, "E")
             dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
@@ -587,38 +588,67 @@ Module SqLite_Function
     End Function
     Public Function Get_CashAccountDataTable_Filter(ByVal Store As String, ByVal Acc As String) As DataTable
         Try
-            Dim dt As DataTable
-            If CAccount_AccLogin = "" Then
-                Dim st_off As String = ""
-                If Store <> "" Then
-                    st_off = " where Store = '" & Store & "'"
-                End If
-                If isOwnerAccount(Acc) = False Then
-                    If st_off = "" Then
-                        st_off = " where CashAccount <> 'Owner Account'"
-                    Else
-                        st_off = st_off & " and CashAccount <> 'Owner Account'"
-                    End If
-                End If
+            Dim dt As New DataTable
+            Dim sql As String = "SELECT CashAccount,IFNULL(PaymentAccountId,0) AS PaymentAccountId FROM TblCashAccount WHERE 1=1"
+            If Store <> "" Then sql &= " AND Store=@Store"
+            'Preserve the legacy permission behavior: an explicit Cash Account permission list wins.
+            If CAccount_AccLogin = "" AndAlso isOwnerAccount(Acc) = False Then sql &= " AND CashAccount <> 'Owner Account'"
+            sql &= " ORDER BY AID"
 
-                Dim ds As New DataSet
-                Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
-            Else
-                dt = New DataTable
-                dt.Columns.Add("CashAccount", GetType(String))
+            Using cmd As New SQLiteCommand(sql, con_off)
+                If Store <> "" Then cmd.Parameters.AddWithValue("@Store", Store)
+                Using da As New SQLiteDataAdapter(cmd)
+                    da.Fill(dt)
+                End Using
+            End Using
+
+            'User permission still filters by the legacy account names, but the returned row keeps the V2 ID.
+            If CAccount_AccLogin <> "" Then
+                Dim allowed As New System.Collections.Generic.HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
                 For Each acc_g As String In CAccount_AccLogin.Split("£"c)
-                    If acc_g.Trim <> "" Then
-                        dt.Rows.Add(acc_g.Trim)
-                    End If
+                    If acc_g.Trim <> "" Then allowed.Add(acc_g.Trim)
                 Next
+
+                Dim filtered As DataTable = dt.Clone()
+                For Each r As DataRow In dt.Rows
+                    If allowed.Contains(r("CashAccount").ToString().Trim()) Then filtered.ImportRow(r)
+                Next
+                dt = filtered
             End If
             Return dt
         Catch ex As Exception
             Return Nothing
+        End Try
+    End Function
+
+    Public Function Get_LoginCashAccountId_Local(ByVal Store As String, ByVal CashAccount As String) As Integer
+        Dim openedHere As Boolean = False
+        Try
+            If String.IsNullOrWhiteSpace(Store) OrElse String.IsNullOrWhiteSpace(CashAccount) Then Return 0
+            Dim ids As New List(Of Integer)
+            Const sql As String = "SELECT IFNULL(PaymentAccountId,0) PaymentAccountId FROM TblCashAccount " &
+                                  "WHERE UPPER(Store)=UPPER(@Store) AND UPPER(CashAccount)=UPPER(@CashAccount) LIMIT 2"
+            Using cmd As New SQLiteCommand(sql, con_off)
+                cmd.Parameters.AddWithValue("@Store", Store.Trim())
+                cmd.Parameters.AddWithValue("@CashAccount", CashAccount.Trim())
+                If con_off.State = ConnectionState.Closed Then
+                    con_off.Open()
+                    openedHere = True
+                End If
+                Using rd As SQLiteDataReader = cmd.ExecuteReader()
+                    While rd.Read()
+                        Dim id As Integer = 0
+                        Integer.TryParse(Convert.ToString(rd("PaymentAccountId")), id)
+                        If id > 0 Then ids.Add(id)
+                    End While
+                End Using
+            End Using
+            If ids.Count = 1 Then Return ids(0)
+            Return 0
+        Catch
+            Return 0
+        Finally
+            If openedHere AndAlso con_off.State = ConnectionState.Open Then con_off.Close()
         End Try
     End Function
     Public Function Get_SuppliterDataTable() As DataTable
@@ -775,12 +805,231 @@ Module SqLite_Function
         End Try
     End Sub
 
+    Private Function UnitV2JsonText(ByVal payload As JObject, ByVal name As String) As Object
+        If payload Is Nothing OrElse payload(name) Is Nothing OrElse payload(name).Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return DBNull.Value
+        Return payload(name).ToString()
+    End Function
+
+    Private Function UnitV2JsonLong(ByVal payload As JObject, ByVal name As String) As Object
+        If payload Is Nothing OrElse payload(name) Is Nothing OrElse payload(name).Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return DBNull.Value
+        Dim v As Long
+        If Long.TryParse(payload(name).ToString(), v) Then Return v
+        Return DBNull.Value
+    End Function
+
+    Private Function UnitV2JsonInt(ByVal payload As JObject, ByVal name As String) As Object
+        If payload Is Nothing OrElse payload(name) Is Nothing OrElse payload(name).Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return DBNull.Value
+        Dim v As Integer
+        If Integer.TryParse(payload(name).ToString(), v) Then Return v
+        Return DBNull.Value
+    End Function
+
+    Private Function UnitV2JsonBoolInt(ByVal payload As JObject, ByVal name As String) As Integer
+        If payload Is Nothing OrElse payload(name) Is Nothing OrElse payload(name).Type = Newtonsoft.Json.Linq.JTokenType.Null Then Return 0
+        Dim s As String = payload(name).ToString().Trim()
+        If s.Equals("true", StringComparison.OrdinalIgnoreCase) OrElse s = "1" Then Return 1
+        Return 0
+    End Function
+
+    Private Sub ApplyUnitConversionV2Change(ByVal row As DataRow, ByVal tx As SQLiteTransaction)
+        Dim entityType As String = Convert.ToString(row("EntityType")).Trim().ToUpperInvariant()
+        If entityType = "STATE" Then Exit Sub
+
+        Dim payloadText As String = Convert.ToString(row("PayloadJson"))
+        If String.IsNullOrWhiteSpace(payloadText) Then Exit Sub
+        Dim payload As JObject = JObject.Parse(payloadText)
+        Dim syncVersion As Long = Convert.ToInt64(row("SyncVersion"))
+
+        Dim sql As String = ""
+        Select Case entityType
+            Case "PROFILE"
+                sql = "INSERT OR REPLACE INTO UnitConversionProfileV2 " &
+                    "(UnitProfileId,TenantKey,ProfileName,PurchaseUnit,BaseUnit,LegacySaleUnitAID,IsActive,IsValid,ValidationMessage,SyncVersion,UpdatedAt) " &
+                    "VALUES (@Id,@TenantKey,@ProfileName,@PurchaseUnit,@BaseUnit,@LegacySaleUnitAID,@IsActive,@IsValid,@ValidationMessage,@SyncVersion,@UpdatedAt)"
+            Case "DETAIL"
+                sql = "INSERT OR REPLACE INTO UnitConversionDetailV2 " &
+                    "(UnitDetailId,UnitProfileId,TenantKey,UnitName,SortOrder,FactorToBase,IsBaseUnit,LegacySlot,IsActive,SyncVersion,UpdatedAt) " &
+                    "VALUES (@Id,@UnitProfileId,@TenantKey,@UnitName,@SortOrder,@FactorToBase,@IsBaseUnit,@LegacySlot,@IsActive,@SyncVersion,@UpdatedAt)"
+            Case "ITEM"
+                sql = "INSERT OR REPLACE INTO ItemUnitConfigV2 " &
+                    "(ItemUnitConfigId,TenantKey,StoreName,Barcode,LegacyStockAID,LegacyProfileName,UnitProfileId,PurchaseUnitDetailId,PurchaseUnit,BaseUnit,PurchaseFactorToBase,IsActive,IsValid,ValidationMessage,SyncVersion,UpdatedAt) " &
+                    "VALUES (@Id,@TenantKey,@StoreName,@Barcode,@LegacyStockAID,@LegacyProfileName,@UnitProfileId,@PurchaseUnitDetailId,@PurchaseUnit,@BaseUnit,@PurchaseFactorToBase,@IsActive,@IsValid,@ValidationMessage,@SyncVersion,@UpdatedAt)"
+            Case "PRICE"
+                sql = "INSERT OR REPLACE INTO ItemUnitPriceV2 " &
+                    "(ItemUnitPriceId,ItemUnitConfigId,TenantKey,StoreName,Barcode,UnitProfileId,UnitDetailId,UnitName,PriceLevelCode,CurrencyCode,SalePrice,MarkupPercent,SourceSystem,IsActive,SyncVersion,UpdatedAt) " &
+                    "VALUES (@Id,@ItemUnitConfigId,@TenantKey,@StoreName,@Barcode,@UnitProfileId,@UnitDetailId,@UnitName,@PriceLevelCode,@CurrencyCode,@SalePrice,@MarkupPercent,@SourceSystem,@IsActive,@SyncVersion,@UpdatedAt)"
+            Case Else
+                Exit Sub
+        End Select
+
+        Using cmd As New SQLiteCommand(sql, con_off, tx)
+            cmd.Parameters.AddWithValue("@Id", Convert.ToInt64(row("EntityId")))
+            cmd.Parameters.AddWithValue("@SyncVersion", syncVersion)
+
+            Select Case entityType
+                Case "PROFILE"
+                    cmd.Parameters.AddWithValue("@TenantKey", UnitV2JsonText(payload, "tenantKey"))
+                    cmd.Parameters.AddWithValue("@ProfileName", UnitV2JsonText(payload, "profileName"))
+                    cmd.Parameters.AddWithValue("@PurchaseUnit", UnitV2JsonText(payload, "purchaseUnit"))
+                    cmd.Parameters.AddWithValue("@BaseUnit", UnitV2JsonText(payload, "baseUnit"))
+                    cmd.Parameters.AddWithValue("@LegacySaleUnitAID", UnitV2JsonInt(payload, "legacySaleUnitAID"))
+                    cmd.Parameters.AddWithValue("@IsActive", UnitV2JsonBoolInt(payload, "isActive"))
+                    cmd.Parameters.AddWithValue("@IsValid", UnitV2JsonBoolInt(payload, "isValid"))
+                    cmd.Parameters.AddWithValue("@ValidationMessage", UnitV2JsonText(payload, "validationMessage"))
+                    cmd.Parameters.AddWithValue("@UpdatedAt", UnitV2JsonText(payload, "updatedAt"))
+                Case "DETAIL"
+                    cmd.Parameters.AddWithValue("@UnitProfileId", UnitV2JsonLong(payload, "unitProfileId"))
+                    cmd.Parameters.AddWithValue("@TenantKey", UnitV2JsonText(payload, "tenantKey"))
+                    cmd.Parameters.AddWithValue("@UnitName", UnitV2JsonText(payload, "unitName"))
+                    cmd.Parameters.AddWithValue("@SortOrder", UnitV2JsonInt(payload, "sortOrder"))
+                    cmd.Parameters.AddWithValue("@FactorToBase", UnitV2JsonText(payload, "factorToBase"))
+                    cmd.Parameters.AddWithValue("@IsBaseUnit", UnitV2JsonBoolInt(payload, "isBaseUnit"))
+                    cmd.Parameters.AddWithValue("@LegacySlot", UnitV2JsonInt(payload, "legacySlot"))
+                    cmd.Parameters.AddWithValue("@IsActive", UnitV2JsonBoolInt(payload, "isActive"))
+                    cmd.Parameters.AddWithValue("@UpdatedAt", UnitV2JsonText(payload, "updatedAt"))
+                Case "ITEM"
+                    cmd.Parameters.AddWithValue("@TenantKey", UnitV2JsonText(payload, "tenantKey"))
+                    cmd.Parameters.AddWithValue("@StoreName", UnitV2JsonText(payload, "storeName"))
+                    cmd.Parameters.AddWithValue("@Barcode", UnitV2JsonText(payload, "barcode"))
+                    cmd.Parameters.AddWithValue("@LegacyStockAID", UnitV2JsonInt(payload, "legacyStockAID"))
+                    cmd.Parameters.AddWithValue("@LegacyProfileName", UnitV2JsonText(payload, "legacyProfileName"))
+                    cmd.Parameters.AddWithValue("@UnitProfileId", UnitV2JsonLong(payload, "unitProfileId"))
+                    cmd.Parameters.AddWithValue("@PurchaseUnitDetailId", UnitV2JsonLong(payload, "purchaseUnitDetailId"))
+                    cmd.Parameters.AddWithValue("@PurchaseUnit", UnitV2JsonText(payload, "purchaseUnit"))
+                    cmd.Parameters.AddWithValue("@BaseUnit", UnitV2JsonText(payload, "baseUnit"))
+                    cmd.Parameters.AddWithValue("@PurchaseFactorToBase", UnitV2JsonText(payload, "purchaseFactorToBase"))
+                    cmd.Parameters.AddWithValue("@IsActive", UnitV2JsonBoolInt(payload, "isActive"))
+                    cmd.Parameters.AddWithValue("@IsValid", UnitV2JsonBoolInt(payload, "isValid"))
+                    cmd.Parameters.AddWithValue("@ValidationMessage", UnitV2JsonText(payload, "validationMessage"))
+                    cmd.Parameters.AddWithValue("@UpdatedAt", UnitV2JsonText(payload, "updatedAt"))
+                Case "PRICE"
+                    cmd.Parameters.AddWithValue("@ItemUnitConfigId", UnitV2JsonLong(payload, "itemUnitConfigId"))
+                    cmd.Parameters.AddWithValue("@TenantKey", UnitV2JsonText(payload, "tenantKey"))
+                    cmd.Parameters.AddWithValue("@StoreName", UnitV2JsonText(payload, "storeName"))
+                    cmd.Parameters.AddWithValue("@Barcode", UnitV2JsonText(payload, "barcode"))
+                    cmd.Parameters.AddWithValue("@UnitProfileId", UnitV2JsonLong(payload, "unitProfileId"))
+                    cmd.Parameters.AddWithValue("@UnitDetailId", UnitV2JsonLong(payload, "unitDetailId"))
+                    cmd.Parameters.AddWithValue("@UnitName", UnitV2JsonText(payload, "unitName"))
+                    cmd.Parameters.AddWithValue("@PriceLevelCode", UnitV2JsonText(payload, "priceLevelCode"))
+                    cmd.Parameters.AddWithValue("@CurrencyCode", UnitV2JsonText(payload, "currencyCode"))
+                    cmd.Parameters.AddWithValue("@SalePrice", UnitV2JsonText(payload, "salePrice"))
+                    cmd.Parameters.AddWithValue("@MarkupPercent", UnitV2JsonText(payload, "markupPercent"))
+                    cmd.Parameters.AddWithValue("@SourceSystem", UnitV2JsonText(payload, "sourceSystem"))
+                    cmd.Parameters.AddWithValue("@IsActive", UnitV2JsonBoolInt(payload, "isActive"))
+                    cmd.Parameters.AddWithValue("@UpdatedAt", UnitV2JsonText(payload, "updatedAt"))
+            End Select
+            cmd.ExecuteNonQuery()
+        End Using
+    End Sub
+
+    Public Async Function Get_CloudUnitConversionV2(Optional ByVal forceFull As Boolean = False) As Task(Of Boolean)
+        Await _unitConversionV2SyncLock.WaitAsync()
+        Try
+            If EnsureUnitConversionV2Sqlite() = False Then Return False
+            If String.IsNullOrWhiteSpace(RegKey) OrElse String.IsNullOrWhiteSpace(DbName) Then Return False
+
+            Dim afterVersion As Long = 0
+            If forceFull = False Then
+                Dim stateOpenedHere As Boolean = False
+                Try
+                    If con_off.State = ConnectionState.Closed Then
+                        con_off.Open()
+                        stateOpenedHere = True
+                    End If
+                    Using cmd As New SQLiteCommand("SELECT IFNULL(LastSyncVersion,0) FROM UnitConversionSyncStateV2 WHERE TenantKey=@TenantKey LIMIT 1", con_off)
+                        cmd.Parameters.AddWithValue("@TenantKey", RegKey)
+                        Dim value As Object = cmd.ExecuteScalar()
+                        If value IsNot Nothing AndAlso value IsNot DBNull.Value Then Long.TryParse(value.ToString(), afterVersion)
+                    End Using
+                Finally
+                    If stateOpenedHere AndAlso con_off.State = ConnectionState.Open Then con_off.Close()
+                End Try
+            End If
+
+            Dim url As String = HttpPrefix & "/api/UnitConversionV2/GetChanges/" &
+                Uri.EscapeDataString(DbName) & "/" & Uri.EscapeDataString(RegKey) & "/" & afterVersion.ToString()
+            Dim dt As DataTable = Await Api_DtTable(url)
+            If dt Is Nothing Then Return False
+
+            Dim serverVersion As Long = 0
+            For Each row As DataRow In dt.Rows
+                If row.Table.Columns.Contains("CurrentVersion") AndAlso row("CurrentVersion") IsNot DBNull.Value Then
+                    Dim v As Long
+                    If Long.TryParse(row("CurrentVersion").ToString(), v) Then serverVersion = v
+                    Exit For
+                End If
+            Next
+
+            'A restored/rebuilt cloud database can legitimately have a lower sync version
+            'than the local SQLite token. In that case, rebuild only the Unit V2 cache.
+            If forceFull = False AndAlso serverVersion < afterVersion Then
+                forceFull = True
+                afterVersion = 0
+                url = HttpPrefix & "/api/UnitConversionV2/GetChanges/" &
+                    Uri.EscapeDataString(DbName) & "/" & Uri.EscapeDataString(RegKey) & "/0"
+                dt = Await Api_DtTable(url)
+                If dt Is Nothing Then Return False
+                serverVersion = 0
+                For Each row As DataRow In dt.Rows
+                    If row.Table.Columns.Contains("CurrentVersion") AndAlso row("CurrentVersion") IsNot DBNull.Value Then
+                        Dim v As Long
+                        If Long.TryParse(row("CurrentVersion").ToString(), v) Then serverVersion = v
+                        Exit For
+                    End If
+                Next
+            End If
+
+            Dim currentVersion As Long = serverVersion
+
+            Dim openedHere As Boolean = False
+            Try
+                If con_off.State = ConnectionState.Closed Then
+                    con_off.Open()
+                    openedHere = True
+                End If
+                Using tx As SQLiteTransaction = con_off.BeginTransaction()
+                    Try
+                        If forceFull Then
+                            Using clearCmd As New SQLiteCommand("DELETE FROM ItemUnitPriceV2;DELETE FROM ItemUnitConfigV2;DELETE FROM UnitConversionDetailV2;DELETE FROM UnitConversionProfileV2;", con_off, tx)
+                                clearCmd.ExecuteNonQuery()
+                            End Using
+                        End If
+
+                        For Each row As DataRow In dt.Rows
+                            ApplyUnitConversionV2Change(row, tx)
+                        Next
+
+                        Using stateCmd As New SQLiteCommand(
+                            "INSERT OR REPLACE INTO UnitConversionSyncStateV2(TenantKey,LastSyncVersion,LastSyncAt) VALUES(@TenantKey,@Version,@SyncAt)", con_off, tx)
+                            stateCmd.Parameters.AddWithValue("@TenantKey", RegKey)
+                            stateCmd.Parameters.AddWithValue("@Version", currentVersion)
+                            stateCmd.Parameters.AddWithValue("@SyncAt", DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"))
+                            stateCmd.ExecuteNonQuery()
+                        End Using
+                        tx.Commit()
+                    Catch
+                        tx.Rollback()
+                        Throw
+                    End Try
+                End Using
+            Finally
+                If openedHere AndAlso con_off.State = ConnectionState.Open Then con_off.Close()
+            End Try
+            Return True
+        Catch
+            Return False
+        Finally
+            _unitConversionV2SyncLock.Release()
+        End Try
+    End Function
+
     Public Async Sub Get_CloudTblSaleUnit()
         Try
-            'Dim qry As String = "Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where rKey = '" + RegKey + "'"
+            'Keep the legacy cache for screens that have not yet migrated to Unit Conversion V2.
             Dim dt As DataTable
             dt = Await Api_DtTable(HttpPrefix & "/api/Splesh/Get_CloudTblSaleUnit/" & DbName & "/" & RegKey)
-            FillCopy_SqLite_Dt("Delete From TblSaleUnit", "TblSaleUnit", dt)
+            If dt IsNot Nothing Then FillCopy_SqLite_Dt("Delete From TblSaleUnit", "TblSaleUnit", dt)
+            Await Get_CloudUnitConversionV2()
         Catch Ex As Exception
 
         End Try

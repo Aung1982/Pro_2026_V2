@@ -100,8 +100,8 @@ Public Class UCDebitCredit
         Dim fl As String = Application.StartupPath & "\Division.txt"
         If System.IO.File.Exists(fl) Then
             Dim lines As String() = File.ReadAllLines(fl)
-            FrmOpeningProfile.cboDivision.Items.Clear()
-            FrmOpeningProfile.cboDivision.Items.AddRange(lines)
+            'FrmOpeningProfile.cboDivision.Items.Clear()
+            'FrmOpeningProfile.cboDivision.Items.AddRange(lines)
         End If
     End Sub
     Public Sub LoadIni()

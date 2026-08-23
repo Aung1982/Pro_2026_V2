@@ -26,7 +26,7 @@ Public Class UCSale
 
     Public Shared CustName As String
     Public Shared CustID As Integer
-    Public Shared lbl_Total,  lbl_Qty As Label
+    Public Shared lbl_Total, lbl_Qty As Label
     Dim sl_SubCatg, sl_BrdnName As String
     Dim gImei As Integer = 0
     Dim gExp As Integer = 0
@@ -49,6 +49,7 @@ Public Class UCSale
     Public Shared SaledUnitQty As Double
     Public Shared SaledUnitPosition As Integer
     Public Shared SaledUnitName As String
+    Private _saleV2Payments As List(Of SaleV2PaymentData)
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             Exit Sub
@@ -56,6 +57,453 @@ Public Class UCSale
         InitializeComponent()
         U = Me
     End Sub
+    Private _saleV2ClientRequestId As Guid = Guid.Empty
+    Private Function GetSaleV2ClientRequestId() As Guid
+        If _saleV2ClientRequestId = Guid.Empty Then
+            _saleV2ClientRequestId = Guid.NewGuid()
+        End If
+        Return _saleV2ClientRequestId
+    End Function
+    Private Sub ResetSaleV2ClientRequestId()
+        _saleV2ClientRequestId = Guid.Empty
+    End Sub
+    Private Function ReadSaleV2AccountValue(ByVal row As DataRow, ByVal columnName As String) As Object
+        For Each column As DataColumn In row.Table.Columns
+            If String.Equals(column.ColumnName, columnName, StringComparison.OrdinalIgnoreCase) Then
+                Return row(column)
+            End If
+        Next
+        Return DBNull.Value
+    End Function
+
+    Private Function ResolveLoginCashPaymentAccountIdV2() As Integer
+        If Not RegKey.Equals("mPosReg7766", StringComparison.OrdinalIgnoreCase) Then
+            Throw New InvalidOperationException(
+                "Sale V2 PaymentAccountId mapping is enabled only for test tenant.")
+        End If
+
+        If Not LoginStore.Equals("Main Store", StringComparison.OrdinalIgnoreCase) Then
+            Throw New InvalidOperationException(
+                "Unexpected LoginStore for Sale V2 test.")
+        End If
+
+        If Not LoginCashAccount.Equals("Counter", StringComparison.OrdinalIgnoreCase) Then
+            Throw New InvalidOperationException(
+                "Unexpected LoginCashAccount for Sale V2 test.")
+        End If
+
+        Return 31
+        'Dim loginAccountName As String = If(LoginCashAccount, "").Trim()
+        'If loginAccountName = "" Then
+        '    Throw New InvalidOperationException("ဆိုင် Login တွင် Cash Account ရွေးချယ်ထားရန်လိုအပ်ပါသည်။")
+        'End If
+
+        'Dim url As String = HttpPrefix & "/api/v2/purchase-finance/accounts/" & DbName &
+        '    "?rKey=" & System.Net.WebUtility.UrlEncode(RegKey) &
+        '    "&storeName=" & System.Net.WebUtility.UrlEncode(LoginStore)
+
+        'Dim source As DataTable = Api_DtTable_no_Anyc(url)
+        'If source Is Nothing Then
+        '    Throw New InvalidOperationException("V2 Payment Account များကို API မှ မရရှိပါ။")
+        'End If
+
+        'Dim paymentAccountId As Integer = 0
+        'Dim matchCount As Integer = 0
+
+        'For Each row As DataRow In source.Rows
+        '    Dim accountType As String = Convert.ToString(ReadSaleV2AccountValue(row, "accountType")).Trim().ToUpperInvariant()
+        '    Dim accountName As String = Convert.ToString(ReadSaleV2AccountValue(row, "accountName")).Trim()
+
+        '    If accountType = "CASH" AndAlso
+        '       String.Equals(accountName, loginAccountName, StringComparison.OrdinalIgnoreCase) Then
+        '        paymentAccountId = Convert.ToInt32(ReadSaleV2AccountValue(row, "paymentAccountId"))
+        '        matchCount += 1
+        '    End If
+        'Next
+
+        'If matchCount = 0 OrElse paymentAccountId <= 0 Then
+        '    Throw New InvalidOperationException(
+        '        "Login Cash Account '" & loginAccountName & "' ကို Store '" & LoginStore &
+        '        "' အတွက် V2 Payment Account တွင်မတွေ့ပါ။")
+        'End If
+        'If matchCount > 1 Then
+        '    Throw New InvalidOperationException(
+        '        "Login Cash Account '" & loginAccountName & "' အတွက် V2 CASH Account တစ်ခုထက်ပိုနေပါသည်။")
+        'End If
+
+        'Return paymentAccountId
+    End Function
+    Private Function ResolveBankPaymentAccountIdV2(ByVal bankName As String) As Integer
+        Dim selectedBankName As String = If(bankName, "").Trim()
+
+        If selectedBankName = "" OrElse
+       selectedBankName.Equals("CASH", StringComparison.OrdinalIgnoreCase) Then
+            Throw New InvalidOperationException("Bank Account ရွေးချယ်ထားရန်လိုအပ်ပါသည်။")
+        End If
+
+        Dim url As String =
+        HttpPrefix & "/api/v2/purchase-finance/accounts/" & DbName &
+        "?rKey=" & System.Net.WebUtility.UrlEncode(RegKey) &
+        "&storeName=" & System.Net.WebUtility.UrlEncode(LoginStore)
+
+        Dim source As DataTable = Api_DtTable_no_Anyc(url)
+
+        If source Is Nothing Then
+            Throw New InvalidOperationException("V2 Payment Account များကို API မှ မရရှိပါ။")
+        End If
+
+        Dim paymentAccountId As Integer = 0
+        Dim matchCount As Integer = 0
+
+        For Each row As DataRow In source.Rows
+            Dim accountType As String =
+            Convert.ToString(
+                ReadSaleV2AccountValue(row, "accountType")
+            ).Trim().ToUpperInvariant()
+
+            Dim accountName As String =
+            Convert.ToString(
+                ReadSaleV2AccountValue(row, "accountName")
+            ).Trim()
+
+            If accountType = "BANK" AndAlso
+           String.Equals(
+               accountName,
+               selectedBankName,
+               StringComparison.OrdinalIgnoreCase) Then
+
+                paymentAccountId =
+                Convert.ToInt32(
+                    ReadSaleV2AccountValue(row, "paymentAccountId"))
+
+                matchCount += 1
+            End If
+        Next
+
+        If matchCount = 0 OrElse paymentAccountId <= 0 Then
+            Throw New InvalidOperationException(
+            "Bank Account '" & selectedBankName &
+            "' ကို V2 Payment Account တွင်မတွေ့ပါ။")
+        End If
+
+        If matchCount > 1 Then
+            Throw New InvalidOperationException(
+            "Bank Account '" & selectedBankName &
+            "' အတွက် V2 Payment Account တစ်ခုထက်ပိုနေပါသည်။")
+        End If
+
+        Return paymentAccountId
+    End Function
+    Private Function BuildEffectiveSaleV2Payments(ByVal cashAmount As Decimal,
+                                                      ByVal bankAmount As Decimal,
+                                                      ByVal bankName As String) As List(Of SaleV2PaymentData)
+        Dim result As New List(Of SaleV2PaymentData)()
+
+        If _saleV2Payments IsNot Nothing AndAlso _saleV2Payments.Count > 0 Then
+            For Each p As SaleV2PaymentData In _saleV2Payments
+                result.Add(New SaleV2PaymentData With {
+                    .PaymentAccountId = p.PaymentAccountId,
+                    .PaymentAccountName = p.PaymentAccountName,
+                    .PaymentType = If(p.PaymentType, "").Trim().ToUpperInvariant(),
+                    .Amount = p.Amount
+                })
+            Next
+            Return result
+        End If
+
+        If cashAmount > 0D Then
+            result.Add(New SaleV2PaymentData With {
+                .PaymentAccountId = ResolveLoginCashPaymentAccountIdV2(),
+                .PaymentAccountName = LoginCashAccount,
+                .PaymentType = "CASH",
+                .Amount = cashAmount
+            })
+        End If
+
+        If bankAmount > 0D Then
+            result.Add(New SaleV2PaymentData With {
+                .PaymentAccountId = ResolveBankPaymentAccountIdV2(bankName),
+                .PaymentAccountName = bankName,
+                .PaymentType = "BANK",
+                .Amount = bankAmount
+            })
+        End If
+
+        Return result
+    End Function
+
+    Private Function IsSaleV2Phase1Eligible(ByVal bankAmount As Double, ByVal creditAmount As Double,
+                                            ByVal dliAid As Integer, ByVal deliveryManAid As Integer,
+                                            ByVal isCreditSale As Integer) As Boolean
+        If Not RegKey.Equals("mPosReg7766", StringComparison.OrdinalIgnoreCase) Then Return False
+        'If bankAmount <> 0 OrElse creditAmount <> 0 OrElse isCreditSale <> 0 Then Return False
+        If creditAmount <> 0 OrElse isCreditSale <> 0 Then Return False
+        If dliAid <> 0 OrElse deliveryManAid <> 0 Then Return False
+
+        For Each row As DataRow In dt_Src.Rows
+            Dim isService As Boolean = row("Services").ToString() = "1" OrElse
+                row("Catg").ToString().Equals("Services", StringComparison.OrdinalIgnoreCase)
+            Dim noStock As Boolean = Convert.ToInt32(row("isNoStock")) = 1
+            If isService OrElse noStock Then Return False
+        Next
+
+        Return True
+    End Function
+
+    Private Sub RefreshSaleV2Snapshot(ByVal row As DataRow)
+        If row Is Nothing Then Exit Sub
+
+        Dim isService As Boolean = row("Services").ToString() = "1" OrElse
+            row("Catg").ToString().Equals("Services", StringComparison.OrdinalIgnoreCase)
+        Dim noStock As Boolean = Convert.ToInt32(row("isNoStock")) = 1
+
+        If isService OrElse noStock Then
+            row("V2LegacyStockAID") = 0
+            row("V2BaseUnit") = ""
+            row("V2FactorToBase") = 1D
+            row("V2BaseQty") = 0D
+            row("V2PriceCurrency") = "MMK"
+            row("V2SourcePrice") = Convert.ToDecimal(row("DpyPrice"))
+            row("V2PriceRate") = 1D
+            Exit Sub
+        End If
+
+        Dim selectedSaleUnit As String = Convert.ToString(row("duPriceName")).Trim()
+        If selectedSaleUnit = "" Then
+            Throw New InvalidOperationException(Convert.ToString(row("BCode")) & " selected Sale Unit မရှိပါ။")
+        End If
+
+        Dim uv2 As SaleUnitV2Resolved = ResolveSaleUnitV2(Convert.ToString(row("BCode")), selectedSaleUnit)
+        Dim qty As Decimal = Convert.ToDecimal(row("sQty"))
+
+        row("V2LegacyStockAID") = uv2.LegacyStockAID
+        row("V2BaseUnit") = uv2.BaseUnit
+        row("V2FactorToBase") = uv2.FactorToBase
+        row("V2BaseQty") = Math.Round(qty * uv2.FactorToBase, 6, MidpointRounding.AwayFromZero)
+
+        Dim mmkPrice As Decimal = Convert.ToDecimal(row("DpyPrice"))
+        Dim crStd As Integer = Convert.ToInt32(row("CrStd"))
+
+        If crStd = 1 Then
+            If Currency_Rate <= 0 Then
+                Throw New InvalidOperationException(Convert.ToString(row("BCode")) & " အတွက် ယနေ့ USD Rate မရှိပါ။")
+            End If
+            row("V2PriceCurrency") = "USD"
+            row("V2SourcePrice") = Math.Round(mmkPrice / Convert.ToDecimal(Currency_Rate), 6, MidpointRounding.AwayFromZero)
+            row("V2PriceRate") = Convert.ToDecimal(Currency_Rate)
+        Else
+            row("V2PriceCurrency") = "MMK"
+            row("V2SourcePrice") = mmkPrice
+            row("V2PriceRate") = 1D
+        End If
+    End Sub
+    '    Private Function BuildSaleV2Data(
+    '    ByVal saleNo As String,
+    '    ByVal saleDate As DateTime,
+    '    ByVal legacyPayload As JObject,
+    '    ByVal cashAmount As Decimal,
+    '    ByVal bankAmount As Decimal,
+    '    ByVal bankName As String
+    ') As SaleV2PostData
+    Private Function BuildSaleV2Data(ByVal saleNo As String, ByVal saleDate As DateTime, ByVal legacyPayload As JObject, ByVal payments As List(Of SaleV2PaymentData)) As SaleV2PostData
+        Dim sale As New SaleV2PostData()
+
+        If CustID > 0 Then
+            sale.CustomerId = CustID
+        Else
+            sale.CustomerId = Nothing
+        End If
+
+        sale.ClientRequestId = GetSaleV2ClientRequestId()
+        sale.TenantKey = RegKey
+        sale.SaleNo = saleNo
+        sale.SaleDate = saleDate
+        sale.StoreName = LoginStore
+        sale.CreatedBy = RegAcNo
+        sale.Device = "Pc"
+
+        If Intr_Condi Then
+            sale.OriginMode = "ONLINE"
+        Else
+            sale.OriginMode = "OFFLINE"
+        End If
+
+        '====================================================
+        ' Payment
+        '====================================================
+        Dim cashPaymentAccountId As Integer = 0
+
+        'If cashAmount > 0D Then
+        '    cashPaymentAccountId = ResolveLoginCashPaymentAccountIdV2()
+
+        '    sale.Payments.Add(
+        '    New SaleV2PaymentData With {
+        '        .PaymentAccountId = cashPaymentAccountId,
+        '        .PaymentAccountName = LoginCashAccount,
+        '        .PaymentType = "CASH",
+        '        .Amount = cashAmount
+        '    })
+        'End If
+
+        'If bankAmount > 0D Then
+        '    Dim bankPaymentAccountId As Integer =
+        '    ResolveBankPaymentAccountIdV2(bankName)
+
+        '    sale.Payments.Add(
+        '    New SaleV2PaymentData With {
+        '        .PaymentAccountId = bankPaymentAccountId,
+        '        .PaymentAccountName = bankName,
+        '        .PaymentType = "BANK",
+        '        .Amount = bankAmount
+        '    })
+        'End If
+
+        'Temporary backward compatibility
+        'If cashAmount > 0D Then
+        '    sale.PaymentAccountId = cashPaymentAccountId
+        '    sale.PaymentAccountName = LoginCashAccount
+
+        'ElseIf bankAmount > 0D Then
+        '    Dim bankPaymentAccountId As Integer =
+        '    sale.Payments.
+        '        First(Function(x) x.PaymentType = "BANK").
+        '        PaymentAccountId
+
+        '    sale.PaymentAccountId = bankPaymentAccountId
+        '    sale.PaymentAccountName = bankName
+        'Else
+        '    sale.PaymentAccountId = Nothing
+        '    sale.PaymentAccountName = ""
+        'End If
+
+        If payments IsNot Nothing Then
+            For Each p As SaleV2PaymentData In payments
+                sale.Payments.Add(
+                    New SaleV2PaymentData With {
+                        .PaymentAccountId = p.PaymentAccountId,
+                        .PaymentAccountName = p.PaymentAccountName,
+                        .PaymentType = If(p.PaymentType, "").Trim().ToUpperInvariant(),
+                        .Amount = p.Amount
+                    })
+            Next
+        End If
+
+        If sale.Payments.Count > 0 Then
+            sale.PaymentAccountId = sale.Payments(0).PaymentAccountId
+            sale.PaymentAccountName = sale.Payments(0).PaymentAccountName
+        Else
+            sale.PaymentAccountId = Nothing
+            sale.PaymentAccountName = ""
+        End If
+
+        sale.Legacy = legacyPayload
+
+        '====================================================
+        ' Sale Lines
+        '====================================================
+        Dim lineNo As Integer = 0
+
+        For Each row As DataRow In dt_Src.Rows
+            lineNo += 1
+            Dim isService As Boolean = row("Services").ToString() = "1" OrElse
+            row("Catg").ToString().Equals("Services", StringComparison.OrdinalIgnoreCase)
+            Dim line As New SaleV2LineData()
+
+            line.LineNumber = lineNo
+            line.Barcode = row("BCode").ToString()
+            line.StockName = row("StockName").ToString()
+
+            Dim saleUnit As String = row("duPriceName").ToString().Trim()
+            If saleUnit = "" Then
+                Throw New InvalidOperationException(
+                line.Barcode & " selected Sale Unit မရှိပါ။")
+            End If
+            line.SaleUnit = saleUnit
+            line.Quantity = CDec(row("sQty"))
+            line.IsNoStock = Convert.ToInt32(row("isNoStock")) = 1
+            line.IsFOC = Convert.ToInt32(row("isFOC")) = 1
+            '================================================
+            ' Service / Stock Item
+            '================================================
+            If isService Then
+                line.LegacyStockAID = Nothing
+                line.BaseUnit = ""
+                line.UnitFactorToBase = 1D
+                line.BaseQuantity = 0D
+
+                line.PriceSourceCurrencyCode = "MMK"
+                line.PriceSourceUnitPrice = CDec(row("DpyPrice"))
+                line.PriceExchangeRate = 1D
+                line.UnitPriceMMK = CDec(row("DpyPrice"))
+
+            Else
+
+                line.LegacyStockAID = Convert.ToInt32(row("V2LegacyStockAID"))
+                line.BaseUnit = row("V2BaseUnit").ToString()
+                line.UnitFactorToBase = CDec(row("V2FactorToBase"))
+                line.BaseQuantity = CDec(row("V2BaseQty"))
+                line.PriceSourceCurrencyCode = row("V2PriceCurrency").ToString()
+                line.PriceSourceUnitPrice = CDec(row("V2SourcePrice"))
+                line.PriceExchangeRate = CDec(row("V2PriceRate"))
+                'Current DpyPrice is final MMK sale-unit price
+                line.UnitPriceMMK = Math.Round(CDec(row("DpyPrice")), 0, MidpointRounding.AwayFromZero)
+            End If
+
+            '================================================
+            ' Unit Breakdown
+            '================================================
+            If Not isService Then
+
+                line.UnitBreakdown.Add(
+                New SaleV2UnitBreakdownData With {
+                    .SortOrder = 1,
+                    .UnitName = line.SaleUnit,
+                    .FactorToBase = line.UnitFactorToBase,
+                    .Quantity = line.Quantity,
+                    .BaseQuantity = line.BaseQuantity,
+                    .IsBaseUnit =
+                        line.SaleUnit.Equals(
+                            line.BaseUnit,
+                            StringComparison.OrdinalIgnoreCase)
+                })
+
+            Else
+
+                line.UnitBreakdown.Add(
+                New SaleV2UnitBreakdownData With {
+                    .SortOrder = 1,
+                    .UnitName = line.SaleUnit,
+                    .FactorToBase = 1D,
+                    .Quantity = line.Quantity,
+                    .BaseQuantity = 0D,
+                    .IsBaseUnit = True
+                })
+
+            End If
+
+            '================================================
+            ' Expiry / IMEI
+            '================================================
+            Dim expText As String =
+            row("ExpDate").ToString().Trim()
+
+            If is_ExpiredUsed AndAlso expText <> "" Then
+                Dim expDate As DateTime
+                If DateTime.TryParse(expText, expDate) Then
+                    line.ExpiryDate = expDate
+                End If
+            End If
+
+            If is_ImeiUsed AndAlso expText <> "" Then
+                line.IMEI = expText
+            End If
+            sale.Lines.Add(line)
+
+        Next
+
+        Return sale
+
+    End Function
 
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -221,7 +669,14 @@ Public Class UCSale
                     New DataColumn("LinkStaff", GetType(String)),
                      New DataColumn("isNoStock", GetType(Integer)),
                       New DataColumn("isNoTax", GetType(Integer)),
-                        New DataColumn("StockQty", GetType(Double))
+                        New DataColumn("StockQty", GetType(Double)),
+                        New DataColumn("V2LegacyStockAID", GetType(Integer)),
+New DataColumn("V2BaseUnit", GetType(String)),
+New DataColumn("V2FactorToBase", GetType(Double)),
+New DataColumn("V2BaseQty", GetType(Double)),
+New DataColumn("V2PriceCurrency", GetType(String)),
+New DataColumn("V2SourcePrice", GetType(Double)),
+New DataColumn("V2PriceRate", GetType(Double))
         })
             'isNoStock,isNoTax
             'LinkStaff
@@ -649,6 +1104,7 @@ Public Class UCSale
                     gRow(0).Item("SaveSuQty") = Suq
                     gRow(0).Item("Discount") = Dis_
                     gRow(0).Item("DpyPrice") = dpy_Sprice
+                    RefreshSaleV2Snapshot(gRow(0))
                 Else
                     With FrmNoData
                         .data_ = "ပြင်မရပါ"
@@ -1332,20 +1788,21 @@ Public Class UCSale
                 Dim CashTp As String = "CASH"
                 'If x_VrInChange = True Then
                 With FrmSaleVrChangeTax
-                        .txtSubTotal.Text = Sale_SubTotal_
-                        .txtTotal.Text = Sale_NetTotal_
-                        .txtCash.Text = Sale_NetTotal_
-                        .ShowDialog()
+                    .txtSubTotal.Text = Sale_SubTotal_
+                    .txtTotal.Text = Sale_NetTotal_
+                    .txtCash.Text = Sale_NetTotal_
+                    .ShowDialog()
                     v_Change = Tpc(ChangeNumber(.txtChange.Text))
                     V_Cash = Tpc(ChangeNumber(.txtCash.Text))
                     isPrint = .chkPrint.Checked
                     If .SaleDone = False Then Exit Sub
-                        SP_Chk = True
-                    End With
+                    SP_Chk = True
+                End With
                 'End If
+                _saleV2Payments = Nothing
                 SaveToPurchase(isPrint, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
 
-            Case Keys.F2 'F10
+            Case Keys.F2 'Cash / Bank Split
                 If dt_Src.Rows.Count = 0 Then
                     With FrmNoData
                         .data_ = "စာရင်းသွင်းရန် Data မရှိပါ"
@@ -1353,20 +1810,48 @@ Public Class UCSale
                     End With
                     Exit Sub
                 End If
-                Dim BName As String = ""
-                'With FrmSetBankAcc
-                With FrmSaleByBank
-                    .txtTotal.Text = Sale_NetTotal_
-                    .txtBankAmt.Text = Sale_NetTotal_
-                    .ShowDialog()
-                    If .BankName = "" Then Exit Sub
-                    BName = .BankName
-                    Dim CAmt As Double = ChangeNumber(.txtCash.Text)
-                    Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
-                    Dim V_Cash As String = Tpc(CAmt + BAmt)
-                    Dim v_Change As String = Tpc((CAmt + BAmt) - Sale_NetTotal_)
-                    SaveToPurchase(.chkPrint.Checked, BName, v_Change, V_Cash, CAmt, BAmt, 0)
-                End With
+
+                Dim grandTotal As Decimal = Convert.ToDecimal(Sale_NetTotal_)
+
+                Using paymentForm As New FrmSalePaymentSplit(grandTotal, False)
+                    If paymentForm.ShowDialog(Me.FindForm()) <> DialogResult.OK Then Exit Sub
+
+                    _saleV2Payments =
+                        New List(Of SaleV2PaymentData)(paymentForm.Payments)
+
+                    Dim cashTotal As Decimal =
+                        _saleV2Payments.
+                            Where(Function(x) String.Equals(x.PaymentType, "CASH", StringComparison.OrdinalIgnoreCase)).
+                            Sum(Function(x) x.Amount)
+
+                    Dim bankTotal As Decimal =
+                        _saleV2Payments.
+                            Where(Function(x) String.Equals(x.PaymentType, "BANK", StringComparison.OrdinalIgnoreCase)).
+                            Sum(Function(x) x.Amount)
+
+                    'Temporary legacy compatibility.
+                    'V2 keeps every payment row exactly in SalePaymentV2.
+                    Dim legacyBankName As String = "CASH"
+                    Dim firstBank As SaleV2PaymentData =
+                        _saleV2Payments.
+                            FirstOrDefault(Function(x) String.Equals(x.PaymentType, "BANK", StringComparison.OrdinalIgnoreCase))
+
+                    If firstBank IsNot Nothing Then
+                        legacyBankName = firstBank.PaymentAccountName
+                    End If
+
+                    Dim vCash As String = Tpc(Convert.ToDouble(cashTotal + bankTotal))
+                    Dim vChange As String = Tpc(Convert.ToDouble((cashTotal + bankTotal) - grandTotal))
+
+                    SaveToPurchase(
+                        paymentForm.PrintVoucher,
+                        legacyBankName,
+                        vChange,
+                        vCash,
+                        Convert.ToDouble(cashTotal),
+                        Convert.ToDouble(bankTotal),
+                        0)
+                End Using
 
             Case Keys.F3
                 If dt_Src.Rows.Count = 0 Then
@@ -1395,6 +1880,7 @@ Public Class UCSale
                                 SP_Chk = True
                             End With
                         End If
+                        _saleV2Payments = Nothing
                         SaveToPurchase(False, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
                     End If
                 End With
@@ -1585,38 +2071,38 @@ Public Class UCSale
                 '    End If
                 SaledUnitQty = ChangeNumber(txtQty.Text)
                 If cboExpDate.Enabled = True Then
-                        Dim isDropDown_ As Boolean = False
-                        Try
-                            If cboExpDate.Items.Count > 0 Then
-                                cboExpDate.Focus()
-                                cboExpDate.DroppedDown = True
-                                isDropDown_ = True
-                            End If
-                        Catch ex As Exception
-
-                        End Try
-                        If isDropDown_ = False Then
-                            If tx_Price.ReadOnly = False Then
-                                tx_Price.Focus()
-                                tx_Price.SelectAll()
-                            ElseIf txtItDiscount.Enabled = True Then
-                                txtItDiscount.Focus()
-                                txtItDiscount.SelectAll()
-                            Else
-                                If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
-                            End If
+                    Dim isDropDown_ As Boolean = False
+                    Try
+                        If cboExpDate.Items.Count > 0 Then
+                            cboExpDate.Focus()
+                            cboExpDate.DroppedDown = True
+                            isDropDown_ = True
                         End If
-                    ElseIf tx_Price.ReadOnly = False Then
-                        tx_Price.Focus()
+                    Catch ex As Exception
+
+                    End Try
+                    If isDropDown_ = False Then
+                        If tx_Price.ReadOnly = False Then
+                            tx_Price.Focus()
                             tx_Price.SelectAll()
                         ElseIf txtItDiscount.Enabled = True Then
                             txtItDiscount.Focus()
                             txtItDiscount.SelectAll()
                         Else
                             If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                        End If
                     End If
-                    '      End If
-                    CalAmount()
+                ElseIf tx_Price.ReadOnly = False Then
+                    tx_Price.Focus()
+                    tx_Price.SelectAll()
+                ElseIf txtItDiscount.Enabled = True Then
+                    txtItDiscount.Focus()
+                    txtItDiscount.SelectAll()
+                Else
+                    If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                End If
+                '      End If
+                CalAmount()
         End Select
     End Sub
     'Private Sub SPriceAuto()
@@ -1740,7 +2226,7 @@ Public Class UCSale
         pnSalePrice_2.BackColor = Color.FromArgb(215, 215, 215)
         pnSalePrice_3.BackColor = Color.FromArgb(215, 215, 215)
     End Sub
-        Private Sub lblSaleType1_Click(sender As Object, e As EventArgs) Handles lblSaleType1.Click,lblSaleType2.Click,lblSaleType3.Click
+    Private Sub lblSaleType1_Click(sender As Object, e As EventArgs) Handles lblSaleType1.Click, lblSaleType2.Click, lblSaleType3.Click
         SetSaleTypeBackColor()
         Dim lbl As Label = CType(sender, Label)
         'lbl.ForeColor = Color.White
@@ -1967,13 +2453,13 @@ Public Class UCSale
         '    SPriceAuto()
         'Else
         If tx_Price.ReadOnly = False Then
-                tx_Price.Focus()
-                tx_Price.SelectAll()
-            ElseIf txtItDiscount.Enabled = True Then
-                txtItDiscount.Focus()
-                txtItDiscount.SelectAll()
-            Else
-                If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+            tx_Price.Focus()
+            tx_Price.SelectAll()
+        ElseIf txtItDiscount.Enabled = True Then
+            txtItDiscount.Focus()
+            txtItDiscount.SelectAll()
+        Else
+            If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
         End If
     End Sub
 
@@ -3513,10 +3999,17 @@ Public Class UCSale
                            End Sub)
         End If
     End Sub
+    'Public Sub OfflineSaleOnline_Thread()
     Public Sub OfflineSaleOnline_Thread()
-        If Not _offlineSyncLock.Wait(0) Then Exit Sub  ' already running
+        If Not _offlineSyncLock.Wait(0) Then Exit Sub
         Try
+            SaleV2OfflineSync.SyncPending()
             Using con As New SQLiteConnection(SqLiteconnString)
+                'existing legacy sync...
+
+                '    If Not _offlineSyncLock.Wait(0) Then Exit Sub  ' already running
+                '   Try
+                '       Using con As New SQLiteConnection(SqLiteconnString)
                 con.Open()
                 Dim dt As New DataTable()
                 Using da As New SQLiteDataAdapter("SELECT AID, SvData, VrNo FROM TblOffSale 
@@ -3558,6 +4051,29 @@ Public Class UCSale
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
         Try
+            'Try
+            '    Dim result As SaleV2SubmitResult = SaleV2Submitter.Submit(saleV2Data)
+            '    If result.IsSuccess Then
+            '        'Existing success / receipt flow
+            '        'Clear sale grid only after this point.
+            '    Else
+            '        With FrmNoData
+            '            .data_ = result.Message
+            '            .ShowDialog()
+            '        End With
+
+            '        Exit Sub
+            '    End If
+
+            'Catch ex As Exception
+            '    With FrmNoData
+            '        .data_ = ex.Message
+            '        .ShowDialog()
+            '    End With
+
+            '    Exit Sub
+            'End Try
+
             If IsConnectedToInternet() = False And Intr_Condi = True Then
                 With FrmYesNoDiaglo
                     .lblStatus.Text = "internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းလုပ်မည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!"
@@ -3724,29 +4240,67 @@ Public Class UCSale
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
 
+            Dim useSaleV2 As Boolean = IsSaleV2Phase1Eligible(_BnkAmt, _CrdAmt, DliAID, DMenAID, isCrdSale)
+            Dim saleV2Data As SaleV2PostData = Nothing
+            If useSaleV2 Then
+                'saleV2Data = BuildSaleV2Data(P_Vr(3), DateTime.Now, jsonObjectnew)
+                Dim effectivePayments As List(Of SaleV2PaymentData) =
+                    BuildEffectiveSaleV2Payments(CDec(_CashAmt), CDec(_BnkAmt), bankName)
+
+                saleV2Data =
+                    BuildSaleV2Data(P_Vr(3), LoginDate, jsonObjectnew, effectivePayments)
+            End If
+
             If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  UPPER(Store) = UPPER('" & LoginStore & "');"
+
             Dim CompleteStd As Integer = -1
             Select Case SaleType
                 Case 1
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi_ForSale("Sale/SaveSale4", jsonToSendnew, "0")
-                    If responseDictnew.ContainsKey("message") Then
-                        CompleteStd = responseDictnew("std")
-                        '// 0 = Complete
-                        '  // 1 = Duplicate Voucher No
-                        '  // Other Number = Query Error
+                    If useSaleV2 Then
+                        Dim v2Result As SaleV2SubmitResult = SaleV2Submitter.Submit(saleV2Data)
+                        If v2Result.IsSuccess Then
+                            CompleteStd = 0
+                        Else
+                            With FrmNoData
+                                .data_ = v2Result.Message
+                                .ShowDialog()
+                            End With
+                            CompleteStd = -1
+                        End If
+                    Else
+                        'Legacy tenants unchanged.
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi_ForSale("Sale/SaveSale4", jsonToSendnew, "0")
+                        If responseDictnew.ContainsKey("message") Then
+                            CompleteStd = Convert.ToInt32(responseDictnew("std"))
+                        End If
                     End If
                 Case 2
-                    Dim s As Boolean = SaveOfflineSale(jsonToSendnew, "TblOffSale")
-                    If s Then CompleteStd = 0
+                    If useSaleV2 Then
+                        Dim v2Result As SaleV2SubmitResult = SaleV2Submitter.Submit(saleV2Data)
+                        If v2Result.IsSuccess Then
+                            CompleteStd = 0
+                        Else
+                            CompleteStd = -1
+                        End If
+                    Else
+                        Dim s As Boolean = SaveOfflineSale(jsonToSendnew, "TblOffSale")
+                        If s Then CompleteStd = 0
+                    End If
+
                 Case 3
                     Exit Sub
             End Select
-            If SaleType = 1 And CompleteStd <> 0 Then
+
+            If SaleType = 1 AndAlso CompleteStd <> 0 AndAlso Not useSaleV2 Then
                 Dim s1 As Boolean = SaveOfflineSale(jsonToSendnew, "TblOffSale")
                 If s1 Then CompleteStd = 0
             End If
             'end 
             If CompleteStd = 0 Then
+                If useSaleV2 Then
+                    ResetSaleV2ClientRequestId()
+                    _saleV2Payments = Nothing
+                End If
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 If Prt = True Then
                     AddToVrDGV() 'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
@@ -4494,8 +5048,8 @@ AA:         Dim qy As String = " AID > '0'"
             SaleOne = Su_List(1)
             If r1 <> "" Then
                 r1 = r1 & ", " & u2Q & " " & Su_List(1)
-        Else
-            r1 = r1 & u2Q & " " & Su_List(1)
+            Else
+                r1 = r1 & u2Q & " " & Su_List(1)
             End If
         End If
         If u3Q > 0 Then
@@ -4642,6 +5196,77 @@ AA:         Dim qy As String = " AID > '0'"
         txtClrs_sUnit()
         txtBarCode.Focus()
     End Sub
+    Private Class SaleUnitV2Resolved
+        Public Property LegacyStockAID As Integer
+        Public Property BaseUnit As String
+        Public Property FactorToBase As Decimal
+    End Class
+
+    Private Function ResolveSaleUnitV2(
+    ByVal barcode As String,
+    ByVal saleUnit As String
+) As SaleUnitV2Resolved
+
+        Using con As New SQLiteConnection(SqLiteconnString)
+            con.Open()
+
+            Const sql As String =
+            "SELECT " &
+            " c.LegacyStockAID," &
+            " c.BaseUnit," &
+            " d.FactorToBase " &
+            "FROM ItemUnitConfigV2 c " &
+            "INNER JOIN UnitConversionDetailV2 d " &
+            " ON d.UnitProfileId=c.UnitProfileId " &
+            " AND d.TenantKey=c.TenantKey " &
+            "WHERE c.TenantKey=@TenantKey " &
+            " AND UPPER(c.StoreName)=UPPER(@StoreName) " &
+            " AND UPPER(c.Barcode)=UPPER(@Barcode) " &
+            " AND UPPER(d.UnitName)=UPPER(@SaleUnit) " &
+            " AND c.IsActive=1 " &
+            " AND c.IsValid=1 " &
+            " AND d.IsActive=1 " &
+            "LIMIT 1;"
+
+            Using cmd As New SQLiteCommand(sql, con)
+                cmd.Parameters.AddWithValue("@TenantKey", RegKey)
+                cmd.Parameters.AddWithValue("@StoreName", LoginStore)
+                cmd.Parameters.AddWithValue("@Barcode", barcode.Trim())
+                cmd.Parameters.AddWithValue("@SaleUnit", saleUnit.Trim())
+
+                Using rd As SQLiteDataReader = cmd.ExecuteReader()
+                    If Not rd.Read() Then
+                        Throw New InvalidOperationException(
+                        barcode & " / " & saleUnit &
+                        " Unit Conversion V2 config မတွေ့ပါ။")
+                    End If
+
+                    Dim result As New SaleUnitV2Resolved()
+
+                    result.LegacyStockAID =
+                    Convert.ToInt32(rd("LegacyStockAID"))
+
+                    result.BaseUnit =
+                    Convert.ToString(rd("BaseUnit")).Trim()
+
+                    result.FactorToBase =
+                    Convert.ToDecimal(rd("FactorToBase"))
+
+                    If result.BaseUnit = "" Then
+                        Throw New InvalidOperationException(
+                        barcode & " BaseUnitV2 မရှိပါ။")
+                    End If
+
+                    If result.FactorToBase <= 0D Then
+                        Throw New InvalidOperationException(
+                        barcode & " FactorToBase မမှန်ပါ။")
+                    End If
+
+                    Return result
+                End Using
+            End Using
+        End Using
+    End Function
     Private Sub SaveToDt(ByVal StName As String, ByVal dQty As String, ByVal BCode As String, ByVal StCatg As String, ByVal Dis As Double,
                          ByVal DpyPrice As Double, ByVal uFormula As String, ByVal SType As String, ByVal SrvStd As String,
                  ByVal CStd As Integer, ByVal pUnit As String, ByVal sUnit As String, ByVal pQty As Double, ByVal sQty As Double,
@@ -4738,6 +5363,47 @@ AA:         Dim qy As String = " AID > '0'"
         r("isNoStock") = isNoStock
         r("isNoTax") = isNoTax
         r("StockQty") = StkQty
+        '=================
+        If StCatg <> "Services" AndAlso isNoStock = 0 Then
+            'SaleOneUnit is the exact unit selected for this sale line.
+            'SaveSuName is the legacy full unit-name list (¢ separated), not the selected unit.
+            Dim selectedSaleUnit As String = If(SaleOneUnit, "").Trim()
+            If String.IsNullOrWhiteSpace(selectedSaleUnit) Then
+                selectedSaleUnit = sUnit
+            End If
+            Dim uv2 As SaleUnitV2Resolved = ResolveSaleUnitV2(BCode, selectedSaleUnit)
+            Dim v2BaseQty As Decimal = Math.Round(CDec(sQty) * uv2.FactorToBase, 6, MidpointRounding.AwayFromZero)
+            r("V2LegacyStockAID") = uv2.LegacyStockAID
+            r("V2BaseUnit") = uv2.BaseUnit
+            r("V2FactorToBase") = CDbl(uv2.FactorToBase)
+            r("V2BaseQty") = CDbl(v2BaseQty)
+        Else
+            'Service = MMK only, no stock/BaseQty movement.
+            r("V2LegacyStockAID") = 0
+            r("V2BaseUnit") = ""
+            r("V2FactorToBase") = 1
+            r("V2BaseQty") = 0
+        End If
+        If StCatg = "Services" Then
+            'Service is MMK only.
+            r("V2PriceCurrency") = "MMK"
+            r("V2SourcePrice") = DpyPrice
+            r("V2PriceRate") = 1
+        ElseIf CStd = 1 Then
+            If Currency_Rate <= 0 Then
+                Throw New InvalidOperationException(
+            BCode & " အတွက် ယနေ့ USD Rate မရှိပါ။")
+            End If
+            r("V2PriceCurrency") = "USD"
+            'DpyPrice is already USD × Currency_Rate in current Sale UI.
+            r("V2SourcePrice") = Math.Round(DpyPrice / Currency_Rate, 6, MidpointRounding.AwayFromZero)
+            r("V2PriceRate") = Currency_Rate
+        Else
+            r("V2PriceCurrency") = "MMK"
+            r("V2SourcePrice") = DpyPrice
+            r("V2PriceRate") = 1
+        End If
+        '=================
         dt_Src.Rows.Add(r)
         AddingToDgv()
         Exit Sub
@@ -5424,3 +6090,5 @@ AA:         Dim qy As String = " AID > '0'"
         If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
     End Sub
 End Class
+
+

@@ -1,4 +1,5 @@
 ﻿Imports System.IO
+Imports System.Globalization
 
 Imports System.Security.AccessControl
 Imports System.Security.Principal
@@ -35,6 +36,7 @@ Module Global_Function
     Public LoginLevel As String
     Public LoginStore As String = ""
     Public LoginCashAccount As String = ""
+    Public LoginCashAccountId As Integer = 0 ' V2 stable PaymentAccountId for the current Shop login
     Public LoginDate As Date
     Public LoginStVrNo As String
     Public LoginBalance As Double = 0
@@ -782,5 +784,140 @@ Module Global_Function
         Dim result As Double = 0
         Double.TryParse(Convert.ToString(dr(columnName)), result)
         Return result
+    End Function
+
+    Private Function TryParseUnitV2Decimal(ByVal text As String, ByRef value As Decimal) As Boolean
+        If Decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, value) Then Return True
+        Return Decimal.TryParse(text, NumberStyles.Number, CultureInfo.CurrentCulture, value)
+    End Function
+
+    Public Function TryResolveUnitConversionV2(ByVal barcode As String, ByVal storeName As String,
+                                               ByVal transactionUnit As String, ByVal legacyProfileName As String,
+                                               ByRef baseUnit As String, ByRef factorToBase As Decimal,
+                                               ByRef message As String) As Boolean
+        baseUnit = If(transactionUnit, "").Trim()
+        factorToBase = 1D
+        message = ""
+
+        If String.IsNullOrWhiteSpace(transactionUnit) Then
+            message = "Purchase unit is missing."
+            Return False
+        End If
+        If transactionUnit.Trim().Length > 50 Then
+            message = "Purchase unit exceeds 50 characters."
+            Return False
+        End If
+
+        'No legacy unit profile means a normal one-unit item. Factor 1 is exact.
+        If String.IsNullOrWhiteSpace(legacyProfileName) Then Return True
+        'Local V2 tables are created once during Chk_SqliteDb/startup.
+        'Do not run DDL or call the cloud in this transaction-time lookup.
+        Dim openedHere As Boolean = False
+        Try
+            Dim sql As String =
+                "SELECT c.ItemUnitConfigId,c.UnitProfileId,c.BaseUnit,c.IsValid,c.ValidationMessage," &
+                "c.PurchaseFactorToBase,d.UnitDetailId,d.FactorToBase " &
+                "FROM ItemUnitConfigV2 c " &
+                "LEFT JOIN UnitConversionDetailV2 d ON d.UnitProfileId=c.UnitProfileId " &
+                "AND d.IsActive=1 AND d.UnitName=@UnitName " &
+                "WHERE c.TenantKey=@TenantKey AND c.StoreName=@StoreName " &
+                "AND c.Barcode=@Barcode AND c.IsActive=1 LIMIT 2"
+
+            If con_off.State = ConnectionState.Closed Then
+                con_off.Open()
+                openedHere = True
+            End If
+            Using cmd As New SQLiteCommand(sql, con_off)
+                cmd.Parameters.AddWithValue("@TenantKey", RegKey)
+                cmd.Parameters.AddWithValue("@StoreName", storeName.Trim())
+                cmd.Parameters.AddWithValue("@Barcode", barcode.Trim())
+                cmd.Parameters.AddWithValue("@UnitName", transactionUnit.Trim())
+                Using reader As SQLiteDataReader = cmd.ExecuteReader()
+                    If reader.Read() = False Then
+                        message = "Unit Conversion V2 data is not synchronized for this item."
+                        Return False
+                    End If
+                    If Convert.ToInt32(reader("IsValid")) <> 1 Then
+                        message = Convert.ToString(reader("ValidationMessage"))
+                        If String.IsNullOrWhiteSpace(message) Then message = "Unit Conversion V2 setup is invalid for this item."
+                        Return False
+                    End If
+
+                    baseUnit = Convert.ToString(reader("BaseUnit")).Trim()
+                    If String.IsNullOrWhiteSpace(baseUnit) Then baseUnit = transactionUnit.Trim()
+
+                    Dim profileIdMissing As Boolean = reader("UnitProfileId") Is DBNull.Value
+                    Dim factorText As String
+                    If profileIdMissing Then
+                        factorText = "1"
+                    Else
+                        If reader("UnitDetailId") Is DBNull.Value Then
+                            message = "The selected purchase unit is not defined in Unit Conversion V2."
+                            Return False
+                        End If
+                        factorText = Convert.ToString(reader("FactorToBase"))
+                    End If
+
+                    If TryParseUnitV2Decimal(factorText, factorToBase) = False OrElse factorToBase <= 0D Then
+                        message = "Unit Conversion V2 FactorToBase is invalid."
+                        Return False
+                    End If
+
+                    If reader.Read() Then
+                        message = "Multiple Unit Conversion V2 item bindings exist for this barcode/store. Fix duplicate stock rows first."
+                        Return False
+                    End If
+                End Using
+            End Using
+            Return True
+        Catch ex As Exception
+            message = "Unit Conversion V2 local lookup failed: " & ex.Message
+            Return False
+        Finally
+            If openedHere AndAlso con_off.State = ConnectionState.Open Then con_off.Close()
+        End Try
+    End Function
+
+    Public Function TryGetItemUnitSalePriceV2(ByVal barcode As String, ByVal storeName As String,
+                                              ByVal unitName As String, ByVal priceLevelCode As String,
+                                              ByVal currencyCode As String, ByRef salePrice As Decimal) As Boolean
+        salePrice = 0D
+        'Local V2 tables are created once during Chk_SqliteDb/startup.
+        If String.IsNullOrWhiteSpace(barcode) OrElse String.IsNullOrWhiteSpace(unitName) Then Return False
+
+        Dim requestedCurrency As String = If(currencyCode, "MMK").Trim().ToUpperInvariant()
+        If requestedCurrency = "" Then requestedCurrency = "MMK"
+        Dim legacyCurrency As String = If(requestedCurrency = "MMK", "MMK", "FOREIGN")
+
+        Dim openedHere As Boolean = False
+        Try
+            Dim sql As String =
+                "SELECT p.SalePrice FROM ItemUnitPriceV2 p " &
+                "WHERE p.TenantKey=@TenantKey AND p.StoreName=@StoreName " &
+                "AND p.Barcode=@Barcode AND p.UnitName=@UnitName " &
+                "AND p.PriceLevelCode=@PriceLevel AND p.IsActive=1 " &
+                "AND p.CurrencyCode IN (@Currency,@LegacyCurrency) " &
+                "ORDER BY CASE WHEN p.CurrencyCode=@Currency THEN 0 ELSE 1 END LIMIT 1"
+            If con_off.State = ConnectionState.Closed Then
+                con_off.Open()
+                openedHere = True
+            End If
+            Using cmd As New SQLiteCommand(sql, con_off)
+                cmd.Parameters.AddWithValue("@TenantKey", RegKey)
+                cmd.Parameters.AddWithValue("@StoreName", storeName.Trim())
+                cmd.Parameters.AddWithValue("@Barcode", barcode.Trim())
+                cmd.Parameters.AddWithValue("@UnitName", unitName.Trim())
+                cmd.Parameters.AddWithValue("@PriceLevel", priceLevelCode.Trim())
+                cmd.Parameters.AddWithValue("@Currency", requestedCurrency)
+                cmd.Parameters.AddWithValue("@LegacyCurrency", legacyCurrency)
+                Dim value As Object = cmd.ExecuteScalar()
+                If value Is Nothing OrElse value Is DBNull.Value Then Return False
+                Return TryParseUnitV2Decimal(value.ToString(), salePrice)
+            End Using
+        Catch
+            Return False
+        Finally
+            If openedHere AndAlso con_off.State = ConnectionState.Open Then con_off.Close()
+        End Try
     End Function
 End Module

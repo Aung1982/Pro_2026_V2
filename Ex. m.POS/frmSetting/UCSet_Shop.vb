@@ -217,6 +217,10 @@ Public Class UCSet_Shop
             MsgBox("Not Allowed, can't update data!")
             Exit Sub
         End If
+        If sToB(RadIMEI.Tag) AndAlso sToB(RadExpDate.Tag) Then
+            MsgBox("IMEI နှင့် Expire Date ကို တစ်ပြိုင်တည်းအသုံးပြု၍မရပါ။ တစ်မျိုးသာရွေးပါ။")
+            Exit Sub
+        End If
         If cboGPCalculate.SelectedIndex = 0 Then
             MsgBox("ကုန်အရင်းတန်ဖိုးပုံစံ ရွေးချယ်ပါ။")
             cboGPCalculate.Enabled = True

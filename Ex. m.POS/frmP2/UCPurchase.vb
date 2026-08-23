@@ -20,6 +20,9 @@ Public Class UCPurchase
     Public Shared CustName As String
     Public Shared CustID As Integer
     Public Shared ConsigID As Integer
+    Public ShippingCostSourceId As Integer
+    Public ShippingCostAmount As Double
+    Public ShippingCostName As String = ""
 
     'Public Shared Btn_New As PictureBox
     Public Shared txt_Barcode As TextBox
@@ -38,6 +41,11 @@ Public Class UCPurchase
     Public Shared Chk_PurByCury As CheckBox
 
     Private _salePriceInfo As PurchaseSalePriceInfo
+    Private _purchaseV2ClientRequestId As Guid = Guid.Empty
+    Private _purchaseV2PurchaseNo As String = String.Empty
+    Private _loadedDraftNo As String = String.Empty
+    Private _draftClientRequestId As Guid = Guid.Empty
+    Private _purchaseV2PaymentSplits As List(Of PurchasePaymentSplitRow)
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -175,8 +183,17 @@ Public Class UCPurchase
             Dgv.Columns(8).DefaultCellStyle.Format = "N0"
         End If
     End Sub
+    Private Sub EnsurePurchaseV2SourceColumns()
+        If Not dt_Src.Columns.Contains("QtyDisplay") Then dt_Src.Columns.Add(New DataColumn("QtyDisplay", GetType(String)))
+        If Not dt_Src.Columns.Contains("BaseQtyV2") Then dt_Src.Columns.Add(New DataColumn("BaseQtyV2", GetType(Decimal)))
+        If Not dt_Src.Columns.Contains("FactorToBaseV2") Then dt_Src.Columns.Add(New DataColumn("FactorToBaseV2", GetType(Decimal)))
+        If Not dt_Src.Columns.Contains("BaseUnitV2") Then dt_Src.Columns.Add(New DataColumn("BaseUnitV2", GetType(String)))
+        If Not dt_Src.Columns.Contains("UnitBreakdownV2") Then dt_Src.Columns.Add(New DataColumn("UnitBreakdownV2", GetType(String)))
+    End Sub
+
     Public Sub LoadIni()
         isStockIsNew = True
+        _loadedDraftNo = String.Empty
         '_unitCostPercent = 0
         isImei_ = 0
         _PUnit = ""
@@ -238,9 +255,15 @@ Public Class UCPurchase
                 New DataColumn("isIMEI", GetType(Integer)),
                  New DataColumn("isFOC", GetType(Integer)),
                    New DataColumn("ShippingCostAmt", GetType(Double)),
-                        New DataColumn("ShippingCostPer", GetType(Double))
+                        New DataColumn("ShippingCostPer", GetType(Double)),
+                        New DataColumn("QtyDisplay", GetType(String)),
+                        New DataColumn("BaseQtyV2", GetType(Decimal)),
+                        New DataColumn("FactorToBaseV2", GetType(Decimal)),
+                        New DataColumn("BaseUnitV2", GetType(String)),
+                        New DataColumn("UnitBreakdownV2", GetType(String))
         })
         End If
+        EnsurePurchaseV2SourceColumns()
         dt_Src.Rows.Clear()
         ItSelected = False
         ToolTpLoad()
@@ -396,6 +419,7 @@ Public Class UCPurchase
             Chk_Consig.Enabled = False
             Chk_PurByCury.Enabled = False
         Else
+            ResetPurchaseV2RetryIdentity()
             Chk_Consig.Enabled = True
             Chk_PurByCury.Enabled = True
         End If
@@ -521,34 +545,86 @@ Public Class UCPurchase
         _toolTip.ToolTipIcon = ToolTipIcon.Info
         _toolTip.SetToolTip(txtBCode, "F1 (Purchase Not Print),F2 (Purchase and Print),F3 (FIND STOCK),F6 (Purchase By C. Rate),F7 (CASH By Supplier),F8 (SAVE DRAFT),F10 (SET DISCOUNT).")
     End Sub
+    Public Function ValidatePurchaseLineForSalePrice(ByVal qty As Double) As Boolean
+        txtBCode.Text = UnUsedRemove(txtBCode.Text)
+        cboItemName.Text = UnUsedRemove(cboItemName.Text)
+
+        If Not BCodeEnter OrElse String.IsNullOrWhiteSpace(txtBCode.Text) OrElse String.IsNullOrWhiteSpace(cboItemName.Text) Then
+            MessageBox.Show("ကုန်ပစ္စည်းအချက်အလက် မပြည့်စုံပါ။ Barcode ကို ပြန် Enter နှိပ်ပါ။")
+            txtBCode.Focus()
+            Return False
+        End If
+
+        If qty <= 0 Then
+            MessageBox.Show("Qty သည် 0 ထက်ကြီးရမည်။")
+            txt1Unit.Focus()
+            Return False
+        End If
+
+        'Unit Conversion V2: do not validate the legacy sUName label against TblSaleUnit.
+        'sUName is only a legacy/display profile label and the local legacy cache can lag
+        'behind a newly-created Unit V2 profile. Resolve the selected purchase unit from
+        'the synchronized V2 item binding instead.
+        Dim resolvedBaseUnit As String = _PUnit
+        Dim resolvedFactorToBase As Decimal = 1D
+        Dim unitV2Message As String = ""
+        If TryResolveUnitConversionV2(txtBCode.Text.Trim(), LoginStore, _PUnit, _SUnit,
+                                      resolvedBaseUnit, resolvedFactorToBase, unitV2Message) = False Then
+            If String.IsNullOrWhiteSpace(unitV2Message) Then unitV2Message = "Unit Conversion V2 setup is invalid for this item."
+            MessageBox.Show(unitV2Message)
+            Return False
+        End If
+
+        If GetString_to_ID_off("Select AID From TblUnit Where UPPER(UName) = UPPER('" & _PUnit & "') LIMIT 1") = 0 Then
+            MessageBox.Show("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
+            Return False
+        End If
+
+        Dim purchasePrice As Double = ChangeNumber(txtPPrice.Text)
+        Dim discount As Double = ChangeNumber(txtDiscountDgv.Text)
+        If chkFoc.Checked Then
+            If purchasePrice <> 0 OrElse discount <> 0 Then
+                MessageBox.Show("FOC Item တွင် Purchase Price နှင့် Discount ကို 0 ထားရမည်။")
+                Return False
+            End If
+        ElseIf purchasePrice <= 0 Then
+            MessageBox.Show("Purchase Price ထည့်ရမည်။")
+            txtPPrice.Focus()
+            Return False
+        ElseIf discount > purchasePrice Then
+            MessageBox.Show("တစ်ခုချင်း Discount သည် Purchase Price ထက် မကြီးရပါ။")
+            txtDiscountDgv.Focus()
+            Return False
+        End If
+
+        Return True
+    End Function
+
     Public Function SaveToDtAsync(ByVal Qty As Double, u1s1 As Double, u1s2 As Double, u1s3 As Double,
                                    u2s1 As Double, u2s2 As Double, u2s3 As Double,
                                    u3s1 As Double, u3s2 As Double, u3s3 As Double) As Boolean
-        Dim ChkSUnitExits As Integer = GetString_to_ID_off("Select AID From TblSaleUnit Where UPPER(sUName) = UPPER('" & _SUnit & "') LIMIT 1")
-        If ChkSUnitExits = 0 Then
-            'MsgBox("Sale Unit မှားနေပါသည် ပြန်ရွေးပါ။")
-            With FrmNoData
-                .data_ = ("Sale Unit မှားနေပါသည် ပြန်ရွေးပါ။")
-                .ShowDialog()
-            End With
+        EnsurePurchaseV2SourceColumns()
+        If Not ValidatePurchaseLineForSalePrice(Qty) Then Return False
 
+        Dim currentBaseQty As Decimal = 0D
+        Dim purchaseFactor As Decimal = 1D
+        Dim resolvedBaseUnit As String = _PUnit
+        Dim currentQtyDisplay As String = ""
+        Dim unitMessage As String = ""
+        If Not TryBuildCurrentMixedUnitV2(currentBaseQty, purchaseFactor, resolvedBaseUnit, currentQtyDisplay, unitMessage) Then
+            MessageBox.Show(unitMessage)
             Return False
         End If
+        Dim currentBreakdownJson As String = ""
+        If Not TryBuildCurrentUnitBreakdownJsonV2(currentBreakdownJson, unitMessage) Then
+            MessageBox.Show(unitMessage)
+            Return False
+        End If
+        Dim pricingQty As Decimal = currentBaseQty / purchaseFactor
+        Dim effectiveQty As Decimal = Math.Round(pricingQty, 6, MidpointRounding.AwayFromZero)
 
-        txtBCode.Text = UnUsedRemove(txtBCode.Text)
-        cboItemName.Text = UnUsedRemove(cboItemName.Text)
-        Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UPPER(UName) = UPPER('" & _PUnit & "') LIMIT 1")
         Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblStock Where UPPER(Barcode) = UPPER('" & txtBCode.Text.Trim &
         "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-
-        If ChkPUnitExits = 0 Then
-            With FrmNoData
-                .data_ = ("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
-                .ShowDialog()
-            End With
-            'MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
-            Return False
-        End If
 
         Dim BPrice As Double = ChangeNumber(txtPPrice.Text)
         Dim BDis As Double = ChangeNumber(txtDiscountDgv.Text)
@@ -582,8 +658,26 @@ Public Class UCPurchase
             '    txtBCode.Focus()
             '    Return False
             'End If
-            Dim updQty As Double = Qty + rows(0).Item("Qty")
+            Dim existingBaseQty As Decimal = 0D
+            If dt_Src.Columns.Contains("BaseQtyV2") AndAlso Not rows(0).IsNull("BaseQtyV2") Then
+                Decimal.TryParse(rows(0).Item("BaseQtyV2").ToString(), existingBaseQty)
+            End If
+            If existingBaseQty <= 0D Then existingBaseQty = Convert.ToDecimal(rows(0).Item("Qty")) * purchaseFactor
+            Dim combinedBaseQty As Decimal = Math.Round(existingBaseQty + currentBaseQty, 6, MidpointRounding.AwayFromZero)
+            Dim combinedPricingQty As Decimal = combinedBaseQty / purchaseFactor
+            Dim updQty As Double = Convert.ToDouble(Math.Round(combinedPricingQty, 6, MidpointRounding.AwayFromZero))
             rows(0).Item("Qty") = updQty
+            rows(0).Item("BaseQtyV2") = combinedBaseQty
+            rows(0).Item("FactorToBaseV2") = purchaseFactor
+            rows(0).Item("BaseUnitV2") = resolvedBaseUnit
+            Dim existingBreakdownJson As String = ""
+            If dt_Src.Columns.Contains("UnitBreakdownV2") AndAlso Not rows(0).IsNull("UnitBreakdownV2") Then
+                existingBreakdownJson = rows(0).Item("UnitBreakdownV2").ToString()
+            End If
+            Dim mergedBreakdownJson As String = MergeUnitBreakdownJsonV2(existingBreakdownJson, currentBreakdownJson)
+            rows(0).Item("UnitBreakdownV2") = mergedBreakdownJson
+            rows(0).Item("QtyDisplay") = FormatUnitBreakdownJsonV2(mergedBreakdownJson,
+                FormatBaseQuantityV2(txtBCode.Text.Trim(), LoginStore, combinedBaseQty, _PUnit))
             rows(0).Item("Reorder") = 0
             rows(0).Item("UName") = _PUnit
             rows(0).Item("BPrice") = BPrice
@@ -604,7 +698,7 @@ Public Class UCPurchase
             rows(0).Item("Remark") = ""
             rows(0).Item("Store") = LoginStore
             rows(0).Item("sUName") = _SUnit
-            rows(0).Item("Total") = (BPrice - BDis) * updQty '(rows(0).Item("Qty"))
+            rows(0).Item("Total") = Convert.ToDouble(RoundPurchaseAmountV2(combinedPricingQty * Convert.ToDecimal(BPrice - BDis)))
             rows(0).Item("ExpDate") = "" 'St_Dt
             rows(0).Item("ShippingCostAmt") = ShippingCostAmt
             rows(0).Item("ShippingCostPer") = txtUnitCostPer.Text
@@ -622,8 +716,14 @@ Public Class UCPurchase
 
             dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
                 _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
-                u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
-                CrySaleItem, (BPrice - BDis) * Qty, _SUnit, "", _SubCatg, _BrdName, PrvImei, isImei_, isFoc_, ShippingCostAmt, txtUnitCostPer.Text})
+                u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Convert.ToDouble(effectiveQty), "", LoginStore,
+                CrySaleItem, Convert.ToDouble(RoundPurchaseAmountV2(pricingQty * Convert.ToDecimal(BPrice - BDis))), _SUnit, "", _SubCatg, _BrdName, PrvImei, isImei_, isFoc_, ShippingCostAmt, txtUnitCostPer.Text})
+            Dim addedRow As DataRow = dt_Src.Rows(dt_Src.Rows.Count - 1)
+            addedRow("BaseQtyV2") = currentBaseQty
+            addedRow("FactorToBaseV2") = purchaseFactor
+            addedRow("BaseUnitV2") = resolvedBaseUnit
+            addedRow("QtyDisplay") = currentQtyDisplay
+            addedRow("UnitBreakdownV2") = currentBreakdownJson
         End If
         ChkCurrencyAndConsignEnable()
         AddingToDgv()
@@ -731,15 +831,15 @@ Public Class UCPurchase
                 Exit Sub
             End If
 
-            With FrmPurchaseBySuppliervb
-                .txtRemKs.Text = "0"
-                .txtRemain.Text = "0"
-                .txtTotalRemain.Text = "0"
-                .txtTotal.Text = Tp(Purchase_SubTotal_ - Purchase_Dis_)
-                .txtSubTotal.Text = Tp(Purchase_SubTotal_) 'FrmPurchaseDiscount.lblSubTotal.Text
-                .txtDiscount.Text = Tp(Purchase_Dis_) 'FrmPurchaseDiscount.txtDiscount.Text
-                .ShowDialog()
-            End With
+            Dim total As Decimal = Math.Round(Convert.ToDecimal(Purchase_SubTotal_ - Purchase_Dis_), 4)
+            Using paymentForm As New FrmPurchasePaymentSplit(total, True)
+                If paymentForm.ShowDialog(Me.FindForm()) <> DialogResult.OK Then Exit Sub
+
+                CustID = paymentForm.SupplierId
+                CustName = paymentForm.SupplierName
+                _purchaseV2PaymentSplits = New List(Of PurchasePaymentSplitRow)(paymentForm.Payments)
+                CashSave(paymentForm.PrintVoucher, "MIXED", 0, 0, False, 1)
+            End Using
         Else
             'MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့် စာရင်းသွင်းမရပါ")
             With FrmNoData
@@ -768,9 +868,12 @@ Public Class UCPurchase
         If Chk_Consig.Checked = True Then
             isConsign = 1
         End If
-        Dim SID_ As Integer = ChangeNumber(CustID)
+        Dim SID_ As Integer = If(isConsign = 1, ConsigID, CustID)
         Dim VrAID As Integer = GetDataFromApi(HttpPrefix & "/api/Purchase/VrAID/" & DbName & "/" & RegKey)
-        Dim VID As String = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
+        Dim VID As String = _loadedDraftNo
+        If String.IsNullOrWhiteSpace(VID) Then
+            VID = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
+        End If
 
         'Dim ss As String = SelectedCurrency
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
@@ -807,6 +910,9 @@ Public Class UCPurchase
             map("SubCatg") = row("SubCatg").ToString()
             map("BrdnName") = row("BrdnName").ToString()
             map("isIMEI") = row("isIMEI").ToString()
+            map("isFOC") = row("isFOC").ToString()
+            map("ShippingCostAmt") = row("ShippingCostAmt").ToString()
+            map("ShippingCostPer") = row("ShippingCostPer").ToString()
             orderListnew.Add(map)
         Next
 
@@ -818,11 +924,17 @@ Public Class UCPurchase
         jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
         jsonObjectnew("pName") = pName
         jsonObjectnew("isConsign") = isConsign.ToString
+        If _draftClientRequestId = Guid.Empty Then _draftClientRequestId = Guid.NewGuid()
+        jsonObjectnew("createdBy") = RegAcNo
+        jsonObjectnew("draftClientRequestId") = _draftClientRequestId.ToString()
+        jsonObjectnew("shippingCostSourceId") = ShippingCostSourceId
+        jsonObjectnew("shippingCostName") = ShippingCostName
+        jsonObjectnew("shippingCostTotal") = ShippingCostAmount
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Try
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveDraft", jsonToSendnew)
-            Dim std As Boolean = responseDictnew("std")
+            Dim std As Boolean = responseDictnew.ContainsKey("std") AndAlso Convert.ToBoolean(responseDictnew("std").ToString())
             If std = True Then
                 With FrmComplete
                     .lblData.Text = ("Save Complete!")
@@ -840,6 +952,8 @@ Public Class UCPurchase
                 CustID = 0
                 ConsigID = 0
                 CustName = ""
+                _loadedDraftNo = String.Empty
+                _draftClientRequestId = Guid.Empty
             End If
         Catch ex As Exception
             With FrmNoData
@@ -914,66 +1028,30 @@ Public Class UCPurchase
                             .Item("Su4Price1"), .Item("Su4Price2"), .Item("Su4Price3"), .Item("Qty"),
                             .Item("Remark").ToString, .Item("Station").ToString,
                              .Item("CrStd"), .Item("Total"), .Item("sUName"), .Item("ExpDate"), .Item("SubCatg").ToString,
-                             .Item("BrdnName").ToString, .Item("IMEI_List").ToString, .Item("isIMEI"), .Item("isFOC")})
+                             .Item("BrdnName").ToString, .Item("IMEI_List").ToString, .Item("isIMEI"), .Item("isFOC"),
+                             .Item("ShippingCostAmt"), .Item("ShippingCostPer")})
                     End With
                 Next
-                Dim std As Boolean = False
-
-                Dim jsonObj As New JObject()
-                jsonObj("RegKey") = RegKey
-                jsonObj("vrNo") = val
-                Dim jsonSend As String = jsonObj.ToString()
-                Dim api_2 As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/DeleteCallSaveDraft_2", jsonSend)
-                std = api_2.Success
-                If api_2.Success = False Then
-                    With FrmNoData
-                        .data_ = api_2.ErrorCode
-                        .ShowDialog()
-                    End With
-                    'MsgBox("Error: " & api_2.Message & " (Code: " & api_2.ErrorCode & ")")
-                    Exit Sub
-                End If
-
-                If std = False Then
-                    'MsgBox("Delete Draft Error!")
-                    With FrmNoData
-                        .data_ = ("Delete Draft Error!")
-                        .ShowDialog()
-                    End With
-                    d_cid = 0
-                    Purchase_Consign = 0
-                    dt_Src.Rows.Clear()
-                    ChkCurrencyAndConsignEnable()
-                    Exit Sub
-                End If
-                If d_cid > 0 Then
-                    CustID = d_cid
-                    Dim jsonO As New JObject()
-                    jsonO("RegKey") = RegKey
-                    jsonO("vrNo") = val
-                    jsonO("d_cid") = d_cid.ToString
-                    Dim jSend As String = jsonO.ToString()
-                    Dim ap As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/ReturnCallSaveDraftInt_2", jSend)
-                    If ap.Success Then
-                        ConsigID = CInt(ChangeNumber(ap.val_1))
-                    Else
-                        With FrmNoData
-                            .data_ = ap.ErrorCode
-                            .ShowDialog()
-                        End With
-                        'MsgBox("Error: " & ap.Message & " (Code: " & ap.ErrorCode & ")")
-                        Exit Sub
-                    End If
-                Else
-                    CustID = 0
-                    ConsigID = 0
-                    CustName = ""
-                End If
                 If Purchase_Consign > 0 And is_Consigment = True Then
+                    ConsigID = d_cid
+                    CustID = 0
                     Chk_Consig.Checked = True
                 Else
+                    CustID = d_cid
+                    ConsigID = 0
                     Chk_Consig.Checked = False
                 End If
+                CustName = dt.Rows(0).Item("SName").ToString()
+                ShippingCostSourceId = ChangeNumber(dt.Rows(0).Item("ShippingCostSourceId").ToString())
+                ShippingCostName = dt.Rows(0).Item("ShippingCostName").ToString()
+                ShippingCostAmount = ChangeNumber(dt.Rows(0).Item("ShippingCostTotal").ToString())
+                Dim savedDraftRequestId As Guid
+                If Guid.TryParse(dt.Rows(0).Item("DraftClientRequestId").ToString(), savedDraftRequestId) Then
+                    _draftClientRequestId = savedDraftRequestId
+                Else
+                    _draftClientRequestId = Guid.NewGuid()
+                End If
+                _loadedDraftNo = val
                 AddingToDgv()
                 txtClrs()
                 If Cury_Std <> "Ks" And Std_Currency <> "" Then
@@ -1010,7 +1088,11 @@ Public Class UCPurchase
                 Else
                     Dgv.Rows(j).Cells(2).Value = .Item("StockName")
                 End If
-                Dgv.Rows(j).Cells(3).Value = .Item("Qty")
+                If dt_Src.Columns.Contains("QtyDisplay") AndAlso Not .IsNull("QtyDisplay") AndAlso .Item("QtyDisplay").ToString().Trim() <> "" Then
+                    Dgv.Rows(j).Cells(3).Value = .Item("QtyDisplay")
+                Else
+                    Dgv.Rows(j).Cells(3).Value = .Item("Qty") & " " & .Item("UName")
+                End If
                 Dgv.Rows(j).Cells(4).Value = .Item("BPrice")
                 Dgv.Rows(j).Cells(5).Value = .Item("ExpDate")
                 Dgv.Rows(j).Cells(7).Value = .Item("BDis")
@@ -1123,7 +1205,7 @@ Public Class UCPurchase
                     Exit Sub
                 End If
 
-                Dim CName As String = ""
+                Dim CName As String = CustName
                 With FrmYesNoDiaglo
                     .lblStatus.Text = "ကုန်သွင်းသူအမည် ထည့်မည်။"
                     .ShowDialog()
@@ -1211,20 +1293,270 @@ Public Class UCPurchase
         txtQty.Text = Cal_PurchaseTotal(ChangeNumber(U1Qty_KeyEnter), ChangeNumber(U2Qty_KeyEnter), ChangeNumber(U3Qty_KeyEnter)) ', ChangeNumber(txtOQty4.Text))
     End Sub
 
+    Private Function CurrentPurchaseCurrencyCode() As String
+        Dim c As String = If(SelectedCurrency, "").Trim().ToUpperInvariant()
+        If c = "" Then c = "MMK"
+        Return c
+    End Function
+
+    Private Function RoundPurchaseAmountV2(ByVal value As Decimal) As Decimal
+        'MMK UI/payment is whole Kyat in the current POS. Foreign purchases keep 4 decimals.
+        Dim scale As Integer = If(CurrentPurchaseCurrencyCode() = "MMK", 0, 4)
+        Return Math.Round(value, scale, MidpointRounding.AwayFromZero)
+    End Function
+
+    Private Function FormatUnitQtyV2(ByVal value As Decimal) As String
+        Return value.ToString("0.######")
+    End Function
+
+    Private Function TryBuildCurrentMixedUnitV2(ByRef baseQty As Decimal, ByRef purchaseFactor As Decimal,
+                                                ByRef baseUnit As String, ByRef qtyDisplay As String,
+                                                ByRef message As String) As Boolean
+        baseQty = 0D
+        purchaseFactor = 1D
+        baseUnit = _PUnit
+        qtyDisplay = ""
+        message = ""
+
+        If Not TryResolveUnitConversionV2(txtBCode.Text.Trim(), LoginStore, _PUnit, _SUnit,
+                                          baseUnit, purchaseFactor, message) Then Return False
+
+        Dim unitNames() As String = {lbl1Unit.Text.Trim(), lbl2Unit.Text.Trim(), lbl3Unit.Text.Trim()}
+        Dim unitQtys() As Decimal = {Convert.ToDecimal(ChangeNumber(txt1Unit.Text)),
+                                     Convert.ToDecimal(ChangeNumber(txt2Unit.Text)),
+                                     Convert.ToDecimal(ChangeNumber(txt3Unit.Text))}
+        Dim parts As New List(Of String)()
+
+        For i As Integer = 0 To unitNames.Length - 1
+            If unitQtys(i) <= 0D OrElse String.IsNullOrWhiteSpace(unitNames(i)) Then Continue For
+            Dim componentBaseUnit As String = baseUnit
+            Dim componentFactor As Decimal = 1D
+            Dim componentMessage As String = ""
+            If Not TryResolveUnitConversionV2(txtBCode.Text.Trim(), LoginStore, unitNames(i), _SUnit,
+                                              componentBaseUnit, componentFactor, componentMessage) Then
+                message = componentMessage
+                Return False
+            End If
+            If Not String.Equals(componentBaseUnit, baseUnit, StringComparison.OrdinalIgnoreCase) Then
+                message = "Unit Conversion V2 base unit mismatch for " & unitNames(i) & "."
+                Return False
+            End If
+            baseQty += unitQtys(i) * componentFactor
+            parts.Add(FormatUnitQtyV2(unitQtys(i)) & " " & unitNames(i))
+        Next
+
+        baseQty = Math.Round(baseQty, 6, MidpointRounding.AwayFromZero)
+        If baseQty <= 0D Then
+            message = "Qty သည် 0 ထက်ကြီးရမည်။"
+            Return False
+        End If
+        qtyDisplay = String.Join(" ", parts)
+        If String.IsNullOrWhiteSpace(qtyDisplay) Then qtyDisplay = FormatUnitQtyV2(baseQty / purchaseFactor) & " " & _PUnit
+        Return True
+    End Function
+
+    Private Function TryBuildCurrentUnitBreakdownJsonV2(ByRef jsonText As String, ByRef message As String) As Boolean
+        jsonText = ""
+        message = ""
+
+        Dim resolvedBaseUnit As String = _PUnit
+        Dim purchaseFactor As Decimal = 1D
+        If Not TryResolveUnitConversionV2(txtBCode.Text.Trim(), LoginStore, _PUnit, _SUnit,
+                                          resolvedBaseUnit, purchaseFactor, message) Then Return False
+
+        Dim unitNames() As String = {lbl1Unit.Text.Trim(), lbl2Unit.Text.Trim(), lbl3Unit.Text.Trim()}
+        Dim unitQtys() As Decimal = {Convert.ToDecimal(ChangeNumber(txt1Unit.Text)),
+                                     Convert.ToDecimal(ChangeNumber(txt2Unit.Text)),
+                                     Convert.ToDecimal(ChangeNumber(txt3Unit.Text))}
+        Dim arr As New JArray()
+        Dim sortOrder As Integer = 0
+
+        For i As Integer = 0 To unitNames.Length - 1
+            If unitQtys(i) <= 0D OrElse String.IsNullOrWhiteSpace(unitNames(i)) Then Continue For
+
+            Dim componentBaseUnit As String = resolvedBaseUnit
+            Dim componentFactor As Decimal = 1D
+            Dim componentMessage As String = ""
+            If Not TryResolveUnitConversionV2(txtBCode.Text.Trim(), LoginStore, unitNames(i), _SUnit,
+                                              componentBaseUnit, componentFactor, componentMessage) Then
+                message = componentMessage
+                Return False
+            End If
+            If Not String.Equals(componentBaseUnit, resolvedBaseUnit, StringComparison.OrdinalIgnoreCase) Then
+                message = "Unit Conversion V2 base unit mismatch for " & unitNames(i) & "."
+                Return False
+            End If
+
+            sortOrder += 1
+            Dim part As New JObject()
+            part("sortOrder") = sortOrder
+            part("unitName") = unitNames(i)
+            part("factorToBase") = Math.Round(componentFactor, 6, MidpointRounding.AwayFromZero)
+            part("quantity") = Math.Round(unitQtys(i), 6, MidpointRounding.AwayFromZero)
+            part("baseQuantity") = Math.Round(unitQtys(i) * componentFactor, 6, MidpointRounding.AwayFromZero)
+            part("isBaseUnit") = Math.Abs(componentFactor - 1D) <= 0.000001D AndAlso
+                                 String.Equals(unitNames(i), resolvedBaseUnit, StringComparison.OrdinalIgnoreCase)
+            arr.Add(part)
+        Next
+
+        If arr.Count = 0 Then
+            message = "Qty သည် 0 ထက်ကြီးရမည်။"
+            Return False
+        End If
+
+        jsonText = arr.ToString(Newtonsoft.Json.Formatting.None)
+        Return True
+    End Function
+
+    Private Function MergeUnitBreakdownJsonV2(ByVal existingJson As String, ByVal addedJson As String) As String
+        Try
+            Dim order As New List(Of String)()
+            Dim byUnit As New Dictionary(Of String, JObject)(StringComparer.OrdinalIgnoreCase)
+
+            Dim mergeArray As Action(Of String) =
+                Sub(text As String)
+                    If String.IsNullOrWhiteSpace(text) Then Return
+                    Dim arr As JArray = JArray.Parse(text)
+                    For Each token As JToken In arr
+                        Dim item As JObject = TryCast(token, JObject)
+                        If item Is Nothing Then Continue For
+                        Dim unitName As String = Convert.ToString(item("unitName")).Trim()
+                        If unitName = "" Then Continue For
+                        Dim key As String = unitName.ToUpperInvariant()
+                        Dim qty As Decimal = If(item("quantity") Is Nothing, 0D, item("quantity").Value(Of Decimal)())
+                        Dim baseQty As Decimal = If(item("baseQuantity") Is Nothing, 0D, item("baseQuantity").Value(Of Decimal)())
+                        Dim factor As Decimal = If(item("factorToBase") Is Nothing, 1D, item("factorToBase").Value(Of Decimal)())
+                        Dim isBase As Boolean = item("isBaseUnit") IsNot Nothing AndAlso item("isBaseUnit").Value(Of Boolean)()
+
+                        If byUnit.ContainsKey(key) Then
+                            Dim current As JObject = byUnit(key)
+                            current("quantity") = Math.Round(current("quantity").Value(Of Decimal)() + qty, 6, MidpointRounding.AwayFromZero)
+                            current("baseQuantity") = Math.Round(current("baseQuantity").Value(Of Decimal)() + baseQty, 6, MidpointRounding.AwayFromZero)
+                        Else
+                            Dim clone As New JObject()
+                            clone("unitName") = unitName
+                            clone("factorToBase") = Math.Round(factor, 6, MidpointRounding.AwayFromZero)
+                            clone("quantity") = Math.Round(qty, 6, MidpointRounding.AwayFromZero)
+                            clone("baseQuantity") = Math.Round(baseQty, 6, MidpointRounding.AwayFromZero)
+                            clone("isBaseUnit") = isBase
+                            byUnit.Add(key, clone)
+                            order.Add(key)
+                        End If
+                    Next
+                End Sub
+
+            mergeArray(existingJson)
+            mergeArray(addedJson)
+
+            Dim result As New JArray()
+            Dim sortOrder As Integer = 0
+            For Each key As String In order
+                Dim item As JObject = byUnit(key)
+                If item("quantity").Value(Of Decimal)() <= 0D Then Continue For
+                sortOrder += 1
+                item("sortOrder") = sortOrder
+                result.Add(item)
+            Next
+            Return result.ToString(Newtonsoft.Json.Formatting.None)
+        Catch
+            If Not String.IsNullOrWhiteSpace(addedJson) Then Return addedJson
+            Return existingJson
+        End Try
+    End Function
+
+    Private Function FormatUnitBreakdownJsonV2(ByVal jsonText As String, ByVal fallbackText As String) As String
+        Try
+            If String.IsNullOrWhiteSpace(jsonText) Then Return fallbackText
+            Dim arr As JArray = JArray.Parse(jsonText)
+            Dim parts As New List(Of String)()
+            For Each token As JToken In arr
+                Dim item As JObject = TryCast(token, JObject)
+                If item Is Nothing Then Continue For
+                Dim qty As Decimal = If(item("quantity") Is Nothing, 0D, item("quantity").Value(Of Decimal)())
+                Dim unitName As String = Convert.ToString(item("unitName")).Trim()
+                If qty > 0D AndAlso unitName <> "" Then parts.Add(FormatUnitQtyV2(qty) & " " & unitName)
+            Next
+            If parts.Count = 0 Then Return fallbackText
+            Return String.Join(" ", parts)
+        Catch
+            Return fallbackText
+        End Try
+    End Function
+
+    Private Function FormatBaseQuantityV2(ByVal barcode As String, ByVal storeName As String, ByVal baseQty As Decimal,
+                                          ByVal fallbackUnit As String) As String
+        If baseQty <= 0D Then Return "0 " & fallbackUnit
+        Dim openedHere As Boolean = False
+        Try
+            Dim sql As String =
+                "SELECT d.UnitName,d.FactorToBase FROM ItemUnitConfigV2 c " &
+                "JOIN UnitConversionDetailV2 d ON d.UnitProfileId=c.UnitProfileId AND d.IsActive=1 " &
+                "WHERE c.TenantKey=@TenantKey AND c.StoreName=@StoreName AND c.Barcode=@Barcode " &
+                "AND c.IsActive=1 AND c.IsValid=1 ORDER BY d.FactorToBase DESC,d.SortOrder"
+            If con_off.State = ConnectionState.Closed Then
+                con_off.Open()
+                openedHere = True
+            End If
+            Dim units As New List(Of Tuple(Of String, Decimal))()
+            Using cmd As New SQLiteCommand(sql, con_off)
+                cmd.Parameters.AddWithValue("@TenantKey", RegKey)
+                cmd.Parameters.AddWithValue("@StoreName", storeName.Trim())
+                cmd.Parameters.AddWithValue("@Barcode", barcode.Trim())
+                Using r As SQLiteDataReader = cmd.ExecuteReader()
+                    While r.Read()
+                        Dim factor As Decimal
+                        If Decimal.TryParse(Convert.ToString(r("FactorToBase")), factor) AndAlso factor > 0D Then
+                            units.Add(Tuple.Create(Convert.ToString(r("UnitName")).Trim(), factor))
+                        End If
+                    End While
+                End Using
+            End Using
+            If units.Count = 0 Then Return FormatUnitQtyV2(baseQty) & " " & fallbackUnit
+
+            Dim remaining As Decimal = baseQty
+            Dim parts As New List(Of String)()
+            For i As Integer = 0 To units.Count - 1
+                Dim factor As Decimal = units(i).Item2
+                Dim q As Decimal
+                If i = units.Count - 1 Then
+                    q = Math.Round(remaining / factor, 6, MidpointRounding.AwayFromZero)
+                Else
+                    q = Decimal.Floor(remaining / factor)
+                End If
+                If q > 0D Then
+                    parts.Add(FormatUnitQtyV2(q) & " " & units(i).Item1)
+                    remaining -= q * factor
+                    If remaining < 0.000001D Then remaining = 0D
+                End If
+            Next
+            If parts.Count = 0 Then Return "0 " & fallbackUnit
+            Return String.Join(" ", parts)
+        Catch
+            Return FormatUnitQtyV2(baseQty) & " " & fallbackUnit
+        Finally
+            If openedHere AndAlso con_off.State = ConnectionState.Open Then con_off.Close()
+        End Try
+    End Function
+
     Private Function Cal_PurchaseTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double) As Double ', ByVal q4 As Double) As Double
+        'Keep txtQty as a compatibility/pricing quantity in the purchase unit. Canonical stock uses BaseQtyV2.
+        Dim baseQty As Decimal = 0D, purchaseFactor As Decimal = 1D
+        Dim baseUnit As String = _PUnit, qtyDisplay As String = "", message As String = ""
+        If BCodeEnter AndAlso Not String.IsNullOrWhiteSpace(_PUnit) AndAlso
+           TryBuildCurrentMixedUnitV2(baseQty, purchaseFactor, baseUnit, qtyDisplay, message) Then
+            Return Convert.ToDouble(Math.Round(baseQty / purchaseFactor, 6, MidpointRounding.AwayFromZero))
+        End If
+
+        'Fallback for item-selection transition before Unit V2 fields are ready.
         Dim s1Q As Double = ChangeNumber(txt1Unit.Text)
         Dim s2Q As Double = ChangeNumber(txt2Unit.Text)
         Dim s3Q As Double = ChangeNumber(txt3Unit.Text)
-        'Dim s4Q As Double = ChangeNumber(txt4Unit.Text)
-
         Dim u1TotalQ As Double = 0
-        'အားလုံးကို unit 1 Qty ပြောင်းပြီး (အဝယ် ၁ မှာရှိတဲ့ unit 1 ပမာဏနှင့်မြောက်)
         If q1 > 0 And s1Q > 0 Then u1TotalQ += s1Q
         If q2 > 0 And s2Q > 0 Then u1TotalQ += (s2Q / q2)
         If q3 > 0 And s3Q > 0 Then u1TotalQ += (s3Q / (q2 * q3))
-        'If q4 > 0 And s4Q > 0 Then u1TotalQ += (s4Q / (q2 * q3 * q4))
-        Dim Rtn As Double = u1TotalQ / q1
-        Return Rtn
+        If q1 <= 0 Then Return u1TotalQ
+        Return u1TotalQ / q1
     End Function
     Private Sub NoItmBCode_BEnter()
         If txtBCode.Text <> "" Then
@@ -1668,24 +2000,9 @@ Public Class UCPurchase
                 .ShowDialog()
             End With
             txtBCode.Focus()
+            Exit Sub
         End If
-
-        With FrmPurchaseInSalePrice
-            .txtPPrice.Text = txtPPrice.Text
-            .txtUnitCost.Text = txtUnitCost.Text
-            .ShowDialog()
-        End With
-
-        'If BCodeEnter = False Then
-        '    With FrmWarrningDialog
-        '        .lblData.Text = "Barcode ထည့်ပြီး Enter နိပ်ရမည်"
-        '        .ShowDialog()
-        '    End With
-        '    'MessageBox.Show("Barcode ထည့်ပြီး Enter နိပ်ရမည်", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-        '    txtBCode.Focus()
-        'Else
         AddingtoPList()
-        'End If
     End Sub
     Private Function VrInSupData() As Array
         Dim ds As New DataSet
@@ -1707,7 +2024,9 @@ Public Class UCPurchase
         Return rtn
     End Function
 
-    Public Sub CashSave(ByVal Prt_ As Boolean, ByVal CashTp As String, ByVal CAmt As Double, ByVal BAmt As Double, ByVal isOpeningStock As Boolean)
+    Public Sub CashSave(ByVal Prt_ As Boolean, ByVal CashTp As String, ByVal CAmt As Double,
+                        ByVal BAmt As Double, ByVal isOpeningStock As Boolean,
+                        Optional ByVal isCreditPurchase As Integer = 0)
         If dt_Src.Rows.Count = 0 Then
             With FrmNoData
                 .data_ = ("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -1747,6 +2066,14 @@ Public Class UCPurchase
         Dim pName As String = supDta(2)
 
         Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
+        Dim ActualPaid As Double = CAmt + BAmt
+        If _purchaseV2PaymentSplits IsNot Nothing Then
+            ActualPaid = 0
+            For Each split As PurchasePaymentSplitRow In _purchaseV2PaymentSplits
+                ActualPaid += Convert.ToDouble(split.Amount)
+            Next
+        End If
+        Dim CreditRemain As Double = Math.Max(0, PayAmt - ActualPaid)
         'Dim pName As String = "" ' ဒီ နေရာကိုပြန်ထည့်ရန် lbl_CustomerName.Text
         'New Adding 
         Dim S_Total As Double = Purchase_SubTotal_ ' ChangeNumber(FrmPurchaseDiscount.lblSubTotal.Text)
@@ -1760,7 +2087,7 @@ Public Class UCPurchase
         Lbl_P(3) = ""
         Lbl_P(4) = Vr_Footer_Total
         Lbl_P(5) = Vr_Footer_Ca_Cash
-        Lbl_P(6) = ""
+        Lbl_P(6) = If(isCreditPurchase = 1, Vr_Footer_Crd_Rem, "")
         Lbl_P(7) = ""
         Lbl_P(8) = ""
         Lbl_P(9) = ""
@@ -1770,7 +2097,10 @@ Public Class UCPurchase
         If Tp(D_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
         If foc_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(foc_), False))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(PayAmt), True))
-        VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Tp(PayAmt), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Tp(ActualPaid), False))
+        If isCreditPurchase = 1 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp(CreditRemain), False))
+        End If
 
         Dim Lbl_Dta() As String
         ReDim Lbl_Dta(9)
@@ -1779,8 +2109,8 @@ Public Class UCPurchase
         Lbl_Dta(2) = Tpc(foc_)
         Lbl_Dta(3) = Tpc(0)
         Lbl_Dta(4) = Tpc(PayAmt)
-        Lbl_Dta(5) = Tpc(PayAmt) '"Cash_Show
-        Lbl_Dta(6) = "0"
+        Lbl_Dta(5) = Tpc(ActualPaid) '"Cash_Show
+        Lbl_Dta(6) = Tpc(CreditRemain)
         Lbl_Dta(7) = "0"
         Lbl_Dta(8) = "0"
         Lbl_Dta(9) = "0"
@@ -1806,7 +2136,8 @@ Public Class UCPurchase
         'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
         '    isPurchacing = False
         'End If
-        SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, isPurchacing, 0, 0)
+        SaveToPurchase(isCreditPurchase, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl,
+                       CAmt, BAmt, isPurchacing, 0, 0)
     End Sub
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
@@ -1816,18 +2147,25 @@ Public Class UCPurchase
                 .ShowDialog()
             End With
             txtBCode.Focus()
+            Exit Sub
         End If
-
-        With FrmPurchaseInSalePrice
-            .txtPPrice.Text = txtPPrice.Text
-            .txtUnitCost.Text = txtUnitCost.Text
-            .ShowDialog()
-        End With
+        AddingtoPList()
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles pnlShipCost.Click
-        FrmShippingCost.ShowDialog()
+    Private Sub ItemSetup_Click(sender As Object, e As EventArgs) Handles pnlItm.Click, lblItm.Click, picItm.Click
+        FrmItemSetup.ShowDialog()
     End Sub
+
+    Public Function SelectItemAfterSetup(ByVal barcode As String) As Boolean
+        barcode = If(barcode, "").Trim()
+        If barcode = "" Then Return False
+
+        ItSelected = False
+        txtBCode.Text = barcode
+        Panel3.Visible = False
+        NoItmBCode_BEnter()
+        Return ItSelected
+    End Function
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         If dt_Src.Rows.Count = 0 Then
@@ -1876,17 +2214,13 @@ Public Class UCPurchase
             Exit Sub
         End If
 
-        Dim CAmt_ As Double = 0
-        Dim BAmt_ As Double = 0
-        Dim CashTp_ As String = "CASH"
-        Dim PayAmt As Double = Purchase_SubTotal_ - Purchase_Dis_ ' ChangeNumber(lbl_Total.Text)
-        With FrmPurchaseByBank
-            .txtSubTotal.Text = Tp(Purchase_SubTotal_)
-            .txtDiscount.Text = Tp(Purchase_Dis_)
-            .txtTotal.Text = PayAmt
-            .txtBankAmt.Text = PayAmt
-            .ShowDialog()
-        End With
+        Dim payAmount As Decimal = Math.Round(Convert.ToDecimal(Purchase_SubTotal_ - Purchase_Dis_), 4)
+        Using paymentForm As New FrmPurchasePaymentSplit(payAmount, False)
+            If paymentForm.ShowDialog(Me.FindForm()) <> DialogResult.OK Then Exit Sub
+
+            _purchaseV2PaymentSplits = New List(Of PurchasePaymentSplitRow)(paymentForm.Payments)
+            CashSave(paymentForm.PrintVoucher, "MIXED", 0, 0, False, 0)
+        End Using
 
     End Sub
 
@@ -1952,164 +2286,450 @@ Public Class UCPurchase
         rtn(1) = StVr
         Return rtn
     End Function
+    Private Sub ResetPurchaseV2RetryIdentity()
+        _purchaseV2ClientRequestId = Guid.Empty
+        _purchaseV2PurchaseNo = String.Empty
+        _draftClientRequestId = Guid.Empty
+        ShippingCostSourceId = 0
+        ShippingCostAmount = 0
+        ShippingCostName = ""
+        _purchaseV2PaymentSplits = Nothing
+    End Sub
+
+    Private Sub ShowPurchaseV2Error(ByVal message As String)
+        With FrmNoData
+            .data_ = message
+            .ShowDialog()
+        End With
+    End Sub
+
+    Private Function ReadPurchaseV2AccountValue(ByVal row As DataRow, ByVal columnName As String) As Object
+        For Each column As DataColumn In row.Table.Columns
+            If String.Equals(column.ColumnName, columnName, StringComparison.OrdinalIgnoreCase) Then
+                Return row(column)
+            End If
+        Next
+        Return DBNull.Value
+    End Function
+
+    Private Function ResolveLoginCashAccountV2() As PurchasePaymentSplitRow
+        Dim loginAccountName As String = If(LoginCashAccount, "").Trim()
+        If loginAccountName = "" OrElse String.IsNullOrWhiteSpace(LoginStore) Then
+            Throw New InvalidOperationException("ဆိုင် Login တွင် Store နှင့် Cash Account ရွေးချယ်ထားရန်လိုအပ်ပါသည်။")
+        End If
+
+        'Primary path: Shop Login resolves the stable V2 id once. No cloud lookup per purchase.
+        If LoginCashAccountId <= 0 Then
+            LoginCashAccountId = Get_LoginCashAccountId_Local(LoginStore, loginAccountName)
+        End If
+        If LoginCashAccountId > 0 Then
+            Return New PurchasePaymentSplitRow With {
+                .PaymentMethod = "CASH",
+                .PaymentAccountId = LoginCashAccountId,
+                .AccountName = loginAccountName
+            }
+        End If
+
+        'Transition fallback for a session that was opened before SQL/POS 024 was installed.
+        'When it succeeds the id is cached in the session, so subsequent purchases stay local/id-first.
+        Dim url As String = HttpPrefix & "/api/v2/purchase-finance/accounts/" & DbName &
+            "?rKey=" & System.Net.WebUtility.UrlEncode(RegKey) &
+            "&storeName=" & System.Net.WebUtility.UrlEncode(LoginStore)
+        Dim source As DataTable = Api_DtTable_no_Anyc(url)
+        If source Is Nothing Then
+            Throw New InvalidOperationException("Login Cash Account V2 ID မရရှိပါ။ Shop မှ Logout/Login ပြန်လုပ်ပြီး Cash Account sync ကိုစစ်ပါ။")
+        End If
+
+        Dim matchedAccount As PurchasePaymentSplitRow = Nothing
+        Dim matchCount As Integer = 0
+        For Each row As DataRow In source.Rows
+            Dim accountType As String = Convert.ToString(ReadPurchaseV2AccountValue(row, "accountType")).Trim().ToUpperInvariant()
+            Dim accountName As String = Convert.ToString(ReadPurchaseV2AccountValue(row, "accountName")).Trim()
+            If accountType = "CASH" AndAlso String.Equals(accountName, loginAccountName, StringComparison.OrdinalIgnoreCase) Then
+                matchCount += 1
+                matchedAccount = New PurchasePaymentSplitRow With {
+                    .PaymentMethod = "CASH",
+                    .PaymentAccountId = Convert.ToInt32(ReadPurchaseV2AccountValue(row, "paymentAccountId")),
+                    .AccountName = accountName
+                }
+            End If
+        Next
+        If matchCount <> 1 OrElse matchedAccount Is Nothing OrElse matchedAccount.PaymentAccountId <= 0 Then
+            Throw New InvalidOperationException("Login Cash Account '" & loginAccountName & "' ကို Store '" & LoginStore & "' အတွက် V2 ID တစ်ခုတည်းဖြင့် resolve မလုပ်နိုင်ပါ။")
+        End If
+
+        LoginCashAccountId = matchedAccount.PaymentAccountId
+        Return matchedAccount
+    End Function
+
+    Private Sub AddPurchaseV2Payment(ByVal payments As JArray, ByRef paymentNo As Integer,
+                                     ByVal method As String, ByVal amount As Decimal,
+                                     ByVal accountName As String,
+                                     Optional ByVal cashAccountId As Nullable(Of Integer) = Nothing,
+                                     Optional ByVal financialAccountId As Nullable(Of Integer) = Nothing,
+                                     Optional ByVal referenceNo As String = Nothing)
+        If amount <= 0D Then Exit Sub
+
+        Dim payment As New JObject()
+        payment("paymentNo") = paymentNo
+        payment("paymentMethod") = method
+        If cashAccountId.HasValue Then
+            payment("cashAccountId") = cashAccountId.Value
+        Else
+            payment("cashAccountId") = JValue.CreateNull()
+        End If
+        If financialAccountId.HasValue Then
+            payment("financialAccountId") = financialAccountId.Value
+        Else
+            payment("financialAccountId") = JValue.CreateNull()
+        End If
+        payment("accountName") = accountName
+        payment("amount") = Math.Round(amount, 4)
+        If String.IsNullOrWhiteSpace(referenceNo) Then
+            payment("referenceNo") = JValue.CreateNull()
+        Else
+            payment("referenceNo") = referenceNo.Trim()
+        End If
+        payment("remark") = JValue.CreateNull()
+        payments.Add(payment)
+        paymentNo += 1
+    End Sub
+
+    Private Function BuildPurchaseV2Request(ByVal isCreditPurchase As Integer, ByVal CashType As String,
+                                            ByVal CashAmt As Double, ByVal BankAmt As Double,
+                                            ByVal isAppInRW As Boolean, ByVal isConsign As Integer,
+                                            ByRef grandTotal As Decimal) As JObject
+        EnsurePurchaseV2SourceColumns()
+        Dim currencyCode As String = If(String.IsNullOrWhiteSpace(SelectedCurrency), "MMK", SelectedCurrency.Trim().ToUpperInvariant())
+        Dim supplierId As Integer = If(isConsign = 1, ConsigID, CustID)
+        If isConsign = 1 AndAlso currencyCode <> "MMK" Then
+            Throw New InvalidOperationException("Consignment အဝယ်ကို MMK ဖြင့်သာ စာရင်းသွင်းနိုင်ပါသည်။")
+        End If
+        If (isConsign = 1 OrElse isCreditPurchase = 1) AndAlso supplierId <= 0 Then
+            Throw New InvalidOperationException("Supplier ရွေးချယ်ရန်လိုအပ်ပါသည်။")
+        End If
+
+        Dim lines As New JArray()
+        Dim serials As New JArray()
+        Dim subtotal As Decimal = 0D
+        Dim discountTotal As Decimal = 0D
+        Dim lineNumber As Integer = 0
+
+        For Each row As DataRow In dt_Src.Rows
+            lineNumber += 1
+            Dim quantity As Decimal = Convert.ToDecimal(ChangeNumber(row("Qty").ToString()))
+            Dim isFoc As Boolean = ChangeNumber(row("isFOC").ToString()) = 1
+            'The item flag alone must not activate serial tracking. The shop setting
+            'selects exactly one mode: NONE, IMEI or EXPIRE.
+            Dim isSerialTracked As Boolean = is_ImeiUsed AndAlso
+                ChangeNumber(row("isIMEI").ToString()) = 1
+            Dim unitPrice As Decimal = If(isFoc, 0D, Convert.ToDecimal(ChangeNumber(row("BPrice").ToString())))
+            Dim unitDiscount As Decimal = If(isFoc, 0D, Convert.ToDecimal(ChangeNumber(row("BDis").ToString())))
+            Dim lineDiscount As Decimal = 0D 'Calculated after exact BaseQuantity/FactorToBase is resolved.
+            Dim productName As String = row("StockName").ToString().Trim()
+            If productName = "" Then productName = row("Barcode").ToString().Trim()
+
+            Dim barcode As String = row("Barcode").ToString().Trim()
+            Dim purchaseUnit As String = row("UName").ToString().Trim()
+            If purchaseUnit = "" Then purchaseUnit = "Pcs"
+            Dim legacyUnitProfile As String = row("sUName").ToString().Trim()
+            Dim baseUnit As String = purchaseUnit
+            Dim factorToBase As Decimal = 1D
+            Dim unitMessage As String = ""
+            If TryResolveUnitConversionV2(barcode, LoginStore, purchaseUnit, legacyUnitProfile,
+                                          baseUnit, factorToBase, unitMessage) = False Then
+                Throw New InvalidOperationException(unitMessage)
+            End If
+            If isSerialTracked AndAlso Math.Abs(factorToBase - 1D) > 0.000001D Then
+                Throw New InvalidOperationException("IMEI/Serial purchase items must use a 1-to-1 base unit.")
+            End If
+            If dt_Src.Columns.Contains("FactorToBaseV2") AndAlso Not row.IsNull("FactorToBaseV2") Then
+                Dim localFactor As Decimal
+                If Decimal.TryParse(row("FactorToBaseV2").ToString(), localFactor) AndAlso localFactor > 0D Then factorToBase = localFactor
+            End If
+            Dim baseQuantity As Decimal = 0D
+            If dt_Src.Columns.Contains("BaseQtyV2") AndAlso Not row.IsNull("BaseQtyV2") Then Decimal.TryParse(row("BaseQtyV2").ToString(), baseQuantity)
+            If baseQuantity <= 0D Then baseQuantity = Math.Round(quantity * factorToBase, 6, MidpointRounding.AwayFromZero)
+            If baseQuantity <= 0D Then Throw New InvalidOperationException("Base quantity must be greater than zero.")
+            Dim pricingQuantity As Decimal = baseQuantity / factorToBase
+            quantity = Math.Round(pricingQuantity, 6, MidpointRounding.AwayFromZero)
+            lineDiscount = RoundPurchaseAmountV2(unitDiscount * pricingQuantity)
+
+            Dim line As New JObject()
+            line("lineNumber") = lineNumber
+            line("productId") = JValue.CreateNull()
+            line("barcode") = barcode
+            line("productName") = productName
+            line("purchaseUnit") = purchaseUnit
+            line("baseUnit") = baseUnit
+            line("quantity") = quantity
+            line("baseQuantity") = baseQuantity
+            line("unitPrice") = unitPrice
+            line("discountAmount") = lineDiscount
+            line("totalWeight") = JValue.CreateNull()
+            line("isFOC") = isFoc
+            line("isSerialTracked") = isSerialTracked
+
+            Dim expiryDate As DateTime
+            If is_ExpiredUsed AndAlso DateTime.TryParse(row("ExpDate").ToString(), expiryDate) Then
+                line("expiryDate") = expiryDate.ToString("yyyy-MM-dd")
+            Else
+                line("expiryDate") = JValue.CreateNull()
+            End If
+            line("remark") = row("Remark").ToString()
+
+            Dim unitBreakdown As JArray = Nothing
+            If dt_Src.Columns.Contains("UnitBreakdownV2") AndAlso Not row.IsNull("UnitBreakdownV2") AndAlso
+               Not String.IsNullOrWhiteSpace(row("UnitBreakdownV2").ToString()) Then
+                Try
+                    unitBreakdown = JArray.Parse(row("UnitBreakdownV2").ToString())
+                Catch
+                    unitBreakdown = Nothing
+                End Try
+            End If
+            If unitBreakdown Is Nothing OrElse unitBreakdown.Count = 0 Then
+                unitBreakdown = New JArray()
+                Dim fallbackPart As New JObject()
+                fallbackPart("sortOrder") = 1
+                fallbackPart("unitName") = purchaseUnit
+                fallbackPart("factorToBase") = factorToBase
+                fallbackPart("quantity") = quantity
+                fallbackPart("baseQuantity") = baseQuantity
+                fallbackPart("isBaseUnit") = Math.Abs(factorToBase - 1D) <= 0.000001D AndAlso
+                                             String.Equals(purchaseUnit, baseUnit, StringComparison.OrdinalIgnoreCase)
+                unitBreakdown.Add(fallbackPart)
+            End If
+            line("unitBreakdown") = unitBreakdown
+            lines.Add(line)
+
+            subtotal += RoundPurchaseAmountV2(pricingQuantity * unitPrice)
+            discountTotal += lineDiscount
+
+            If isSerialTracked Then
+                Dim imeiText As String = row("IMEI_List").ToString()
+                Dim imeiItems() As String = imeiText.Split(New Char() {"£"c}, StringSplitOptions.RemoveEmptyEntries)
+                For Each imei As String In imeiItems
+                    Dim serial As New JObject()
+                    serial("lineNumber") = lineNumber
+                    serial("serialNo") = imei.Trim()
+                    serials.Add(serial)
+                Next
+            End If
+        Next
+
+        'Cashbook shipping cost is a landed-cost allocation, not a supplier payable charge.
+        Dim charges As New JArray()
+        Dim manualAllocations As New JArray()
+        grandTotal = RoundPurchaseAmountV2(subtotal - discountTotal)
+
+        Dim payments As New JArray()
+        Dim paymentNo As Integer = 1
+        Dim cashAmount As Decimal = RoundPurchaseAmountV2(Convert.ToDecimal(CashAmt))
+        Dim bankAmount As Decimal = RoundPurchaseAmountV2(Convert.ToDecimal(BankAmt))
+
+        If isConsign = 1 Then
+            AddPurchaseV2Payment(payments, paymentNo, "CONSIGNMENT", grandTotal, CustName)
+        Else
+            Dim paidAmount As Decimal = 0D
+            If _purchaseV2PaymentSplits IsNot Nothing AndAlso _purchaseV2PaymentSplits.Count > 0 Then
+                For Each split As PurchasePaymentSplitRow In _purchaseV2PaymentSplits
+                    Dim method As String = If(split.PaymentMethod, "").Trim().ToUpperInvariant()
+                    If method = "CASH" Then
+                        AddPurchaseV2Payment(payments, paymentNo, method, split.Amount,
+                                             split.AccountName, split.PaymentAccountId, Nothing,
+                                             split.ReferenceNo)
+                    ElseIf method = "BANK" Then
+                        AddPurchaseV2Payment(payments, paymentNo, method, split.Amount,
+                                             split.AccountName, Nothing, split.PaymentAccountId,
+                                             split.ReferenceNo)
+                    Else
+                        Throw New InvalidOperationException("Payment split တွင် CASH / BANK ကိုသာသုံးနိုင်ပါသည်။")
+                    End If
+                    paidAmount += split.Amount
+                Next
+            Else
+                If cashAmount > 0D Then
+                    Dim loginCashAccount As PurchasePaymentSplitRow = ResolveLoginCashAccountV2()
+                    AddPurchaseV2Payment(payments, paymentNo, "CASH", cashAmount,
+                                         loginCashAccount.AccountName, loginCashAccount.PaymentAccountId)
+                End If
+
+                Dim bankAccountName As String = CashType
+                If bankAmount > 0D AndAlso String.Equals(bankAccountName, "CASH", StringComparison.OrdinalIgnoreCase) Then
+                    Try
+                        If Not String.IsNullOrWhiteSpace(FrmPurchaseByBank.BankName) Then
+                            bankAccountName = FrmPurchaseByBank.BankName
+                        End If
+                    Catch
+                    End Try
+                End If
+                AddPurchaseV2Payment(payments, paymentNo, "BANK", bankAmount, bankAccountName)
+                paidAmount = cashAmount + bankAmount
+            End If
+
+            Dim creditAmount As Decimal = RoundPurchaseAmountV2(grandTotal - paidAmount)
+            If creditAmount < -0.01D Then
+                Throw New InvalidOperationException("ပေးငွေစုစုပေါင်းသည် အဝယ်တန်ဖိုးထက်များနေပါသည်။")
+            End If
+
+            If isCreditPurchase = 1 Then
+                AddPurchaseV2Payment(payments, paymentNo, "CREDIT", Math.Max(0D, creditAmount), CustName)
+            ElseIf Math.Abs(creditAmount) > 0.01D Then
+                Throw New InvalidOperationException("ပေးငွေစုစုပေါင်းနှင့် အဝယ်တန်ဖိုး မကိုက်ပါ။")
+            End If
+        End If
+
+        Dim request As New JObject()
+        request("rKey") = RegKey
+        request("purchaseNo") = _purchaseV2PurchaseNo
+        request("clientRequestId") = _purchaseV2ClientRequestId.ToString()
+        request("purchaseDate") = LoginDate.Date.Add(DateTime.Now.TimeOfDay).ToString("yyyy-MM-ddTHH:mm:ss")
+        request("storeId") = JValue.CreateNull()
+        request("storeName") = LoginStore
+        If supplierId > 0 Then
+            request("supplierId") = supplierId
+        Else
+            request("supplierId") = JValue.CreateNull()
+        End If
+        request("currencyCode") = currencyCode
+        request("exchangeRate") = If(currencyCode = "MMK", 1D, Convert.ToDecimal(Currency_Rate))
+        request("isOpening") = Not isAppInRW
+        request("isConsignment") = (isConsign = 1)
+        If ShippingCostSourceId > 0 Then
+            request("shippingCostSourceId") = ShippingCostSourceId
+        Else
+            request("shippingCostSourceId") = JValue.CreateNull()
+        End If
+        request("remark") = JValue.CreateNull()
+        request("createdBy") = If(String.IsNullOrWhiteSpace(RegAcNo), "POS", RegAcNo)
+        request("lines") = lines
+        request("charges") = charges
+        request("manualAllocations") = manualAllocations
+        request("payments") = payments
+        request("serials") = serials
+        Return request
+    End Function
+
     Public Sub SaveToPurchase(ByVal isCreditPurchase As Integer, ByVal CashType As String,
                               ByVal Prt As Boolean, ByVal P_lbl() As String, ByVal P_Dta() As String,
                               ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double,
                               ByVal isAppInRW As Boolean, ByVal _NetCrdPurchaseAmt As Double, ByVal isConsign As Integer)
         Try
-            'Dim isConsign As Integer = 0
-            'If UC_POut2.Chk_Consig.Checked = True And is_Consigment = True Then
-            '    If isCreditPurchase = 0 And ConsigID = 1 Then
-            '        isConsign = 1
-            '    Else
-            '        MsgBox("Consigment Supplier ရွေးချယ်ပါ။")
-            '        'OpenSupplier() frmPurchaseByConsign.ShowDiaglog
-            '        Exit Sub
-            '    End If
-            'End If
+            If dt_Src.Rows.Count = 0 Then
+                ShowPurchaseV2Error("စာရင်းသွင်းရန် Data မရှိပါ။")
+                Exit Sub
+            End If
+
+            If isConsign = 1 AndAlso Not String.IsNullOrWhiteSpace(SelectedCurrency) Then
+                ShowPurchaseV2Error("Consignment အဝယ်ကို MMK ဖြင့်သာ စာရင်းသွင်းနိုင်ပါသည်။")
+                Exit Sub
+            End If
+
+            If is_ImeiUsed AndAlso is_ExpiredUsed Then
+                ShowPurchaseV2Error("IMEI နှင့် Expire Date ကို တစ်ပြိုင်တည်းအသုံးပြု၍မရပါ။ Setting တွင် တစ်မျိုးသာရွေးပါ။")
+                Exit Sub
+            End If
 
             If is_ImeiUsed = True Then
                 For i As Integer = 0 To dt_Src.Rows.Count - 1
                     With dt_Src.Rows(i)
                         If .Item("IMEI_List").ToString <> "" Then
-                            Dim imei() As String = .Item("IMEI_List").ToString.Split("£")
+                            Dim imei() As String = .Item("IMEI_List").ToString.Split(
+                                New Char() {"£"c}, StringSplitOptions.RemoveEmptyEntries)
                             Dim Qty As Double = .Item("Qty")
-                            If (imei.Count - 1) <> Qty Then
-                                With FrmNoData
-                                    .data_ = ("ဖုန်းအရေအတွက်နှင့် IMEI အရေအတွက် မတူပါ။ အမည်၊ " & dt_Src.Rows(i).Item("StockName").ToString)
-                                    .ShowDialog()
-                                End With
-                                'MsgBox("ဖုန်းအရေအတွက်နှင့် IMEI အရေအတွက် မတူပါ။ အမည်၊ " & .Item("StockName").ToString)
+                            If imei.Count <> Qty Then
+                                ShowPurchaseV2Error("ဖုန်းအရေအတွက်နှင့် IMEI အရေအတွက် မတူပါ။ အမည်၊ " & .Item("StockName").ToString)
                                 Exit Sub
                             End If
-                        Else
-                            If .Item("isIMEI") = 1 Then
-                                With FrmNoData
-                                    .data_ = ("IMEI သတ်မှတ်ထားသော Stock ဖြစ်သည်။ အမည်၊ " & dt_Src.Rows(i).Item("StockName").ToString & " ကို IMEI ထည့်သွင်းရမည်။")
-                                    .ShowDialog()
-                                End With
-                                'MsgBox("IMEI သတ်မှတ်ထားသော Stock ဖြစ်သည်။ အမည်၊ " & .Item("StockName").ToString & " ကို IMEI ထည့်သွင်းရမည်။")
-                                Exit Sub
-                            End If
+                        ElseIf .Item("isIMEI") = 1 Then
+                            ShowPurchaseV2Error("IMEI သတ်မှတ်ထားသော Stock ဖြစ်သည်။ အမည်၊ " & .Item("StockName").ToString & " ကို IMEI ထည့်သွင်းရမည်။")
+                            Exit Sub
                         End If
                     End With
                 Next
             End If
 
-            Dim g() As String = GetVrNo(isAppInRW)
-            P_Vr(3) = g(0)
-            Dim VrAID As Integer = ChangeNumber(g(1))
-            Dim orderListnew As New List(Of Dictionary(Of String, String))()
-            Dim jsonObjectnew As New JObject()
-            For Each row As DataRow In dt_Src.Rows
-                Dim map As New Dictionary(Of String, String)()
-                map("UName") = row("UName").ToString()
-                map("sUName") = row("sUName").ToString()
-                map("Barcode") = row("Barcode").ToString()
-                map("BPrice") = row("BPrice").ToString()
-                map("BDis") = row("BDis").ToString()
-                map("IMEI_List") = row("IMEI_List").ToString()
-                map("CrStd") = row("CrStd").ToString()
-                map("Qty") = row("Qty").ToString()
-                map("SPrice1") = row("SPrice1").ToString()
-                map("SPrice2") = row("SPrice2").ToString()
-                map("SPrice3") = row("SPrice3").ToString()
-                map("Su2Price1") = row("Su2Price1").ToString()
-                map("Su2Price2") = row("Su2Price2").ToString()
-                map("Su2Price3") = row("Su2Price3").ToString()
-                map("Su3Price1") = row("Su3Price1").ToString()
-                map("Su3Price2") = row("Su3Price2").ToString()
-                map("Su3Price3") = row("Su3Price3").ToString()
-                map("Su4Price1") = row("Su4Price1").ToString()
-                map("Su4Price2") = row("Su4Price2").ToString()
-                map("Su4Price3") = row("Su4Price3").ToString()
-                map("Store") = row("Store").ToString()
-                map("ExpDate") = row("ExpDate").ToString()
-                map("StockName") = row("StockName").ToString()
-                map("Catg") = row("Catg").ToString()
-                map("Remark") = row("Remark").ToString()
-                map("SubCatg") = row("SubCatg").ToString()
-                map("BrdnName") = row("BrdnName").ToString()
-                map("FifoQty") = row("Qty").ToString()
-                map("isFOC") = row("isFOC").ToString()
-                map("BDis") = row("BDis").ToString()
-                orderListnew.Add(map)
-            Next
-            jsonObjectnew("SelectedCurrency") = SelectedCurrency
-            jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
-            jsonObjectnew("RegKey") = RegKey
-            jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
-            jsonObjectnew("isCreditPurchase") = isCreditPurchase
-            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-            jsonObjectnew("VrAID") = VrAID
-            jsonObjectnew("CustID") = CustID
-            jsonObjectnew("CashType") = CashType
-            jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-            jsonObjectnew("LoginCashAccount") = LoginCashAccount
-            jsonObjectnew("LoginUser") = RegAcNo
-            jsonObjectnew("LoginStore") = LoginStore
-            jsonObjectnew("isConsign") = isConsign
-            jsonObjectnew("CashAmt") = CashAmt
-            jsonObjectnew("BankAmt") = BankAmt
-            jsonObjectnew("_NetCrdPurchaseAmt") = _NetCrdPurchaseAmt
-            jsonObjectnew("Currency_Rate") = Currency_Rate
-            jsonObjectnew("Machinetype") = "Pc"
-            jsonObjectnew("isAppInRealWorkflow") = isAppInRW ' isAppInRealWorkflow
-            jsonObjectnew("RegAcNo") = RegAcNo
-
-            Dim P_lbllist As New List(Of Dictionary(Of String, String))()
-            Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
-            Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
-            For Each lbl As String In P_lbl
-                Dim dict As New Dictionary(Of String, String)()
-                dict("Label") = lbl
-                P_lbllist.Add(dict)
-            Next
-            For Each lbl As String In P_Dta
-                Dim dict As New Dictionary(Of String, String)()
-                dict("Label") = lbl
-                P_Dtalist.Add(dict)
-            Next
-            For Each lbl As String In P_Vr
-                Dim dict As New Dictionary(Of String, String)()
-                dict("Label") = lbl
-                P_Vrlist.Add(dict)
-            Next
-            jsonObjectnew("P_lbllist") = JArray.FromObject(P_lbllist)
-            jsonObjectnew("P_Dtalist") = JArray.FromObject(P_Dtalist)
-            jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
-            jsonObjectnew("address") = JArray.FromObject(orderListnew)
-            Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Me.Cursor = Cursors.WaitCursor
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveToPurchase_2", jsonToSendnew)
-            If responseDictnew.ContainsKey("message") Then
-                If responseDictnew("std") = 0 Then
-                    If Prt Then
-                        AddToVrDGV()
-                        Global_Print(P_lbl, P_Dta, P_Vr, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0), 1, x_CrPrintStyle, x_VrInDis)
-                    End If
-                    Me.Cursor = Cursors.Arrow
-                    Dgv.Rows.Clear()
-                    dt_Src.Rows.Clear()
-                    ChkCurrencyAndConsignEnable()
-                    lbl_CurySign.Text = "Ks"
-                    'txtClrs_1()
-                    CustID = 0
-                    ConsigID = 0
-                    CustName = ""
-                    If is_Consigment Then Chk_Consig.Checked = False
-                    If Std_Currency <> "" Then Chk_PurByCury.Checked = False
-                End If
-                With FrmComplete
-                    .lblData.Text = responseDictnew("message").ToString()
-                    .ShowDialog()
-                End With
-                'MsgBox(responseDictnew("message").ToString())
+            If _purchaseV2ClientRequestId = Guid.Empty Then
+                _purchaseV2ClientRequestId = Guid.NewGuid()
             End If
+            If String.IsNullOrWhiteSpace(_purchaseV2PurchaseNo) Then
+                Dim voucher() As String = GetVrNo(isAppInRW)
+                _purchaseV2PurchaseNo = voucher(0)
+            End If
+            P_Vr(3) = _purchaseV2PurchaseNo
+
+            Dim grandTotal As Decimal = 0D
+            Dim request As JObject = BuildPurchaseV2Request(isCreditPurchase, CashType, CashAmt, BankAmt,
+                                                            isAppInRW, isConsign, grandTotal)
+
+            Me.Cursor = Cursors.WaitCursor
+            Dim response As Dictionary(Of String, Object) = PostJsonToApi("v2/purchases", request.ToString())
+            If Not response.ContainsKey("returnCode") Then Exit Sub
+
+            Dim returnCode As Integer = Convert.ToInt32(response("returnCode").ToString())
+            If returnCode <> 0 AndAlso returnCode <> 1001 Then
+                ShowPurchaseV2Error("Purchase V2 save မအောင်မြင်ပါ။ ReturnCode: " & returnCode)
+                Exit Sub
+            End If
+
+            Dim alreadyPosted As Boolean = False
+            If response.ContainsKey("alreadyPosted") Then
+                Boolean.TryParse(response("alreadyPosted").ToString(), alreadyPosted)
+            End If
+            If response.ContainsKey("purchaseNo") Then
+                _purchaseV2PurchaseNo = response("purchaseNo").ToString()
+                P_Vr(3) = _purchaseV2PurchaseNo
+            End If
+
+            Dim draftDeleteWarning As String = ""
+            If Not DeleteLoadedDraftAfterPurchase() Then
+                draftDeleteWarning = Environment.NewLine & "Draft ကို auto-delete မလုပ်နိုင်ပါ။ Draft List မှ manual delete လုပ်ပါ။"
+            End If
+
+            If Prt Then
+                AddToVrDGV()
+                Global_Print(P_lbl, P_Dta, P_Vr, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize,
+                             P_Vr(0), 1, x_CrPrintStyle, x_VrInDis)
+            End If
+
+            Dgv.Rows.Clear()
+            dt_Src.Rows.Clear()
+            ChkCurrencyAndConsignEnable()
+            lbl_CurySign.Text = "Ks"
+            CustID = 0
+            ConsigID = 0
+            CustName = ""
+            If is_Consigment Then Chk_Consig.Checked = False
+            If Std_Currency <> "" Then Chk_PurByCury.Checked = False
+            ResetPurchaseV2RetryIdentity()
+
+            With FrmComplete
+                .lblData.Text = If(alreadyPosted,
+                                   "Purchase စာရင်းမှာ ရှိပြီးသားဖြစ်၍ ထပ်မသွင်းပါ။ " & P_Vr(3),
+                                   "Purchase သိမ်းဆည်းပြီးပါပြီ။ " & P_Vr(3)) & draftDeleteWarning
+                .ShowDialog()
+            End With
         Catch ex As Exception
+            ShowPurchaseV2Error(ex.Message)
+        Finally
+            Me.Cursor = Cursors.Arrow
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
+    Private Function DeleteLoadedDraftAfterPurchase() As Boolean
+        If String.IsNullOrWhiteSpace(_loadedDraftNo) Then Return True
+        Try
+            Dim request As New JObject()
+            request("RegKey") = RegKey
+            request("vrNo") = _loadedDraftNo
+            Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/DeleteCallSaveDraft_2", request.ToString())
+            If Not api.Success Then Return False
+            If api.val_1 <> "0" Then Return False
+            _loadedDraftNo = String.Empty
+            Return True
+        Catch
+            Return False
+        End Try
+    End Function
     Private Sub AddToVrDGV()
         Prt_Vr_DGV_2.Rows.Clear()
         'For j = 0 To Dgv.RowCount - 1
@@ -2119,7 +2739,11 @@ Public Class UCPurchase
                 Prt_Vr_DGV_2.Rows.Add()
                 Prt_Vr_DGV_2.Rows(j).Cells(0).Value = j + 1 ' .Cells(0).Value
                 Prt_Vr_DGV_2.Rows(j).Cells(1).Value = row("StockName").ToString() ' .Cells(2).Value
-                Prt_Vr_DGV_2.Rows(j).Cells(2).Value = row("Qty").ToString() & " " & row("UName").ToString() ' .Cells(3).Value & " " & .Cells(11).Value.ToString 'Qty pUnit
+                If dt_Src.Columns.Contains("QtyDisplay") AndAlso Not row.IsNull("QtyDisplay") AndAlso row("QtyDisplay").ToString().Trim() <> "" Then
+                    Prt_Vr_DGV_2.Rows(j).Cells(2).Value = row("QtyDisplay").ToString()
+                Else
+                    Prt_Vr_DGV_2.Rows(j).Cells(2).Value = row("Qty").ToString() & " " & row("UName").ToString()
+                End If
                 Prt_Vr_DGV_2.Rows(j).Cells(3).Value = Tp(row("BPrice")) ' Tpc(.Cells(4).Value) ' price
                 Prt_Vr_DGV_2.Rows(j).Cells(5).Value = Tp(row("BDis")) 'Tpc(.Cells(9).Value) 'Dis Adding
                 Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tp(row("Total")) 'Tpc(.Cells(10).Value) 'total
@@ -2129,29 +2753,38 @@ Public Class UCPurchase
         Next
     End Sub
     Public Sub Cal_Total()
-        Dim Total_ As Double = 0
-        Dim Dis_ As Double = 0
-        Dim Qty_ As Double = 0
-        Dim Foc_ As Double = 0
+        Dim Total_ As Decimal = 0D
+        Dim Dis_ As Decimal = 0D
+        Dim Foc_ As Decimal = 0D
 
         For j As Integer = 0 To dt_Src.Rows.Count - 1
             With dt_Src.Rows(j)
-                If .Item("isFOC") = 1 Then
-                    Foc_ += .Item("Qty") * .Item("BPrice")
+                Dim factor As Decimal = 1D
+                If dt_Src.Columns.Contains("FactorToBaseV2") AndAlso Not .IsNull("FactorToBaseV2") Then Decimal.TryParse(.Item("FactorToBaseV2").ToString(), factor)
+                If factor <= 0D Then factor = 1D
+                Dim baseQty As Decimal = 0D
+                If dt_Src.Columns.Contains("BaseQtyV2") AndAlso Not .IsNull("BaseQtyV2") Then Decimal.TryParse(.Item("BaseQtyV2").ToString(), baseQty)
+                If baseQty <= 0D Then baseQty = Convert.ToDecimal(.Item("Qty")) * factor
+                Dim pricingQty As Decimal = baseQty / factor
+                Dim gross As Decimal = RoundPurchaseAmountV2(pricingQty * Convert.ToDecimal(.Item("BPrice")))
+                Dim discount As Decimal = RoundPurchaseAmountV2(pricingQty * Convert.ToDecimal(.Item("BDis")))
+                If Convert.ToInt32(.Item("isFOC")) = 1 Then
+                    Foc_ += gross
+                    .Item("Total") = 0D
                 Else
-                    Total_ += .Item("Qty") * .Item("BPrice")
-                    Dis_ += .Item("Qty") * .Item("BDis")
+                    Total_ += gross
+                    Dis_ += discount
+                    .Item("Total") = Convert.ToDouble(gross - discount)
                 End If
-                Qty_ += .Item("Qty")
             End With
         Next
-        lbl_Total.Text = Tp(Total_ - Dis_)
-        'UC_POut2.lbl_SubTotal.Text = Tp(Total_ - Dis_)
-        lbl_Qty.Text = Tp(Qty_)
+        lbl_Total.Text = Tp(Convert.ToDouble(Total_ - Dis_).ToString())
+        'Mixed units cannot be meaningfully summed across products; Total item now means line count.
+        lbl_Qty.Text = dt_Src.Rows.Count.ToString()
 
-        Purchase_SubTotal_ = Total_
-        Purchase_Dis_ = Dis_
-        Purchase_FOC_ = Foc_
+        Purchase_SubTotal_ = Convert.ToDouble(Total_)
+        Purchase_Dis_ = Convert.ToDouble(Dis_)
+        Purchase_FOC_ = Convert.ToDouble(Foc_)
         'FrmPurchaseDiscount.lblSubTotal.Text = Tp(Total_)
         'FrmPurchaseDiscount.txtDiscount.Text = Tp(Dis_)
         'FrmPurchaseSupplier.txtSubTotal.Text = Tp(Total_)
@@ -2331,8 +2964,8 @@ Public Class UCPurchase
     Private Sub ToolStripMenuItem2_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem2.Click
         FrmSupplierInList.ShowDialog()
     End Sub
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles pnlItm.Click
-        FrmItemSetup.ShowDialog()
+    Private Sub ShippingCost_Click(sender As Object, e As EventArgs) Handles pnlShipCost.Click, lblShipCost.Click, picShipCost.Click
+        FrmShippingCost.ShowDialog()
     End Sub
 End Class
 Public Class PurchaseSalePriceInfo

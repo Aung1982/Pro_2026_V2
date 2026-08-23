@@ -102,7 +102,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
-         If Chk_Db_Off("SELECT  AID FROM TblOProfile Limit 1") = False Then
+        If Chk_Db_Off("SELECT  AID FROM TblOProfile Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblOProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
@@ -226,7 +226,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-             If Chk_Db_Off("SELECT  Currency FROM TblAppSett Limit 1") = False Then
+        If Chk_Db_Off("SELECT  Currency FROM TblAppSett Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblAppSett (AID INTEGER,Currency TEXT,NumSale INTEGER,St_SaleInDis INTEGER,St_SalePPrice INTEGER,St_StockQtyNoSale INTEGER,St_StockAdj INTEGER,St_Delivery INTEGER," &
                 "St_ExpiredUsed INTEGER,St_ImeiUsed INTEGER,St_Consigment INTEGER,St_SaleDueDate INTEGER,St_SaleFocUsed INTEGER,St_TaxInclude INTEGER,get_TaxPer float,PRIMARY KEY(AID AUTOINCREMENT))"
             If CreateTBL_Off(CrSql_) = False Then
@@ -277,6 +277,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             'Dim CrSql_ As String = "CREATE TABLE TblCashAccount (AID INTEGER,CashAccount TEXT,Store TEXT,Cash FLOAT  DEFAULT 0,Bank FLOAT DEFAULT 0)"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
+                End
+            End If
+        End If
+        'V2 stable PaymentAccountId for Shop Login / Purchase / future Sale cash transactions.
+        If Chk_Db_Off("SELECT PaymentAccountId FROM TblCashAccount Limit 1") = False Then
+            Dim CrSqlLoginCashV2 As String = "ALTER TABLE TblCashAccount ADD PaymentAccountId INTEGER DEFAULT 0;"
+            If CreateTBL_Off(CrSqlLoginCashV2) = False Then
+                MsgBox("Error creating LoginCashAccount V2 local cache column.")
                 End
             End If
         End If
@@ -461,7 +469,35 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End
         End If
 
+        If EnsureUnitConversionV2Sqlite() = False Then
+            MsgBox("Unit Conversion V2 local cache could not be initialized.")
+            End
+        End If
+
     End Sub
+
+    Public Function EnsureUnitConversionV2Sqlite() As Boolean
+        Try
+            Dim statements As String() = {
+                "CREATE TABLE IF NOT EXISTS UnitConversionProfileV2 (UnitProfileId INTEGER PRIMARY KEY,TenantKey TEXT NOT NULL COLLATE NOCASE,ProfileName TEXT NOT NULL COLLATE NOCASE,PurchaseUnit TEXT COLLATE NOCASE,BaseUnit TEXT COLLATE NOCASE,LegacySaleUnitAID INTEGER,IsActive INTEGER NOT NULL DEFAULT 1,IsValid INTEGER NOT NULL DEFAULT 1,ValidationMessage TEXT,SyncVersion INTEGER NOT NULL DEFAULT 0,UpdatedAt TEXT)",
+                "CREATE TABLE IF NOT EXISTS UnitConversionDetailV2 (UnitDetailId INTEGER PRIMARY KEY,UnitProfileId INTEGER NOT NULL,TenantKey TEXT NOT NULL COLLATE NOCASE,UnitName TEXT NOT NULL COLLATE NOCASE,SortOrder INTEGER NOT NULL,FactorToBase TEXT NOT NULL,IsBaseUnit INTEGER NOT NULL DEFAULT 0,LegacySlot INTEGER,IsActive INTEGER NOT NULL DEFAULT 1,SyncVersion INTEGER NOT NULL DEFAULT 0,UpdatedAt TEXT)",
+                "CREATE TABLE IF NOT EXISTS ItemUnitConfigV2 (ItemUnitConfigId INTEGER PRIMARY KEY,TenantKey TEXT NOT NULL COLLATE NOCASE,StoreName TEXT NOT NULL COLLATE NOCASE,Barcode TEXT NOT NULL COLLATE NOCASE,LegacyStockAID INTEGER NOT NULL,LegacyProfileName TEXT,UnitProfileId INTEGER,PurchaseUnitDetailId INTEGER,PurchaseUnit TEXT NOT NULL COLLATE NOCASE,BaseUnit TEXT NOT NULL COLLATE NOCASE,PurchaseFactorToBase TEXT NOT NULL,IsActive INTEGER NOT NULL DEFAULT 1,IsValid INTEGER NOT NULL DEFAULT 1,ValidationMessage TEXT,SyncVersion INTEGER NOT NULL DEFAULT 0,UpdatedAt TEXT)",
+                "CREATE TABLE IF NOT EXISTS ItemUnitPriceV2 (ItemUnitPriceId INTEGER PRIMARY KEY,ItemUnitConfigId INTEGER NOT NULL,TenantKey TEXT NOT NULL COLLATE NOCASE,StoreName TEXT NOT NULL COLLATE NOCASE,Barcode TEXT NOT NULL COLLATE NOCASE,UnitProfileId INTEGER,UnitDetailId INTEGER,UnitName TEXT NOT NULL COLLATE NOCASE,PriceLevelCode TEXT NOT NULL COLLATE NOCASE,CurrencyCode TEXT NOT NULL COLLATE NOCASE,SalePrice TEXT NOT NULL,MarkupPercent TEXT,SourceSystem TEXT NOT NULL DEFAULT 'LEGACY',IsActive INTEGER NOT NULL DEFAULT 1,SyncVersion INTEGER NOT NULL DEFAULT 0,UpdatedAt TEXT)",
+                "CREATE TABLE IF NOT EXISTS UnitConversionSyncStateV2 (TenantKey TEXT PRIMARY KEY COLLATE NOCASE,LastSyncVersion INTEGER NOT NULL DEFAULT 0,LastSyncAt TEXT)",
+                "CREATE INDEX IF NOT EXISTS IX_UnitConversionDetailV2_Profile_Unit ON UnitConversionDetailV2(UnitProfileId,UnitName,IsActive)",
+                "CREATE INDEX IF NOT EXISTS IX_ItemUnitConfigV2_Item ON ItemUnitConfigV2(TenantKey,StoreName,Barcode,IsActive)",
+                "CREATE INDEX IF NOT EXISTS IX_ItemUnitPriceV2_Config ON ItemUnitPriceV2(ItemUnitConfigId,UnitName,PriceLevelCode,CurrencyCode,IsActive)",
+                "CREATE INDEX IF NOT EXISTS IX_ItemUnitPriceV2_Lookup ON ItemUnitPriceV2(TenantKey,StoreName,Barcode,UnitName,PriceLevelCode,CurrencyCode,IsActive)"
+            }
+            For Each sql As String In statements
+                If CreateTBL_Off(sql) = False Then Return False
+            Next
+            Return True
+        Catch
+            Return False
+        End Try
+    End Function
+
     Private Sub SetIni()
         RegKey = ""
         DbName = ""

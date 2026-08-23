@@ -212,9 +212,11 @@ Public Class UC_PDraft
                             dt.Rows(j).Item("Cry").ToString
                     Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("BPrice").ToString
 
-                    Dim DRate As Double = ((dt.Rows(j).Item("BPrice") * ChangeNumber(dt.Rows(j).Item("BDis").ToString)) / 100) 'Item("Discount")
-                    Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("Qty")
-                    Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) & " " & dt.Rows(j).Item("Cry").ToString
+                    Dim unitDiscount As Double = ChangeNumber(dt.Rows(j).Item("BDis").ToString)
+                    Dim qty As Double = ChangeNumber(dt.Rows(j).Item("Qty").ToString)
+                    Dim unitPrice As Double = ChangeNumber(dt.Rows(j).Item("BPrice").ToString)
+                    Dgv_All.Rows(j).Cells(6).Value = unitDiscount * qty
+                    Dgv_All.Rows(j).Cells(7).Value = CStr((unitPrice - unitDiscount) * qty) & " " & dt.Rows(j).Item("Cry").ToString
                     Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("SName").ToString
                     Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("im_").ToString
                     Dgv_All.Rows(j).Cells(10).Value = dt.Rows(j).Item("IMEI_List").ToString
@@ -223,7 +225,7 @@ Public Class UC_PDraft
 
                     Dgv_All.Rows(j).Height = 40
 
-                    total += (dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice"))
+                    total += (unitPrice - unitDiscount) * qty
                 Next
                 Dgv_All.Columns(1).Visible = False
                 Dgv_All.Columns(2).Width = 280
@@ -301,6 +303,13 @@ Public Class UC_PDraft
             End With
         End Try
     End Sub
+    Private Function GetPurchaseControl() As UCPurchase
+        If UC_Purchase Is Nothing OrElse UC_Purchase.IsDisposed Then
+            UC_Purchase = New UCPurchase()
+        End If
+        Return UC_Purchase
+    End Function
+
     Private Sub SetToSale()
         If d_vrNo = "" Then
             'MsgBox("Select voucher first!")
@@ -310,10 +319,19 @@ Public Class UC_PDraft
             End With
             Exit Sub
         End If
-        'If DGV_AllList.CurrentRow.Cells(1).Value.ToString <> "" Then
-        FrmDeshboard.UCFormPanel(UC_Purchase, FrmDeshboard.Panel_Main)
-        UC_Purchase.LoadIni()
-        UC_Purchase.CallSaveDraft(d_vrNo, DGV_AllList.CurrentRow.Cells(8).Value.ToString)
+        If DGV_AllList.CurrentRow Is Nothing Then
+            With FrmNoData
+                .data_ = ("Select voucher first!")
+                .ShowDialog()
+            End With
+            Exit Sub
+        End If
+
+        Dim purchaseControl As UCPurchase = GetPurchaseControl()
+        Dim draftCurrency As String = Convert.ToString(DGV_AllList.CurrentRow.Cells(8).Value)
+        FrmDeshboard.UCFormPanel(purchaseControl, FrmDeshboard.Panel_Main)
+        purchaseControl.LoadIni()
+        purchaseControl.CallSaveDraft(d_vrNo, draftCurrency)
 
         UC_POut2.U.InClr()
         UC_POut2.U.IniLoad()

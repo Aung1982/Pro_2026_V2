@@ -188,7 +188,7 @@ Public Class FrmItemSetup
         End If
         Return ""
     End Function
-    Private Sub SaveItem()
+    Private Async Sub SaveItem()
         ClrsUnNeed()
         If cboPUnit.Text = "" Then
             MsgBox("Main unit ထည့်ပါ")
@@ -258,6 +258,8 @@ Public Class FrmItemSetup
         If chkNoTax.Checked Then isNoTax = 1
         jsonObject("isNoQty") = isNoQty
         jsonObject("isNoTax") = isNoTax
+        Dim savedBarcode As String = txtBarcode.Text.Trim()
+        Dim saveSucceeded As Boolean = False
         Try
             Dim orderList As New List(Of Dictionary(Of String, String))()
             Dim jsonToSend As String = jsonObject.ToString()
@@ -266,6 +268,7 @@ Public Class FrmItemSetup
             Me.Cursor = Cursors.Arrow
             If responseDict.ContainsKey("message") Then
                 If responseDict("std") = 0 Then
+                    saveSucceeded = True
                     Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where UPPER(Barcode) = UPPER('" & txtBarcode.Text &
                                                     "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
                     Dim ExcuteSLite As String = ""
@@ -302,6 +305,10 @@ Public Class FrmItemSetup
                         LoadUnit()
                         LoadBrdName()
                     End If
+                    'SQL 018 keeps the cloud V2 master in sync through triggers. Pull only the
+                    'incremental V2 changes so Purchase can resolve FactorToBase locally.
+                    Await Get_CloudUnitConversionV2()
+                    SendNoti("UnitV2", "")
                     txtClrs_SUnit()
                     isStockIsNew = False
                     txtBarcode.Text = ""
@@ -313,9 +320,16 @@ Public Class FrmItemSetup
                     txtBarcode.Focus()
                 End If
                 MsgBox(responseDict("message").ToString)
+                If saveSucceeded AndAlso UCPurchase.U IsNot Nothing AndAlso Not UCPurchase.U.IsDisposed Then
+                    If UCPurchase.U.SelectItemAfterSetup(savedBarcode) Then
+                        Me.DialogResult = DialogResult.OK
+                        Me.Close()
+                    End If
+                End If
             End If
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub txtClrs_SUnit()

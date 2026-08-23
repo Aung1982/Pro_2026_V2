@@ -297,7 +297,7 @@ Public Class FrmOTP
     'Private Sub txtOTP_TextChanged(sender As Object, e As EventArgs) Handles txtOTP1.TextChanged
     Private Sub VerifyOTP()
         Dim otp As String = GetOTPCode()
-        Dim ChCount As Integer = otp ' txtOTP1.Text.Count
+        Dim ChCount As Integer = otp.Count ' txtOTP1.Text.Count
         Select Case type_Otp
             Case "new"
                 If ChCount = 6 Then
@@ -331,7 +331,7 @@ Public Class FrmOTP
                         Else
                             Dim db_get As String = UnHideKey(dt.Rows(0).Item("DBName").ToString())
                             Dim ChkMin As String = db_get.Substring(db_get.Length - 4, 4)
-                            If ChkMin <> "Pr26" Then
+                            If ChkMin <> "Pr26" And ChkMin <> "Test" Then
                                 MsgBox("PRO Register ဖုန်နံပါတ်မဟုတ်သောကြောင့် PRO POS ကို register လုပ်မရပါ။")
                                 End
                             End If

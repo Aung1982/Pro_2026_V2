@@ -52,7 +52,7 @@ Module ModOTP
     End Function
     Public Function GenerateOTP(Length As Integer) As String
         'Dim _allowedChars As String = "#@$&*abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ0123456789"
-        Dim _allowedChars As String = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ0123456789"
+        Dim _allowedChars As String = "0123456789" ' "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNOPQRSTUVWXYZ0123456789"
         Dim randNum As New Random()
         Dim chars As Char() = New Char(Length - 1) {}
 
