@@ -44,7 +44,7 @@ Public Class FrmDeliSale
         Dim DCashTyp As String = ""
         Dim DCashTypVr As String = ""
         Dim DeliRmk As String = ""
-        Dim CrdSaleStd As Integer = 1
+        Dim CrdSaleStd As Integer = 0 ' COD is Delivery receivable, not Customer Credit.
         'If is_Delivery Then
         If cboDeli.Text <> "" Then
             DeliRmk = txtDeliRemark.Text
@@ -55,7 +55,18 @@ Public Class FrmDeliSale
             'End If
             If chkPickDeli.Checked Then DPickDeli = 1
             DeliAID = GetString_to_ID_off("Select AID From TblDProfile Where DName = '" & cboDeli.Text & "' LIMIT 1")
+            If DeliAID <= 0 Then
+                MsgBox("Invalid Delivery Service!")
+                Exit Sub
+            End If
             If cboDeliMen.Text <> "" Then DMenAid = GetString_to_ID_off("Select AID From TblDMenProfile Where MName = '" & cboDeliMen.Text & "' LIMIT 1")
+            If chkPickDeli.Checked AndAlso DMenAid <= 0 Then
+                MsgBox("Delivery Picked အဖြစ်သတ်မှတ်ရန် Rider ရွေးထားရပါမည်။")
+                Exit Sub
+            End If
+        Else
+            MsgBox("Select Delivery Name!")
+            Exit Sub
         End If
         'End If
         Dim dueDate As String = ""
@@ -193,26 +204,12 @@ Public Class FrmDeliSale
         'If cboBankName.Text <> "CASH" Then
         '    InAmt = TotalAmt
         'End If
+        'COD: no Cash/Bank payment and no Customer Credit at Sale posting time.
+        'The full Sale total becomes Delivery Service receivable in Sale V2.
         Dim ch_A As Double = 0
         Dim b_A As Double = 0
         Dim cr_A As Double = 0
-
-        Dim tmp_pay As Double = 0
-        If TotalAmt >= PayAmt_ Then
-            tmp_pay = PayAmt_
-            cr_A = TotalAmt - PayAmt_
-        Else
-            tmp_pay = TotalAmt
-        End If
-
-        'If cboBankName.Text = "CASH" Then
-        ch_A = tmp_pay
-            'Else
-            '    b_A = tmp_pay
-            'End If
-
-            Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
-        Dim NetCrdSaleAmt As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)
+        Dim NetCrdSaleAmt As Double = 0
 
         UCSale.U.SaveSale(Lbl_P, Lbl_Dta, V_lbl, chkPrint.Checked,
                           x_CrPrintPreview, "CASH", ch_A, b_A, cr_A, DeliAID, DMenAid, DCashTyp, DPickDeli, CrdSaleStd, dueDate, NetCrdSaleAmt)

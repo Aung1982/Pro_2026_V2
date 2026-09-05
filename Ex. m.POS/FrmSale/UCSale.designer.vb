@@ -123,6 +123,7 @@ Partial Class UCSale
         Me.pnlUnderRight = New System.Windows.Forms.Panel()
         Me.txtExpQty = New System.Windows.Forms.TextBox()
         Me.TextBox1 = New System.Windows.Forms.TextBox()
+        Me.ToolStripMenuItem13 = New System.Windows.Forms.ToolStripMenuItem()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -689,7 +690,7 @@ Partial Class UCSale
         Me.MstSaleOption.Dock = System.Windows.Forms.DockStyle.None
         Me.MstSaleOption.Font = New System.Drawing.Font("Pyidaungsu", 14.0!)
         Me.MstSaleOption.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MstSaleOption.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem11, Me.ToolStripMenuItem31, Me.ToolStripMenuItem1, Me.ToolStripMenuItem2, Me.ToolStripMenuItem12, Me.ToolStripMenuItem3, Me.ToolStripMenuItem4, Me.ToolStripMenuItem5, Me.ToolStripMenuItem6, Me.ToolStripMenuItem7, Me.ToolStripMenuItem8, Me.ToolStripMenuItem9, Me.ToolStripMenuItem10})
+        Me.MstSaleOption.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem11, Me.ToolStripMenuItem31, Me.ToolStripMenuItem1, Me.ToolStripMenuItem2, Me.ToolStripMenuItem12, Me.ToolStripMenuItem3, Me.ToolStripMenuItem13, Me.ToolStripMenuItem4, Me.ToolStripMenuItem5, Me.ToolStripMenuItem6, Me.ToolStripMenuItem7, Me.ToolStripMenuItem8, Me.ToolStripMenuItem9, Me.ToolStripMenuItem10})
         Me.MstSaleOption.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Flow
         Me.MstSaleOption.Location = New System.Drawing.Point(791, 104)
         Me.MstSaleOption.Name = "MstSaleOption"
@@ -1142,6 +1143,12 @@ Partial Class UCSale
         Me.TextBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.TextBox1.Visible = False
         '
+        'ToolStripMenuItem13
+        '
+        Me.ToolStripMenuItem13.Name = "ToolStripMenuItem13"
+        Me.ToolStripMenuItem13.Size = New System.Drawing.Size(193, 37)
+        Me.ToolStripMenuItem13.Text = "Service ပစ္စည်းများ     "
+        '
         'UCSale
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -1274,4 +1281,5 @@ Partial Class UCSale
     Friend WithEvents Column14 As DataGridViewTextBoxColumn
     Friend WithEvents ClmEdit As DataGridViewImageColumn
     Friend WithEvents ClmDelete As DataGridViewImageColumn
+    Friend WithEvents ToolStripMenuItem13 As ToolStripMenuItem
 End Class

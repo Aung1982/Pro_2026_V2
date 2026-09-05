@@ -46,7 +46,7 @@ Public Class FrmUpdatePriceByList
         jsonObjectnew("rkey") = RegKey
         jsonObjectnew("Amount") = ChangeNumber(txtAmt.Text).ToString
         jsonObjectnew("DoType") = UC_ItemSetPrice.DoType ' cboDoType.Text
-        jsonObjectnew("CboSerch") = UC_ItemSetPrice.SerchData '  CboSerch.Text
+        jsonObjectnew("CboSerch") = UC_ItemSetPrice.grpUpdatePriceData 'SerchData '  CboSerch.Text
         jsonObjectnew("Store") = UC_ItemSetPrice.FindStore '  CboSerch.Text
         jsonObjectnew("isAll") = isAll
         Dim jsonToSendnew As String = jsonObjectnew.ToString()

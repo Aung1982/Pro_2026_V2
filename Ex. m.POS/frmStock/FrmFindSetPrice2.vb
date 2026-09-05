@@ -132,12 +132,16 @@ Public Class FrmFindSetPrice2
     End Function
 
     Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        UC_ItemSetPrice.grpUpdatePriceData = ""
         Dim strBlcStore As String = getStore()
         Dim strType As String = getItem()
         Dim SerData As String = txtData.Text
-        'If strBlcType = "အမျိုးအစား" Or strBlcType = "အမျိုးအစားခွဲ" Or strBlcType = "Brand" Then
-        '    SerData = txtData.Text
-        'End If
+        If strType = "အမျိုးအစား" Or strType = "အမျိုးအစားခွဲ" Or strType = "Brand" Then
+            UC_ItemSetPrice.grpUpdatePriceData = txtData.Text
+            UC_ItemSetPrice.DoType = strType
+            UC_ItemSetPrice.FindStore = strBlcStore
+            'SerData = txtData.Text
+        End If
         UC_ItemSetPrice.ReportSellByDate(strType, SerData, strBlcStore)
         Me.Close()
     End Sub

@@ -46,6 +46,7 @@ Public Class UCItemSetPrice
         '    lblAll.Visible = True
         '    btnAll.Visible = True
         'End If
+
         Dgv_Row = Me.DgvRow
         grpUpdatePriceData = ""
         DoType = ""

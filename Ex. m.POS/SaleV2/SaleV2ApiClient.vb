@@ -6,22 +6,24 @@ Imports Newtonsoft.Json.Linq
 Public Module SaleV2ApiClient
 
     Public Function PostSale(ByVal requestPayload As JObject) As SaleV2SubmitResult
+
         If requestPayload Is Nothing Then
             Throw New ArgumentNullException(NameOf(requestPayload))
         End If
-        'https://s109.excellentsoftmm.com/api/v2/sales/ExcellentPOS_V2_Test
         Dim url As String = HttpPrefix.TrimEnd("/"c) & "/api/v2/sales/" & Uri.EscapeDataString(DbName)
         Dim json As String = requestPayload.ToString(Newtonsoft.Json.Formatting.None)
-        'http://localhost:5244/swagger/index.html
-        'Dim url2 As String = "http://localhost:5244/api/v2/sales/" & Uri.EscapeDataString(DbName)
 
-        Debug.WriteLine(
-    "POS SALE POST => " &
-    "URL=[" & url & "] | " &
-    "ClientRequestId=[" &
-    Convert.ToString(requestPayload("clientRequestId")) & "]")
+        Debug.WriteLine("POS SALE POST => " & "URL=[" & url & "] | " & "ClientRequestId=[" &
+        Convert.ToString(requestPayload("clientRequestId")) & "]")
 
-        Dim req As HttpWebRequest = DirectCast(WebRequest.Create(url), HttpWebRequest)
+        Debug.WriteLine("===== SALE V2 HTTP BODY =====")
+        Debug.WriteLine(json)
+        Debug.WriteLine("===== END SALE V2 HTTP BODY =====")
+
+        Dim req As HttpWebRequest =
+        DirectCast(
+            WebRequest.Create(url),
+            HttpWebRequest)
 
         req.Method = "POST"
         req.ContentType = "application/json; charset=utf-8"
@@ -30,50 +32,93 @@ Public Module SaleV2ApiClient
         req.ReadWriteTimeout = 30000
         req.KeepAlive = True
 
-        Dim data As Byte() = Encoding.UTF8.GetBytes(json)
+        Dim data As Byte() =
+        Encoding.UTF8.GetBytes(json)
+
         req.ContentLength = data.Length
 
         Try
+
             Using stream As Stream = req.GetRequestStream()
                 stream.Write(data, 0, data.Length)
             End Using
 
-            Using response As HttpWebResponse = DirectCast(req.GetResponse(), HttpWebResponse)
-                Dim body As String = ReadResponseBody(response)
+            Using response As HttpWebResponse =
+            DirectCast(req.GetResponse(), HttpWebResponse)
+
+                Dim body As String =
+                ReadResponseBody(response)
+
                 If CInt(response.StatusCode) >= 200 AndAlso
-                   CInt(response.StatusCode) <= 299 Then
-                    Return ParseSuccess(body, CInt(response.StatusCode))
+               CInt(response.StatusCode) <= 299 Then
+
+                    Return ParseSuccess(
+                    body,
+                    CInt(response.StatusCode))
                 End If
-                'Dim url2 As String = HttpPrefix.TrimEnd("/"c) & "/api/v2/sales/" & Uri.EscapeDataString(DbName)
-                'MsgBox("Sale V2 URL = " & url2)
+
                 Return New SaleV2SubmitResult With {
-                    .State = SaleV2SubmitState.BusinessError,
-                    .HttpStatus = CInt(response.StatusCode),
-                    .Message = ExtractErrorMessage(body),
-                    .ResponseBody = body
-                }
+                .State = SaleV2SubmitState.BusinessError,
+                .HttpStatus = CInt(response.StatusCode),
+                .Message = ExtractErrorMessage(body),
+                .ResponseBody = body
+            }
+
             End Using
 
         Catch ex As WebException
-            Dim httpResponse As HttpWebResponse = TryCast(ex.Response, HttpWebResponse)
+
+            Dim httpResponse As HttpWebResponse =
+            TryCast(ex.Response, HttpWebResponse)
+
             If httpResponse IsNot Nothing Then
+
                 Dim body As String = ""
-                Using responseStream As Stream = httpResponse.GetResponseStream()
+
+                Using responseStream As Stream =
+                httpResponse.GetResponseStream()
+
                     If responseStream IsNot Nothing Then
                         Using reader As New StreamReader(responseStream)
                             body = reader.ReadToEnd()
                         End Using
                     End If
+
                 End Using
 
-                Debug.WriteLine("SALE V2 HTTP ERROR => " & "Status=" & CInt(httpResponse.StatusCode).ToString() & ", Body=" & body)
-                Return New SaleV2SubmitResult With {.State = SaleV2SubmitState.BusinessError, .HttpStatus = CInt(httpResponse.StatusCode), .Message = body, .ResponseBody = body}
+                Debug.WriteLine(
+                "SALE V2 HTTP ERROR => " &
+                "Status=" &
+                CInt(httpResponse.StatusCode).ToString() &
+                ", Body=" & body)
+
+                Return New SaleV2SubmitResult With {
+                .State = SaleV2SubmitState.BusinessError,
+                .HttpStatus = CInt(httpResponse.StatusCode),
+                .Message = body,
+                .ResponseBody = body
+            }
+
             End If
-            ' HTTP response လုံးဝမရမှ NetworkFailure
-            Return New SaleV2SubmitResult With {.State = SaleV2SubmitState.NetworkFailure, .HttpStatus = 0, .Message = ex.Message, .ResponseBody = ""}
+
+            Return New SaleV2SubmitResult With {
+            .State = SaleV2SubmitState.NetworkFailure,
+            .HttpStatus = 0,
+            .Message = ex.Message,
+            .ResponseBody = ""
+        }
+
         Catch ex As Exception
-            Return New SaleV2SubmitResult With {.State = SaleV2SubmitState.NetworkFailure, .HttpStatus = 0, .Message = ex.Message, .ResponseBody = ""}
+
+            Return New SaleV2SubmitResult With {
+            .State = SaleV2SubmitState.NetworkFailure,
+            .HttpStatus = 0,
+            .Message = ex.Message,
+            .ResponseBody = ""
+        }
+
         End Try
+
     End Function
 
 

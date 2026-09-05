@@ -286,7 +286,7 @@ Public Class FrmSalePaymentSplit
     Private Sub FormLoaded(
         ByVal sender As Object,
         ByVal e As EventArgs)
-
+        'Intr_Condi = True
         Try
 
             LoadAccounts()
@@ -315,174 +315,231 @@ Public Class FrmSalePaymentSplit
     ' CASH / BANK Accounts
     '========================================================
     Private Sub LoadAccounts()
+        _accounts.Columns.Add("PaymentAccountId", GetType(Integer))
+        _accounts.Columns.Add("DisplayName", GetType(String))
+        _accounts.Columns.Add("AccountName", GetType(String))
+        _accounts.Columns.Add("AccountType", GetType(String))
+        _accounts.Columns.Add("CurrentBalance", GetType(Decimal))
+        Dim url As String = HttpPrefix & "/api/v2/purchase-finance/accounts/" & DbName & "?rKey=" & WebUtility.UrlEncode(RegKey) & "&storeName=" & WebUtility.UrlEncode(LoginStore)
+        'Dim source As DataTable = Api_DtTable_no_Anyc(url)
+        'If source Is Nothing Then
+        '    Throw New InvalidOperationException("Payment Account များကို API မှ မရရှိပါ။")
+        'End If
+        Dim source As DataTable = Nothing
+        Try
+            If Intr_Condi AndAlso IsConnectedToInternet() Then
+                source = Api_DtTable_no_Anyc(url)
+                If source IsNot Nothing AndAlso source.Rows.Count > 0 Then
+                    CachePaymentAccountsToSQLite(source)
+                End If
+            End If
+        Catch
+            source = Nothing
+        End Try
 
-        _accounts.Columns.Add(
-            "PaymentAccountId",
-            GetType(Integer))
+        If source Is Nothing OrElse source.Rows.Count = 0 Then
+            source = LoadPaymentAccountsFromSQLite()
+        End If
 
-        _accounts.Columns.Add(
-            "DisplayName",
-            GetType(String))
+        'If source IsNot Nothing AndAlso source.Rows.Count > 0 Then
+        '    CachePaymentAccountsToSQLite(source)
+        'End If
 
-        _accounts.Columns.Add(
-            "AccountName",
-            GetType(String))
-
-        _accounts.Columns.Add(
-            "AccountType",
-            GetType(String))
-
-        _accounts.Columns.Add(
-            "CurrentBalance",
-            GetType(Decimal))
-
-        Dim url As String =
-            HttpPrefix &
-            "/api/v2/purchase-finance/accounts/" &
-            DbName &
-            "?rKey=" &
-            WebUtility.UrlEncode(RegKey) &
-            "&storeName=" &
-            WebUtility.UrlEncode(LoginStore)
-
-        Dim source As DataTable =
-            Api_DtTable_no_Anyc(url)
-
-        If source Is Nothing Then
+        If source Is Nothing OrElse source.Rows.Count = 0 Then
             Throw New InvalidOperationException(
-                "Payment Account များကို API မှ မရရှိပါ။")
+        "Payment Account များကို Online/Offline နှစ်ဘက်လုံးမှ မရရှိပါ။")
         End If
 
         For Each row As DataRow In source.Rows
-
-            Dim accountId As Integer =
-                Convert.ToInt32(
-                    GetValue(
-                        row,
-                        "paymentAccountId"))
-
-            Dim accountName As String =
-                Convert.ToString(
-                    GetValue(
-                        row,
-                        "accountName")).Trim()
-
-            Dim accountType As String =
-                Convert.ToString(
-                    GetValue(
-                        row,
-                        "accountType")).
-                        Trim().
-                        ToUpperInvariant()
-
-            Dim balance As Decimal =
-                Convert.ToDecimal(
-                    GetValue(
-                        row,
-                        "currentBalance"))
+            Dim accountId As Integer = Convert.ToInt32(GetValue(row, "paymentAccountId"))
+            Dim accountName As String = Convert.ToString(GetValue(row, "accountName")).Trim()
+            Dim accountType As String = Convert.ToString(GetValue(row, "accountType")).Trim().ToUpperInvariant()
+            Dim balance As Decimal = Convert.ToDecimal(GetValue(row, "currentBalance"))
 
             'Cash = Login Cash Account only
-            If accountType = "CASH" AndAlso
-               Not String.Equals(
-                   accountName,
-                   If(LoginCashAccount, "").Trim(),
-                   StringComparison.OrdinalIgnoreCase) Then
-
+            If accountType = "CASH" AndAlso Not String.Equals(accountName, If(LoginCashAccount, "").Trim(), StringComparison.OrdinalIgnoreCase) Then
                 Continue For
-
             End If
 
             'Sale Payment only CASH / BANK
-            If accountType <> "CASH" AndAlso
-               accountType <> "BANK" Then
-
+            If accountType <> "CASH" AndAlso accountType <> "BANK" Then
                 Continue For
-
             End If
-
-            _accounts.Rows.Add(
-                accountId,
-                accountType &
-                " - " &
-                accountName &
-                "  [" &
-                balance.ToString("N0") &
-                "]",
-                accountName,
-                accountType,
-                balance)
-
+            _accounts.Rows.Add(accountId, accountType & " - " & accountName & "  [" & balance.ToString("N0") & "]", accountName, accountType, balance)
         Next
 
-        If Not _accounts.AsEnumerable().
-            Any(
-                Function(x)
-                    Return x.Field(Of String)(
+        If Not _accounts.AsEnumerable().Any(Function(x)
+                                                Return x.Field(Of String)(
                         "AccountType") = "CASH"
-                End Function) Then
-
+                                            End Function) Then
             Throw New InvalidOperationException(
-                "Login Cash Account '" &
-                LoginCashAccount &
-                "' ကို Store '" &
-                LoginStore &
-                "' အတွက် V2 Payment Account တွင်မတွေ့ပါ။")
-
+                "Login Cash Account '" & LoginCashAccount & "' ကို Store '" & LoginStore & "' အတွက် V2 Payment Account တွင်မတွေ့ပါ။")
         End If
 
         If _accounts.Rows.Count = 0 Then
-
-            Throw New InvalidOperationException(
-                "အသုံးပြုနိုင်သော Cash / Bank Account မရှိပါ။")
-
+            Throw New InvalidOperationException("အသုံးပြုနိုင်သော Cash / Bank Account မရှိပါ။")
         End If
-
         cboAccount.DataSource = _accounts
         cboAccount.DisplayMember = "DisplayName"
         cboAccount.ValueMember = "PaymentAccountId"
 
     End Sub
+    Private Sub CachePaymentAccountsToSQLite(ByVal source As DataTable)
+        If con_off Is Nothing Then
+            Throw New InvalidOperationException(
+                "SQLite connection is not initialized.")
+        End If
 
-    '========================================================
-    ' Customers - Credit Sale only
+        If con_off.State <> ConnectionState.Open Then
+            con_off.Open()
+        End If
+
+        Using tran As SQLiteTransaction = con_off.BeginTransaction()
+
+            Try
+                For Each row As DataRow In source.Rows
+
+                    Dim accountId As Integer =
+                        Convert.ToInt32(
+                            GetValue(row, "paymentAccountId"))
+
+                    Dim accountName As String =
+                        Convert.ToString(
+                            GetValue(row, "accountName")).Trim()
+
+                    Dim accountType As String =
+                        Convert.ToString(
+                            GetValue(row, "accountType")).
+                                Trim().
+                                ToUpperInvariant()
+
+                    Dim balance As Decimal =
+                        Convert.ToDecimal(
+                            GetValue(row, "currentBalance"))
+
+                    If accountId <= 0 Then Continue For
+
+                    If accountType <> "CASH" AndAlso
+                       accountType <> "BANK" Then
+                        Continue For
+                    End If
+
+                    Dim storeName As Object = DBNull.Value
+                    If accountType = "CASH" Then
+                        storeName = LoginStore
+                    End If
+
+                    Using cmd As New SQLiteCommand(
+                        "INSERT OR REPLACE INTO PaymentAccountV2Cache " &
+                        "(PaymentAccountId,AccountName,AccountType,StoreName," &
+                        "CurrentBalance,IsActive,UpdatedAt) " &
+                        "VALUES " &
+                        "(@Id,@Name,@Type,@Store,@Balance,1,@UpdatedAt)",
+                        con_off,
+                        tran)
+
+                        cmd.Parameters.AddWithValue("@Id", accountId)
+                        cmd.Parameters.AddWithValue("@Name", accountName)
+                        cmd.Parameters.AddWithValue("@Type", accountType)
+                        cmd.Parameters.AddWithValue("@Store", storeName)
+                        cmd.Parameters.AddWithValue("@Balance", balance)
+                        cmd.Parameters.AddWithValue("@UpdatedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+
+                        cmd.ExecuteNonQuery()
+
+                    End Using
+
+                Next
+
+                tran.Commit()
+
+            Catch
+                tran.Rollback()
+                Throw
+            End Try
+
+        End Using
+        'If con_off Is Nothing Then
+        '    Throw New InvalidOperationException(
+        '    "SQLite connection is not initialized.")
+        'End If
+
+        'If con_off.State <> ConnectionState.Open Then
+        '    con_off.Open()
+        'End If
+        'For Each row As DataRow In source.Rows
+        '    Dim accountId As Integer = Convert.ToInt32(GetValue(row, "paymentAccountId"))
+        '    Dim accountName As String = Convert.ToString(GetValue(row, "accountName")).Trim()
+        '    Dim accountType As String = Convert.ToString(GetValue(row, "accountType")).Trim().ToUpperInvariant()
+        '    If accountType = "CASH" Then
+        '        Using cmd As New SQLiteCommand("UPDATE TblCashAccount " & "SET PaymentAccountId=@PaymentAccountId " &
+        '        "WHERE Store=@Store " & "AND CashAccount=@CashAccount", con_off)
+        '            cmd.Parameters.AddWithValue("@PaymentAccountId", accountId)
+        '            cmd.Parameters.AddWithValue("@Store", LoginStore)
+        '            cmd.Parameters.AddWithValue("@CashAccount", accountName)
+        '            cmd.ExecuteNonQuery()
+        '        End Using
+
+        '    ElseIf accountType = "BANK" Then
+
+        '        Using cmd As New SQLiteCommand("UPDATE TblCA_Account " &
+        '        "SET PaymentAccountId=@PaymentAccountId " & "WHERE Account=@Account", con_off)
+        '            cmd.Parameters.AddWithValue("@PaymentAccountId", accountId)
+        '            cmd.Parameters.AddWithValue("@Account", accountName)
+        '            cmd.ExecuteNonQuery()
+        '        End Using
+        '    End If
+        'Next
+    End Sub
+    Private Function LoadPaymentAccountsFromSQLite() As DataTable
+        If con_off Is Nothing Then
+            Throw New InvalidOperationException(
+                "SQLite connection is not initialized.")
+        End If
+
+        If con_off.State <> ConnectionState.Open Then
+            con_off.Open()
+        End If
+
+        Dim result As New DataTable()
+        result.Columns.Add("paymentAccountId", GetType(Integer))
+        result.Columns.Add("accountName", GetType(String))
+        result.Columns.Add("accountType", GetType(String))
+        result.Columns.Add("currentBalance", GetType(Decimal))
+        Using cmd As New SQLiteCommand(
+            "SELECT PaymentAccountId,AccountName,AccountType," &
+            "CurrentBalance,StoreName " & "FROM PaymentAccountV2Cache " &
+            "WHERE IsActive=1 " & "AND (" & "AccountType='BANK' " &
+            "OR " & "(AccountType='CASH' AND StoreName=@Store)" & ") " &
+            "ORDER BY AccountType,AccountName",
+            con_off)
+            cmd.Parameters.AddWithValue("@Store", LoginStore)
+            Using rd As SQLiteDataReader = cmd.ExecuteReader()
+                While rd.Read()
+                    result.Rows.Add(Convert.ToInt32(rd("PaymentAccountId")), rd("AccountName").ToString(), rd("AccountType").ToString(), Convert.ToDecimal(rd("CurrentBalance")))
+                End While
+            End Using
+        End Using
+        Return result
+    End Function
     '========================================================
     Private Sub LoadCustomers()
 
-        _customers.Columns.Add(
-            "AID",
-            GetType(Integer))
-
-        _customers.Columns.Add(
-            "CName",
-            GetType(String))
-
-        _customers.Rows.Add(
-            0,
-            "-- Select Customer --")
-
+        _customers.Columns.Add("AID", GetType(Integer))
+        _customers.Columns.Add("CName", GetType(String))
+        _customers.Rows.Add(0, "-- Select Customer --")
         Dim ds As New DataSet()
-
-        Using adapter As New SQLiteDataAdapter(
-            "SELECT AID,CName FROM TblCProfile ORDER BY CName",
-            con_off)
-
+        Using adapter As New SQLiteDataAdapter("SELECT AID,CName FROM TblCProfile ORDER BY CName", con_off)
             adapter.Fill(ds, "Customer")
-
         End Using
 
         For Each row As DataRow In
             ds.Tables("Customer").Rows
-
-            _customers.Rows.Add(
-                Convert.ToInt32(row("AID")),
-                row("CName").ToString())
-
+            _customers.Rows.Add(Convert.ToInt32(row("AID")), row("CName").ToString())
         Next
-
         cboCustomer.DataSource = _customers
         cboCustomer.DisplayMember = "CName"
         cboCustomer.ValueMember = "AID"
-
     End Sub
 
     Private Shared Function GetValue(

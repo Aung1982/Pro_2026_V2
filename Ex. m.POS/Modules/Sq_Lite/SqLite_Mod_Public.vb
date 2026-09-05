@@ -445,6 +445,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'ALTER TABLE TblCA_Account ADD COLUMN PaymentAccountId INTEGER DEFAULT 0;
+        If Chk_Db_Off("SELECT  PaymentAccountId FROM TblCA_Account Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblCA_Account ADD COLUMN PaymentAccountId INTEGER DEFAULT 0;"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
 
         If Chk_Db_Off("SELECT  Category FROM TblSProfile Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblSProfile ADD Category  TEXT DEFAULT ''"

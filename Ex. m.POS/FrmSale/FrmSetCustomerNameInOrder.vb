@@ -3,7 +3,21 @@
 Public Class FrmSetCustomerNameInOrder
     Public C_AID As Integer
     Private Sub FrmSetCustomerNameInOrder_Load(sender As Object, e As EventArgs) Handles Me.Load
-        C_AID = ""
+        C_AID = 0
+        LoadCustCatg()
+    End Sub
+    Private Sub LoadCustCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
+        da.Fill(ds, "A")
+        '"Select  AID,CName,PhNo,Address,Town,Division From TblCProfile "
+        'Dim R As DataRow = ds.Tables("A").NewRow
+        'R("CName") = ""
+        'ds.Tables("A").Rows.InsertAt(R, 0)
+        txtSCName.DataSource = ds.Tables("A")
+        txtSCName.DisplayMember = "CName"
     End Sub
     Private Sub cData_Offline()
         Try

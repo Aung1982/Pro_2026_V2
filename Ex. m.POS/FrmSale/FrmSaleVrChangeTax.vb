@@ -68,7 +68,7 @@ Public Class FrmSaleVrChangeTax
         UC_Sale.CustID = 0
         isDisKDownAmt = 0
         isDiscountKDownAmt = 0
-
+        'Intr_Condi = True
         LoadCustCatg()
         txtCash.Focus()
         txtCash.SelectAll()

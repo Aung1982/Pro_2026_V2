@@ -347,7 +347,7 @@ Partial Class FrmDeliSale
         Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus_7_2026
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(330, 141)
+        Me.btnOption.Location = New System.Drawing.Point(330, 137)
         Me.btnOption.Name = "btnOption"
         Me.btnOption.Size = New System.Drawing.Size(25, 25)
         Me.btnOption.TabIndex = 3564

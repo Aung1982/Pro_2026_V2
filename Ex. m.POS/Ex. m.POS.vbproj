@@ -632,6 +632,17 @@
     </Compile>
     <Compile Include="frmP2\FrmPurchasePaymentSplit.vb" />
     <Compile Include="frmP2\FrmPurchaseReturnPaymentSplitV2.vb" />
+    <Compile Include="FrmSale\ServiceReceiptV2\FrmServiceReceiptListV2.Designer.vb" />
+    <Compile Include="FrmSale\ServiceReceiptV2\FrmServiceReceiptListV2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\ServiceReceiptV2\FrmServiceReceiptV2.Designer.vb" />
+    <Compile Include="FrmSale\ServiceReceiptV2\FrmServiceReceiptV2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\ServiceReceiptV2\ServiceReceiptSaleV2Context.vb" />
+    <Compile Include="FrmSale\ServiceReceiptV2\ServiceReceiptV2ApiClient.vb" />
+    <Compile Include="FrmSale\ServiceReceiptV2\ServiceReceiptV2Models.vb" />
     <Compile Include="Legacy_Unused\FrmDeperationRecord.Designer.vb">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
     </Compile>
@@ -1797,10 +1808,10 @@
     <Compile Include="frmStock\FindHistory_2.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Legacy_Unused\FrmAdjustStock.Designer.vb">
+    <Compile Include="frmStock\FrmAdjustStock.Designer.vb">
       <DependentUpon>FrmAdjustStock.vb</DependentUpon>
     </Compile>
-    <Compile Include="Legacy_Unused\FrmAdjustStock.vb">
+    <Compile Include="frmStock\FrmAdjustStock.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmStock\FrmFindPromotion.Designer.vb">
@@ -1930,6 +1941,8 @@
     <Compile Include="SaleV2\FrmSalePaymentSplit.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="SaleV2\SaleCancelV2Client.vb" />
+    <Compile Include="SaleV2\SaleReturnV2Client.vb" />
     <Compile Include="SaleV2\SaleV2ApiClient.vb" />
     <Compile Include="SaleV2\SaleV2LineFactory.vb" />
     <Compile Include="SaleV2\SaleV2OfflineQueue.vb" />
@@ -2695,7 +2708,7 @@
     <EmbeddedResource Include="frmStock\FindHistory_2.resx">
       <DependentUpon>FindHistory_2.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Legacy_Unused\FrmAdjustStock.resx">
+    <EmbeddedResource Include="frmStock\FrmAdjustStock.resx">
       <DependentUpon>FrmAdjustStock.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmStock\FrmFindPromotion.resx">
